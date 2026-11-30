@@ -14,26 +14,6 @@
         "CurrentActive": "480",
         "UniqueTournamentID": "2026_493",
         "CourseName": "Sea Island GC (Seaside)"
-      },
-      {
-        "TNum": "558",
-        "TourneyName": "Austin Championship presented by Compliance Solutions",
-        "Year": "2026",
-        "CourseID": "943",
-        "SlugName": "",
-        "CurrentActive": "470",
-        "UniqueTournamentID": "2026_558",
-        "CourseName": "Fazio Canyons"
-      },
-      {
-        "TNum": "457",
-        "TourneyName": "World Wide Technology Championship",
-        "Year": "2026",
-        "CourseID": "919",
-        "SlugName": "",
-        "CurrentActive": "460",
-        "UniqueTournamentID": "2026_457",
-        "CourseName": "El Cardonal at Diamante"
       }
     ],
     "response_code": 200
@@ -45,28 +25,20 @@
     "error": [],
     "data": [
       {
+        "TNum": "478",
+        "TourneyName": "Hero World Challenge",
+        "Year": "2026",
+        "CourseID": "232",
+        "SlugName": "",
+        "CurrentActive": "490"
+      },
+      {
         "TNum": "493",
         "TourneyName": "The RSM Classic",
         "Year": "2026",
         "CourseID": "776",
         "SlugName": "",
         "CurrentActive": "480"
-      },
-      {
-        "TNum": "558",
-        "TourneyName": "Austin Championship presented by Compliance Solutions",
-        "Year": "2026",
-        "CourseID": "943",
-        "SlugName": "",
-        "CurrentActive": "470"
-      },
-      {
-        "TNum": "457",
-        "TourneyName": "World Wide Technology Championship",
-        "Year": "2026",
-        "CourseID": "919",
-        "SlugName": "",
-        "CurrentActive": "460"
       }
     ],
     "response_code": 200

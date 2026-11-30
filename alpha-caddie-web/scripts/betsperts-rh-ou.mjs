@@ -132,7 +132,18 @@ const RH_CONDITION_SCALAR_FIELDS = Object.freeze([
   "fwyAccuracy",
   "missedFwyPenalty",
   "roughPenalty",
+  "gainAPP",
+  "GIRAccuracy",
+  "par3Scoring",
+  "par4Scoring",
+  "par5Scoring",
+  "gainARG",
+  "gainPutting",
   "teeTime",
+  "wind",
+  "TempAVG",
+  "GrassCondition",
+  "PreferredLies",
 ]);
 
 function normalizeRhFilterValue(v) {

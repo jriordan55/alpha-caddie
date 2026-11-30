@@ -16,6 +16,8 @@ import {
   HOLE_PROP_MARKETS,
   americanToEv,
   buildPlayerHoleBoard,
+  fairAmericanFromProb,
+  holeScoreBucketProbs,
   holeScorePmf,
   holeWinnerProbs,
   loadHolePropsTables,
@@ -356,6 +358,75 @@ async function buildProjectionRows(payload, dkProps, udProps, boardMeta) {
   return rows;
 }
 
+/**
+ * Full 18-hole score board: model BoB / Par / Bogey+ with DK americans when posted.
+ * @param {object} boardMeta
+ * @param {object[]} dkProps
+ */
+function buildScoreBoard(boardMeta, dkProps) {
+  /** @type {Map<string, { bob: number, par: number, bogey: number }>} */
+  const dkBy = new Map();
+  for (const p of dkProps || []) {
+    if (p.market !== HOLE_PROP_MARKETS.HOLE_SCORE && !Array.isArray(p.score_outcomes)) continue;
+    const dg = Math.round(num(p.dg_id, NaN));
+    const hole = Math.round(num(p.hole, NaN));
+    const round = Math.round(num(p.round_num, NaN));
+    if (!Number.isFinite(dg) || !Number.isFinite(hole)) continue;
+    const outcomes = { bob: NaN, par: NaN, bogey: NaN };
+    for (const o of p.score_outcomes || []) {
+      const lab = String(o.label || "");
+      if (/birdie/i.test(lab)) outcomes.bob = num(o.american, NaN);
+      else if (/^par$/i.test(lab)) outcomes.par = num(o.american, NaN);
+      else if (/bogey/i.test(lab)) outcomes.bogey = num(o.american, NaN);
+    }
+    dkBy.set(`${dg}|${hole}|${round}`, outcomes);
+  }
+
+  const pars = boardMeta.hole_pars || [];
+  const round = boardMeta.round || 1;
+  /** @type {object[]} */
+  const rows = [];
+  for (const b of boardMeta.board || []) {
+    const dg = Math.round(num(b.dg_id, NaN));
+    for (const h of b.holes || []) {
+      const hole = Math.round(num(h.hole, NaN));
+      if (hole < 1 || hole > 18) continue;
+      const par = Math.round(num(h.par ?? pars[hole - 1], 4));
+      const mu = num(h.mu, NaN);
+      const pmf = holeScorePmf(mu, par);
+      const buckets = holeScoreBucketProbs(pmf, par);
+      const dk = dkBy.get(`${dg}|${hole}|${round}`) || {};
+      const bobBook = num(dk.bob, NaN);
+      const parBook = num(dk.par, NaN);
+      const bogeyBook = num(dk.bogey, NaN);
+      const hasBook =
+        Number.isFinite(bobBook) || Number.isFinite(parBook) || Number.isFinite(bogeyBook);
+      rows.push({
+        name: String(b.player || ""),
+        dgId: dg,
+        hole,
+        round,
+        holePar: par,
+        mu,
+        bobProb: Math.round(buckets.bob * 1000) / 1000,
+        parProb: Math.round(buckets.par * 1000) / 1000,
+        bogeyProb: Math.round(buckets.bogey * 1000) / 1000,
+        bob: Number.isFinite(bobBook) ? bobBook : fairAmericanFromProb(buckets.bob),
+        par: Number.isFinite(parBook) ? parBook : fairAmericanFromProb(buckets.par),
+        bogey: Number.isFinite(bogeyBook) ? bogeyBook : fairAmericanFromProb(buckets.bogey),
+        source: hasBook ? "dk" : "model",
+      });
+    }
+  }
+  rows.sort(
+    (a, b) =>
+      (a.round || 0) - (b.round || 0) ||
+      (a.hole || 0) - (b.hole || 0) ||
+      String(a.name).localeCompare(String(b.name)),
+  );
+  return rows;
+}
+
 async function loadOrFetchOdds(payload, targetRound) {
   const skipFetch = String(process.env.GOLF_HOLE_PROPS_SKIP_FETCH || "").trim() === "1";
   let dkProps = [];
@@ -434,9 +505,13 @@ async function main() {
   const boardMeta = await buildPlayerHoleBoard(payload, WEB);
   const { dkProps, udProps, dkError, udError } = await loadOrFetchOdds(payload, targetRound);
   const projections = await buildProjectionRows(payload, dkProps, udProps, boardMeta);
+  const scoreBoard = buildScoreBoard(boardMeta, dkProps);
 
   const withEdge = projections.filter((r) => Number.isFinite(r.edge) && r.edge > 0);
   const bestEv = projections.reduce((m, r) => Math.max(m, num(r.ev, -Infinity)), -Infinity);
+  const scoreHoles = [...new Set(scoreBoard.map((r) => r.hole).filter((h) => h >= 1 && h <= 18))].sort(
+    (a, b) => a - b,
+  );
 
   const out = {
     generated_at: new Date().toISOString(),
@@ -454,12 +529,16 @@ async function main() {
       dk_path: "data/dk_hole_props.json",
       ud_path: "data/ud_hole_props.json",
     },
+    /** Full 1–18 hole score board (model + DK overlay) for the Holes tab. */
+    score_board: scoreBoard,
     projections,
     meta: {
       model: "hole_avg+sg",
       n_dk: dkProps.length,
       n_ud: udProps.length,
       n_projections: projections.length,
+      n_score_board: scoreBoard.length,
+      score_holes: scoreHoles,
       n_positive_edge: withEdge.length,
       best_ev: Number.isFinite(bestEv) && bestEv > -1e8 ? Math.round(bestEv * 10000) / 10000 : null,
     },
@@ -480,7 +559,7 @@ async function main() {
   writeFileSync(PROJ, `${JSON.stringify(payload, null, 2)}\n`);
 
   console.log(
-    `[bake-hole-props] ${projections.length} rows (DK odds ${dkProps.length}, UD ${udProps.length}) → ${OUT}`,
+    `[bake-hole-props] ${projections.length} rows (DK odds ${dkProps.length}, UD ${udProps.length}) · score_board ${scoreBoard.length} holes=${scoreHoles.join(",")} → ${OUT}`,
   );
   console.log(
     `[bake-hole-props] coverage ${boardMeta.coverage.with_hole_history}/${boardMeta.coverage.players} players with hole history · +edge ${withEdge.length}`,

@@ -4416,15 +4416,17 @@ function applyPayload(raw) {
       players,
     });
   }
-  approachSkillYtdCache = null;
-  approachSkillYtdLoadPromise = null;
-  approachSkillByDgIdCache = null;
-  courseFitApproachBinWeightsCache = null;
-  COURSE_TABLE_PAYLOAD = null;
-  BETSPERTS_COURSE_FACTS = null;
-  betspertsCourseFactsLoadPromise = null;
+  // Only drop heavy sidecars when the field itself changes — wiping them on every
+  // projections poll forced multi‑MB JSON re-parse and froze the UI.
   const nextFieldFp = playerDgFingerprint(players);
   if (prevFieldFp !== nextFieldFp) {
+    approachSkillYtdCache = null;
+    approachSkillYtdLoadPromise = null;
+    approachSkillByDgIdCache = null;
+    courseFitApproachBinWeightsCache = null;
+    COURSE_TABLE_PAYLOAD = null;
+    BETSPERTS_COURSE_FACTS = null;
+    betspertsCourseFactsLoadPromise = null;
     lastDatagolfInPlayToken = "";
     lastFieldTeeTimesToken = "";
   }
@@ -12072,6 +12074,8 @@ function collectUnifiedEvRows() {
   return rows;
 }
 
+let evRoundMarketDefaultApplied = false;
+
 function fillEvFilters(rows) {
   const g = document.getElementById("ev-filter-golfer");
   const m = document.getElementById("ev-filter-market");
@@ -12121,6 +12125,15 @@ function fillEvFilters(rows) {
   }
   if ([...g.options].some((o) => o.value === gPrev)) g.value = gPrev;
   if ([...m.options].some((o) => o.value === mPrev)) m.value = mPrev;
+  else if (!mPrev && !evRoundMarketDefaultApplied) {
+    for (const label of ["Round Matchups", "3 Balls"]) {
+      if ([...m.options].some((o) => o.value === label)) {
+        m.value = label;
+        evRoundMarketDefaultApplied = true;
+        break;
+      }
+    }
+  }
   refreshGolferComboboxFromSelect("ev-filter-golfer");
 }
 
@@ -16004,14 +16017,16 @@ function courseBreakdownApproachLeadersSection(approachImpact, binLeaders) {
 
 /**
  * Skills that historically / model-wise correlate with scoring at this venue, plus who in the
- * field ranks best on each. Uses course-table coeffs, approach mix, and venue counting skews.
+ * field ranks best on each. Uses course-table coeffs, approach mix, RH skill labels, and CKS r.
+ * Returns structured rows for the Course Breakdown dashboard tables.
  */
-function courseBreakdownSuccessSkillsSection(ctx) {
-  const { courseRow, tourMeans, fieldRows, approachImpact, binLeaders, driving, metrics, asMap } = ctx;
-  if (!fieldRows?.length) return null;
+function courseBreakdownSuccessSkillRows(ctx) {
+  const { courseRow, tourMeans, fieldRows, approachImpact, binLeaders, driving, metrics, asMap, rhFacts, cksMetrics } =
+    ctx;
+  if (!fieldRows?.length) return [];
   const skills = [];
 
-  const addSgSkill = (label, why, getter, higherBetter = true) => {
+  const addSgSkill = (label, why, getter, higherBetter = true, corr = null) => {
     const scored = [];
     for (const r of fieldRows) {
       const v = getter(r);
@@ -16026,9 +16041,42 @@ function courseBreakdownSuccessSkillsSection(ctx) {
     skills.push({
       label,
       why,
-      leaders: top.map((x) => `${x.name} (${fmt(x)})`).join("; "),
+      corr: Number.isFinite(corr) ? corr : null,
+      leaders: top.map((x) => ({ name: x.name, value: fmt(x), v: x.v })),
+      leadersText: top.map((x) => `${x.name} (${fmt(x)})`).join("; "),
     });
   };
+
+  // Prefer Course Key Stats correlations (RH + course-history) when available.
+  if (cksMetrics?.length) {
+    const ctxRh = cksVenueRhContext();
+    for (const m of cksMetrics.slice(0, 6)) {
+      const scored = [];
+      for (const r of fieldRows) {
+        const id = Math.round(num(r.dg_id, NaN));
+        if (!Number.isFinite(id)) continue;
+        const v = cksPlayerFormMetric(id, m.key, ctxRh);
+        if (!Number.isFinite(v)) continue;
+        scored.push({ name: displayGolferName(r.player_name || ""), v, dg_id: id });
+      }
+      if (scored.length < 5) continue;
+      scored.sort((a, b) => b.v - a.v);
+      const top = scored.slice(0, 3);
+      const fmt = (x) =>
+        Math.abs(x.v) >= 1 ? x.v.toFixed(2) : `${x.v >= 0 ? "+" : ""}${x.v.toFixed(3)}`;
+      skills.push({
+        label: m.label || m.key,
+        why: m.source === "rabbit-hole" ? "Rabbit Hole condition / length split" : "Course-history finish correlation",
+        corr: num(m.r, NaN),
+        leaders: top.map((x) => ({ name: x.name, value: fmt(x), v: x.v })),
+        leadersText: top.map((x) => `${x.name} (${fmt(x)})`).join("; "),
+      });
+    }
+    if (skills.length) return skills;
+  }
+
+  const sk = rhFacts?.[0]?.skill_labels || {};
+  const hardSkill = (lab) => /difficult|very difficult/i.test(String(lab || ""));
 
   if (courseRow) {
     const ottGap = num(courseRow.ott_sg, 0) - num(tourMeans?.ott_sg, 0);
@@ -16038,39 +16086,54 @@ function courseBreakdownSuccessSkillsSection(ctx) {
     const fwW = num(courseRow.fw_width, NaN);
     const fwM = num(tourMeans?.fw_width, NaN);
 
-    if (ottGap >= 0.01 || (driving && driving.bomber >= 6)) {
+    if (ottGap >= 0.01 || hardSkill(sk.ott) || (driving && driving.bomber >= 6)) {
       addSgSkill(
         "SG: Off the Tee",
-        "Course model and driver-hole profile reward tee-ball quality/length here",
-        (r) => num(r.sg_ott, NaN),
+        sk.ott ? `RH OTT demand: ${sk.ott}` : "Course model and driver-hole profile reward tee-ball quality/length here",
+        (r) => {
+          const rh = propsRhPlayerRow(r.dg_id);
+          return Number.isFinite(num(rh?.sg_ott, NaN)) ? num(rh.sg_ott, NaN) : num(r.sg_ott, NaN);
+        },
       );
     }
     if (Number.isFinite(fwW) && Number.isFinite(fwM) && fwW < fwM - 1.5) {
       addSgSkill(
         "Driving accuracy",
         `Fairways average ${fwW.toFixed(0)} yds (tour ${fwM.toFixed(0)}) — accuracy separates the field`,
-        (r) => playerDrivingAccuracyFrac(r),
+        (r) => {
+          const rh = propsRhPlayerRow(r.dg_id);
+          return Number.isFinite(num(rh?.dr_accuracy, NaN)) ? num(rh.dr_accuracy, NaN) : playerDrivingAccuracyFrac(r);
+        },
       );
     }
-    if (appGap >= 0.01 || (approachImpact || []).some((x) => num(x.pct, 0) >= 20)) {
+    if (appGap >= 0.01 || hardSkill(sk.app) || (approachImpact || []).some((x) => num(x.pct, 0) >= 20)) {
       addSgSkill(
         "SG: Approach",
-        "Iron play is a primary strokes-gained separator on this setup",
-        (r) => num(r.sg_app, NaN),
+        sk.app ? `RH APP demand: ${sk.app}` : "Iron play is a primary strokes-gained separator on this setup",
+        (r) => {
+          const rh = propsRhPlayerRow(r.dg_id);
+          return Number.isFinite(num(rh?.sg_app, NaN)) ? num(rh.sg_app, NaN) : num(r.sg_app, NaN);
+        },
       );
     }
-    if (argGap >= 0.015) {
+    if (argGap >= 0.015 || hardSkill(sk.arg)) {
       addSgSkill(
         "SG: Around the Green",
-        "Short-game coefficient is elevated vs tour mean at this venue",
-        (r) => num(r.sg_arg, NaN),
+        sk.arg ? `RH ARG demand: ${sk.arg}` : "Short-game coefficient is elevated vs tour mean at this venue",
+        (r) => {
+          const rh = propsRhPlayerRow(r.dg_id);
+          return Number.isFinite(num(rh?.sg_arg, NaN)) ? num(rh.sg_arg, NaN) : num(r.sg_arg, NaN);
+        },
       );
     }
-    if (puttGap >= 0.015) {
+    if (puttGap >= 0.015 || hardSkill(sk.putt)) {
       addSgSkill(
         "SG: Putting",
-        "Putting coefficient is elevated — lag and make % show up on the card",
-        (r) => num(r.sg_putt, NaN),
+        sk.putt ? `RH putt demand: ${sk.putt}` : "Putting coefficient is elevated — lag and make % show up on the card",
+        (r) => {
+          const rh = propsRhPlayerRow(r.dg_id);
+          return Number.isFinite(num(rh?.sg_putt, NaN)) ? num(rh.sg_putt, NaN) : num(r.sg_putt, NaN);
+        },
       );
     }
     if (driving && driving.shortPen < -0.5) {
@@ -16082,7 +16145,6 @@ function courseBreakdownSuccessSkillsSection(ctx) {
     }
   }
 
-  // Highest-volume approach bins from Course Breakdown — leaders already computed.
   for (const bin of binLeaders || []) {
     const vol = (approachImpact || []).find(
       (x) => String(x.label || "").trim().toLowerCase() === String(bin.label || "").split(" (")[0].toLowerCase(),
@@ -16091,8 +16153,14 @@ function courseBreakdownSuccessSkillsSection(ctx) {
     if (!bin.leaders?.length) continue;
     skills.push({
       label: `Approach SG: ${bin.short}`,
-      why: `${num(vol.pct, 0).toFixed(0)}% of approaches at this course come from this window (DataGolf YTD SG/shot)`,
-      leaders: bin.leaders
+      why: `${num(vol.pct, 0).toFixed(0)}% of approaches at this course come from this window`,
+      corr: null,
+      leaders: bin.leaders.map((p) => ({
+        name: p.name,
+        value: `${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}`,
+        v: p.sg,
+      })),
+      leadersText: bin.leaders
         .map((p) => `${p.name} (${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}/shot)`)
         .join("; "),
     });
@@ -16103,22 +16171,195 @@ function courseBreakdownSuccessSkillsSection(ctx) {
     addSgSkill(
       "SG: Total (bogey avoidance proxy)",
       "Bogey rate runs high here — overall ball-striking stability matters more than pure upside",
-      (r) => num(r.sg_total, NaN),
+      (r) => {
+        const rh = propsRhPlayerRow(r.dg_id);
+        return Number.isFinite(num(rh?.sg_total, NaN)) ? num(rh.sg_total, NaN) : num(r.sg_total, NaN);
+      },
     );
   }
 
   if (!skills.length && asMap?.size) {
-    addSgSkill("SG: Approach", "Default iron-play separator when venue coeffs are thin", (r) => num(r.sg_app, NaN));
+    addSgSkill("SG: Approach", "Default iron-play separator when venue coeffs are thin", (r) => {
+      const rh = propsRhPlayerRow(r.dg_id);
+      return Number.isFinite(num(rh?.sg_app, NaN)) ? num(rh.sg_app, NaN) : num(r.sg_app, NaN);
+    });
   }
-  if (!skills.length) return null;
+  return skills;
+}
 
+function courseBreakdownSuccessSkillsSection(ctx) {
+  const skills = courseBreakdownSuccessSkillRows(ctx);
+  if (!skills.length) return null;
   return {
     title: "Skills that correlate with success here",
     paragraphs: [
-      "These are the traits the course model, approach mix, and venue scoring profile point to. Leaders are from this week's field (Betsperts strokes gained / approach-skill YTD).",
+      "These are the traits the course model, approach mix, and venue scoring profile point to. Leaders are from this week's field (Rabbit Hole / approach-skill YTD).",
     ],
-    bullets: skills.map((s) => `<strong>${s.label}</strong>: ${s.why}. Best in field — ${s.leaders}.`),
+    bullets: skills.map((s) => `<strong>${s.label}</strong>: ${s.why}. Best in field — ${s.leadersText}.`),
   };
+}
+
+function courseBreakdownRhFactChips(facts) {
+  const chips = [];
+  const add = (lab, val, kind = "") => {
+    if (val == null || val === "" || (Array.isArray(val) && !val.length)) return;
+    const text = Array.isArray(val) ? val.filter(Boolean).join(", ") : String(val);
+    if (!text) return;
+    chips.push({ lab, val: text, kind });
+  };
+  for (const f of facts || []) {
+    const prefix = (facts || []).length > 1 ? `${String(f.name || "").replace(/^Sea Island GC\s*/i, "").slice(0, 18)}: ` : "";
+    add(`${prefix}Difficulty`, f.difficulty);
+    add(`${prefix}Type`, f.course_types, "type");
+    add(`${prefix}Yards`, Number.isFinite(num(f.yards, NaN)) ? Math.round(num(f.yards)).toLocaleString() : "");
+    add(`${prefix}Greens`, f.grass?.greens, "grass");
+    add(`${prefix}Fairways`, f.grass?.fairways, "grass");
+    add(`${prefix}Rough`, f.grass?.rough, "grass");
+    if (Number.isFinite(num(f.grass?.green_stimp, NaN))) add(`${prefix}Stimp`, f.grass.green_stimp, "grass");
+    const sk = f.skill_labels || {};
+    add(`${prefix}OTT`, sk.ott, "skill");
+    add(`${prefix}APP`, sk.app, "skill");
+    add(`${prefix}ARG`, sk.arg, "skill");
+    add(`${prefix}Putt`, sk.putt, "skill");
+    add(`${prefix}Fwy Acc`, sk.fwy_accuracy, "skill");
+    if (Number.isFinite(num(f.rates?.fwy_pct, NaN))) add(`${prefix}FIR`, `${num(f.rates.fwy_pct).toFixed(1)}%`);
+    if (Number.isFinite(num(f.rates?.gir_pct, NaN))) add(`${prefix}GIR`, `${num(f.rates.gir_pct).toFixed(1)}%`);
+  }
+  return chips;
+}
+
+function courseBreakdownNeedBars(sgImpact, approachImpact, rhFacts) {
+  const bars = [];
+  for (const s of sgImpact || []) {
+    if (!Number.isFinite(s.pct) || s.pct < 8) continue;
+    bars.push({
+      label: s.label,
+      pct: s.pct,
+      note: `${s.pct.toFixed(0)}% of field SG spread`,
+    });
+  }
+  const sk = rhFacts?.[0]?.skill_labels || {};
+  const skillMap = [
+    ["ott", "Off the Tee"],
+    ["app", "Approach"],
+    ["arg", "Around the Green"],
+    ["putt", "Putting"],
+  ];
+  for (const [key, label] of skillMap) {
+    const lab = String(sk[key] || "");
+    if (!/difficult|very difficult/i.test(lab)) continue;
+    if (bars.some((b) => b.label === label)) {
+      const hit = bars.find((b) => b.label === label);
+      hit.note = `${hit.note} · RH: ${lab}`;
+      continue;
+    }
+    bars.push({ label, pct: /very/i.test(lab) ? 72 : 58, note: `RH skill demand: ${lab}` });
+  }
+  for (const a of (approachImpact || []).filter((x) => num(x.pct, 0) >= 18).slice(0, 2)) {
+    bars.push({
+      label: a.label,
+      pct: a.pct,
+      note: `${a.pct.toFixed(0)}% of approach volume`,
+    });
+  }
+  bars.sort((a, b) => b.pct - a.pct);
+  return bars.slice(0, 6);
+}
+
+function courseBreakdownProblemRows(ctx) {
+  const { metrics, approach, courseRow, tourMeans, rhFacts } = ctx;
+  const rows = [];
+  const fir = metrics.find((m) => m.venueKey === "fir");
+  const gir = metrics.find((m) => m.venueKey === "gir");
+  const bird = metrics.find((m) => m.venueKey === "birdies");
+  const bog = metrics.find((m) => m.venueKey === "bogeys");
+  const scram = metrics.find((m) => m.benchKey === "Scrambling");
+  const f = rhFacts?.[0];
+  const sk = f?.skill_labels || {};
+  const rates = f?.rates || {};
+
+  const pushSkill = (factor, lab) => {
+    if (!/difficult|very difficult/i.test(String(lab || ""))) return;
+    rows.push({
+      factor,
+      venue: String(lab),
+      read: /very/i.test(lab) ? "Elevated demand — separates field" : "Above-average demand",
+    });
+  };
+  pushSkill("OTT demand", sk.ott);
+  pushSkill("Approach demand", sk.app);
+  pushSkill("Around-green demand", sk.arg);
+  pushSkill("Putting demand", sk.putt);
+  pushSkill("Fairway accuracy", sk.fwy_accuracy);
+
+  if (Number.isFinite(num(rates.fwy_pct, NaN)) && rates.fwy_pct < 58) {
+    rows.push({
+      factor: "Fairway hit rate",
+      venue: `${num(rates.fwy_pct).toFixed(1)}%`,
+      read: "Tight landing zones vs tour",
+    });
+  }
+  if (Number.isFinite(num(rates.gir_pct, NaN)) && rates.gir_pct < 62) {
+    rows.push({
+      factor: "GIR rate",
+      venue: `${num(rates.gir_pct).toFixed(1)}%`,
+      read: "Missed greens pile up",
+    });
+  }
+  if (fir?.difficulty === "harder") {
+    rows.push({
+      factor: "Fairways (venue)",
+      venue: courseBreakdownFormatDisplay("pct", fir.courseDisplay),
+      read: `Tour ${courseBreakdownFormatDisplay("pct", fir.tourDisplay)}`,
+    });
+  }
+  if (gir?.difficulty === "harder") {
+    rows.push({
+      factor: "GIR (venue)",
+      venue: courseBreakdownFormatDisplay("pct", gir.courseDisplay),
+      read: `Tour ${courseBreakdownFormatDisplay("pct", gir.tourDisplay)}`,
+    });
+  }
+  if (approach?.rghPen?.some((v) => v >= 0.18)) {
+    const maxPen = Math.max(...approach.rghPen);
+    const idx = approach.rghPen.indexOf(maxPen);
+    const zone = approach?.bins?.[idx]?.label || "approach";
+    rows.push({
+      factor: "Rough penalty",
+      venue: `${maxPen.toFixed(2)} strokes`,
+      read: `Peaks in ${zone}`,
+    });
+  }
+  if (bog && bird && Number.isFinite(bog.courseDisplay) && Number.isFinite(bird.courseDisplay)) {
+    if (bog.courseDisplay - bird.courseDisplay >= 0.15 || bog.difficulty === "harder") {
+      rows.push({
+        factor: "Bogey pressure",
+        venue: `${courseBreakdownFormatDisplay("num2", bog.courseDisplay)} / rnd`,
+        read: `Birdies ${courseBreakdownFormatDisplay("num2", bird.courseDisplay)} — thin margin`,
+      });
+    }
+  }
+  if (scram?.difficulty === "harder") {
+    rows.push({
+      factor: "Scrambling",
+      venue: courseBreakdownFormatDisplay("pct", scram.courseDisplay),
+      read: `Tour ${courseBreakdownFormatDisplay("pct", scram.tourDisplay)}`,
+    });
+  }
+  if (courseRow && num(courseRow.arg_sg, 0) > 0.04) {
+    rows.push({ factor: "Short game", venue: "Elevated", read: "ARG coeff above tour" });
+  }
+  if (courseRow && num(courseRow.miss_fw_pen_frac, 0) > num(tourMeans?.miss_fw_pen_frac, 0) + 0.002) {
+    rows.push({ factor: "Missed fairway", venue: "Punished", read: "Above-tour miss-FW penalty" });
+  }
+  if (Number.isFinite(num(f?.grass?.rough_length_in, NaN)) && f.grass.rough_length_in >= 2.5) {
+    rows.push({
+      factor: "Rough length",
+      venue: `${num(f.grass.rough_length_in).toFixed(1)}"`,
+      read: "Thick lies off the short grass",
+    });
+  }
+  return rows.slice(0, 8);
 }
 
 function courseBreakdownKeySkillAxisIndices(courseRow, tour5, venue5) {
@@ -17129,128 +17370,225 @@ function courseBreakdownGenerateInsightSections(ctx) {
   return sections;
 }
 
-function renderCourseBreakdownInsights(sections) {
-  const card = document.getElementById("course-breakdown-insights-card");
-  const body = document.getElementById("course-breakdown-insights-body");
-  if (!card || !body) return;
-  if (!sections?.length) {
-    card.hidden = true;
-    return;
+function renderCourseBreakdownDashboard(dash) {
+  const chipsHost = document.getElementById("cb-fact-chips");
+  if (chipsHost) {
+    chipsHost.replaceChildren();
+    for (const c of dash.chips || []) {
+      const span = document.createElement("span");
+      span.className = `cb-chip${c.kind ? ` cb-chip--${c.kind}` : ""}`;
+      const lab = document.createElement("span");
+      lab.className = "cb-chip-lab";
+      lab.textContent = c.lab;
+      span.appendChild(lab);
+      span.appendChild(document.createTextNode(c.val));
+      chipsHost.appendChild(span);
+    }
   }
-  card.hidden = false;
-  body.innerHTML = "";
-  for (const sec of sections) {
-    const block = document.createElement("section");
-    block.className = "course-breakdown-insight-section";
-    const h = document.createElement("h4");
-    h.textContent = sec.title;
-    block.appendChild(h);
-    for (const p of sec.paragraphs || []) {
-      const el = document.createElement("p");
-      el.textContent = p;
-      block.appendChild(el);
-    }
-    if (sec.bullets?.length) {
-      const ul = document.createElement("ul");
-      ul.className = "course-breakdown-insight-list";
-      for (const b of sec.bullets) {
-        const li = document.createElement("li");
-        if (b.includes("<strong>")) li.innerHTML = b;
-        else li.textContent = b;
-        ul.appendChild(li);
+
+  const barsHost = document.getElementById("cb-need-bars");
+  const needEmpty = document.getElementById("cb-need-empty");
+  if (barsHost) {
+    barsHost.replaceChildren();
+    const bars = dash.need || [];
+    if (needEmpty) needEmpty.hidden = bars.length > 0;
+    const maxPct = Math.max(1, ...bars.map((b) => num(b.pct, 0)));
+    for (const b of bars) {
+      const row = document.createElement("div");
+      row.className = "cb-bar-row";
+      row.setAttribute("role", "listitem");
+      const name = document.createElement("div");
+      name.className = "cb-bar-name";
+      name.textContent = b.label;
+      const track = document.createElement("div");
+      track.className = "cb-bar-track";
+      const fill = document.createElement("div");
+      fill.className = "cb-bar-fill";
+      fill.style.width = `${Math.max(6, (num(b.pct, 0) / maxPct) * 100)}%`;
+      track.appendChild(fill);
+      const val = document.createElement("div");
+      val.className = "cb-bar-val";
+      val.textContent = Number.isFinite(b.pct) ? `${b.pct.toFixed(0)}%` : "—";
+      row.appendChild(name);
+      row.appendChild(track);
+      row.appendChild(val);
+      if (b.note) {
+        const note = document.createElement("div");
+        note.className = "cb-bar-note";
+        note.textContent = b.note;
+        row.appendChild(note);
       }
-      block.appendChild(ul);
+      barsHost.appendChild(row);
     }
-    if (sec.playerFit && (sec.playerFit.fits.length || sec.playerFit.struggles.length)) {
-      const grid = document.createElement("div");
-      grid.className = "course-breakdown-insight-players";
-      for (const [kind, title] of [
-        ["fits", "Best among top field"],
-        ["struggles", "Top field — weakest on key skills"],
-      ]) {
-        const col = document.createElement("div");
-        col.className = "course-breakdown-insight-player-col";
-        const h5 = document.createElement("h5");
-        h5.textContent = title;
-        col.appendChild(h5);
-        const ul = document.createElement("ul");
-        for (const x of sec.playerFit[kind] || []) {
-          const li = document.createElement("li");
-          const zStr = Number.isFinite(x.skillZ ?? x.fit)
-            ? `${(x.skillZ ?? x.fit) >= 0 ? "+" : ""}${(x.skillZ ?? x.fit).toFixed(2)} vs field`
-            : "";
-          const catStr = x.cat ? ` on ${x.cat}` : "";
-          li.innerHTML = `<span class="course-breakdown-insight-player-name">${x.name}</span>${zStr ? `<span class="course-breakdown-insight-player-fit">${zStr}${catStr}</span>` : ""}`;
-          ul.appendChild(li);
-        }
-        col.appendChild(ul);
-        grid.appendChild(col);
-      }
-      block.appendChild(grid);
-    }
-    if (sec.sources?.length) {
-      const src = document.createElement("p");
-      src.className = "course-breakdown-insight-sources";
-      src.textContent = `Sources: ${sec.sources.join(", ")}`;
-      block.appendChild(src);
-    }
-    body.appendChild(block);
   }
+
+  const fillTable = (tableId, emptyId, rows, cols) => {
+    const table = document.getElementById(tableId);
+    const empty = emptyId ? document.getElementById(emptyId) : null;
+    const tbody = table?.querySelector("tbody");
+    if (!tbody) return;
+    tbody.replaceChildren();
+    if (!rows?.length) {
+      if (empty) empty.hidden = false;
+      return;
+    }
+    if (empty) empty.hidden = true;
+    for (const r of rows) {
+      const tr = document.createElement("tr");
+      for (const c of cols) {
+        const td = document.createElement("td");
+        if (c.cls) td.className = c.cls;
+        const v = c.get(r);
+        if (c.html) td.innerHTML = v;
+        else td.textContent = v == null || v === "" ? "—" : String(v);
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+  };
+
+  fillTable("cb-problems-table", "cb-problems-empty", dash.problems, [
+    { get: (r) => r.factor },
+    { get: (r) => r.venue },
+    { get: (r) => r.read },
+  ]);
+
+  fillTable("cb-correlate-table", "cb-corr-empty", dash.correlate, [
+    { get: (r) => r.label },
+    {
+      cls: "num",
+      get: (r) => (Number.isFinite(r.corr) ? r.corr.toFixed(2) : "—"),
+    },
+    {
+      get: (r) =>
+        (r.leaders || [])
+          .map((x) => `${x.name} (${x.value})`)
+          .join(" · ") || r.leadersText || "—",
+    },
+  ]);
+
+  fillTable(
+    "cb-approach-leaders-table",
+    "cb-approach-leaders-empty",
+    dash.approachLeaders,
+    [
+      { get: (r) => r.window },
+      {
+        get: (r) => {
+          const p = r.leaders?.[0];
+          return p ? `${p.name} (${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}, n=${p.n})` : "—";
+        },
+      },
+      {
+        get: (r) => {
+          const p = r.leaders?.[1];
+          return p ? `${p.name} (${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}, n=${p.n})` : "—";
+        },
+      },
+      {
+        get: (r) => {
+          const p = r.leaders?.[2];
+          return p ? `${p.name} (${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}, n=${p.n})` : "—";
+        },
+      },
+    ],
+  );
+
+  const fitCols = [
+    { get: (r) => r.name },
+    {
+      cls: "num",
+      get: (r) => {
+        const z = r.skillZ ?? r.fit;
+        return Number.isFinite(z) ? `${z >= 0 ? "+" : ""}${z.toFixed(2)}` : "—";
+      },
+    },
+    { get: (r) => r.cat || "—" },
+  ];
+  fillTable("cb-fits-table", null, dash.fits, fitCols);
+  fillTable("cb-struggles-table", null, dash.struggles, fitCols);
 }
 
 async function buildCourseBreakdownInsights(holePars, rows, courseName) {
-  await loadCourseTableJson();
-  const courseKey = normCourseNameKey(courseName);
-  const [eventCtxMap, weatherCtx, courseHistory] = await Promise.all([
-    ensureCourseEventContextLoaded(),
-    courseBreakdownGatherWeatherContext(courseName),
-    ensurePropsCourseIndexForKeyAsync(courseKey),
+  // Instant path: paint from week precompute (no course-history / viz parse).
+  await ensureAppWeekPrecomputeLoaded().catch(() => null);
+  const bakedDash = APP_WEEK_PRECOMPUTE?.courseBreakdown;
+  if (bakedDash?.need || bakedDash?.correlate || bakedDash?.chips) {
+    renderCourseBreakdownDashboard({
+      chips: bakedDash.chips || [],
+      need: bakedDash.need || [],
+      problems: bakedDash.problems || [],
+      correlate: bakedDash.correlate || [],
+      approachLeaders: bakedDash.approachLeaders || [],
+      fits: bakedDash.fits || [],
+      struggles: bakedDash.struggles || [],
+    });
+    return;
+  }
+
+  await Promise.all([
+    loadCourseTableJson().catch(() => null),
+    ensureBetspertsCourseFactsLoaded().catch(() => null),
+    ensureOuRhStatsLoaded().catch(() => null),
+    ensureCourseKeyStatsLoaded().catch(() => null),
   ]);
   const courseRow = courseBreakdownActiveCourseRow();
   const tourMeans = COURSE_TABLE_PAYLOAD?.means || {};
-  const basis = courseBreakdownBasisRow();
   const metrics = courseBreakdownMetricSnapshots();
   const approachMeans = await courseBreakdownFieldApproachMeans();
   const approach = approachMeans
     ? courseBreakdownScaleApproachRow(approachMeans, courseRow || {}, tourMeans)
     : { bins: [], rghPen: [] };
   const driving = courseRow ? courseBreakdownDrivingModel(courseRow, tourMeans, holePars) : null;
-  const putting = courseRow ? courseBreakdownPuttingModel(courseRow, tourMeans) : null;
   const sgImpact = courseBreakdownSgImpactSegments(rows);
   const approachImpact = await courseBreakdownApproachImpactSegments(rows);
   const asMap = await ensureApproachSkillByDgId();
   courseFitSetApproachBinWeights(courseFitVenueApproachBinWeights(approachImpact, courseRow));
   const approachBinLeaders = courseBreakdownApproachBinLeaders(rows, asMap, 3, 15);
   const playerFit = courseBreakdownPlayerFitLists(courseRow, rows);
-  const m = DATA?.meta || {};
-  const eventName = formatEventNameForDisplay(String(m.event_name || DATA?.event_name || "").trim()) || "";
-  const externalCtx = courseBreakdownResolveEventContext(eventCtxMap, courseName, eventName);
-  const priorEvent = courseBreakdownPriorEventFromEntries(courseHistory?.entries || []);
-  const par =
-    Math.round(num(m.course_par_18 ?? DATA?.course_par_18, NaN)) ||
-    (holePars.length ? holePars.reduce((s, p) => s + Math.round(num(p, 4)), 0) : 72);
-  const sections = courseBreakdownGenerateInsightSections({
-    courseName,
-    eventName,
-    par,
-    holePars,
-    metrics,
-    basis,
+  const rhFacts = propsRhCourseFactsForVenue();
+  const cksPayload = COURSE_KEY_STATS_CACHE;
+  const baked = cksResolvePrecomputed(courseName, cksPayload);
+  const cksMetrics = baked?.metrics || cksPayload?.current?.metrics || [];
+
+  const correlate = courseBreakdownSuccessSkillRows({
     courseRow,
     tourMeans,
-    driving,
-    approach,
-    putting,
-    sgImpact,
+    fieldRows: rows,
     approachImpact,
-    approachBinLeaders,
+    binLeaders: approachBinLeaders,
+    driving,
+    metrics,
     asMap,
-    playerFit,
-    weatherCtx,
-    externalCtx,
-    priorEvent,
+    rhFacts,
+    cksMetrics,
   });
-  renderCourseBreakdownInsights(sections);
+
+  const volumeOrder = new Map(
+    (approachImpact || []).map((x, i) => [String(x.label || "").trim().toLowerCase(), num(x.pct, 0) || 100 - i]),
+  );
+  const approachLeaders = [...(approachBinLeaders || [])]
+    .sort((a, b) => {
+      const pa = volumeOrder.get(String(a.label || "").toLowerCase()) ?? 0;
+      const pb = volumeOrder.get(String(b.label || "").toLowerCase()) ?? 0;
+      return pb - pa;
+    })
+    .filter((b) => b.leaders?.length)
+    .slice(0, 8)
+    .map((b) => ({
+      window: b.label,
+      leaders: b.leaders,
+    }));
+
+  renderCourseBreakdownDashboard({
+    chips: courseBreakdownRhFactChips(rhFacts),
+    need: courseBreakdownNeedBars(sgImpact, approachImpact, rhFacts),
+    problems: courseBreakdownProblemRows({ metrics, approach, courseRow, tourMeans, rhFacts }),
+    correlate,
+    approachLeaders,
+    fits: playerFit.fits || [],
+    struggles: playerFit.struggles || [],
+  });
 }
 
 function buildCourseBreakdownTab() {
@@ -17312,15 +17650,16 @@ function buildCourseBreakdownTab() {
   const courseTagAp = document.getElementById("course-approach-impact-course");
   if (courseTagAp) courseTagAp.textContent = `Course: ${courseName}`;
 
-  renderCourseBreakdownInfo(rows, courseName);
-  renderCourseBoxplotGrid();
-  void renderCourseBreakdownSkillGrid(holePars);
-  renderCourseBreakdownSg(rows);
-  void renderCourseBreakdownApproach(rows);
+  // Legacy info/boxplot/skill hosts are hidden — skip their work.
   void buildCourseBreakdownInsights(holePars, rows, courseName);
-  if (window.AlphaCaddieBettingViz?.render) {
-    void window.AlphaCaddieBettingViz.render();
-  }
+  // Donuts + betting viz after first paint so the dashboard isn't blocked.
+  requestAnimationFrame(() => {
+    renderCourseBreakdownSg(rows);
+    void renderCourseBreakdownApproach(rows);
+    if (window.AlphaCaddieBettingViz?.render) {
+      void window.AlphaCaddieBettingViz.render();
+    }
+  });
 }
 
 function formatAmericanOddsShort(n) {
@@ -18861,41 +19200,48 @@ async function ensureAppWeekPrecomputeLoaded() {
   return appWeekPrecomputeLoadPromise;
 }
 
-/** Fire-and-forget warm of every week sidecar so tabs never wait on first open. */
+/**
+ * Warm only small week sidecars. Heavy files (field-*.json, course facts, full RH viz)
+ * are NOT fetched/parsed on boot — desk tabs paint from app_week_precompute.desk.
+ */
 function prefetchAppWeekSidecars(pre = APP_WEEK_PRECOMPUTE) {
   if (appWeekPrefetchStarted || isFileProtocol() || typeof fetch !== "function") return;
   appWeekPrefetchStarted = true;
-  const urls = Array.isArray(pre?.prefetch) && pre.prefetch.length
+  const block = /(^|\/)field-\d{4}\.json$|betsperts_betting_viz|betsperts_course_facts|historical_round_weather|pgatour_event_rounds/i;
+  const urls = (Array.isArray(pre?.prefetch) && pre.prefetch.length
     ? pre.prefetch
     : [
+        "data/course_key_stats.json",
+        "data/betsperts_rh_ou_stats.json",
+        "data/player_headshots.json",
+        "data/parlay_correlations.json",
+        "live-in-play.json",
         "course-table.json",
         "approach_skill_ytd.json",
-        "data/course_key_stats.json",
-        "data/betsperts_betting_viz.json",
-        "data/betsperts_course_facts.json",
-        "data/betsperts_rh_ou_stats.json",
-        "data/betsperts_sg_by_dg.json",
-        "data/player_headshots.json",
-        "data/course_event_context.json",
-        "data/historical_round_weather.json",
-        "live-in-play.json",
-        "player-history/courses-manifest.json",
-      ];
-  for (const rel of urls) {
+      ]
+  ).filter((rel) => {
     const path = String(rel || "").trim();
-    if (!path || path === "projections.json" || path === "projections-pga.json") continue;
-    void fetch(cacheBustFetchUrl(path), { cache: "force-cache" }).catch(() => null);
-  }
-  // Also populate in-memory caches used by tabs.
+    if (!path || path === "projections.json" || path === "projections-pga.json") return false;
+    if (block.test(path)) return false;
+    return true;
+  });
+  let i = 0;
+  const pump = () => {
+    const batch = urls.slice(i, i + 3);
+    i += 3;
+    for (const rel of batch) {
+      void fetch(cacheBustFetchUrl(rel), { cache: "force-cache" }).catch(() => null);
+    }
+    if (i < urls.length) {
+      if (typeof requestIdleCallback === "function") requestIdleCallback(pump, { timeout: 1200 });
+      else setTimeout(pump, 40);
+    }
+  };
+  pump();
+  // Light in-memory caches only (small JSON).
   void ensurePlayerHeadshotsLoaded().catch(() => null);
-  void ensureBetspertsCourseFactsLoaded().catch(() => null);
-  void ensureOuRhStatsLoaded().catch(() => null);
-  void ensurePropsRhVizLoaded().catch(() => null);
-  void ensureCourseEventContextLoaded().catch(() => null);
-  void loadCourseTableJson().catch(() => null);
-  void ensureApproachSkillByDgId().catch(() => null);
   void ensureCourseKeyStatsLoaded().catch(() => null);
-  void loadPropsCoursesManifest().catch(() => null);
+  void ensureOuRhStatsLoaded().catch(() => null);
 }
 
 async function ensureCourseKeyStatsLoaded() {
@@ -19092,16 +19438,17 @@ async function buildCourseKeyStatsTab() {
   barsEl.replaceChildren();
 
   // Fast path: week precompute / course_key_stats.json (built in refresh pipeline).
+  // Do NOT call ensurePropsRhBootstrap here — it parses ~5MB of RH viz + course facts.
   await ensureAppWeekPrecomputeLoaded().catch(() => null);
   const pre = await ensureCourseKeyStatsLoaded().catch(() => null);
   if (gen !== cksRenderGen) return;
   const baked = cksResolvePrecomputed(venueRaw, pre);
   if (baked?.metrics?.length) {
-    void ensurePlayerHeadshotsLoaded().catch(() => null);
-    // Prefer live field percentiles (per key-stat column); fall back to baked fits.
-    const ctx = cksVenueRhContext();
-    let fits = cksScoreFieldFits(baked.metrics, ctx);
-    if (!fits.length) fits = baked.fits || (baked.bestFit ? [baked.bestFit] : []);
+    const fits = Array.isArray(baked.fits) && baked.fits.length
+      ? baked.fits
+      : baked.bestFit
+        ? [baked.bestFit]
+        : [];
     cksPaintTab({
       metrics: baked.metrics,
       nRounds: baked.nRounds,
@@ -19109,23 +19456,10 @@ async function buildCourseKeyStatsTab() {
       fits,
       venueLabel,
     });
-    // Once RH / approach sidecars finish warming, refresh percentile columns.
-    void Promise.all([
-      ensurePropsRhBootstrap().catch(() => null),
-      ensureApproachSkillByDgId().catch(() => null),
-      ensureBetspertsCourseFactsLoaded().catch(() => null),
-    ]).then(() => {
+    void ensurePlayerHeadshotsLoaded().then(() => {
       if (gen !== cksRenderGen) return;
-      const refreshed = cksScoreFieldFits(baked.metrics, cksVenueRhContext());
-      if (!refreshed.length) return;
-      cksPaintTab({
-        metrics: baked.metrics,
-        nRounds: baked.nRounds,
-        nPlayers: baked.nPlayers,
-        fits: refreshed,
-        venueLabel,
-      });
-    });
+      hydrateVisiblePlayerAvatars();
+    }).catch(() => null);
     return;
   }
 
@@ -28564,29 +28898,27 @@ function yieldToMain() {
 
 /** Live merge + course table: not needed for first paint; load after projections UI, then refresh affected tabs. */
 function prefetchPostProjectionsSidecarsAfterPaint() {
+  // Home/boot: only warm the tiny week blob. Live merges / course-table wait until a tab needs them.
   void ensureAppWeekPrecomputeLoaded()
     .then((pre) => prefetchAppWeekSidecars(pre))
     .catch(() => prefetchAppWeekSidecars(null));
-  const jobs = [];
-  if (!isFileProtocol()) {
-    // Background only — never block tab paint on live merges.
-    void ensureLiveTournamentHistoryMerged({ useCache: false }).catch(() => null);
-    void fetchAndMergeFieldTeeTimes({ force: true }).catch(() => null);
-    if (datagolfLiveOverlayEnabled()) void fetchAndMergeDatagolfLiveInPlay({ force: true }).catch(() => null);
+  updateStatusBar();
+  if (isHomeViewActive() || isFileProtocol()) return;
+  const tab = activeAppTabId();
+  if (tab === "live-stats" || tab === "live-residuals" || tab === "ou") {
+    if (typeof requestIdleCallback === "function") {
+      requestIdleCallback(() => {
+        void fetchAndMergeFieldTeeTimes({ force: false }).catch(() => null);
+        if (datagolfLiveOverlayEnabled()) void fetchAndMergeDatagolfLiveInPlay({ force: false }).catch(() => null);
+      }, { timeout: 2500 });
+    }
   }
-  jobs.push(loadCourseTableJson());
-  return Promise.all(jobs).finally(() => {
-    refreshPricingAffectedViews();
-    updateStatusBar();
-  });
 }
 
 /** Rebuild projection-driven UI for the visible tab only (avoids rebuilding +EV / matchups / O/U grids on every poll). */
 async function refreshAll() {
   syncLbRoundToTournamentModelRound();
   updateRoundLabels();
-  fillPropGolferSelect();
-  fillLivePropGolferSelect();
 
   if (isHomeViewActive()) {
     updateHomePage();
@@ -28594,30 +28926,36 @@ async function refreshAll() {
     return;
   }
 
-  const tab = activeAppTabId() || "ou";
+  // Golfer selects only when a tool that uses them is open.
+  const tab = activeAppTabId() || "";
+  if (tab === "props" || tab === "live-prop" || tab === "course-fit") {
+    fillPropGolferSelect();
+    fillLivePropGolferSelect();
+  }
+
   if (tab === "ou") {
-    buildOuTable();
+    scheduleBuildOuTable(true);
   } else if (tab === "ev") buildEvTable();
   else if (tab === "matchup-analysis") buildMatchupAnalysisTool();
+  else if (tab === "course") {
+    buildCourseFitTab();
+    buildCourseBreakdownTab();
+  } else if (tab === "hole-board") void buildHoleBoardTab();
+  else if (tab === "dashboard") void buildDashboardTab();
+  else if (tab === "research") void buildResearchTab();
 
   const pm = document.getElementById("panel-matchups");
   if (pm && !pm.hidden) buildMatchupsTable();
   const po = document.getElementById("panel-outrights");
   if (po && !po.hidden) buildOutrightsTable();
 
-  await yieldToMain();
-
   if (tab === "props") {
+    await yieldToMain();
     if (!PROPS_RH_FAST_MODE) await ensurePlayerHistoryLoadedForTab("props");
     else void ensurePropsRhBootstrap();
     renderPropsTrendsNow();
   }
   if (tab === "live-prop") renderLivePropPredictor();
-  if (tab === "course-fit") {
-    void ensurePlayerHistoryLoadedForTab("course-fit");
-    await yieldToMain();
-    buildCourseFitTab();
-  }
   if (tab === "parlay-pro" && window.ParlayPro) void window.ParlayPro.render();
 }
 
@@ -28638,37 +28976,31 @@ async function loadProjections(opts = {}) {
 
   const finishOk = async () => {
     lastProjectionsLoadedAtMs = Date.now();
-    // Do not await shots/history here — first paint needs projections only.
-    // Never auto-fetch player_round_history.json (~76MB) on boot; tabs load field shards on demand.
-    if (reloadSidecar && !isFileProtocol()) {
-      void loadPlayerShots();
-    }
+    // Never auto-fetch player_round_history.json (~76MB) or shots on boot.
     if (HISTORY._ok) scrubNonActualRoundsFromHistoryBuckets();
-    await yieldToMain();
     hydrateBakedWeatherFromPlayerFields();
-    // Prefer baked weather from refresh:live; only hit Open-Meteo when nothing usable is on disk.
-    void ensureForecastWeatherLoaded().catch(() => null);
-    void fetchAndMergeFieldTeeTimes({ force: true }).catch(() => null);
-    void ensurePgatourEventRoundsLoaded().then(() => {
-      if (HISTORY._ok && lastLiveInPlayBundleForHistory) {
-        reapplyLiveInPlayHistoryMerge();
-      }
-      invalidateOuProjectionAvgCaches();
-      HISTORY_ROUNDS_CHRONO_CACHE.clear();
-      if (activeAppTabId() === "ou") scheduleBuildOuTable(true);
-      if (activeAppTabId() === "live-stats") void buildLiveStatsTab();
-    });
     await refreshAll();
     updateStatusBar();
-    stopDatagolfLivePolling();
-    stopFieldTeeTimesPolling();
-    if (datagolfLiveOverlayEnabled() && !isFileProtocol()) {
-      startDatagolfLivePolling();
-    }
-    if (!isFileProtocol()) startFieldTeeTimesPolling();
     requestAnimationFrame(() => {
       void prefetchPostProjectionsSidecarsAfterPaint();
     });
+    // Heavy live/weather/tee work only after the UI is interactive, and only off-home.
+    const kickSecondary = () => {
+      if (isFileProtocol()) return;
+      if (reloadSidecar) void loadPlayerShots().catch(() => null);
+      void ensureForecastWeatherLoaded().catch(() => null);
+      if (!isHomeViewActive()) {
+        void fetchAndMergeFieldTeeTimes({ force: false }).catch(() => null);
+        if (datagolfLiveOverlayEnabled()) {
+          stopDatagolfLivePolling();
+          startDatagolfLivePolling();
+        }
+        stopFieldTeeTimesPolling();
+        startFieldTeeTimesPolling();
+      }
+    };
+    if (typeof requestIdleCallback === "function") requestIdleCallback(kickSecondary, { timeout: 4000 });
+    else setTimeout(kickSecondary, 500);
   };
 
   try {
@@ -28728,13 +29060,11 @@ function updateHomePage() {
   const m = DATA?.meta || {};
   const ev = m.event_name ? String(m.event_name).trim() : "";
   const course = m.course_used ? formatDualOrSingleCourseForDisplay(m.course_used) : "";
-  const venue = metaEventVenueLabel();
-  const league = ouProjectionsTourLabel();
-  lineEl.textContent = venue && venue !== "—" ? `${league} · ${venue}` : ev || "AlphaCaddie";
+  lineEl.textContent = ev || "This week’s event";
   if (metaEl) {
-    metaEl.textContent = ev && course
-      ? `${ev} at ${course} — choose a tool below to explore projections and edge.`
-      : "Choose a tool below to explore model projections, course fit, and +EV opportunities.";
+    metaEl.textContent = course
+      ? course
+      : "Course modeling for this week’s field.";
   }
 }
 
@@ -30051,8 +30381,2027 @@ async function buildLiveStatsTab() {
     .join("");
 }
 
+/* ---------------- Single-round desk tools (Markets / Research / Live) ---------------- */
+
+let HOLE_BOARD_CACHE = null;
+let holeBoardLoadPromise = null;
+let PARLAY_CORR_CACHE = null;
+let parlayCorrLoadPromise = null;
+let deskToolsWired = false;
+
+function deskFmtAmerican(n) {
+  const x = num(n, NaN);
+  if (!Number.isFinite(x)) return "—";
+  return x > 0 ? `+${Math.round(x)}` : `${Math.round(x)}`;
+}
+
+function deskFmtSg(v) {
+  const x = num(v, NaN);
+  if (!Number.isFinite(x)) return "—";
+  return `${x >= 0 ? "+" : ""}${x.toFixed(2)}`;
+}
+
+async function ensureHoleBoardPropsLoaded() {
+  if (HOLE_BOARD_CACHE) return HOLE_BOARD_CACHE;
+  if (holeBoardLoadPromise) return holeBoardLoadPromise;
+  holeBoardLoadPromise = (async () => {
+    const tryUrl = async (path) => {
+      try {
+        const res = await fetch(cacheBustFetchUrl(path), { cache: "no-store" });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch {
+        return null;
+      }
+    };
+    const live = await tryUrl("data/live_hole_props.json");
+    const dk = await tryUrl("data/dk_hole_props.json");
+    // Prefer live score_board (all 18) over DK-only props packs.
+    const pick =
+      live?.score_board?.length
+        ? live
+        : live?.props?.length
+          ? live
+          : dk?.props?.length
+            ? dk
+            : live || dk || { props: [] };
+    HOLE_BOARD_CACHE = pick;
+    return HOLE_BOARD_CACHE;
+  })().finally(() => {
+    holeBoardLoadPromise = null;
+  });
+  return holeBoardLoadPromise;
+}
+
+async function ensureParlayCorrLoaded() {
+  if (PARLAY_CORR_CACHE) return PARLAY_CORR_CACHE;
+  if (parlayCorrLoadPromise) return parlayCorrLoadPromise;
+  parlayCorrLoadPromise = (async () => {
+    try {
+      const res = await fetch(cacheBustFetchUrl("data/parlay_correlations.json"), { cache: "no-store" });
+      if (res.ok) PARLAY_CORR_CACHE = await res.json();
+    } catch {
+      PARLAY_CORR_CACHE = null;
+    }
+    return PARLAY_CORR_CACHE;
+  })().finally(() => {
+    parlayCorrLoadPromise = null;
+  });
+  return parlayCorrLoadPromise;
+}
+
+function wireDeskToolFiltersOnce() {
+  if (deskToolsWired) return;
+  deskToolsWired = true;
+  document.getElementById("hole-board-round")?.addEventListener("change", () => void buildHoleBoardTab());
+  document.getElementById("hole-board-hole")?.addEventListener("change", () => void buildHoleBoardTab());
+  document.getElementById("rh-screener-split")?.addEventListener("change", () => void buildRhScreenerTab());
+}
+
+function deskPaintRows(tbody, rows, cellFns) {
+  if (!tbody) return;
+  const frag = document.createDocumentFragment();
+  for (const r of rows) {
+    const tr = document.createElement("tr");
+    for (const fn of cellFns) {
+      const spec = fn(r);
+      const td = document.createElement("td");
+      if (spec.cls) td.className = spec.cls;
+      td.textContent = spec.text == null || spec.text === "" ? "—" : String(spec.text);
+      tr.appendChild(td);
+    }
+    frag.appendChild(tr);
+  }
+  tbody.replaceChildren(frag);
+}
+
+function deskHoleBoardRowsFromPayload(payload) {
+  const fieldIds = new Set(
+    (DATA?.players || []).map((p) => Math.round(num(p.dg_id, NaN))).filter(Number.isFinite),
+  );
+  if (Array.isArray(payload?.score_board) && payload.score_board.length) {
+    return payload.score_board
+      .filter((r) => {
+        const id = Math.round(num(r.dgId ?? r.dg_id, NaN));
+        if (fieldIds.size && Number.isFinite(id) && !fieldIds.has(id)) return false;
+        return true;
+      })
+      .map((r) => ({
+        name: displayGolferName(r.name || r.player || "") || r.name || r.player || "—",
+        dg_id: Math.round(num(r.dgId ?? r.dg_id, NaN)),
+        hole: Math.round(num(r.hole, NaN)),
+        round: Math.round(num(r.round, NaN)),
+        bob: num(r.bob, NaN),
+        par: num(r.par, NaN),
+        bogey: num(r.bogey, NaN),
+        bobProb: num(r.bobProb, NaN),
+        parProb: num(r.parProb, NaN),
+        bogeyProb: num(r.bogeyProb, NaN),
+        mu: num(r.mu, NaN),
+        source: r.source || "model",
+      }));
+  }
+  const props = Array.isArray(payload?.props) ? payload.props : [];
+  return props
+    .filter((p) => {
+      const id = Math.round(num(p.dg_id, NaN));
+      if (fieldIds.size && Number.isFinite(id) && !fieldIds.has(id)) return false;
+      return String(p.market || "").toLowerCase().includes("hole score") || Array.isArray(p.score_outcomes);
+    })
+    .map((p) => {
+      const outcomes = {};
+      for (const o of p.score_outcomes || []) {
+        const lab = String(o.label || "");
+        if (/birdie/i.test(lab)) outcomes.bob = num(o.american, NaN);
+        else if (/^par$/i.test(lab)) outcomes.par = num(o.american, NaN);
+        else if (/bogey/i.test(lab)) outcomes.bogey = num(o.american, NaN);
+      }
+      return {
+        name: displayGolferName(p.player_name || "") || p.player_name || "—",
+        hole: Math.round(num(p.hole, NaN)),
+        round: Math.round(num(p.round_num, NaN)),
+        bob: outcomes.bob,
+        par: outcomes.par,
+        bogey: outcomes.bogey,
+        source: "dk",
+      };
+    });
+}
+
+function deskFmtHoleSide(row, side) {
+  const src = String(row?.source || "");
+  const am = num(row?.[side], NaN);
+  const prob = num(row?.[`${side}Prob`], NaN);
+  // DK posted prices stay American; model board shows projected %.
+  if (src === "dk" && Number.isFinite(am)) return deskFmtAmerican(am);
+  if (Number.isFinite(prob)) return `${Math.round(prob * 100)}%`;
+  if (Number.isFinite(am)) return deskFmtAmerican(am);
+  return "—";
+}
+
+async function buildHoleBoardTab() {
+  wireDeskToolFiltersOnce();
+  await ensureAppWeekPrecomputeLoaded().catch(() => null);
+  const baked = APP_WEEK_PRECOMPUTE?.desk?.holeBoard;
+  const roundSel = document.getElementById("hole-board-round");
+  const holeSel = document.getElementById("hole-board-hole");
+  const empty = document.getElementById("hole-board-empty");
+  const tbody = document.querySelector("#hole-board-table tbody");
+  if (!tbody) return;
+
+  let rows = Array.isArray(baked?.rows) && baked.rows.length ? baked.rows.slice() : [];
+  // Always prefer live score_board when it has fuller 1–18 coverage.
+  try {
+    const payload = await ensureHoleBoardPropsLoaded();
+    const liveRows = deskHoleBoardRowsFromPayload(payload);
+    const bakedHoles = new Set(rows.map((r) => r.hole).filter((h) => h >= 1 && h <= 18));
+    const liveHoles = new Set(liveRows.map((r) => r.hole).filter((h) => h >= 1 && h <= 18));
+    if (liveRows.length && (liveHoles.size > bakedHoles.size || liveRows.length >= rows.length)) {
+      rows = liveRows;
+    }
+  } catch {
+    /* keep baked */
+  }
+
+  const rounds = [...new Set(rows.map((r) => r.round).filter(Number.isFinite))].sort((a, b) => a - b);
+  const activeRoundMeta = Math.round(
+    num(
+      DATA?.display_round ??
+        DATA?.meta?.display_round ??
+        DATA?.meta?.current_round ??
+        DATA?.meta?.round_num ??
+        DATA?.datagolf_field_current_round,
+      NaN,
+    ),
+  );
+  const roundsKey = rounds.join(",") || "none";
+  if (roundSel && roundSel.dataset.roundsKey !== roundsKey) {
+    const prev = roundSel.value;
+    roundSel.innerHTML = "";
+    const opts = rounds.length ? rounds : [1, 2, 3, 4];
+    for (const r of opts) {
+      const op = document.createElement("option");
+      op.value = String(r);
+      op.textContent = `R${r}`;
+      roundSel.appendChild(op);
+    }
+    if (prev && [...roundSel.options].some((o) => o.value === prev)) roundSel.value = prev;
+    else if (Number.isFinite(activeRoundMeta) && [...roundSel.options].some((o) => o.value === String(activeRoundMeta))) {
+      roundSel.value = String(activeRoundMeta);
+    } else if (rounds.length) roundSel.value = String(rounds[0]);
+    roundSel.dataset.roundsKey = roundsKey;
+  }
+  let roundFilter = Math.round(num(roundSel?.value, NaN));
+  // Always offer holes 1–18 (model fills gaps when DK hasn't posted that hole).
+  if (holeSel) {
+    const prev = holeSel.value;
+    holeSel.innerHTML = '<option value="">All</option>';
+    for (let h = 1; h <= 18; h++) {
+      const op = document.createElement("option");
+      op.value = String(h);
+      op.textContent = String(h);
+      holeSel.appendChild(op);
+    }
+    if ([...holeSel.options].some((o) => o.value === prev)) holeSel.value = prev;
+  }
+  const holeFilter = Math.round(num(holeSel?.value, NaN));
+  let filtered = rows.filter((p) => {
+    if (Number.isFinite(roundFilter) && p.round !== roundFilter) return false;
+    if (Number.isFinite(holeFilter) && p.hole !== holeFilter) return false;
+    return true;
+  });
+  // Wrong round selected (e.g. locked R1 while board is R4) — snap to a round that has rows.
+  if (!filtered.length && rows.length && Number.isFinite(roundFilter) && rounds.length && roundSel) {
+    const fallback = rounds.includes(activeRoundMeta) ? activeRoundMeta : rounds[0];
+    roundSel.value = String(fallback);
+    roundFilter = fallback;
+    filtered = rows.filter((p) => {
+      if (p.round !== roundFilter) return false;
+      if (Number.isFinite(holeFilter) && p.hole !== holeFilter) return false;
+      return true;
+    });
+  }
+  filtered.sort(
+    (a, b) =>
+      (a.hole || 0) - (b.hole || 0) ||
+      String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" }),
+  );
+
+  if (empty) {
+    empty.hidden = filtered.length > 0;
+    empty.textContent = filtered.length
+      ? ""
+      : Number.isFinite(holeFilter)
+        ? `No hole projections for hole ${holeFilter} yet.`
+        : "No hole projections loaded — run npm run bake:hole-props.";
+  }
+  deskPaintRows(tbody, filtered, [
+    (r) => ({ text: r.name }),
+    (r) => ({ text: r.hole || "—", cls: "num" }),
+    (r) => ({ text: r.round || "—", cls: "num" }),
+    (r) => ({ text: deskFmtHoleSide(r, "bob"), cls: "num" }),
+    (r) => ({ text: deskFmtHoleSide(r, "par"), cls: "num" }),
+    (r) => ({ text: deskFmtHoleSide(r, "bogey"), cls: "num" }),
+  ]);
+}
+
+async function buildRoundStacksTab() {
+  await ensureAppWeekPrecomputeLoaded().catch(() => null);
+  const empty = document.getElementById("round-stacks-empty");
+  const tbody = document.querySelector("#round-stacks-table tbody");
+  if (!tbody) return;
+  let entries = APP_WEEK_PRECOMPUTE?.desk?.roundStacks;
+  if (!Array.isArray(entries) || !entries.length) {
+    const payload = await ensureParlayCorrLoaded();
+    const bag = payload?.same_player || {};
+    entries = Object.entries(bag)
+      .map(([key, v]) => {
+        const parts = String(key).split("+");
+        const rho = num(v?.rho, NaN);
+        return {
+          a: parts[0] || key,
+          b: parts[1] || "",
+          rho,
+          lift: num(v?.lift, NaN),
+          n: Math.round(num(v?.n, 0)),
+          read:
+            rho <= -0.35
+              ? "Hedge / avoid same ticket"
+              : rho >= 0.2
+                ? "Positive co-hit — stack carefully"
+                : rho >= 0.05
+                  ? "Mild positive"
+                  : "Near independent / slight fade",
+        };
+      })
+      .filter((x) => Number.isFinite(x.rho) && x.n >= 200)
+      .sort((a, b) => Math.abs(b.rho) - Math.abs(a.rho))
+      .slice(0, 40);
+  }
+  if (empty) empty.hidden = entries.length > 0;
+  deskPaintRows(tbody, entries, [
+    (r) => ({ text: r.a }),
+    (r) => ({ text: r.b }),
+    (r) => ({ text: Number.isFinite(r.rho) ? r.rho.toFixed(2) : "—", cls: "num" }),
+    (r) => ({ text: Number.isFinite(r.lift) ? r.lift.toFixed(2) : "—", cls: "num" }),
+    (r) => ({ text: r.n || "—", cls: "num" }),
+    (r) => ({ text: r.read || "" }),
+  ]);
+}
+
+async function buildRhScreenerTab() {
+  wireDeskToolFiltersOnce();
+  await ensureAppWeekPrecomputeLoaded().catch(() => null);
+  const split = String(document.getElementById("rh-screener-split")?.value || "green");
+  const venueEl = document.getElementById("rh-screener-venue");
+  const chipsHost = document.getElementById("rh-screener-chips");
+  const empty = document.getElementById("rh-screener-empty");
+  const tbody = document.querySelector("#rh-screener-table tbody");
+  if (!tbody) return;
+
+  const baked = APP_WEEK_PRECOMPUTE?.desk?.rhScreener;
+  let rows = baked?.bySplit?.[split];
+  let chips = baked?.chips || [];
+  let targetLabel = baked?.targets?.[split] || null;
+
+  if (!Array.isArray(rows) || !rows.length) {
+    await Promise.all([
+      ensurePropsRhVizLoaded().catch(() => null),
+      ensureBetspertsCourseFactsLoaded().catch(() => null),
+    ]);
+    const ctx = cksVenueRhContext();
+    targetLabel =
+      split === "length" ? ctx.lengthLabel : split === "condition" ? ctx.difficulty : ctx.greens;
+    chips = courseBreakdownRhFactChips(ctx.facts || []);
+    rows = [];
+    const seen = new Set();
+    for (const p of DATA?.players || []) {
+      const id = Math.round(num(p.dg_id, NaN));
+      if (!Number.isFinite(id) || seen.has(id)) continue;
+      seen.add(id);
+      const viz = propsRhVizPlayer(id);
+      if (!viz) continue;
+      let hit = null;
+      let label = targetLabel;
+      if (split === "green") {
+        const list = viz.greenGrass || [];
+        hit = targetLabel
+          ? list.find((r) => String(r.surface || "").toLowerCase() === String(targetLabel).toLowerCase())
+          : list[0];
+        label = hit?.surface || targetLabel || "—";
+      } else if (split === "length") {
+        const list = viz.courseLength || [];
+        hit = targetLabel
+          ? list.find((r) => String(r.label || "").toLowerCase() === String(targetLabel).toLowerCase())
+          : list[0];
+        label = hit?.label || targetLabel || "—";
+      } else {
+        const list = viz.scoringCondition || [];
+        hit = targetLabel
+          ? list.find((r) => String(r.label || "").toLowerCase() === String(targetLabel).toLowerCase())
+          : list[0];
+        label = hit?.label || targetLabel || "—";
+      }
+      const sg = num(hit?.sg, NaN);
+      if (!Number.isFinite(sg)) continue;
+      rows.push({
+        name: displayGolferName(p.player_name) || String(p.player_name || ""),
+        label,
+        sg,
+        n: Math.round(num(hit?.n, 0)),
+      });
+    }
+    rows.sort((a, b) => b.sg - a.sg);
+  }
+
+  if (venueEl) {
+    venueEl.textContent = targetLabel
+      ? `Field ranked on ${targetLabel} (${split})`
+      : "Venue condition splits vs this field";
+  }
+  if (chipsHost) {
+    chipsHost.replaceChildren();
+    for (const c of (chips || []).slice(0, 10)) {
+      const span = document.createElement("span");
+      span.className = `cb-chip${c.kind ? ` cb-chip--${c.kind}` : ""}`;
+      const lab = document.createElement("span");
+      lab.className = "cb-chip-lab";
+      lab.textContent = c.lab;
+      span.appendChild(lab);
+      span.appendChild(document.createTextNode(c.val));
+      chipsHost.appendChild(span);
+    }
+  }
+  if (empty) empty.hidden = rows.length > 0;
+  deskPaintRows(tbody, rows, [
+    (r) => ({ text: r.name }),
+    (r) => ({ text: r.label }),
+    (r) => ({ text: deskFmtSg(r.sg), cls: "num" }),
+    (r) => ({ text: r.n || "—", cls: "num" }),
+  ]);
+}
+
+async function buildFieldFormTab() {
+  await ensureAppWeekPrecomputeLoaded().catch(() => null);
+  const empty = document.getElementById("field-form-empty");
+  const tbody = document.querySelector("#field-form-table tbody");
+  if (!tbody) return;
+  let rows = APP_WEEK_PRECOMPUTE?.desk?.fieldForm;
+  if (!Array.isArray(rows) || !rows.length) {
+    await ensureOuRhStatsLoaded().catch(() => null);
+    rows = [];
+    const seen = new Set();
+    for (const p of DATA?.players || []) {
+      const id = Math.round(num(p.dg_id, NaN));
+      if (!Number.isFinite(id) || seen.has(id)) continue;
+      seen.add(id);
+      const rh = propsRhPlayerRow(id);
+      if (!rh) continue;
+      rows.push({
+        name: displayGolferName(p.player_name) || String(p.player_name || ""),
+        sg: num(rh.sg_total, NaN),
+        ott: num(rh.sg_ott, NaN),
+        app: num(rh.sg_app, NaN),
+        arg: num(rh.sg_arg, NaN),
+        putt: num(rh.sg_putt, NaN),
+        gir: num(rh.gir_pct, NaN),
+        fw: num(rh.dr_accuracy ?? rh.fairway_pct, NaN),
+        bob: num(rh.bob_pct, NaN),
+      });
+    }
+    rows.sort((a, b) => (Number.isFinite(b.sg) ? b.sg : -999) - (Number.isFinite(a.sg) ? a.sg : -999));
+  }
+  if (empty) empty.hidden = rows.length > 0;
+  const pct = (v) => {
+    if (!Number.isFinite(v)) return "—";
+    const x = v <= 1.5 ? v * 100 : v;
+    return `${x.toFixed(1)}%`;
+  };
+  deskPaintRows(tbody, rows, [
+    (r) => ({ text: r.name }),
+    (r) => ({ text: deskFmtSg(r.sg), cls: "num" }),
+    (r) => ({ text: deskFmtSg(r.ott), cls: "num" }),
+    (r) => ({ text: deskFmtSg(r.app), cls: "num" }),
+    (r) => ({ text: deskFmtSg(r.arg), cls: "num" }),
+    (r) => ({ text: deskFmtSg(r.putt), cls: "num" }),
+    (r) => ({ text: pct(r.gir), cls: "num" }),
+    (r) => ({ text: pct(r.fw), cls: "num" }),
+    (r) => ({ text: pct(r.bob), cls: "num" }),
+  ]);
+}
+
+function buildLiveResidualsTab() {
+  const empty = document.getElementById("live-residuals-empty");
+  const tbody = document.querySelector("#live-residuals-table tbody");
+  if (!tbody) return;
+  const rows = [];
+  const seen = new Set();
+  for (const p of DATA?.players || []) {
+    const id = Math.round(num(p.dg_id, NaN));
+    if (!Number.isFinite(id) || seen.has(id)) continue;
+    if (DATA.players.some((x) => Math.round(num(x.dg_id, NaN)) === id && samePlayerRound(x, 1))) {
+      if (!samePlayerRound(p, 1)) continue;
+    }
+    seen.add(id);
+    const thru = Math.round(num(p.thru ?? p.dg_thru ?? p.holes_played, NaN));
+    if (!Number.isFinite(thru) || thru <= 0) continue;
+    const today = num(p.today ?? p.dg_today ?? p.round_score, NaN);
+    const muScore = num(p.total ?? p.proj_score ?? p.mu_score, NaN);
+    const birds = num(p.today_birdies ?? p.dg_live_birdies_so_far ?? p.birdies, NaN);
+    const muBirds = num(p.birdies ?? p.proj_birdies, NaN);
+    const pace = Number.isFinite(today) && thru > 0 ? (today / thru) * 18 : NaN;
+    const resid = Number.isFinite(pace) && Number.isFinite(muScore) ? pace - muScore : NaN;
+    rows.push({
+      name: displayGolferName(p.player_name) || String(p.player_name || ""),
+      thru,
+      today,
+      muScore,
+      birds,
+      muBirds,
+      resid,
+    });
+  }
+  rows.sort((a, b) => (Number.isFinite(a.resid) ? a.resid : 99) - (Number.isFinite(b.resid) ? b.resid : 99));
+  tbody.replaceChildren();
+  if (empty) empty.hidden = rows.length > 0;
+  const fmt = (v, d = 1) => (Number.isFinite(v) ? v.toFixed(d) : "—");
+  for (const r of rows) {
+    const tr = document.createElement("tr");
+    for (const [val, cls] of [
+      [r.name, ""],
+      [r.thru, "num"],
+      [fmt(r.today, 0), "num"],
+      [fmt(r.muScore, 1), "num"],
+      [Number.isFinite(r.birds) ? Math.round(r.birds) : "—", "num"],
+      [fmt(r.muBirds, 1), "num"],
+      [Number.isFinite(r.resid) ? `${r.resid >= 0 ? "+" : ""}${r.resid.toFixed(1)}` : "—", "num"],
+    ]) {
+      const td = document.createElement("td");
+      if (cls) td.className = cls;
+      td.textContent = String(val);
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+}
+
+function deskThemeTabs() {
+  return new Set(["course", "hole-board", "dashboard", "research"]);
+}
+
+function paintDeskLeaderTable(tableId, rows, cols) {
+  const tbody = document.querySelector(`#${tableId} tbody`);
+  if (!tbody) return;
+  deskPaintRows(tbody, rows || [], cols);
+}
+
+function dashCksMetricRowField(key) {
+  const k = String(key || "");
+  if (k === "sg_t2g") return "t2g";
+  if (k === "sg_app") return "app";
+  if (k === "sg_ott") return "ott";
+  if (k === "sg_arg") return "arg";
+  if (k === "sg_putt") return "putt";
+  if (k === "sg_total") return "sg";
+  if (k === "gir") return "gir";
+  if (k === "fairways" || k === "driving_acc") return "fw";
+  return null;
+}
+
+/** @type {object|null} */
+let DASH_LEADIN_CACHE = null;
+let dashLeadinLoadPromise = null;
+
+async function ensureDashLeadInLoaded() {
+  if (DASH_LEADIN_CACHE) return DASH_LEADIN_CACHE;
+  if (dashLeadinLoadPromise) return dashLeadinLoadPromise;
+  dashLeadinLoadPromise = (async () => {
+    try {
+      const res = await fetch(cacheBustFetchUrl("data/lead_in_correlation.json"), { cache: "no-store" });
+      if (res.ok) {
+        const live = await res.json();
+        // Prefer live file when it has the course×skill table (years combined).
+        if (live?.byCourse?.rows?.length || live?.cumulative?.length) {
+          DASH_LEADIN_CACHE = live;
+          return DASH_LEADIN_CACHE;
+        }
+      }
+    } catch {
+      /* fall through */
+    }
+    const baked = APP_WEEK_PRECOMPUTE?.dashboard?.leadIn;
+    if (baked) {
+      DASH_LEADIN_CACHE = baked;
+      return DASH_LEADIN_CACHE;
+    }
+    return null;
+  })().finally(() => {
+    dashLeadinLoadPromise = null;
+  });
+  return dashLeadinLoadPromise;
+}
+
+const DASH_LEADIN_COLORS = Object.freeze({
+  sg_ott: "#1b5e3a",
+  sg_app: "#c9a227",
+  sg_arg: "#3d8f5a",
+  sg_putt: "#8bc49a",
+  sg_total: "#e8eaed",
+});
+
+function dashLeadinHeatBg(v) {
+  const x = num(v, NaN);
+  if (!Number.isFinite(x)) return "transparent";
+  if (x >= 0.35) return "rgba(27, 94, 58, 0.55)";
+  if (x >= 0.08) return "rgba(201, 162, 39, 0.35)";
+  if (x <= -0.08) return "rgba(160, 60, 60, 0.25)";
+  return "rgba(255,255,255,0.04)";
+}
+
+function paintDashLeadIn(leadIn) {
+  const title = document.getElementById("dash-leadin-title");
+  const sub = document.getElementById("dash-leadin-sub");
+  const svg = document.getElementById("dash-leadin-chart");
+  const legend = document.getElementById("dash-leadin-legend");
+  const tableLab = document.getElementById("dash-leadin-table-lab");
+  const tbody = document.querySelector("#dash-leadin-course-table tbody");
+  if (!svg) return;
+
+  if (!leadIn?.cumulative?.length) {
+    if (title) title.textContent = "Cumulative lead-in correlation";
+    if (sub) sub.textContent = "Run npm run build:lead-in after projections load to bake this event’s rolling lead-in chart.";
+    svg.replaceChildren();
+    if (legend) legend.replaceChildren();
+    if (tbody) tbody.replaceChildren();
+    return;
+  }
+
+  const eventName = leadIn.target?.event_name || "upcoming event";
+  const top = leadIn.topSkill || leadIn.ranked?.[0];
+  if (title) title.textContent = `Cumulative lead-in correlation — ${eventName}`;
+  if (sub) {
+    sub.textContent =
+      leadIn.note ||
+      `Running total of week-level overperformance correlation across the ${leadIn.params?.weeks || 16} weeks before ${eventName}. Top lead-in skill: ${top?.label || "—"}.`;
+  }
+  if (tableLab) tableLab.textContent = "Avg cor score by course & skill";
+
+
+  const skills = leadIn.skills || [];
+  const series = leadIn.cumulative;
+  const W = 720;
+  const H = 280;
+  const pad = { l: 36, r: 16, t: 16, b: 36 };
+  const plotW = W - pad.l - pad.r;
+  const plotH = H - pad.t - pad.b;
+  let yMin = 0;
+  let yMax = 0;
+  for (const pt of series) {
+    for (const s of skills) {
+      const v = num(pt.cum?.[s.key], NaN);
+      if (!Number.isFinite(v)) continue;
+      yMin = Math.min(yMin, v);
+      yMax = Math.max(yMax, v);
+    }
+  }
+  const padY = Math.max(0.05, (yMax - yMin) * 0.08);
+  yMin -= padY;
+  yMax += padY;
+  if (yMax === yMin) {
+    yMax += 0.1;
+    yMin -= 0.1;
+  }
+  const xAt = (i) => pad.l + (series.length <= 1 ? plotW / 2 : (i / (series.length - 1)) * plotW);
+  const yAt = (v) => pad.t + ((yMax - v) / (yMax - yMin)) * plotH;
+
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (name, attrs = {}) => {
+    const node = document.createElementNS(ns, name);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+    return node;
+  };
+  svg.replaceChildren();
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+  // Zero line
+  const zeroY = yAt(0);
+  svg.appendChild(
+    el("line", {
+      x1: pad.l,
+      x2: W - pad.r,
+      y1: zeroY,
+      y2: zeroY,
+      stroke: "rgba(255,255,255,0.18)",
+      "stroke-width": 1,
+    }),
+  );
+  // Week grid
+  for (let i = 0; i < series.length; i++) {
+    const x = xAt(i);
+    svg.appendChild(
+      el("line", {
+        x1: x,
+        x2: x,
+        y1: pad.t,
+        y2: H - pad.b,
+        stroke: "rgba(255,255,255,0.05)",
+        "stroke-width": 1,
+      }),
+    );
+  }
+  // Axis labels
+  const xLab = el("text", {
+    x: pad.l,
+    y: H - 10,
+    fill: "rgba(255,255,255,0.45)",
+    "font-size": 10,
+  });
+  xLab.textContent = "← Farther from event";
+  svg.appendChild(xLab);
+  const xLab2 = el("text", {
+    x: W - pad.r,
+    y: H - 10,
+    fill: "rgba(255,255,255,0.45)",
+    "font-size": 10,
+    "text-anchor": "end",
+  });
+  xLab2.textContent = "Approaching event →";
+  svg.appendChild(xLab2);
+
+  for (const s of skills) {
+    const pts = [];
+    series.forEach((pt, i) => {
+      const v = num(pt.cum?.[s.key], NaN);
+      if (!Number.isFinite(v)) return;
+      pts.push(`${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`);
+    });
+    if (pts.length < 2) continue;
+    const isTot = s.key === "sg_total";
+    const isTop = top?.key === s.key;
+    svg.appendChild(
+      el("polyline", {
+        points: pts.join(" "),
+        fill: "none",
+        stroke: DASH_LEADIN_COLORS[s.key] || "#aaa",
+        "stroke-width": isTop ? 2.6 : isTot ? 1.8 : 1.6,
+        "stroke-dasharray": isTot ? "4 3" : "none",
+        opacity: isTop || isTot ? 1 : 0.85,
+      }),
+    );
+  }
+
+  if (legend) {
+    legend.replaceChildren();
+    for (const s of skills) {
+      const li = document.createElement("li");
+      if (top?.key === s.key) li.className = "is-top";
+      const sw = document.createElement("i");
+      sw.style.background = DASH_LEADIN_COLORS[s.key] || "#aaa";
+      if (s.key === "sg_total") sw.style.backgroundImage = "repeating-linear-gradient(90deg,#e8eaed 0 3px,transparent 3px 6px)";
+      const cum = num(series[series.length - 1]?.cum?.[s.key], NaN);
+      li.appendChild(sw);
+      li.appendChild(
+        document.createTextNode(
+          `${s.label}${Number.isFinite(cum) ? ` (${cum >= 0 ? "+" : ""}${cum.toFixed(2)})` : ""}`,
+        ),
+      );
+      legend.appendChild(li);
+    }
+  }
+
+  if (tbody) {
+    const frag = document.createDocumentFragment();
+    for (const row of leadIn.byCourse?.rows || []) {
+      const tr = document.createElement("tr");
+      const tdC = document.createElement("td");
+      tdC.textContent = String(row.course || "—");
+      tr.appendChild(tdC);
+      for (const k of ["OTT", "APP", "ARG", "PUTT", "TOT"]) {
+        const td = document.createElement("td");
+        td.className = "num";
+        const v = num(row.avg?.[k], NaN);
+        const span = document.createElement("span");
+        span.className = "dash-leadin-heat";
+        span.style.background = dashLeadinHeatBg(v);
+        span.textContent = Number.isFinite(v) ? `${v >= 0 ? "+" : ""}${v.toFixed(2)}` : "—";
+        td.appendChild(span);
+        tr.appendChild(td);
+      }
+      frag.appendChild(tr);
+    }
+    tbody.replaceChildren(frag);
+  }
+}
+
+/** Live key-stat risers/fallers from Research L12 vs all (or baked dashboard.keyStat). */
+function dashBuildKeyStatMovers(bakedKeyStat, leadIn) {
+  if (bakedKeyStat?.risers?.length || bakedKeyStat?.fallers?.length) {
+    // Still allow lead-in top skill to override label when bake used CKS only.
+  }
+  const leadTop = leadIn?.topSkill || leadIn?.ranked?.[0] || null;
+  const cksTop = APP_WEEK_PRECOMPUTE?.courseKeyStats?.metrics?.[0] || null;
+  // Prefer rolling lead-in skill (what form actually predicts this event) over static CKS.
+  const top = leadTop
+    ? { key: leadTop.key, label: `Lead-in ${leadTop.label}`, r: leadTop.cum }
+    : cksTop;
+  if (bakedKeyStat?.risers?.length && bakedKeyStat?.key === top?.key) return bakedKeyStat;
+  const snaps = APP_WEEK_PRECOMPUTE?.research?.snapshots || {};
+  const label = top?.label || "SG: Total";
+  const key = top?.key || "sg_total";
+  const fieldKey = dashCksMetricRowField(key);
+  const l12Rows = snaps["tf:L12"] || snaps["tf:l12"] || [];
+  const baseRows = snaps.all || snaps["tf:L50"] || [];
+  /** @type {object[]} */
+  let movers = [];
+  if (fieldKey && l12Rows.length && baseRows.length) {
+    const baseMap = new Map();
+    for (const r of baseRows) {
+      const id = Math.round(num(r.dg_id, NaN));
+      const nameKey = String(r.name || "").trim().toLowerCase();
+      if (Number.isFinite(id)) baseMap.set(`id:${id}`, r);
+      if (nameKey) baseMap.set(`n:${nameKey}`, r);
+    }
+    for (const r of l12Rows) {
+      const id = Math.round(num(r.dg_id, NaN));
+      const nameKey = String(r.name || "").trim().toLowerCase();
+      const base =
+        (Number.isFinite(id) ? baseMap.get(`id:${id}`) : null) ||
+        (nameKey ? baseMap.get(`n:${nameKey}`) : null);
+      if (!base) continue;
+      const l12 = num(r[fieldKey], NaN);
+      const baseV = num(base[fieldKey], NaN);
+      if (!Number.isFinite(l12) || !Number.isFinite(baseV)) continue;
+      movers.push({
+        name: r.name || base.name,
+        l12,
+        base: baseV,
+        delta: l12 - baseV,
+      });
+    }
+  }
+  if (!movers.length) {
+    const seen = new Set();
+    for (const p of DATA?.players || []) {
+      const id = Math.round(num(p.dg_id, NaN));
+      if (!Number.isFinite(id) || seen.has(id)) continue;
+      seen.add(id);
+      const win = p.betsperts_form_windows?.average || {};
+      const l12 = num(win["round-12"]?.sg_tot ?? p.betsperts_sg_l12, NaN);
+      const base = num(win["round-50"]?.sg_tot ?? win.all?.sg_tot, NaN);
+      if (!Number.isFinite(l12) || !Number.isFinite(base)) continue;
+      movers.push({
+        name: displayGolferName(p.player_name) || String(p.player_name || ""),
+        l12,
+        base,
+        delta: l12 - base,
+      });
+    }
+  }
+  movers.sort((a, b) => b.delta - a.delta);
+  const r = num(top?.r, NaN);
+  const fromLeadIn = Boolean(leadTop);
+  return {
+    key,
+    label,
+    r: Number.isFinite(r) ? r : null,
+    note: fromLeadIn
+      ? `${label} leads the rolling lead-in cumulative correlation${Number.isFinite(r) ? ` (${r >= 0 ? "+" : ""}${r.toFixed(2)})` : ""} · L12 vs baseline.`
+      : `${label} is the strongest finish predictor here${Number.isFinite(r) ? ` (r=${r.toFixed(2)})` : ""} · L12 vs baseline.`,
+    risers: movers.slice(0, 10),
+    fallers: [...movers].reverse().slice(0, 10),
+  };
+}
+
+async function buildDashboardTab() {
+  await ensureAppWeekPrecomputeLoaded().catch(() => null);
+  const leadIn = await ensureDashLeadInLoaded().catch(() => null);
+  const baked = APP_WEEK_PRECOMPUTE?.dashboard;
+  let hot = baked?.hot || [];
+  let cold = baked?.cold || [];
+  let sgCats = baked?.sgCategories || [];
+  let typeRows = baked?.courseType || [];
+  let typeLabel = baked?.courseTypeLabel || "";
+  let corr = baked?.correlated || [];
+  paintDashLeadIn(leadIn);
+  const keyStat = dashBuildKeyStatMovers(baked?.keyStat, leadIn);
+
+  if (!hot.length && !sgCats.length) {
+    // Lightweight live fallback from projections only (no RH viz parse).
+    const seen = new Set();
+    const form = [];
+    for (const p of DATA?.players || []) {
+      const id = Math.round(num(p.dg_id, NaN));
+      if (!Number.isFinite(id) || seen.has(id)) continue;
+      seen.add(id);
+      const win = p.betsperts_form_windows?.average || {};
+      const l12 = num(win["round-12"]?.sg_tot ?? p.betsperts_sg_l12, NaN);
+      const base = num(win["round-50"]?.sg_tot ?? win.all?.sg_tot, NaN);
+      if (!Number.isFinite(l12)) continue;
+      form.push({
+        name: displayGolferName(p.player_name) || String(p.player_name || ""),
+        l12,
+        delta: Number.isFinite(base) ? l12 - base : l12,
+        ott: num(p.sg_ott, NaN),
+        app: num(p.sg_app, NaN),
+        arg: num(p.sg_arg, NaN),
+        putt: num(p.sg_putt, NaN),
+      });
+    }
+    const byDelta = [...form].sort((a, b) => b.delta - a.delta);
+    hot = byDelta.slice(0, 10);
+    cold = [...byDelta].reverse().slice(0, 10);
+    sgCats = [
+      { cat: "OTT", key: "ott" },
+      { cat: "Approach", key: "app" },
+      { cat: "ARG", key: "arg" },
+      { cat: "Putting", key: "putt" },
+    ].map(({ cat, key }) => {
+      const ranked = [...form].filter((x) => Number.isFinite(x[key])).sort((a, b) => b[key] - a[key]);
+      return {
+        cat,
+        hot: ranked.slice(0, 3).map((x) => `${x.name} (${deskFmtSg(x[key])})`).join(" · ") || "—",
+        cold: [...ranked].reverse().slice(0, 3).map((x) => `${x.name} (${deskFmtSg(x[key])})`).join(" · ") || "—",
+      };
+    });
+  }
+
+  const keyTitle = document.getElementById("dash-key-stat-title");
+  const keySub = document.getElementById("dash-key-stat-sub");
+  if (keyTitle) {
+    keyTitle.textContent = keyStat?.label
+      ? `${keyStat.label} — top 10 risers & fallers`
+      : "Course-success key stat — risers & fallers";
+  }
+  if (keySub) keySub.textContent = keyStat?.note || "Top predictor of finish at this venue · L12 vs baseline";
+  paintDeskLeaderTable("dash-key-risers-table", keyStat?.risers || [], [
+    (r) => ({ text: r.name }),
+    (r) => ({ text: deskFmtSg(r.l12), cls: "num" }),
+    (r) => ({ text: deskFmtSg(r.base), cls: "num" }),
+    (r) => ({ text: deskFmtSg(r.delta), cls: "num" }),
+  ]);
+  paintDeskLeaderTable("dash-key-fallers-table", keyStat?.fallers || [], [
+    (r) => ({ text: r.name }),
+    (r) => ({ text: deskFmtSg(r.l12), cls: "num" }),
+    (r) => ({ text: deskFmtSg(r.base), cls: "num" }),
+    (r) => ({ text: deskFmtSg(r.delta), cls: "num" }),
+  ]);
+
+  paintDeskLeaderTable("dash-hot-table", hot.slice(0, 10), [
+    (r) => ({ text: r.name }),
+    (r) => ({ text: deskFmtSg(r.l12), cls: "num" }),
+    (r) => ({ text: deskFmtSg(r.delta), cls: "num" }),
+  ]);
+  paintDeskLeaderTable("dash-cold-table", cold.slice(0, 10), [
+    (r) => ({ text: r.name }),
+    (r) => ({ text: deskFmtSg(r.l12), cls: "num" }),
+    (r) => ({ text: deskFmtSg(r.delta), cls: "num" }),
+  ]);
+  paintDeskLeaderTable("dash-sg-table", sgCats, [
+    (r) => ({ text: r.cat }),
+    (r) => ({ text: r.hot }),
+    (r) => ({ text: r.cold }),
+  ]);
+
+  const typeTitle = document.getElementById("dash-type-title");
+  const typeSub = document.getElementById("dash-type-sub");
+  if (typeTitle) typeTitle.textContent = typeLabel ? `This course type / surface — ${typeLabel}` : "This course type / surface";
+  if (typeSub) typeSub.textContent = typeRows.length ? "" : "Open after week precompute for RH surface ranks.";
+  paintDeskLeaderTable("dash-type-table", typeRows.slice(0, 12), [
+    (r) => ({ text: r.name }),
+    (r) => ({ text: r.label }),
+    (r) => ({ text: deskFmtSg(r.sg), cls: "num" }),
+    (r) => ({ text: r.n || "—", cls: "num" }),
+  ]);
+
+  const corrList = document.getElementById("dash-corr-list");
+  const corrEmpty = document.getElementById("dash-corr-empty");
+  if (corrList) {
+    corrList.replaceChildren();
+    for (const name of corr.slice(0, 12)) {
+      const li = document.createElement("li");
+      li.textContent = typeof name === "string" ? name : String(name?.name || name?.key || "");
+      if (li.textContent) corrList.appendChild(li);
+    }
+    if (corrEmpty) corrEmpty.hidden = corrList.children.length > 0;
+  }
+}
+
+const RESEARCH_METRIC_DEFS = Object.freeze([
+  { key: "bob", label: "BoB%", title: "Birdies", kind: "pct", higherBetter: true },
+  { key: "pars", label: "Par%", title: "Pars", kind: "pct", higherBetter: true },
+  { key: "bogey", label: "Bogey%", title: "Bogeys", kind: "pct", higherBetter: false },
+  { key: "fw", label: "FW%", title: "Fairways", kind: "pct", higherBetter: true },
+  { key: "gir", label: "GIR%", title: "GIR", kind: "pct", higherBetter: true },
+  { key: "sg", label: "SG:TOT", title: "Strokes gained total", kind: "sg", higherBetter: true },
+  { key: "ott", label: "OTT", title: "SG: Off the tee", kind: "sg", higherBetter: true },
+  { key: "app", label: "APP", title: "SG: Approach", kind: "sg", higherBetter: true },
+  { key: "arg", label: "ARG", title: "SG: Around the green", kind: "sg", higherBetter: true },
+  { key: "putt", label: "PUTT", title: "SG: Putting", kind: "sg", higherBetter: true },
+]);
+
+let researchUiWired = false;
+let researchMetricOn = {
+  bob: true,
+  pars: true,
+  bogey: true,
+  fw: true,
+  gir: true,
+  sg: true,
+  ott: true,
+  app: true,
+  arg: true,
+  putt: true,
+};
+/** @type {Record<string, boolean>} */
+let researchFilterOn = {};
+let researchWave = ""; // "" | "AM" | "PM"
+let researchDefaultsApplied = false;
+let researchSortKey = "bob";
+let researchSortDir = "desc"; // desc = high→low
+/** @type {object[]} */
+let researchLastRows = [];
+/** @type {object | null} */
+let researchLastBaked = null;
+let researchBoostSortKey = "delta";
+let researchBoostSortDir = "desc";
+let researchBoostWired = false;
+let researchImpactMarketKey = "bob";
+
+const RESEARCH_BOOST_MARKETS = Object.freeze([
+  { key: "score", market: "Total score", label: "Score", unit: "strokes", higherBetter: false },
+  { key: "bob", market: "Birdies", label: "BoB", unit: "count", higherBetter: true },
+  { key: "bogey", market: "Bogeys", label: "Bogey+", unit: "count", higherBetter: false },
+  { key: "pars", market: "Pars", label: "Pars", unit: "count", higherBetter: true },
+  { key: "gir", market: "GIR", label: "GIR", unit: "count", higherBetter: true },
+  { key: "fw", market: "Fairways hit", label: "FW", unit: "count", higherBetter: true },
+]);
+
+function researchImpactMarketDef() {
+  return RESEARCH_BOOST_MARKETS.find((m) => m.key === researchImpactMarketKey) || RESEARCH_BOOST_MARKETS[1];
+}
+
+function researchPct(v) {
+  if (!Number.isFinite(v)) return "—";
+  const x = v <= 1.5 ? v * 100 : v;
+  return `${x.toFixed(2)}%`;
+}
+
+function researchFmtMetric(kind, v) {
+  if (kind === "sg") return deskFmtSg(v);
+  return researchPct(v);
+}
+
+function researchDgIdForRow(row) {
+  const direct = Math.round(num(row?.dg_id ?? row?.dgId, NaN));
+  if (Number.isFinite(direct)) return direct;
+  const want = normHeadshotNameKey(row?.name || "");
+  if (!want) return NaN;
+  for (const p of DATA?.players || []) {
+    const nm = normHeadshotNameKey(displayGolferName(p.player_name) || p.player_name || "");
+    if (nm && nm === want) return Math.round(num(p.dg_id, NaN));
+  }
+  return NaN;
+}
+
+function researchMeanOfRows(rows, key) {
+  const vals = (rows || []).map((r) => num(r[key], NaN)).filter(Number.isFinite);
+  if (!vals.length) return NaN;
+  return vals.reduce((a, b) => a + b, 0) / vals.length;
+}
+
+/** Course FIR/GIR + field means for counting; SG pillars baseline at 0. */
+function researchBaselines(baked) {
+  if (baked?.baselines && typeof baked.baselines === "object") {
+    return baked.baselines;
+  }
+  const rows = baked?.snapshots?.all || baked?.counting || [];
+  const out = {
+    bob: researchMeanOfRows(rows, "bob"),
+    pars: researchMeanOfRows(rows, "pars"),
+    bogey: researchMeanOfRows(rows, "bogey"),
+    fw: researchMeanOfRows(rows, "fw"),
+    gir: researchMeanOfRows(rows, "gir"),
+    sg: 0,
+    ott: 0,
+    app: 0,
+    arg: 0,
+    putt: 0,
+  };
+  // Prefer venue course rates from chips when present.
+  const firs = [];
+  const girs = [];
+  for (const c of baked?.chips || []) {
+    const lab = String(c.lab || "");
+    const raw = String(c.val || "").replace(/%/g, "").trim();
+    const v = num(raw, NaN);
+    if (!Number.isFinite(v)) continue;
+    if (/FIR|FW|Fairway/i.test(lab)) firs.push(v);
+    if (/GIR/i.test(lab) && !/setup/i.test(lab)) girs.push(v);
+  }
+  if (firs.length) out.fw = firs.reduce((a, b) => a + b, 0) / firs.length;
+  if (girs.length) out.gir = girs.reduce((a, b) => a + b, 0) / girs.length;
+  return out;
+}
+
+function researchBaselineTone(metric, value, baselines) {
+  const v = num(value, NaN);
+  const base = num(baselines?.[metric.key], NaN);
+  if (!Number.isFinite(v) || !Number.isFinite(base)) return "research-flat";
+  const eps = metric.kind === "sg" ? 0.02 : 0.15;
+  const signed = metric.higherBetter !== false ? v - base : base - v;
+  if (Math.abs(signed) <= eps) return "research-flat";
+  const strongCut = metric.kind === "sg" ? 0.35 : 2.5;
+  if (signed > 0) return signed >= strongCut ? "research-over-strong" : "research-over";
+  return Math.abs(signed) >= strongCut ? "research-under-strong" : "research-under";
+}
+
+function researchEnrichPars(row) {
+  if (Number.isFinite(row.pars)) return row;
+  const bob = num(row.bob, NaN);
+  const bog = num(row.bogey, NaN);
+  const dbl = num(row.dbl, NaN);
+  if (!Number.isFinite(bob) || !Number.isFinite(bog)) return row;
+  const rest = Number.isFinite(dbl) ? dbl : 0;
+  const pars = Math.max(0, 100 - bob - bog - rest);
+  return { ...row, pars };
+}
+
+function researchActiveFilterIds() {
+  return Object.keys(researchFilterOn)
+    .filter((id) => researchFilterOn[id])
+    .sort();
+}
+
+function researchSnapshotKey() {
+  const parts = [...researchActiveFilterIds()];
+  if (researchWave === "AM" || researchWave === "PM") parts.push(`wave:${researchWave}`);
+  return parts.length ? parts.sort().join("|") : "all";
+}
+
+function researchResolveCountingRows(baked) {
+  const snaps = baked?.snapshots || {};
+  const key = researchSnapshotKey();
+  let rows = snaps[key] || (key === "all" ? baked?.counting : null);
+  let usedKey = snaps[key]?.length ? key : key === "all" ? "all" : "";
+  if (!rows?.length && key !== "all") {
+    const parts = [...researchActiveFilterIds()];
+    if (researchWave === "AM" || researchWave === "PM") parts.push(`wave:${researchWave}`);
+    const candidates = [];
+    const n = parts.length;
+    for (let mask = (1 << n) - 1; mask >= 1; mask--) {
+      const sub = [];
+      for (let i = 0; i < n; i++) if (mask & (1 << i)) sub.push(parts[i]);
+      candidates.push(sub.sort().join("|"));
+    }
+    // Prefer denser subsets first (already descending mask), then shorter keys as tie-break.
+    candidates.sort((a, b) => b.split("|").length - a.split("|").length || a.localeCompare(b));
+    for (const fb of candidates) {
+      if (snaps[fb]?.length) {
+        rows = snaps[fb];
+        usedKey = fb;
+        break;
+      }
+    }
+  }
+  if (!rows?.length) {
+    rows = baked?.counting || snaps.all || [];
+    usedKey = "all";
+  }
+  return { rows: (rows || []).map(researchEnrichPars), key, usedKey };
+}
+
+function researchBaselineSnapshotRows(baked) {
+  const snaps = baked?.snapshots || {};
+  const rows = snaps.all || baked?.counting || [];
+  return (rows || []).map(researchEnrichPars);
+}
+
+function researchRowByNameMap(rows) {
+  const map = new Map();
+  for (const r of rows || []) {
+    const k = normHeadshotNameKey(r.name || "");
+    if (k) map.set(k, r);
+  }
+  return map;
+}
+
+function researchPlayerProjectionRow(dgId, name) {
+  const id = Math.round(num(dgId, NaN));
+  const players = DATA?.players || [];
+  if (Number.isFinite(id)) {
+    const hit = players.find((p) => Math.round(num(p.dg_id, NaN)) === id);
+    if (hit) return hit;
+  }
+  const want = normHeadshotNameKey(name || "");
+  if (!want) return null;
+  return (
+    players.find((p) => normHeadshotNameKey(displayGolferName(p.player_name) || p.player_name || "") === want) ||
+    null
+  );
+}
+
+/** Convert Research rate snapshot → counting market μ (holes). */
+function researchRatesToMarketMu(market, snapRow) {
+  if (!snapRow) return NaN;
+  const mKey = ouModelMarketKey(market) || market;
+  if (mKey === "Birdies") {
+    const bob = num(snapRow.bob, NaN);
+    return Number.isFinite(bob) ? (bob <= 1.5 ? bob : bob / 100) * 18 : NaN;
+  }
+  if (mKey === "Bogeys") {
+    const bog = num(snapRow.bogey, NaN);
+    const dbl = num(snapRow.dbl, NaN);
+    const rate =
+      (Number.isFinite(bog) ? (bog <= 1.5 ? bog : bog / 100) : NaN) +
+      (Number.isFinite(dbl) ? (dbl <= 1.5 ? dbl : dbl / 100) : 0);
+    return Number.isFinite(rate) ? rate * 18 : NaN;
+  }
+  if (mKey === "Pars") {
+    const pars = num(snapRow.pars, NaN);
+    return Number.isFinite(pars) ? (pars <= 1.5 ? pars : pars / 100) * 18 : NaN;
+  }
+  if (mKey === "GIR") {
+    const gir = num(snapRow.gir, NaN);
+    return Number.isFinite(gir) ? (gir <= 1.5 ? gir : gir / 100) * 18 : NaN;
+  }
+  if (mKey === "Fairways hit") {
+    const fw = num(snapRow.fw, NaN);
+    const n = fairwayHolesModeledFromData() || 14;
+    return Number.isFinite(fw) ? (fw <= 1.5 ? fw : fw / 100) * n : NaN;
+  }
+  return NaN;
+}
+
+function researchProbOverAtMu(market, row, line, mu) {
+  if (!Number.isFinite(mu) || !Number.isFinite(line)) return NaN;
+  const sig = sigmaForOu(market, row);
+  if (!Number.isFinite(sig) || sig <= 0) return NaN;
+  const mKey = ouModelMarketKey(market) || market;
+  try {
+    if (typeof propPricingUsesLogNormalSkew === "function" && propPricingUsesLogNormalSkew(mKey)) {
+      return propPricingLogNormalProbOver(mu, sig, line);
+    }
+  } catch {
+    /* fall through */
+  }
+  return propPricingNormalProbOver(mu, sig, line);
+}
+
+function researchFmtDelta(v, digits = 2) {
+  if (!Number.isFinite(v)) return "—";
+  const sign = v > 0 ? "+" : "";
+  return `${sign}${v.toFixed(digits)}`;
+}
+
+function researchFmtPp(v) {
+  if (!Number.isFinite(v)) return "—";
+  const sign = v > 0 ? "+" : "";
+  return `${sign}${v.toFixed(1)}pp`;
+}
+
+function researchFmtMu(v, digits = 2) {
+  if (!Number.isFinite(v)) return "—";
+  return v.toFixed(digits);
+}
+
+/** Tone by whether the delta is “good” for the market (higherBetter). */
+function researchDeltaTone(delta, higherBetter) {
+  if (!Number.isFinite(delta)) return "research-flat";
+  const eps = 0.05;
+  if (Math.abs(delta) <= eps) return "research-flat";
+  const good = higherBetter ? delta > 0 : delta < 0;
+  if (Math.abs(delta) >= 0.35) return good ? "research-over-strong" : "research-under-strong";
+  return good ? "research-over" : "research-under";
+}
+
+function researchOverPpTone(pp) {
+  if (!Number.isFinite(pp)) return "research-flat";
+  if (Math.abs(pp) < 0.8) return "research-flat";
+  if (pp >= 4) return "research-over-strong";
+  if (pp > 0) return "research-over";
+  if (pp <= -4) return "research-under-strong";
+  return "research-under";
+}
+
+function researchMuPairForMarket(m, proj, baseSnap, filtSnap) {
+  if (m.key === "score") {
+    const muBase = ouProjectedMean("Total score", proj, { useFullRoundBookMean: true });
+    const sgBase = num(baseSnap?.sg, NaN);
+    const sgFilt = num(filtSnap?.sg, NaN);
+    const sgDelta = Number.isFinite(sgBase) && Number.isFinite(sgFilt) ? sgFilt - sgBase : 0;
+    const muFilt = Number.isFinite(muBase) ? muBase - sgDelta : NaN;
+    return { muBase, muFilt };
+  }
+  return {
+    muBase: researchRatesToMarketMu(m.market, baseSnap),
+    muFilt: researchRatesToMarketMu(m.market, filtSnap),
+  };
+}
+
+/**
+ * Per-golfer impact for the selected market:
+ * baseline μ → filtered μ → Δ, plus Over Δpp at posted line.
+ */
+function researchBuildMarketBoostRows(baked, filteredRows, marketKey = researchImpactMarketKey) {
+  const m = RESEARCH_BOOST_MARKETS.find((x) => x.key === marketKey) || RESEARCH_BOOST_MARKETS[1];
+  const baseMap = researchRowByNameMap(researchBaselineSnapshotRows(baked));
+  const out = [];
+  const seen = new Set();
+  for (const fr of filteredRows || []) {
+    const dg = researchDgIdForRow(fr);
+    const nameKey = normHeadshotNameKey(fr.name || "");
+    if (!nameKey || seen.has(nameKey)) continue;
+    seen.add(nameKey);
+    const base = baseMap.get(nameKey);
+    if (!base) continue;
+    const proj = researchPlayerProjectionRow(dg, fr.name);
+    if (!proj) continue;
+    const { muBase, muFilt } = researchMuPairForMarket(m, proj, base, fr);
+    if (!Number.isFinite(muBase) || !Number.isFinite(muFilt)) continue;
+    const pick = chooseOuPropLineForProjection(m.market, proj, muBase, { dkOnly: true });
+    const line = num(pick?.line, NaN);
+    const pBase = Number.isFinite(line) ? researchProbOverAtMu(m.market, proj, line, muBase) : NaN;
+    const pFilt = Number.isFinite(line) ? researchProbOverAtMu(m.market, proj, line, muFilt) : NaN;
+    const overPp = Number.isFinite(pBase) && Number.isFinite(pFilt) ? (pFilt - pBase) * 100 : NaN;
+    out.push({
+      name: fr.name,
+      dg_id: dg,
+      marketKey: m.key,
+      muBase,
+      muFilt,
+      delta: muFilt - muBase,
+      line,
+      pBase,
+      pFilt,
+      overPp,
+      higherBetter: m.higherBetter,
+    });
+  }
+  return out;
+}
+
+function researchMedian(vals) {
+  const a = (vals || []).filter(Number.isFinite).sort((x, y) => x - y);
+  if (!a.length) return NaN;
+  const mid = Math.floor(a.length / 2);
+  return a.length % 2 ? a[mid] : (a[mid - 1] + a[mid]) / 2;
+}
+
+function researchImpactKpis(rows, m) {
+  const deltas = (rows || []).map((r) => num(r.delta, NaN));
+  const pps = (rows || []).map((r) => num(r.overPp, NaN));
+  return {
+    n: (rows || []).length,
+    medianDelta: researchMedian(deltas),
+    medianOverPp: researchMedian(pps),
+    shareUp: (() => {
+      const ok = deltas.filter(Number.isFinite);
+      if (!ok.length) return NaN;
+      const good = ok.filter((d) => (m.higherBetter ? d > 0.05 : d < -0.05)).length;
+      return (good / ok.length) * 100;
+    })(),
+  };
+}
+
+/** Solo-filter field median Δμ — shows which active condition moves the market. */
+function researchFilterImpactCards(baked, marketKey = researchImpactMarketKey) {
+  const m = RESEARCH_BOOST_MARKETS.find((x) => x.key === marketKey) || RESEARCH_BOOST_MARKETS[1];
+  const baseRows = researchBaselineSnapshotRows(baked);
+  const baseMap = researchRowByNameMap(baseRows);
+  const snaps = baked?.snapshots || {};
+  const active = researchActiveFilterIds();
+  const cards = [];
+  for (const id of active) {
+    const solo = snaps[id];
+    if (!solo?.length) {
+      cards.push({ id, label: researchFilterLabel(baked, id), delta: NaN, missing: true });
+      continue;
+    }
+    const filtMap = researchRowByNameMap(solo.map(researchEnrichPars));
+    const deltas = [];
+    for (const [nameKey, base] of baseMap) {
+      const fr = filtMap.get(nameKey);
+      if (!fr) continue;
+      const proj = researchPlayerProjectionRow(researchDgIdForRow(fr), fr.name);
+      if (!proj) continue;
+      const { muBase, muFilt } = researchMuPairForMarket(m, proj, base, fr);
+      if (Number.isFinite(muBase) && Number.isFinite(muFilt)) deltas.push(muFilt - muBase);
+    }
+    cards.push({
+      id,
+      label: researchFilterLabel(baked, id),
+      delta: researchMedian(deltas),
+      n: deltas.length,
+      missing: false,
+    });
+  }
+  if (researchWave === "AM" || researchWave === "PM") {
+    const waveKey = `wave:${researchWave}`;
+    const solo = snaps[waveKey];
+    const deltas = [];
+    if (solo?.length) {
+      const filtMap = researchRowByNameMap(solo.map(researchEnrichPars));
+      for (const [nameKey, base] of baseMap) {
+        const fr = filtMap.get(nameKey);
+        if (!fr) continue;
+        const proj = researchPlayerProjectionRow(researchDgIdForRow(fr), fr.name);
+        if (!proj) continue;
+        const { muBase, muFilt } = researchMuPairForMarket(m, proj, base, fr);
+        if (Number.isFinite(muBase) && Number.isFinite(muFilt)) deltas.push(muFilt - muBase);
+      }
+    }
+    cards.push({
+      id: waveKey,
+      label: researchWave === "AM" ? "Early (AM)" : "Afternoon (PM)",
+      delta: researchMedian(deltas),
+      n: deltas.length,
+      missing: !solo?.length,
+    });
+  }
+  cards.sort((a, b) => Math.abs(num(b.delta, 0)) - Math.abs(num(a.delta, 0)));
+  return cards;
+}
+
+function paintResearchImpactMarkets() {
+  const host = document.getElementById("research-impact-markets");
+  if (!host) return;
+  host.replaceChildren();
+  for (const m of RESEARCH_BOOST_MARKETS) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `research-chip${researchImpactMarketKey === m.key ? " is-on" : ""}`;
+    btn.setAttribute("data-research-impact-market", m.key);
+    btn.textContent = m.label;
+    btn.title = m.market;
+    host.appendChild(btn);
+  }
+}
+
+function paintResearchImpactKpis(kpis, m) {
+  const host = document.getElementById("research-impact-kpis");
+  if (!host) return;
+  host.replaceChildren();
+  const items = [
+    {
+      lab: "Median Δ",
+      val: researchFmtDelta(kpis.medianDelta),
+      tone: researchDeltaTone(kpis.medianDelta, m.higherBetter),
+      title: `Field median change in expected ${m.market}`,
+    },
+    {
+      lab: "Over Δ",
+      val: researchFmtPp(kpis.medianOverPp),
+      tone: researchOverPpTone(kpis.medianOverPp),
+      title: "Field median change in Over probability at posted lines",
+    },
+    {
+      lab: m.higherBetter ? "% lifted" : "% lowered",
+      val: Number.isFinite(kpis.shareUp) ? `${kpis.shareUp.toFixed(0)}%` : "—",
+      tone: "research-flat",
+      title: "Share of field moving the helpful direction for this market",
+    },
+    {
+      lab: "n",
+      val: String(kpis.n || 0),
+      tone: "research-flat",
+      title: "Golfers with posted lines + matching snapshots",
+    },
+  ];
+  for (const it of items) {
+    const card = document.createElement("div");
+    card.className = "research-impact-kpi";
+    const lab = document.createElement("span");
+    lab.className = "research-impact-kpi-lab";
+    lab.textContent = it.lab;
+    const val = document.createElement("span");
+    val.className = `research-val-chip ${it.tone}`;
+    val.textContent = it.val;
+    val.title = it.title;
+    card.appendChild(lab);
+    card.appendChild(val);
+    host.appendChild(card);
+  }
+}
+
+function paintResearchFilterImpact(cards, m) {
+  const host = document.getElementById("research-impact-filters");
+  if (!host) return;
+  host.replaceChildren();
+  if (!cards.length) {
+    const p = document.createElement("p");
+    p.className = "desk-empty";
+    p.textContent = "No condition filters on — turn some on to see per-filter impact.";
+    host.appendChild(p);
+    return;
+  }
+  const title = document.createElement("div");
+  title.className = "research-impact-filters-lab";
+  title.textContent = "Each active filter alone";
+  host.appendChild(title);
+  const row = document.createElement("div");
+  row.className = "research-impact-filters-row";
+  for (const c of cards) {
+    const chip = document.createElement("span");
+    chip.className = `research-val-chip ${c.missing ? "research-flat" : researchDeltaTone(c.delta, m.higherBetter)}`;
+    chip.textContent = c.missing ? `${c.label}: n/a` : `${c.label} ${researchFmtDelta(c.delta)}`;
+    chip.title = c.missing
+      ? "No solo snapshot baked for this filter"
+      : `Median Δ expected ${m.market} when only this filter is applied (n=${c.n || 0})`;
+    row.appendChild(chip);
+  }
+  host.appendChild(row);
+}
+
+function paintResearchBoostTable(rows) {
+  const tbody = document.querySelector("#research-boost-table tbody");
+  const empty = document.getElementById("research-boost-empty");
+  const theadRow = document.getElementById("research-boost-thead-row");
+  if (!tbody || !theadRow) return;
+  const m = researchImpactMarketDef();
+
+  if (!researchBoostWired) {
+    researchBoostWired = true;
+    document.getElementById("research-impact-markets")?.addEventListener("click", (ev) => {
+      const btn = ev.target?.closest?.("[data-research-impact-market]");
+      if (!btn) return;
+      researchImpactMarketKey = btn.getAttribute("data-research-impact-market") || "bob";
+      researchBoostSortKey = "delta";
+      researchBoostSortDir = "desc";
+      void renderResearchCountingFromState();
+    });
+    document.getElementById("research-boost-table")?.addEventListener("click", (ev) => {
+      const btn = ev.target?.closest?.("[data-research-boost-sort]");
+      if (!btn) return;
+      const key = btn.getAttribute("data-research-boost-sort");
+      if (!key) return;
+      if (researchBoostSortKey === key) {
+        researchBoostSortDir = researchBoostSortDir === "desc" ? "asc" : "desc";
+      } else {
+        researchBoostSortKey = key;
+        researchBoostSortDir = key === "name" ? "asc" : "desc";
+      }
+      paintResearchBoostTable(researchLastBoostRows);
+    });
+  }
+
+  theadRow.replaceChildren();
+  const mk = (key, label, cls = "") => {
+    const th = document.createElement("th");
+    th.className = `${cls} research-sort-th${researchBoostSortKey === key ? " is-sorted" : ""}`.trim();
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "research-sort-btn";
+    btn.setAttribute("data-research-boost-sort", key);
+    const arrow = researchBoostSortKey === key ? (researchBoostSortDir === "asc" ? " ↑" : " ↓") : "";
+    btn.textContent = `${label}${arrow}`;
+    th.appendChild(btn);
+    theadRow.appendChild(th);
+  };
+  mk("name", "Golfer");
+  mk("muBase", "Base", "num");
+  mk("muFilt", "Filtered", "num");
+  mk("delta", "Δ", "num");
+  mk("line", "Line", "num");
+  mk("overPp", "Over Δ", "num");
+
+  const sorted = [...(rows || [])].sort((a, b) => {
+    if (researchBoostSortKey === "name") {
+      const cmp = String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" });
+      return researchBoostSortDir === "asc" ? cmp : -cmp;
+    }
+    const av = num(a[researchBoostSortKey], NaN);
+    const bv = num(b[researchBoostSortKey], NaN);
+    const aOk = Number.isFinite(av);
+    const bOk = Number.isFinite(bv);
+    if (!aOk && !bOk) return 0;
+    if (!aOk) return 1;
+    if (!bOk) return -1;
+    return researchBoostSortDir === "asc" ? av - bv : bv - av;
+  });
+
+  const frag = document.createDocumentFragment();
+  for (const r of sorted.slice(0, 50)) {
+    const tr = document.createElement("tr");
+    const tdG = document.createElement("td");
+    tdG.className = "research-golfer";
+    tdG.appendChild(
+      createPlayerAvatarEl({
+        dg_id: Number.isFinite(r.dg_id) ? r.dg_id : "",
+        player_name: r.name,
+        size: 28,
+      }),
+    );
+    const nm = document.createElement("span");
+    nm.className = "research-golfer-name";
+    nm.textContent = r.name || "—";
+    tdG.appendChild(nm);
+    tr.appendChild(tdG);
+
+    const cells = [
+      { key: "muBase", text: researchFmtMu(r.muBase), cls: "num", tone: "research-flat" },
+      { key: "muFilt", text: researchFmtMu(r.muFilt), cls: "num", tone: "research-flat" },
+      {
+        key: "delta",
+        text: researchFmtDelta(r.delta),
+        cls: "num research-val",
+        tone: researchDeltaTone(r.delta, m.higherBetter),
+        chip: true,
+      },
+      { key: "line", text: Number.isFinite(r.line) ? r.line.toFixed(1) : "—", cls: "num", tone: "" },
+      {
+        key: "overPp",
+        text: researchFmtPp(r.overPp),
+        cls: "num research-val",
+        tone: researchOverPpTone(r.overPp),
+        chip: true,
+        title: Number.isFinite(r.pBase)
+          ? `Over ${(r.pBase * 100).toFixed(1)}% → ${(r.pFilt * 100).toFixed(1)}%`
+          : "",
+      },
+    ];
+    for (const c of cells) {
+      const td = document.createElement("td");
+      td.className = c.cls;
+      if (c.chip) {
+        const chip = document.createElement("span");
+        chip.className = `research-val-chip ${c.tone}`;
+        chip.textContent = c.text;
+        if (c.title) chip.title = c.title;
+        td.appendChild(chip);
+      } else {
+        td.textContent = c.text;
+      }
+      tr.appendChild(td);
+    }
+    frag.appendChild(tr);
+  }
+  tbody.replaceChildren(frag);
+  if (empty) empty.hidden = sorted.length > 0;
+  void ensurePlayerHeadshotsLoaded().then(() => hydrateVisiblePlayerAvatars());
+}
+
+/** @type {object[]} */
+let researchLastBoostRows = [];
+
+function researchEnsureSortKey(metrics) {
+  if (metrics.some((m) => m.key === researchSortKey)) return;
+  researchSortKey = metrics[0]?.key || "name";
+  researchSortDir = "desc";
+}
+
+function researchCompareRows(a, b) {
+  const key = researchSortKey || "bob";
+  if (key === "name") {
+    const cmp = String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" });
+    return researchSortDir === "asc" ? cmp : -cmp;
+  }
+  const av = num(a[key], NaN);
+  const bv = num(b[key], NaN);
+  const aOk = Number.isFinite(av);
+  const bOk = Number.isFinite(bv);
+  if (!aOk && !bOk) return 0;
+  if (!aOk) return 1;
+  if (!bOk) return -1;
+  const diff = av - bv;
+  return researchSortDir === "asc" ? diff : -diff;
+}
+
+function researchPaintCountingTable(rows, baked) {
+  const table = document.getElementById("research-counting-table");
+  const theadRow = document.getElementById("research-counting-thead-row");
+  const tbody = document.querySelector("#research-counting-table tbody");
+  const empty = document.getElementById("research-counting-empty");
+  if (!theadRow || !tbody) return;
+  table?.classList.add("research-board");
+  researchLastRows = Array.isArray(rows) ? rows : [];
+  researchLastBaked = baked || null;
+  const metrics = RESEARCH_METRIC_DEFS.filter((m) => researchMetricOn[m.key]);
+  researchEnsureSortKey(metrics);
+  const baselines = researchBaselines(baked);
+  theadRow.replaceChildren();
+
+  const mkSortTh = (key, label, title, cls = "") => {
+    const th = document.createElement("th");
+    th.className = `${cls} research-sort-th${researchSortKey === key ? " is-sorted" : ""}`.trim();
+    th.setAttribute("data-research-sort", key);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "research-sort-btn";
+    btn.setAttribute("data-research-sort", key);
+    const arrow =
+      researchSortKey === key ? (researchSortDir === "asc" ? " ↑" : " ↓") : "";
+    btn.textContent = `${label}${arrow}`;
+    btn.title = title || `Sort by ${label}`;
+    th.appendChild(btn);
+    return th;
+  };
+
+  theadRow.appendChild(
+    mkSortTh("name", "Golfer", "Sort by golfer name"),
+  );
+  for (const m of metrics) {
+    const base = num(baselines?.[m.key], NaN);
+    const baseTxt = Number.isFinite(base)
+      ? m.kind === "sg"
+        ? deskFmtSg(base)
+        : researchPct(base)
+      : "—";
+    theadRow.appendChild(
+      mkSortTh(
+        m.key,
+        m.label,
+        `${m.title} · course baseline ${baseTxt} · click to sort`,
+        "num",
+      ),
+    );
+  }
+
+  const sorted = [...researchLastRows].sort(researchCompareRows);
+  const frag = document.createDocumentFragment();
+  for (const r of sorted.slice(0, 50)) {
+    const tr = document.createElement("tr");
+    const tdG = document.createElement("td");
+    tdG.className = "research-golfer";
+    const dg = researchDgIdForRow(r);
+    tdG.appendChild(
+      createPlayerAvatarEl({
+        dg_id: Number.isFinite(dg) ? dg : "",
+        player_name: r.name,
+        size: 32,
+      }),
+    );
+    const nm = document.createElement("span");
+    nm.className = "research-golfer-name";
+    nm.textContent = r.name || "—";
+    tdG.appendChild(nm);
+    tr.appendChild(tdG);
+    for (const m of metrics) {
+      const td = document.createElement("td");
+      td.className = `num research-val${researchSortKey === m.key ? " is-sorted-col" : ""}`;
+      const chip = document.createElement("span");
+      const tone = researchBaselineTone(m, r[m.key], baselines);
+      chip.className = `research-val-chip ${tone}`;
+      chip.textContent = researchFmtMetric(m.kind, r[m.key]);
+      td.appendChild(chip);
+      tr.appendChild(td);
+    }
+    frag.appendChild(tr);
+  }
+  tbody.replaceChildren(frag);
+  if (empty) empty.hidden = sorted.length > 0;
+  void ensurePlayerHeadshotsLoaded().then(() => hydrateVisiblePlayerAvatars());
+}
+
+function researchFilterLabel(baked, id) {
+  const def = (baked?.filterDefs || []).find((d) => d.id === id);
+  if (!def) return id;
+  const dim = def.dimLabel || def.label || id;
+  const val = baked?.filterLabels?.[id] || def.value || def.label || "";
+  if (def.exclusive) return `${dim}: ${val}`;
+  return val && val !== def.label ? `${def.label} (${val})` : def.label || id;
+}
+
+function researchUpdateActiveLabel(baked, resolveMeta = null) {
+  const el = document.getElementById("research-active-label");
+  const note = document.getElementById("research-filter-note");
+  const metrics = RESEARCH_METRIC_DEFS.filter((m) => researchMetricOn[m.key]).map((m) => m.title);
+  const filters = researchActiveFilterIds().map((id) => researchFilterLabel(baked, id));
+  if (researchWave === "AM") filters.push("Early wave (AM)");
+  if (researchWave === "PM") filters.push("Afternoon wave (PM)");
+  if (el) {
+    el.textContent = filters.length
+      ? `${metrics.join(" · ") || "No metrics"} — filtered: ${filters.join(" · ")}`
+      : `${metrics.join(" · ") || "No metrics"} — all rounds (no condition filter)`;
+  }
+  if (note) {
+    const key = resolveMeta?.key || researchSnapshotKey();
+    const used = resolveMeta?.usedKey || key;
+    note.textContent =
+      key === used
+        ? `Snapshot: ${key}`
+        : `Exact combo missing — using closest baked slice (${used}). Toggle fewer filters or rebuild week precompute.`;
+  }
+}
+
+function applyResearchVenueDefaults(baked, { force = false } = {}) {
+  if (!force && researchDefaultsApplied) return;
+  const defs = baked?.filterDefs || [];
+  const defaults = new Set(
+    (baked?.defaultFilterIds?.length
+      ? baked.defaultFilterIds
+      : defs.filter((d) => d.defaultOn).map((d) => d.id)
+    ).filter(Boolean),
+  );
+  researchFilterOn = {};
+  for (const d of defs) researchFilterOn[d.id] = defaults.has(d.id);
+  researchWave = "";
+  researchDefaultsApplied = true;
+}
+
+function paintResearchVenueStrip(baked) {
+  const host = document.getElementById("research-venue-strip");
+  if (!host) return;
+  host.replaceChildren();
+  const cards = baked?.courseCards || [];
+  if (!cards.length) {
+    host.hidden = true;
+    return;
+  }
+  host.hidden = false;
+  for (const c of cards) {
+    const card = document.createElement("article");
+    card.className = "research-course-card";
+    const title = document.createElement("h3");
+    title.className = "research-course-card-title";
+    title.textContent = c.name || "Course";
+    card.appendChild(title);
+
+    const meta = document.createElement("p");
+    meta.className = "research-course-card-meta";
+    const bits = [];
+    if (c.difficulty) bits.push(c.difficulty);
+    if (Number.isFinite(c.yards)) bits.push(`${Math.round(c.yards).toLocaleString()} yds`);
+    if (c.types?.length) bits.push(c.types.slice(0, 3).join(" · "));
+    meta.textContent = bits.join(" · ") || "—";
+    card.appendChild(meta);
+
+    const grid = document.createElement("dl");
+    grid.className = "research-course-card-grid";
+    const rows = [
+      ["Greens", c.greens],
+      ["Fairways", c.fairways],
+      ["Rough", c.rough],
+      ["OTT", c.ott],
+      ["APP", c.app],
+      ["ARG", c.arg],
+      ["Putt", c.putt],
+      ["FIR", Number.isFinite(c.fir) ? `${Number(c.fir).toFixed(1)}%` : ""],
+      ["GIR", Number.isFinite(c.gir) ? `${Number(c.gir).toFixed(1)}%` : ""],
+    ];
+    for (const [k, v] of rows) {
+      if (!v) continue;
+      const dt = document.createElement("dt");
+      dt.textContent = k;
+      const dd = document.createElement("dd");
+      dd.textContent = v;
+      grid.appendChild(dt);
+      grid.appendChild(dd);
+    }
+    card.appendChild(grid);
+    host.appendChild(card);
+  }
+}
+
+function syncResearchFilterChipDom() {
+  document.querySelectorAll("[data-research-filter]").forEach((b) => {
+    const id = b.getAttribute("data-research-filter");
+    b.classList.toggle("is-on", Boolean(researchFilterOn[id]));
+  });
+  document.querySelectorAll("[data-research-wave]").forEach((b) => {
+    b.classList.toggle("is-on", b.getAttribute("data-research-wave") === researchWave);
+  });
+}
+
+function updateResearchFilterSummary(baked) {
+  const el = document.getElementById("research-filter-summary-meta");
+  if (!el) return;
+  const active = researchActiveFilterIds();
+  const labels = active.slice(0, 4).map((id) => researchFilterLabel(baked, id));
+  if (researchWave) labels.push(researchWave === "AM" ? "Early" : "Afternoon");
+  const extra = active.length + (researchWave ? 1 : 0) - labels.length;
+  el.textContent = labels.length
+    ? `${labels.join(" · ")}${extra > 0 ? ` +${extra}` : ""}`
+    : "No condition filters";
+}
+
+function paintResearchFilterChips(baked) {
+  const defs = baked?.filterDefs || [];
+  const courseHost = document.getElementById("research-filters-course");
+  const setupHost = document.getElementById("research-filters-setup");
+  const climateHost = document.getElementById("research-filters-climate");
+  const sampleHost = document.getElementById("research-filters-sample");
+  if (!courseHost || !setupHost) return;
+
+  applyResearchVenueDefaults(baked);
+
+  const paintGroup = (host, group) => {
+    if (!host) return;
+    host.replaceChildren();
+    const items = defs.filter((x) => x.group === group);
+    const families = [];
+    const famIndex = new Map();
+    for (const d of items) {
+      const fam = d.exclusive || `solo:${d.id}`;
+      if (!famIndex.has(fam)) {
+        famIndex.set(fam, families.length);
+        families.push({ fam, dimLabel: d.dimLabel || "", items: [] });
+      }
+      families[famIndex.get(fam)].items.push(d);
+    }
+    for (const family of families) {
+      const wrap = document.createElement("div");
+      wrap.className = "research-filter-family";
+      if (family.dimLabel) {
+        const lab = document.createElement("span");
+        lab.className = "research-filter-family-lab";
+        lab.textContent = family.dimLabel;
+        wrap.appendChild(lab);
+      }
+      for (const d of family.items) {
+        if (!(d.id in researchFilterOn)) researchFilterOn[d.id] = Boolean(d.defaultOn);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `research-chip${researchFilterOn[d.id] ? " is-on" : ""}${d.venue || d.defaultOn ? " is-venue" : ""}`;
+        btn.setAttribute("data-research-filter", d.id);
+        if (d.exclusive) {
+          btn.textContent = d.label;
+          btn.title = `${d.dimLabel || d.label}: ${d.value}${d.defaultOn ? " (week default)" : ""}`;
+        } else {
+          btn.textContent = d.value ? `${d.label} ${d.value}` : d.label;
+          btn.title = `${d.label}: ${d.value}`;
+        }
+        wrap.appendChild(btn);
+      }
+      host.appendChild(wrap);
+    }
+    const row = host.closest(".research-filter-row");
+    if (row) row.hidden = host.children.length === 0;
+  };
+  paintGroup(courseHost, "course");
+  paintGroup(setupHost, "setup");
+  paintGroup(climateHost, "climate");
+  paintGroup(sampleHost, "sample");
+  syncResearchFilterChipDom();
+  updateResearchFilterSummary(baked);
+}
+
+function wireResearchFiltersOnce() {
+  if (researchUiWired) return;
+  researchUiWired = true;
+  document.getElementById("research-reset-defaults")?.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    const baked = APP_WEEK_PRECOMPUTE?.research;
+    applyResearchVenueDefaults(baked, { force: true });
+    syncResearchFilterChipDom();
+    updateResearchFilterSummary(baked);
+    void renderResearchCountingFromState();
+  });
+  document.getElementById("research-counting-table")?.addEventListener("click", (ev) => {
+    const btn = ev.target?.closest?.("[data-research-sort]");
+    if (!btn) return;
+    const key = btn.getAttribute("data-research-sort");
+    if (!key) return;
+    if (researchSortKey === key) {
+      researchSortDir = researchSortDir === "desc" ? "asc" : "desc";
+    } else {
+      researchSortKey = key;
+      researchSortDir = key === "name" ? "asc" : "desc";
+    }
+    researchPaintCountingTable(researchLastRows, researchLastBaked || APP_WEEK_PRECOMPUTE?.research);
+  });
+  document.getElementById("research-filters")?.addEventListener("click", (ev) => {
+    const btn = ev.target?.closest?.("button.research-chip");
+    if (!btn) return;
+    const metric = btn.getAttribute("data-research-metric");
+    const filter = btn.getAttribute("data-research-filter");
+    const wave = btn.getAttribute("data-research-wave");
+    const baked = APP_WEEK_PRECOMPUTE?.research;
+    if (metric) {
+      researchMetricOn[metric] = !researchMetricOn[metric];
+      // Keep at least one metric on.
+      if (!Object.values(researchMetricOn).some(Boolean)) researchMetricOn[metric] = true;
+      btn.classList.toggle("is-on", researchMetricOn[metric]);
+    } else if (filter) {
+      const def = (baked?.filterDefs || []).find((d) => d.id === filter);
+      const turningOn = !researchFilterOn[filter];
+      if (turningOn && def?.exclusive) {
+        for (const other of baked?.filterDefs || []) {
+          if (other.exclusive === def.exclusive && other.id !== filter) {
+            researchFilterOn[other.id] = false;
+          }
+        }
+      }
+      researchFilterOn[filter] = turningOn;
+      syncResearchFilterChipDom();
+      updateResearchFilterSummary(baked);
+    } else if (wave === "AM" || wave === "PM") {
+      researchWave = researchWave === wave ? "" : wave;
+      syncResearchFilterChipDom();
+      updateResearchFilterSummary(baked);
+    }
+    void renderResearchCountingFromState();
+  });
+}
+
+async function renderResearchCountingFromState() {
+  await ensureAppWeekPrecomputeLoaded().catch(() => null);
+  const baked = APP_WEEK_PRECOMPUTE?.research;
+  let { rows, key, usedKey } = researchResolveCountingRows(baked);
+  if (!rows.length) {
+    await ensureOuRhStatsLoaded().catch(() => null);
+    const seen = new Set();
+    rows = [];
+    for (const p of DATA?.players || []) {
+      const id = Math.round(num(p.dg_id, NaN));
+      if (!Number.isFinite(id) || seen.has(id)) continue;
+      seen.add(id);
+      const rh = propsRhPlayerRow(id);
+      if (!rh) continue;
+      rows.push(
+        researchEnrichPars({
+          name: displayGolferName(p.player_name) || String(p.player_name || ""),
+          dg_id: id,
+          bob: num(rh.bob_pct, NaN),
+          bogey: num(rh.bogey_pct, NaN),
+          gir: num(rh.gir_pct, NaN),
+          fw: num(rh.dr_accuracy, NaN),
+          dbl: num(rh.double_bogey_pct, NaN),
+          sg: num(rh.sg_total, NaN),
+          ott: num(rh.sg_ott, NaN),
+          app: num(rh.sg_app, NaN),
+          arg: num(rh.sg_arg, NaN),
+          putt: num(rh.sg_putt, NaN),
+          t2g: num(rh.sg_t2g, NaN),
+        }),
+      );
+    }
+    key = "all";
+    usedKey = "all";
+  }
+  researchUpdateActiveLabel(baked, { key, usedKey });
+  updateResearchFilterSummary(baked);
+  researchPaintCountingTable(rows, baked);
+
+  const m = researchImpactMarketDef();
+  const boostRows = researchBuildMarketBoostRows(baked, rows, researchImpactMarketKey);
+  researchLastBoostRows = boostRows;
+  paintResearchImpactMarkets();
+  paintResearchImpactKpis(researchImpactKpis(boostRows, m), m);
+  paintResearchFilterImpact(researchFilterImpactCards(baked, researchImpactMarketKey), m);
+  paintResearchBoostTable(boostRows);
+  const boostSub = document.getElementById("research-boost-sub");
+  if (boostSub) {
+    const snap = usedKey || key || "all";
+    const dir = m.higherBetter ? "higher Δ helps Over" : "lower Δ helps Over (e.g. score)";
+    boostSub.textContent =
+      snap === "all"
+        ? `Turn on round-condition filters to see how expected ${m.market} and Over% shift vs baseline (${dir}).`
+        : `${m.market}: filtered vs unfiltered · snapshot ${snap}${key !== usedKey ? ` (closest to ${key})` : ""} · ${dir}.`;
+  }
+}
+
+async function buildResearchTab() {
+  wireResearchFiltersOnce();
+  await ensureAppWeekPrecomputeLoaded().catch(() => null);
+  const baked = APP_WEEK_PRECOMPUTE?.research;
+  paintResearchVenueStrip(baked);
+  paintResearchFilterChips(baked);
+
+  await renderResearchCountingFromState();
+}
+
 function showHomeView() {
-  document.documentElement.classList.remove("cks-theme");
+  document.documentElement.classList.remove("cks-theme", "cb-theme");
   document.querySelectorAll(".tabs .tab").forEach((b) => {
     b.classList.remove("active");
     b.setAttribute("aria-selected", "false");
@@ -30071,13 +32420,16 @@ function showAppTab(tab) {
     showHomeView();
     return;
   }
-  // Historical Trends removed from the app — old ?tab=props links go home.
-  if (tab === "props") {
+  // Legacy aliases → five-tab desk.
+  if (tab === "props" || tab === "matchup-analysis" || tab === "ev" || tab === "live-stats" || tab === "live-residuals" || tab === "round-stacks" || tab === "rh-screener" || tab === "field-form" || tab === "parlay-pro" || tab === "results" || tab === "live-prop") {
     showHomeView();
     return;
   }
+  if (tab === "course-fit" || tab === "course-breakdown") tab = "course";
+
   setToolsChromeVisible(true);
-  document.documentElement.classList.toggle("cks-theme", tab === "course-fit");
+  document.documentElement.classList.toggle("cks-theme", deskThemeTabs().has(tab));
+  document.documentElement.classList.toggle("cb-theme", tab === "course");
   const btn = document.querySelector(`.tabs .tab[data-tab="${tab}"]`);
   document.querySelectorAll(".tabs .tab").forEach((b) => {
     const on = b === btn;
@@ -30089,9 +32441,14 @@ function showAppTab(tab) {
     p.classList.toggle("active", on);
     p.hidden = !on;
   });
+  if (tab === "course") {
+    requestAnimationFrame(() => {
+      buildCourseFitTab();
+      buildCourseBreakdownTab();
+    });
+  }
   if (tab === "ou")
     requestAnimationFrame(() => {
-      // Do NOT load field-*.json (~16MB) here — Average is Rabbit Hole, not history.
       scheduleBuildOuTable(true);
       syncOuChartCard();
       const ouProjCanvas = document.querySelector("#table-ou tbody .ou-proj-detail-canvas");
@@ -30104,52 +32461,29 @@ function showAppTab(tab) {
         );
       }
     });
-  if (tab === "props") {
-    requestAnimationFrame(() => {
-      if (PROPS_RH_FAST_MODE) void ensurePropsRhBootstrap().then(() => {
-        if (activeAppTabId() === "props") scheduleRenderPropsTrends(0);
-      });
-      else void ensurePlayerHistoryLoadedForTab("props");
-    });
+  if (tab === "hole-board") {
+    requestAnimationFrame(() => void buildHoleBoardTab());
   }
-  if (tab === "matchup-analysis") {
-    requestAnimationFrame(() => buildMatchupAnalysisTool());
+  if (tab === "dashboard") {
+    requestAnimationFrame(() => void buildDashboardTab());
   }
-  if (tab === "live-prop") {
-    requestAnimationFrame(() => renderLivePropPredictor());
+  if (tab === "research") {
+    requestAnimationFrame(() => void buildResearchTab());
   }
-  if (tab === "course-fit") {
-    requestAnimationFrame(() => {
-      void ensurePlayerHistoryLoadedForTab("course-fit");
-      buildCourseFitTab();
-    });
-  }
-  if (tab === "course-breakdown") {
-    requestAnimationFrame(() => buildCourseBreakdownTab());
-  }
-  if (tab === "live-stats") {
-    requestAnimationFrame(() => {
-      void buildLiveStatsTab();
-    });
-  }
-  if (tab === "ev") {
-    requestAnimationFrame(() => {
-      syncEvTabOddsAfterShow();
-      if (!isFileProtocol()) {
-        void loadProjections({ silent: true, reloadSidecar: false });
-      }
-    });
-  }
-  if (tab === "parlay-pro") {
-    requestAnimationFrame(() => {
-      if (window.ParlayPro) void window.ParlayPro.render();
-    });
-  }
-  if (tab === "results") {
-    requestAnimationFrame(() => {
-      loadResultsPayload();
-      renderResultsTab();
-    });
+}
+
+function preferEvRoundMarketDefault() {
+  if (evRoundMarketDefaultApplied) return;
+  const m = document.getElementById("ev-filter-market");
+  if (!m || m.value) return;
+  const prefer = ["Round Matchups", "3 Balls", "Round Score", "Birdies"];
+  for (const label of prefer) {
+    if ([...m.options].some((o) => o.value === label)) {
+      m.value = label;
+      evRoundMarketDefaultApplied = true;
+      buildEvTable();
+      return;
+    }
   }
 }
 
@@ -31223,7 +33557,7 @@ function initTabs() {
       showAppTab(btn.getAttribute("data-tab"));
     });
   });
-  document.querySelectorAll(".home-card[data-go-tab]").forEach((btn) => {
+  document.querySelectorAll(".home-tool[data-go-tab], .home-card[data-go-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
       showAppTab(btn.getAttribute("data-go-tab"));
     });
@@ -31234,82 +33568,45 @@ function initTabs() {
 
 const ALPHACADDIE_THEME_KEY = "alphacaddie-theme";
 
-function getPreferredAlphaCaddieTheme() {
-  try {
-    const stored = String(localStorage.getItem(ALPHACADDIE_THEME_KEY) || "").trim();
-    if (stored === "light" || stored === "dark") return stored;
-  } catch {
-    /* ignore */
-  }
-  try {
-    if (window.matchMedia("(prefers-color-scheme: light)").matches) return "light";
-  } catch {
-    /* ignore */
-  }
-  return "dark";
-}
-
-function syncAlphaCaddieThemeToggleUi(theme) {
-  const label = document.getElementById("nav-theme-toggle-label");
-  const btn = document.getElementById("nav-theme-toggle");
-  const t = theme === "light" ? "light" : "dark";
-  if (label) label.textContent = t === "light" ? "Light" : "Dark";
-  if (btn) {
-    btn.setAttribute("aria-pressed", t === "light" ? "true" : "false");
-    btn.title = t === "light" ? "Switch to dark theme" : "Switch to light theme";
-  }
-}
-
-function applyAlphaCaddieTheme(theme, { persist = true } = {}) {
-  const t = theme === "light" ? "light" : "dark";
+function applyAlphaCaddieTheme() {
   const root = document.documentElement;
-  // Kill CSS transitions for one frame so the swap is instant (no fade / table rebuild).
-  root.classList.add("theme-switching");
-  root.setAttribute("data-theme", t);
-  if (persist) {
-    try {
-      localStorage.setItem(ALPHACADDIE_THEME_KEY, t);
-    } catch {
-      /* ignore */
-    }
+  root.setAttribute("data-theme", "dark");
+  try {
+    localStorage.setItem(ALPHACADDIE_THEME_KEY, "dark");
+  } catch {
+    /* ignore */
   }
-  syncAlphaCaddieThemeToggleUi(t);
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => root.classList.remove("theme-switching"));
-  });
 }
 
 function initAlphaCaddieThemeToggle() {
-  applyAlphaCaddieTheme(getPreferredAlphaCaddieTheme(), { persist: false });
-  document.getElementById("nav-theme-toggle")?.addEventListener("click", () => {
-    const cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-    applyAlphaCaddieTheme(cur === "light" ? "dark" : "light");
-  });
+  applyAlphaCaddieTheme();
+  document.getElementById("nav-theme-toggle")?.remove();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   initAlphaCaddieThemeToggle();
-  // Warm the whole week bundle immediately so every tab paints from precomputed JSON.
+  // Tiny week blob only — never parse RH viz / course facts / field history on boot.
   void ensureAppWeekPrecomputeLoaded()
     .then((pre) => prefetchAppWeekSidecars(pre))
     .catch(() => prefetchAppWeekSidecars(null));
-  const kickOuSidecars = () => {
-    void ensurePlayerHeadshotsLoaded();
-  };
-  if (typeof requestIdleCallback === "function") requestIdleCallback(kickOuSidecars, { timeout: 800 });
-  else setTimeout(kickOuSidecars, 100);
   syncWeatherUiFromState();
-  initPropsTopTableSortOnce();
-  configureRoundPickerUi();
   initTabs();
-  initCourseFitSubtabs();
-  initCourseFitSimilarListClick();
-  initCourseFitTableSortOnce();
-  initLivePropPredictorUi();
-  initOutrightsTableSortOnce();
-  initEvTableSortOnce();
-  wireAllGolferSearchCombosOnce();
-  wireOuPlayerFilterSuggestOnce();
+  // Defer wiring for panels the user may never open.
+  const kickUiWiring = () => {
+    initPropsTopTableSortOnce();
+    configureRoundPickerUi();
+    initCourseFitSubtabs();
+    initCourseFitSimilarListClick();
+    initCourseFitTableSortOnce();
+    initLivePropPredictorUi();
+    initOutrightsTableSortOnce();
+    initEvTableSortOnce();
+    wireAllGolferSearchCombosOnce();
+    wireOuPlayerFilterSuggestOnce();
+    void ensurePlayerHeadshotsLoaded().catch(() => null);
+  };
+  if (typeof requestIdleCallback === "function") requestIdleCallback(kickUiWiring, { timeout: 1500 });
+  else setTimeout(kickUiWiring, 200);
   document.getElementById("course-fit-venue")?.addEventListener("change", (e) => {
     const v = String(/** @type {HTMLSelectElement} */ (e.target).value || "").trim();
     courseFitVenueFilterKey = v || null;

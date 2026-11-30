@@ -247,6 +247,29 @@ export function pmfMean(pmf) {
   return s;
 }
 
+/** Birdie-or-better / Par / Bogey-or-worse from a hole score PMF. */
+export function holeScoreBucketProbs(pmf, par = 4) {
+  const pPar = Math.round(num(par, 4));
+  let bob = 0;
+  let parP = 0;
+  let bogey = 0;
+  for (const [x, w] of pmf || []) {
+    const ww = num(w, 0);
+    if (x < pPar) bob += ww;
+    else if (x === pPar) parP += ww;
+    else bogey += ww;
+  }
+  return { bob, par: parP, bogey };
+}
+
+/** Fair American odds from a win probability. */
+export function fairAmericanFromProb(p) {
+  const x = num(p, NaN);
+  if (!(x > 0 && x < 1)) return NaN;
+  if (x >= 0.5) return Math.round((-100 * x) / (1 - x));
+  return Math.round((100 * (1 - x)) / x);
+}
+
 /** P(score > line), P(score < line), P(score === line) for half or whole lines. */
 export function ouProbsFromPmf(pmf, line) {
   const L = num(line, NaN);

@@ -108,7 +108,7 @@
     }
   ],
   "_meta": {
-    "pulledAt": "2026-11-27T03:41:41.705Z",
+    "pulledAt": "2026-11-30T02:21:08.191Z",
     "detailStatus": 200,
     "tournamentsStatus": 200
   },
@@ -899,8 +899,16 @@
       ]
     },
     "_meta": {
-      "pulledAt": "2026-11-27T03:41:41.910Z",
+      "pulledAt": "2026-11-30T02:21:08.441Z",
       "holeStatus": 200,
+      "holeTried": [
+        {
+          "courseNum": 926,
+          "status": 200,
+          "n": 18
+        }
+      ],
+      "holeStatsN": 18,
       "correlatedStatus": 200,
       "metricsOk": 6,
       "metricViews": [
