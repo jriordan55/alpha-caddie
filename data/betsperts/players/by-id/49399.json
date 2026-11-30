@@ -18,21 +18,155 @@
     "College": "Armstrong Atlantic State University "
   },
   "stats": {
-    "sgSummary": [],
-    "sgGuest": [],
-    "sgByEvent": [],
-    "floorCeiling": [],
-    "greenGrass": [],
-    "byRound": [],
-    "byCourseLength": [],
-    "byScoringCondition": [],
-    "byFieldStrength": [],
-    "amPmSplit": [],
-    "approachProximity": [],
-    "sgBySeasonHeld": []
+    "sgSummary": [
+      {
+        "playerName": "Shad Tuten",
+        "player_num": "49399",
+        "Year": "2026",
+        "Rounds": "2",
+        "SG:TOT": "-0.08",
+        "SG:T2G": "0.92",
+        "SG:OTT": "-0.15",
+        "SG:APP": "1.57",
+        "SG:BS": "1.42",
+        "SG:ARG": "-0.50",
+        "SG:P": "2.03",
+        "Dr Distance": "275.4",
+        "Dr Accuracy %": "67.9",
+        "Ball Speed": "167.01"
+      }
+    ],
+    "sgGuest": [
+      {
+        "playerName": "Shad Tuten",
+        "player_num": "49399",
+        "Rounds": "2",
+        "SG:TOT": "-0.08",
+        "SG:T2G": "0.92",
+        "SG:OTT": "-0.15",
+        "SG:APP": "1.57",
+        "SG:BS": "1.42",
+        "SG:ARG": "-0.50",
+        "SG:P": "2.03",
+        "SG:SG": "1.53"
+      }
+    ],
+    "sgByEvent": [
+      {
+        "Date": "2026-11-22",
+        "position": "CUT",
+        "roundPosition": "CUT",
+        "TournamentName": "The RSM Classic",
+        "is_major": "0",
+        "playerName": "Shad Tuten",
+        "player_num": "49399",
+        "Rounds": "2",
+        "CourseID": "776",
+        "Course": "Sea Island GC (Seaside)",
+        "ShotLink": "2",
+        "SG:TOT": "-0.08",
+        "SG:T2G": "0.92",
+        "SG:OTT": "-0.15",
+        "SG:APP": "1.57",
+        "SG:BS": "1.42",
+        "SG:ARG": "-0.50",
+        "SG:P": "2.03",
+        "SG:SG": "1.53"
+      }
+    ],
+    "floorCeiling": [
+      {
+        "SG TOT 0+": "50.0",
+        "SG TOT 1+": "50.0",
+        "SG TOT 2+": "50.0",
+        "SG TOT 3+": "0.0",
+        "SG TOT 4+": "0.0",
+        "SG TOT 5+": "0.0",
+        "Rounds": "2"
+      }
+    ],
+    "greenGrass": [
+      {
+        "GreenSurface": "Bermuda",
+        "StrokesGainedAverage": "2.0339999198913574",
+        "Rounds": "2"
+      },
+      {
+        "GreenSurface": "Poa",
+        "StrokesGainedPutting": 0
+      }
+    ],
+    "byRound": [
+      {
+        "Condition": "1",
+        "StrokesGainedAverage": "-3.119999885559082",
+        "Rounds": "1"
+      },
+      {
+        "Condition": "2",
+        "StrokesGainedAverage": "2.9600000381469727",
+        "Rounds": "1"
+      }
+    ],
+    "byCourseLength": [
+      {
+        "CourseLength": "Short",
+        "StrokesGainedAverage": "2.9600000381469727",
+        "Rounds": "1"
+      },
+      {
+        "CourseLength": "Very Short",
+        "StrokesGainedAverage": "-3.119999885559082",
+        "Rounds": "1"
+      }
+    ],
+    "byScoringCondition": [
+      {
+        "Condition": "Very Difficult",
+        "StrokesGainedAverage": "2.9600000381469727",
+        "Rounds": "1"
+      },
+      {
+        "Condition": "Very Easy",
+        "StrokesGainedAverage": "-3.119999885559082",
+        "Rounds": "1"
+      }
+    ],
+    "byFieldStrength": [
+      {
+        "FieldStrength": "Average",
+        "StrokesGainedAverage": "-0.07999992370605469",
+        "Rounds": "2"
+      }
+    ],
+    "amPmSplit": [
+      {
+        "AM": "69",
+        "PM": "73",
+        "Rounds": "2"
+      }
+    ],
+    "approachProximity": [
+      {
+        "Rounds": "2",
+        "50-100": null,
+        "100-150": null,
+        "150-200": "36.9",
+        "200+": null,
+        "200-250": null,
+        "250+": null
+      }
+    ],
+    "sgBySeasonHeld": [
+      {
+        "SeasonHeld": "Fall",
+        "StrokesGainedAverage": "-0.07999992370605469",
+        "Rounds": "2"
+      }
+    ]
   },
   "_meta": {
-    "pulledAt": "2026-11-23T10:19:33.804Z",
+    "pulledAt": "2026-11-30T11:06:13.514Z",
     "ok": true
   }
 }

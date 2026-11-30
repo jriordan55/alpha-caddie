@@ -23,17 +23,17 @@
         "playerName": "Christo Lamprecht",
         "player_num": "54422",
         "Year": "2026",
-        "Rounds": "59",
-        "SG:TOT": "-1.92",
-        "SG:T2G": "-1.75",
-        "SG:OTT": "-0.12",
-        "SG:APP": "-1.54",
-        "SG:BS": "-1.66",
-        "SG:ARG": "-0.09",
-        "SG:P": "-0.24",
-        "Dr Distance": "305.6",
-        "Dr Accuracy %": "52.8",
-        "Ball Speed": "185.23"
+        "Rounds": "61",
+        "SG:TOT": "-1.94",
+        "SG:T2G": "-1.72",
+        "SG:OTT": "-0.13",
+        "SG:APP": "-1.48",
+        "SG:BS": "-1.61",
+        "SG:ARG": "-0.11",
+        "SG:P": "-0.22",
+        "Dr Distance": "305.4",
+        "Dr Accuracy %": "52.9",
+        "Ball Speed": "185.22"
       },
       {
         "playerName": "Christo Lamprecht",
@@ -88,18 +88,39 @@
       {
         "playerName": "Christo Lamprecht",
         "player_num": "54422",
-        "Rounds": "59",
-        "SG:TOT": "-1.92",
-        "SG:T2G": "-1.75",
-        "SG:OTT": "-0.12",
-        "SG:APP": "-1.54",
-        "SG:BS": "-1.66",
-        "SG:ARG": "-0.09",
-        "SG:P": "-0.24",
-        "SG:SG": "-0.33"
+        "Rounds": "61",
+        "SG:TOT": "-1.94",
+        "SG:T2G": "-1.72",
+        "SG:OTT": "-0.13",
+        "SG:APP": "-1.48",
+        "SG:BS": "-1.61",
+        "SG:ARG": "-0.11",
+        "SG:P": "-0.22",
+        "SG:SG": "-0.32"
       }
     ],
     "sgByEvent": [
+      {
+        "Date": "2026-11-22",
+        "position": "CUT",
+        "roundPosition": "CUT",
+        "TournamentName": "The RSM Classic",
+        "is_major": "0",
+        "playerName": "Christo Lamprecht",
+        "player_num": "54422",
+        "Rounds": "2",
+        "CourseID": "776",
+        "Course": "Sea Island GC (Seaside)",
+        "ShotLink": "2",
+        "SG:TOT": "-2.58",
+        "SG:T2G": "-0.14",
+        "SG:OTT": "-0.62",
+        "SG:APP": "1.37",
+        "SG:BS": "0.76",
+        "SG:ARG": "-0.89",
+        "SG:P": "1.10",
+        "SG:SG": "0.20"
+      },
       {
         "Date": "2026-11-08",
         "position": "75",
@@ -712,13 +733,13 @@
     ],
     "floorCeiling": [
       {
-        "SG TOT 0+": "31.2",
-        "SG TOT 1+": "19.5",
-        "SG TOT 2+": "13.0",
-        "SG TOT 3+": "6.5",
-        "SG TOT 4+": "2.6",
-        "SG TOT 5+": "2.6",
-        "Rounds": "77"
+        "SG TOT 0+": "31.6",
+        "SG TOT 1+": "19.0",
+        "SG TOT 2+": "12.7",
+        "SG TOT 3+": "6.3",
+        "SG TOT 4+": "2.5",
+        "SG TOT 5+": "2.5",
+        "Rounds": "79"
       }
     ],
     "greenGrass": [
@@ -729,8 +750,8 @@
       },
       {
         "GreenSurface": "Bermuda",
-        "StrokesGainedAverage": "-0.342466676235199",
-        "Rounds": "20"
+        "StrokesGainedAverage": "-0.2525625117123127",
+        "Rounds": "22"
       },
       {
         "GreenSurface": "Poa",
@@ -746,13 +767,13 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "-1.809999980032444",
-        "Rounds": "29"
+        "StrokesGainedAverage": "-1.9536666435499985",
+        "Rounds": "30"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "-1.4841379522634992",
-        "Rounds": "29"
+        "StrokesGainedAverage": "-1.402666687903305",
+        "Rounds": "30"
       },
       {
         "Condition": "3",
@@ -778,8 +799,8 @@
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "-2.1766666589038715",
-        "Rounds": "21"
+        "StrokesGainedAverage": "-2.0340909026563168",
+        "Rounds": "22"
       },
       {
         "CourseLength": "Very Long",
@@ -788,8 +809,8 @@
       },
       {
         "CourseLength": "Very Short",
-        "StrokesGainedAverage": "-0.5753846161354047",
-        "Rounds": "13"
+        "StrokesGainedAverage": "-0.9714285639513817",
+        "Rounds": "14"
       }
     ],
     "byScoringCondition": [
@@ -810,20 +831,20 @@
       },
       {
         "Condition": "Very Difficult",
-        "StrokesGainedAverage": "0.5139999628067017",
-        "Rounds": "5"
+        "StrokesGainedAverage": "0.5883332987626394",
+        "Rounds": "6"
       },
       {
         "Condition": "Very Easy",
-        "StrokesGainedAverage": "-2.161999981403351",
-        "Rounds": "25"
+        "StrokesGainedAverage": "-2.314230746947802",
+        "Rounds": "26"
       }
     ],
     "byFieldStrength": [
       {
         "FieldStrength": "Average",
-        "StrokesGainedAverage": "-2.4171428502138173",
-        "Rounds": "28"
+        "StrokesGainedAverage": "-2.4279999904334546",
+        "Rounds": "30"
       },
       {
         "FieldStrength": "Strong",
@@ -848,18 +869,18 @@
     ],
     "amPmSplit": [
       {
-        "AM": "71.02380952380952",
-        "PM": "72.45714285714286",
-        "Rounds": "77"
+        "AM": "71.02325581395348",
+        "PM": "72.55555555555556",
+        "Rounds": "79"
       }
     ],
     "approachProximity": [
       {
-        "Rounds": "77",
-        "50-100": "26.5",
-        "100-150": "29",
-        "150-200": "38.4",
-        "200+": "59.1",
+        "Rounds": "79",
+        "50-100": "26.3",
+        "100-150": "28.8",
+        "150-200": "38.5",
+        "200+": "59",
         "200-250": "54.7",
         "250+": "73.5"
       }
@@ -872,8 +893,8 @@
       },
       {
         "SeasonHeld": "Fall",
-        "StrokesGainedAverage": "-1.198181789961051",
-        "Rounds": "22"
+        "StrokesGainedAverage": "-1.3133333035899948",
+        "Rounds": "24"
       },
       {
         "SeasonHeld": "Florida",
@@ -898,7 +919,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-11-23T10:16:42.703Z",
+    "pulledAt": "2026-11-30T11:04:07.370Z",
     "ok": true
   }
 }

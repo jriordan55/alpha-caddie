@@ -23,17 +23,17 @@
         "playerName": "Francisco Bidé",
         "player_num": "36964",
         "Year": "2026",
-        "Rounds": "2",
-        "SG:TOT": "-5.06",
-        "SG:T2G": "-2.64",
-        "SG:OTT": "-0.58",
-        "SG:APP": "-1.65",
-        "SG:BS": "-2.23",
-        "SG:ARG": "-0.41",
-        "SG:P": "-2.43",
-        "Dr Distance": "282.5",
-        "Dr Accuracy %": "53.6",
-        "Ball Speed": "170.46"
+        "Rounds": "4",
+        "SG:TOT": "-3.82",
+        "SG:T2G": "-3.44",
+        "SG:OTT": "-1.24",
+        "SG:APP": "-1.42",
+        "SG:BS": "-2.67",
+        "SG:ARG": "-0.77",
+        "SG:P": "-1.95",
+        "Dr Distance": "276.7",
+        "Dr Accuracy %": "62.5",
+        "Ball Speed": "169.19"
       },
       {
         "playerName": "Francisco Bidé",
@@ -56,18 +56,39 @@
       {
         "playerName": "Francisco Bidé",
         "player_num": "36964",
-        "Rounds": "2",
-        "SG:TOT": "-5.06",
-        "SG:T2G": "-2.64",
-        "SG:OTT": "-0.58",
-        "SG:APP": "-1.65",
-        "SG:BS": "-2.23",
-        "SG:ARG": "-0.41",
-        "SG:P": "-2.43",
-        "SG:SG": "-2.84"
+        "Rounds": "4",
+        "SG:TOT": "-3.82",
+        "SG:T2G": "-3.44",
+        "SG:OTT": "-1.24",
+        "SG:APP": "-1.42",
+        "SG:BS": "-2.67",
+        "SG:ARG": "-0.77",
+        "SG:P": "-1.95",
+        "SG:SG": "-2.72"
       }
     ],
     "sgByEvent": [
+      {
+        "Date": "2026-11-22",
+        "position": "CUT",
+        "roundPosition": "CUT",
+        "TournamentName": "The RSM Classic",
+        "is_major": "0",
+        "playerName": "Francisco Bidé",
+        "player_num": "36964",
+        "Rounds": "2",
+        "CourseID": "776",
+        "Course": "Sea Island GC (Seaside)",
+        "ShotLink": "2",
+        "SG:TOT": "-2.58",
+        "SG:T2G": "-5.05",
+        "SG:OTT": "-2.57",
+        "SG:APP": "-0.97",
+        "SG:BS": "-3.55",
+        "SG:ARG": "-1.50",
+        "SG:P": "-0.99",
+        "SG:SG": "-2.50"
+      },
       {
         "Date": "2026-05-17",
         "position": "CUT",
@@ -113,13 +134,13 @@
     ],
     "floorCeiling": [
       {
-        "SG TOT 0+": "0.0",
+        "SG TOT 0+": "16.7",
         "SG TOT 1+": "0.0",
         "SG TOT 2+": "0.0",
         "SG TOT 3+": "0.0",
         "SG TOT 4+": "0.0",
         "SG TOT 5+": "0.0",
-        "Rounds": "4"
+        "Rounds": "6"
       }
     ],
     "greenGrass": [
@@ -130,8 +151,8 @@
       },
       {
         "GreenSurface": "Bermuda",
-        "StrokesGainedAverage": "-1.1100000143051147",
-        "Rounds": "2"
+        "StrokesGainedAverage": "-1.051499992609024",
+        "Rounds": "4"
       },
       {
         "GreenSurface": "Poa",
@@ -141,13 +162,13 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "-5.2500001192092896",
-        "Rounds": "2"
+        "StrokesGainedAverage": "-3.2066667477289834",
+        "Rounds": "3"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "-6.9049999713897705",
-        "Rounds": "2"
+        "StrokesGainedAverage": "-6.6166666348775225",
+        "Rounds": "3"
       }
     ],
     "byCourseLength": [
@@ -162,9 +183,14 @@
         "Rounds": "1"
       },
       {
+        "CourseLength": "Short",
+        "StrokesGainedAverage": "-6.039999961853027",
+        "Rounds": "1"
+      },
+      {
         "CourseLength": "Very Short",
-        "StrokesGainedAverage": "-7.090000152587891",
-        "Rounds": "2"
+        "StrokesGainedAverage": "-4.433333436648051",
+        "Rounds": "3"
       }
     ],
     "byScoringCondition": [
@@ -180,11 +206,21 @@
       },
       {
         "Condition": "Very Difficult",
-        "StrokesGainedAverage": "-5.064999938011169",
-        "Rounds": "2"
+        "StrokesGainedAverage": "-5.389999945958455",
+        "Rounds": "3"
+      },
+      {
+        "Condition": "Very Easy",
+        "StrokesGainedAverage": "0.8799999952316284",
+        "Rounds": "1"
       }
     ],
     "byFieldStrength": [
+      {
+        "FieldStrength": "Average",
+        "StrokesGainedAverage": "-2.5799999833106995",
+        "Rounds": "2"
+      },
       {
         "FieldStrength": "Very Strong",
         "StrokesGainedAverage": "-5.064999938011169",
@@ -198,18 +234,18 @@
     ],
     "amPmSplit": [
       {
-        "AM": "77",
-        "PM": "78",
-        "Rounds": "4"
+        "AM": "77.33333333333333",
+        "PM": "75",
+        "Rounds": "6"
       }
     ],
     "approachProximity": [
       {
-        "Rounds": "4",
+        "Rounds": "6",
         "50-100": null,
-        "100-150": "33.8",
-        "150-200": "50.1",
-        "200+": "80.4",
+        "100-150": "35.7",
+        "150-200": "51.9",
+        "200+": "70.3",
         "200-250": null,
         "250+": null
       }
@@ -217,8 +253,8 @@
     "sgBySeasonHeld": [
       {
         "SeasonHeld": "Fall",
-        "StrokesGainedAverage": "-7.090000152587891",
-        "Rounds": "2"
+        "StrokesGainedAverage": "-4.835000067949295",
+        "Rounds": "4"
       },
       {
         "SeasonHeld": "Spring",
@@ -228,7 +264,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-11-23T10:17:15.377Z",
+    "pulledAt": "2026-11-30T11:04:30.881Z",
     "ok": true
   }
 }

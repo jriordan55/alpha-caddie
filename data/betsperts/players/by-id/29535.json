@@ -23,17 +23,17 @@
         "playerName": "Brice Garnett",
         "player_num": "29535",
         "Year": "2026",
-        "Rounds": "74",
-        "SG:TOT": "-0.38",
-        "SG:T2G": "-0.43",
-        "SG:OTT": "-0.18",
-        "SG:APP": "-0.28",
-        "SG:BS": "-0.47",
-        "SG:ARG": "0.04",
-        "SG:P": "0.12",
-        "Dr Distance": "285.7",
-        "Dr Accuracy %": "71.3",
-        "Ball Speed": "165.19"
+        "Rounds": "78",
+        "SG:TOT": "-0.41",
+        "SG:T2G": "-0.48",
+        "SG:OTT": "-0.17",
+        "SG:APP": "-0.33",
+        "SG:BS": "-0.50",
+        "SG:ARG": "0.02",
+        "SG:P": "0.14",
+        "Dr Distance": "284.9",
+        "Dr Accuracy %": "72.2",
+        "Ball Speed": "164.89"
       },
       {
         "playerName": "Brice Garnett",
@@ -217,17 +217,38 @@
         "playerName": "Brice Garnett",
         "player_num": "29535",
         "Rounds": "78",
-        "SG:TOT": "-0.32",
-        "SG:T2G": "-0.41",
-        "SG:OTT": "-0.15",
-        "SG:APP": "-0.29",
-        "SG:BS": "-0.44",
-        "SG:ARG": "0.03",
+        "SG:TOT": "-0.41",
+        "SG:T2G": "-0.48",
+        "SG:OTT": "-0.17",
+        "SG:APP": "-0.33",
+        "SG:BS": "-0.50",
+        "SG:ARG": "0.02",
         "SG:P": "0.14",
-        "SG:SG": "0.17"
+        "SG:SG": "0.16"
       }
     ],
     "sgByEvent": [
+      {
+        "Date": "2026-11-22",
+        "position": "T62",
+        "roundPosition": "T62",
+        "TournamentName": "The RSM Classic",
+        "is_major": "0",
+        "playerName": "Brice Garnett",
+        "player_num": "29535",
+        "Rounds": "4",
+        "CourseID": "776",
+        "Course": "Sea Island GC (Seaside)",
+        "ShotLink": "4",
+        "SG:TOT": "-0.97",
+        "SG:T2G": "-1.57",
+        "SG:OTT": "0.06",
+        "SG:APP": "-1.29",
+        "SG:BS": "-1.24",
+        "SG:ARG": "-0.34",
+        "SG:P": "0.66",
+        "SG:SG": "0.32"
+      },
       {
         "Date": "2026-11-15",
         "position": "T47",
@@ -5712,13 +5733,13 @@
     ],
     "floorCeiling": [
       {
-        "SG TOT 0+": "52.6",
+        "SG TOT 0+": "52.5",
         "SG TOT 1+": "35.9",
         "SG TOT 2+": "22.3",
-        "SG TOT 3+": "10.6",
+        "SG TOT 3+": "10.5",
         "SG TOT 4+": "4.8",
         "SG TOT 5+": "2.1",
-        "Rounds": "849"
+        "Rounds": "853"
       }
     ],
     "greenGrass": [
@@ -5729,8 +5750,8 @@
       },
       {
         "GreenSurface": "Bermuda",
-        "StrokesGainedAverage": "0.11376442747244325",
-        "Rounds": "228"
+        "StrokesGainedAverage": "0.12153080954565115",
+        "Rounds": "232"
       },
       {
         "GreenSurface": "Poa",
@@ -5746,23 +5767,23 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "-0.19090225308769404",
-        "Rounds": "277"
+        "StrokesGainedAverage": "-0.1943820199479213",
+        "Rounds": "278"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "0.398270675954514",
-        "Rounds": "277"
+        "StrokesGainedAverage": "0.4078651679477442",
+        "Rounds": "278"
       },
       {
         "Condition": "3",
-        "StrokesGainedAverage": "-0.30421767552338896",
-        "Rounds": "154"
+        "StrokesGainedAverage": "-0.32358107012319",
+        "Rounds": "155"
       },
       {
         "Condition": "4",
-        "StrokesGainedAverage": "-0.08664179448761157",
-        "Rounds": "141"
+        "StrokesGainedAverage": "-0.10474074394614608",
+        "Rounds": "142"
       }
     ],
     "byCourseLength": [
@@ -5783,8 +5804,8 @@
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "0.06654471970670592",
-        "Rounds": "246"
+        "StrokesGainedAverage": "0.05473895999322455",
+        "Rounds": "249"
       },
       {
         "CourseLength": "Very Long",
@@ -5793,8 +5814,8 @@
       },
       {
         "CourseLength": "Very Short",
-        "StrokesGainedAverage": "0.11177777416176266",
-        "Rounds": "180"
+        "StrokesGainedAverage": "0.104972372068226",
+        "Rounds": "181"
       }
     ],
     "byScoringCondition": [
@@ -5810,25 +5831,25 @@
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-0.031363638532771305",
-        "Rounds": "226"
+        "StrokesGainedAverage": "-0.04556561336426983",
+        "Rounds": "227"
       },
       {
         "Condition": "Very Difficult",
-        "StrokesGainedAverage": "-0.199999992037192",
-        "Rounds": "32"
+        "StrokesGainedAverage": "-0.10424241536494458",
+        "Rounds": "33"
       },
       {
         "Condition": "Very Easy",
-        "StrokesGainedAverage": "0.12126050922362243",
-        "Rounds": "238"
+        "StrokesGainedAverage": "0.10504167174609999",
+        "Rounds": "240"
       }
     ],
     "byFieldStrength": [
       {
         "FieldStrength": "Average",
-        "StrokesGainedAverage": "-0.11766187079492019",
-        "Rounds": "278"
+        "StrokesGainedAverage": "-0.12968085140174795",
+        "Rounds": "282"
       },
       {
         "FieldStrength": "Strong",
@@ -5853,17 +5874,17 @@
     ],
     "amPmSplit": [
       {
-        "AM": "70.19529411764705",
-        "PM": "70.51047120418848",
-        "Rounds": "849"
+        "AM": "70.19859813084112",
+        "PM": "70.51174934725849",
+        "Rounds": "853"
       }
     ],
     "approachProximity": [
       {
-        "Rounds": "849",
+        "Rounds": "853",
         "50-100": "19.5",
         "100-150": "25.2",
-        "150-200": "34.6",
+        "150-200": "34.7",
         "200+": "55.9",
         "200-250": "48.9",
         "250+": "79.3"
@@ -5877,8 +5898,8 @@
       },
       {
         "SeasonHeld": "Fall",
-        "StrokesGainedAverage": "0.25258063950565873",
-        "Rounds": "186"
+        "StrokesGainedAverage": "0.2269473628091969",
+        "Rounds": "190"
       },
       {
         "SeasonHeld": "Florida",
@@ -5908,7 +5929,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-11-23T10:16:25.836Z",
+    "pulledAt": "2026-11-30T11:03:54.622Z",
     "ok": true
   }
 }

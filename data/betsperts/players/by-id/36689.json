@@ -23,17 +23,17 @@
         "playerName": "Brooks Koepka",
         "player_num": "36689",
         "Year": "2026",
-        "Rounds": "51",
-        "SG:TOT": "0.79",
+        "Rounds": "55",
+        "SG:TOT": "0.86",
         "SG:T2G": "0.98",
         "SG:OTT": "0.37",
-        "SG:APP": "0.53",
+        "SG:APP": "0.52",
         "SG:BS": "0.90",
         "SG:ARG": "0.08",
-        "SG:P": "-0.21",
-        "Dr Distance": "301.0",
-        "Dr Accuracy %": "54.5",
-        "Ball Speed": "179.80"
+        "SG:P": "-0.14",
+        "Dr Distance": "300.1",
+        "Dr Accuracy %": "56.2",
+        "Ball Speed": "179.63"
       },
       {
         "playerName": "Brooks Koepka",
@@ -216,18 +216,39 @@
       {
         "playerName": "Brooks Koepka",
         "player_num": "36689",
-        "Rounds": "51",
-        "SG:TOT": "0.79",
+        "Rounds": "55",
+        "SG:TOT": "0.86",
         "SG:T2G": "0.98",
         "SG:OTT": "0.37",
-        "SG:APP": "0.53",
+        "SG:APP": "0.52",
         "SG:BS": "0.90",
         "SG:ARG": "0.08",
-        "SG:P": "-0.21",
-        "SG:SG": "-0.13"
+        "SG:P": "-0.14",
+        "SG:SG": "-0.06"
       }
     ],
     "sgByEvent": [
+      {
+        "Date": "2026-11-22",
+        "position": "T10",
+        "roundPosition": "T10",
+        "TournamentName": "The RSM Classic",
+        "is_major": "0",
+        "playerName": "Brooks Koepka",
+        "player_num": "36689",
+        "Rounds": "4",
+        "CourseID": "776",
+        "Course": "Sea Island GC (Seaside)",
+        "ShotLink": "4",
+        "SG:TOT": "1.83",
+        "SG:T2G": "0.97",
+        "SG:OTT": "0.42",
+        "SG:APP": "0.40",
+        "SG:BS": "0.82",
+        "SG:ARG": "0.15",
+        "SG:P": "1.01",
+        "SG:SG": "1.16"
+      },
       {
         "Date": "2026-08-09",
         "position": "T67",
@@ -3822,13 +3843,13 @@
     ],
     "floorCeiling": [
       {
-        "SG TOT 0+": "64.4",
-        "SG TOT 1+": "53.3",
-        "SG TOT 2+": "38.1",
-        "SG TOT 3+": "26.6",
-        "SG TOT 4+": "15.0",
+        "SG TOT 0+": "64.6",
+        "SG TOT 1+": "53.6",
+        "SG TOT 2+": "38.0",
+        "SG TOT 3+": "26.5",
+        "SG TOT 4+": "14.9",
         "SG TOT 5+": "7.0",
-        "Rounds": "656"
+        "Rounds": "660"
       }
     ],
     "greenGrass": [
@@ -3839,8 +3860,8 @@
       },
       {
         "GreenSurface": "Bermuda",
-        "StrokesGainedAverage": "0.27386666164931023",
-        "Rounds": "165"
+        "StrokesGainedAverage": "0.28694642431634876",
+        "Rounds": "169"
       },
       {
         "GreenSurface": "Poa",
@@ -3856,23 +3877,23 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "1.1914450895105828",
-        "Rounds": "185"
+        "StrokesGainedAverage": "1.199712647125125",
+        "Rounds": "186"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "1.2389595362901515",
-        "Rounds": "185"
+        "StrokesGainedAverage": "1.2397701136403898",
+        "Rounds": "186"
       },
       {
         "Condition": "3",
-        "StrokesGainedAverage": "0.7914179174312904",
-        "Rounds": "145"
+        "StrokesGainedAverage": "0.799111118360802",
+        "Rounds": "146"
       },
       {
         "Condition": "4",
-        "StrokesGainedAverage": "0.982803027300785",
-        "Rounds": "141"
+        "StrokesGainedAverage": "0.9864661626489764",
+        "Rounds": "142"
       }
     ],
     "byCourseLength": [
@@ -3888,8 +3909,8 @@
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "0.8247552486722702",
-        "Rounds": "143"
+        "StrokesGainedAverage": "0.8484246626445283",
+        "Rounds": "146"
       },
       {
         "CourseLength": "Very Long",
@@ -3898,15 +3919,15 @@
       },
       {
         "CourseLength": "Very Short",
-        "StrokesGainedAverage": "0.7110256420400662",
-        "Rounds": "39"
+        "StrokesGainedAverage": "0.7277500008698553",
+        "Rounds": "40"
       }
     ],
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "1.0998076810262716",
-        "Rounds": "156"
+        "StrokesGainedAverage": "1.111265812340322",
+        "Rounds": "158"
       },
       {
         "Condition": "Difficult",
@@ -3915,8 +3936,8 @@
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "0.620107536915169",
-        "Rounds": "93"
+        "StrokesGainedAverage": "0.6329787337875112",
+        "Rounds": "94"
       },
       {
         "Condition": "Very Difficult",
@@ -3925,15 +3946,15 @@
       },
       {
         "Condition": "Very Easy",
-        "StrokesGainedAverage": "0.5849056805150127",
-        "Rounds": "53"
+        "StrokesGainedAverage": "0.60129631659085",
+        "Rounds": "54"
       }
     ],
     "byFieldStrength": [
       {
         "FieldStrength": "Average",
-        "StrokesGainedAverage": "0.5811678843885443",
-        "Rounds": "137"
+        "StrokesGainedAverage": "0.6165248251236077",
+        "Rounds": "141"
       },
       {
         "FieldStrength": "Strong",
@@ -3953,20 +3974,20 @@
     ],
     "amPmSplit": [
       {
-        "AM": "70.11439114391143",
-        "PM": "69.98529411764706",
-        "Rounds": "656"
+        "AM": "70.1025641025641",
+        "PM": "69.96783625730994",
+        "Rounds": "660"
       }
     ],
     "approachProximity": [
       {
-        "Rounds": "656",
-        "50-100": "20.8",
+        "Rounds": "660",
+        "50-100": "20.7",
         "100-150": "25.2",
         "150-200": "32.5",
         "200+": "51.5",
         "200-250": "46.5",
-        "250+": "70.9"
+        "250+": "71"
       }
     ],
     "sgBySeasonHeld": [
@@ -3977,8 +3998,8 @@
       },
       {
         "SeasonHeld": "Fall",
-        "StrokesGainedAverage": "1.0487500070594251",
-        "Rounds": "56"
+        "StrokesGainedAverage": "1.100666676275432",
+        "Rounds": "60"
       },
       {
         "SeasonHeld": "Florida",
@@ -4008,7 +4029,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-11-23T10:16:26.741Z",
+    "pulledAt": "2026-11-30T11:03:55.190Z",
     "ok": true
   }
 }

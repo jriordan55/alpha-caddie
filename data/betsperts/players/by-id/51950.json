@@ -23,17 +23,17 @@
         "playerName": "Max McGreevy",
         "player_num": "51950",
         "Year": "2026",
-        "Rounds": "91",
-        "SG:TOT": "0.24",
-        "SG:T2G": "0.57",
-        "SG:OTT": "0.13",
-        "SG:APP": "0.32",
-        "SG:BS": "0.45",
+        "Rounds": "95",
+        "SG:TOT": "0.32",
+        "SG:T2G": "0.56",
+        "SG:OTT": "0.11",
+        "SG:APP": "0.34",
+        "SG:BS": "0.44",
         "SG:ARG": "0.12",
-        "SG:P": "-0.36",
-        "Dr Distance": "289.5",
-        "Dr Accuracy %": "69.0",
-        "Ball Speed": "167.72"
+        "SG:P": "-0.27",
+        "Dr Distance": "288.9",
+        "Dr Accuracy %": "69.5",
+        "Ball Speed": "167.66"
       },
       {
         "playerName": "Max McGreevy",
@@ -121,17 +121,38 @@
         "playerName": "Max McGreevy",
         "player_num": "51950",
         "Rounds": "95",
-        "SG:TOT": "0.36",
-        "SG:T2G": "0.59",
-        "SG:OTT": "0.15",
-        "SG:APP": "0.33",
-        "SG:BS": "0.48",
-        "SG:ARG": "0.11",
-        "SG:P": "-0.31",
-        "SG:SG": "-0.19"
+        "SG:TOT": "0.32",
+        "SG:T2G": "0.56",
+        "SG:OTT": "0.11",
+        "SG:APP": "0.34",
+        "SG:BS": "0.44",
+        "SG:ARG": "0.12",
+        "SG:P": "-0.27",
+        "SG:SG": "-0.16"
       }
     ],
     "sgByEvent": [
+      {
+        "Date": "2026-11-22",
+        "position": "T10",
+        "roundPosition": "T10",
+        "TournamentName": "The RSM Classic",
+        "is_major": "0",
+        "playerName": "Max McGreevy",
+        "player_num": "51950",
+        "Rounds": "4",
+        "CourseID": "776",
+        "Course": "Sea Island GC (Seaside)",
+        "ShotLink": "4",
+        "SG:TOT": "2.04",
+        "SG:T2G": "0.25",
+        "SG:OTT": "-0.41",
+        "SG:APP": "0.66",
+        "SG:BS": "0.25",
+        "SG:ARG": "-0.00",
+        "SG:P": "2.17",
+        "SG:SG": "2.17"
+      },
       {
         "Date": "2026-11-15",
         "position": "T47",
@@ -2739,13 +2760,13 @@
     ],
     "floorCeiling": [
       {
-        "SG TOT 0+": "46.3",
-        "SG TOT 1+": "34.3",
+        "SG TOT 0+": "46.6",
+        "SG TOT 1+": "34.5",
         "SG TOT 2+": "22.2",
-        "SG TOT 3+": "11.6",
-        "SG TOT 4+": "7.2",
-        "SG TOT 5+": "3.0",
-        "Rounds": "373"
+        "SG TOT 3+": "11.8",
+        "SG TOT 4+": "7.4",
+        "SG TOT 5+": "3.3",
+        "Rounds": "377"
       }
     ],
     "greenGrass": [
@@ -2756,8 +2777,8 @@
       },
       {
         "GreenSurface": "Bermuda",
-        "StrokesGainedAverage": "0.06753246575690709",
-        "Rounds": "97"
+        "StrokesGainedAverage": "0.14652499586809425",
+        "Rounds": "101"
       },
       {
         "GreenSurface": "Poa",
@@ -2773,23 +2794,23 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "-0.17830644914459798",
-        "Rounds": "128"
+        "StrokesGainedAverage": "-0.16983999758958818",
+        "Rounds": "129"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "-0.39430895188777915",
-        "Rounds": "127"
+        "StrokesGainedAverage": "-0.3350000084197569",
+        "Rounds": "128"
       },
       {
         "Condition": "3",
-        "StrokesGainedAverage": "-0.20783332843954364",
-        "Rounds": "62"
+        "StrokesGainedAverage": "-0.17442622399110286",
+        "Rounds": "63"
       },
       {
         "Condition": "4",
-        "StrokesGainedAverage": "0.10703705071851059",
-        "Rounds": "56"
+        "StrokesGainedAverage": "0.07727274122563275",
+        "Rounds": "57"
       }
     ],
     "byCourseLength": [
@@ -2805,8 +2826,8 @@
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "-0.5543809534715755",
-        "Rounds": "105"
+        "StrokesGainedAverage": "-0.47175925930410073",
+        "Rounds": "108"
       },
       {
         "CourseLength": "Very Long",
@@ -2815,8 +2836,8 @@
       },
       {
         "CourseLength": "Very Short",
-        "StrokesGainedAverage": "-0.340933342675368",
-        "Rounds": "75"
+        "StrokesGainedAverage": "-0.3248684303344865",
+        "Rounds": "76"
       }
     ],
     "byScoringCondition": [
@@ -2832,25 +2853,25 @@
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-0.48662650807345487",
-        "Rounds": "83"
+        "StrokesGainedAverage": "-0.45904762056168347",
+        "Rounds": "84"
       },
       {
         "Condition": "Very Difficult",
-        "StrokesGainedAverage": "-1.3916666449771986",
-        "Rounds": "18"
+        "StrokesGainedAverage": "-0.9521052406022423",
+        "Rounds": "19"
       },
       {
         "Condition": "Very Easy",
-        "StrokesGainedAverage": "0.13515872373763058",
-        "Rounds": "126"
+        "StrokesGainedAverage": "0.12796874386549462",
+        "Rounds": "128"
       }
     ],
     "byFieldStrength": [
       {
         "FieldStrength": "Average",
-        "StrokesGainedAverage": "-0.49015748604956105",
-        "Rounds": "127"
+        "StrokesGainedAverage": "-0.4130534398732067",
+        "Rounds": "131"
       },
       {
         "FieldStrength": "Strong",
@@ -2875,19 +2896,19 @@
     ],
     "amPmSplit": [
       {
-        "AM": "70.41242937853107",
-        "PM": "70.4375",
-        "Rounds": "373"
+        "AM": "70.37430167597765",
+        "PM": "70.41573033707866",
+        "Rounds": "377"
       }
     ],
     "approachProximity": [
       {
-        "Rounds": "373",
+        "Rounds": "377",
         "50-100": "20",
-        "100-150": "24.3",
+        "100-150": "24.4",
         "150-200": "34.1",
         "200+": "56.9",
-        "200-250": "49.4",
+        "200-250": "49.5",
         "250+": "76.3"
       }
     ],
@@ -2899,8 +2920,8 @@
       },
       {
         "SeasonHeld": "Fall",
-        "StrokesGainedAverage": "0.022929293921951092",
-        "Rounds": "99"
+        "StrokesGainedAverage": "0.101067963137644",
+        "Rounds": "103"
       },
       {
         "SeasonHeld": "Florida",
@@ -2930,7 +2951,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-11-23T10:18:38.988Z",
+    "pulledAt": "2026-11-30T11:05:32.117Z",
     "ok": true
   }
 }
