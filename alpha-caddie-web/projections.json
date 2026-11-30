@@ -9,7 +9,7 @@
   "datagolf_field_current_round": 1,
   "display_round": 1,
   "display_round_label": "R1 — next Thursday (auto, America/New_York)",
-  "updated_at": "2026-11-30T10:57:16.801Z",
+  "updated_at": "2026-11-30T20:57:57Z",
   "source": "DataGolf API (field-updates, preds/live-hole-stats hole pars, skill-ratings, player-decompositions, preds/live-tournament-stats when available, preds/pre-tournament, betting-tools/outrights, betting-tools/matchups)",
   "sg_source": "betsperts",
   "betsperts_sg_n": 889,
@@ -7571,7 +7571,7 @@
   "props": [
     {
       "player_name": "Scheffler, Scottie",
-      "line": 27.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -7581,7 +7581,7 @@
     },
     {
       "player_name": "Schauffele, Xander",
-      "line": 28.5,
+      "line": 29.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -7591,7 +7591,7 @@
     },
     {
       "player_name": "Kim, Si Woo",
-      "line": 29.5,
+      "line": 30.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -7601,7 +7601,7 @@
     },
     {
       "player_name": "Fitzpatrick, Matt",
-      "line": 28.5,
+      "line": 29.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -7621,7 +7621,7 @@
     },
     {
       "player_name": "Gerard, Ryan",
-      "line": 28.5,
+      "line": 29.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -7641,7 +7641,7 @@
     },
     {
       "player_name": "Young, Cameron",
-      "line": 29.5,
+      "line": 30.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -7651,7 +7651,7 @@
     },
     {
       "player_name": "Burns, Sam",
-      "line": 27.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -7661,7 +7661,7 @@
     },
     {
       "player_name": "Thomas, Justin",
-      "line": 29.5,
+      "line": 30.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -7671,7 +7671,7 @@
     },
     {
       "player_name": "Bridgeman, Jacob",
-      "line": 27.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -7711,7 +7711,7 @@
     },
     {
       "player_name": "Gotterup, Chris",
-      "line": 28.5,
+      "line": 29.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -7731,7 +7731,7 @@
     },
     {
       "player_name": "Straka, Sepp",
-      "line": 29.5,
+      "line": 30.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -7741,7 +7741,7 @@
     },
     {
       "player_name": "Bradley, Keegan",
-      "line": 29.5,
+      "line": 30.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -7761,7 +7761,7 @@
     },
     {
       "player_name": "Fowler, Rickie",
-      "line": 28.5,
+      "line": 29.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -7780,7 +7780,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Straka, Sepp",
@@ -7793,7 +7797,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Spaun, J.J.",
@@ -7806,7 +7814,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Matsuyama, Hideki",
@@ -7819,7 +7831,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Scheffler, Scottie",
@@ -7832,7 +7848,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     }
   ],
   "outrights": {
@@ -10484,7 +10504,7 @@
       "note": "DataGolf still returned The RSM Classic; cleared so Odds Screen does not show last week"
     }
   },
-  "book_odds_refreshed_at": "2026-11-30T10:55:29Z",
+  "book_odds_refreshed_at": "2026-11-30T20:57:57Z",
   "dk_round_props_note": "Could not detect DK league id from page (set DK_LEAGUE_ID).",
   "pp_round_props_refreshed_at": "2026-11-30T10:55:29Z",
   "props_by_round": {
@@ -10912,5 +10932,6 @@
   "betsperts_sg_at": "2026-11-30T11:06:43.678Z",
   "trad_stats_source": "betsperts",
   "betsperts_trad_n": 76,
-  "betsperts_trad_at": "2026-11-30T11:06:44.362Z"
+  "betsperts_trad_at": "2026-11-30T11:06:44.362Z",
+  "dk_round_props_refreshed_at": "2026-11-30T20:57:57Z"
 }
