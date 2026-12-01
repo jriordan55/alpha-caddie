@@ -512,6 +512,13 @@
   }
 
   function selectedDg() {
+    const ouSearch = document.getElementById("ou-player-filter");
+    const ouQ = String(ouSearch?.value || "").trim().toLowerCase();
+    if (ouQ) {
+      const hit = fieldPlayers().find((p) => String(p.player_name || "").toLowerCase().includes(ouQ));
+      const id = hit ? Math.round(num(hit.dg_id, NaN)) : NaN;
+      if (Number.isFinite(id)) return id;
+    }
     const sel =
       document.getElementById("bbv-player") ||
       document.getElementById("course-fit-player") ||

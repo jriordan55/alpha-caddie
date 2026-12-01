@@ -14,13 +14,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
     media="print"
     onload="this.media='all'"
   />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" /></noscript>
-  <link rel="stylesheet" href="styles.css?v=39" />
-  <link rel="stylesheet" href="betsperts-betting-viz.css?v=1" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" /></noscript>
+  <link rel="stylesheet" href="styles.css?v=48" />
+  <link rel="stylesheet" href="betsperts-betting-viz.css?v=2" />
   <link rel="preconnect" href="https://pga-tour-res.cloudinary.com" crossorigin />
 </head>
 <body>
@@ -42,7 +42,7 @@
         </span>
         <div class="nav-brand-text">
           <span class="nav-title">AlphaCaddie</span>
-          <span class="nav-subtitle">Course · projections · holes · dashboard · research</span>
+          <span class="nav-subtitle">Course · projections · odds · matchups · holes · dashboard · research</span>
         </div>
       </button>
       <div class="app-tour-toggle ou-view-toggle-wrap" role="tablist" aria-label="League">
@@ -56,16 +56,15 @@
     <nav class="tabs tabs--tool-nav" role="tablist" aria-label="Tools" hidden>
       <button type="button" class="tab" data-tab="course" role="tab" aria-selected="false">Course</button>
       <button type="button" class="tab" data-tab="ou" role="tab" aria-selected="false">Projections</button>
+      <button type="button" class="tab" data-tab="ev" role="tab" aria-selected="false">Odds</button>
+      <button type="button" class="tab" data-tab="matchups" role="tab" aria-selected="false">Matchups</button>
       <button type="button" class="tab" data-tab="hole-board" role="tab" aria-selected="false">Holes</button>
       <button type="button" class="tab" data-tab="dashboard" role="tab" aria-selected="false">Dashboard</button>
       <button type="button" class="tab" data-tab="research" role="tab" aria-selected="false">Research</button>
     </nav>
 
     <p id="data-status-primary" class="data-status-primary note tools-only" aria-live="polite" hidden></p>
-    <p id="file-protocol-banner" class="note text-warn file-protocol-banner" hidden>
-      <strong>Opened as a local file (<code>file://</code>).</strong> Browsers block loading <code>projections.json</code> from disk, so the app uses <strong>bundled demo data</strong> only.
-      To use live DataGolf output: in this folder run <code>npm run fetch:dg</code> then <code>npm start</code> and open <code>http://localhost:5173</code> (not the file path).
-    </p>
+    <p id="file-protocol-banner" class="note text-warn file-protocol-banner" hidden></p>
     <p id="boot-error" class="note text-warn" hidden style="font-weight:600;"></p>
 
     <!-- Home landing -->
@@ -73,7 +72,7 @@
       <div class="home-stage">
         <div class="home-hero">
           <p class="home-brand">AlphaCaddie</p>
-          <h1 class="home-title" id="home-event-line">Loading tournament…</h1>
+          <h1 class="home-title" id="home-event-line"></h1>
           <p class="home-lede" id="home-event-meta">Course modeling for this week’s field.</p>
         </div>
         <nav class="home-tools" aria-label="Open a tool">
@@ -84,6 +83,14 @@
           <button type="button" class="home-tool" data-go-tab="ou">
             <span class="home-tool-name">Projections</span>
             <span class="home-tool-desc">Round props vs the books</span>
+          </button>
+          <button type="button" class="home-tool" data-go-tab="ev">
+            <span class="home-tool-name">Odds Screen</span>
+            <span class="home-tool-desc">+EV prices across books</span>
+          </button>
+          <button type="button" class="home-tool" data-go-tab="matchups">
+            <span class="home-tool-name">Matchups</span>
+            <span class="home-tool-desc">Round and tournament H2H board</span>
           </button>
           <button type="button" class="home-tool" data-go-tab="hole-board">
             <span class="home-tool-name">Holes</span>
@@ -221,6 +228,26 @@
         </div>
       </div>
       <p id="ou-dk-status-note" class="ou-dk-status-note muted" hidden role="status" aria-live="polite"></p>
+      <div class="leaderboard-card bbv-card bbv-card-ou" id="bbv-ou-block">
+        <div class="bbv-card-head">
+          <div>
+            <h3 class="bbv-title">Course market leans</h3>
+            <p class="bbv-sub">From Betsperts course metrics · model vs book</p>
+          </div>
+        </div>
+        <div id="bbv-lean-chips-ev" class="bbv-section"></div>
+        <div class="bbv-fit-grid">
+          <div class="bbv-section">
+            <h4 class="bbv-section-title">Model vs book waterfall</h4>
+            <div id="bbv-waterfall"></div>
+          </div>
+          <div class="bbv-section">
+            <h4 class="bbv-section-title">Mismatch finder</h4>
+            <canvas id="bbv-mismatch" width="480" height="300" aria-label="Book vs model mismatch scatter"></canvas>
+            <p class="bbv-caption">Color = green-surface fit. Far above y=x → model likes Under vs book.</p>
+          </div>
+        </div>
+      </div>
       <div class="ou-table-scroll-shell" id="ou-table-scroll-shell">
         <button type="button" class="ou-table-scroll-btn ou-table-scroll-btn-left" id="ou-table-scroll-left" aria-label="Scroll table left" hidden>‹</button>
         <button type="button" class="ou-table-scroll-btn ou-table-scroll-btn-right" id="ou-table-scroll-right" aria-label="Scroll table right" hidden>›</button>
@@ -559,21 +586,24 @@
           <div class="cks-body">
             <div class="cks-wins-head">
               <span class="cks-wins-label">What wins here</span>
-              <span class="cks-wins-col">Correlation to finish</span>
+              <span class="cks-wins-legend" aria-hidden="true">
+                <span class="cks-wins-legend-item"><i class="cks-swatch cks-swatch--venue"></i>Venue</span>
+                <span class="cks-wins-legend-item"><i class="cks-swatch cks-swatch--tour"></i>Tour avg</span>
+              </span>
             </div>
             <div class="cks-bars" id="cks-bars" role="list"></div>
-            <p class="cks-empty text-muted" id="cks-empty" hidden>Loading Rabbit Hole course history…</p>
+            <p class="cks-empty text-muted" id="cks-empty" hidden></p>
             <div class="cks-best" id="cks-best">
-              <span class="cks-best-lab">Best fit</span>
+              <span class="cks-best-lab">Best in field</span>
               <div class="cks-best-player" id="cks-best-player"></div>
-              <span class="cks-best-fit" id="cks-best-fit">—</span>
+              <span class="cks-best-fit" id="cks-best-fit"></span>
             </div>
             <button type="button" class="cks-open-link" id="cks-open-field">Open course key stats →</button>
           </div>
 
           <section class="cks-field-block" id="cks-field-block" hidden>
             <div class="cks-field-head">
-              <h3 class="cks-field-title">Field fit rankings</h3>
+              <h3 class="cks-field-title">Field rankings · tour-relative fit</h3>
             </div>
             <div class="cks-table-wrap">
               <table class="cks-field-table" id="cks-field-table">
@@ -593,7 +623,7 @@
         <article class="cb-tool" aria-label="Course Breakdown" style="margin-top:18px">
           <header class="cb-tool-head">
             <div>
-              <h2 class="cb-tool-title" id="course-info-name">Course profile</h2>
+              <h2 class="cb-tool-title" id="course-info-name"></h2>
               <p class="cb-tool-sub" id="course-info-loc"></p>
               <p class="cb-tool-meta" id="course-info-par"></p>
             </div>
@@ -604,42 +634,44 @@
             <div class="cb-grid-2">
               <section class="cb-panel" aria-labelledby="cb-need-title">
                 <h3 class="cb-panel-title" id="cb-need-title">What you need to do well</h3>
-                <div class="cb-bars" id="cb-need-bars" role="list"></div>
-                <p class="cb-empty" id="cb-need-empty" hidden>Loading field skill spread…</p>
+                <p class="cb-panel-sub">Venue demand vs tour average</p>
+                <div class="cb-compare-legend" aria-hidden="true">
+                  <span class="cb-compare-legend-item"><i class="cb-swatch cb-swatch--venue"></i>Venue</span>
+                  <span class="cb-compare-legend-item"><i class="cb-swatch cb-swatch--tour"></i>Tour avg</span>
+                </div>
+                <div class="cb-bars cb-bars--compare" id="cb-need-bars" role="list"></div>
+                <p class="cb-empty" id="cb-need-empty" hidden></p>
               </section>
               <section class="cb-panel" aria-labelledby="cb-problems-title">
                 <h3 class="cb-panel-title" id="cb-problems-title">What can cause problems</h3>
-                <div class="cb-table-wrap">
-                  <table class="cb-table" id="cb-problems-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Factor</th>
-                        <th scope="col">Venue</th>
-                        <th scope="col">Read</th>
-                      </tr>
-                    </thead>
-                    <tbody></tbody>
-                  </table>
+                <p class="cb-panel-sub">Venue pressure vs tour average</p>
+                <div class="cb-compare-legend" aria-hidden="true">
+                  <span class="cb-compare-legend-item"><i class="cb-swatch cb-swatch--warn"></i>Venue</span>
+                  <span class="cb-compare-legend-item"><i class="cb-swatch cb-swatch--tour"></i>Tour avg</span>
                 </div>
-                <p class="cb-empty" id="cb-problems-empty" hidden>No elevated penalties flagged.</p>
+                <div class="cb-bars cb-bars--compare" id="cb-problems-bars" role="list"></div>
+                <p class="cb-empty" id="cb-problems-empty" hidden></p>
               </section>
             </div>
 
             <section class="cb-panel" aria-labelledby="cb-corr-title">
               <h3 class="cb-panel-title" id="cb-corr-title">Skills that correlate with success here</h3>
+              <p class="cb-panel-sub">Venue finish correlation vs tour-average venue (last 3 events)</p>
               <div class="cb-table-wrap">
                 <table class="cb-table" id="cb-correlate-table">
                   <thead>
                     <tr>
                       <th scope="col">Metric</th>
-                      <th scope="col" class="num">Corr</th>
+                      <th scope="col" class="num">Venue</th>
+                      <th scope="col" class="num">Tour</th>
+                      <th scope="col" class="num">Lift</th>
                       <th scope="col">Best in field</th>
                     </tr>
                   </thead>
                   <tbody></tbody>
                 </table>
               </div>
-              <p class="cb-empty" id="cb-corr-empty" hidden>Loading Rabbit Hole correlations…</p>
+              <p class="cb-empty" id="cb-corr-empty" hidden></p>
             </section>
 
             <section class="cb-panel" aria-labelledby="cb-app-title">
@@ -670,7 +702,7 @@
                       <thead>
                         <tr>
                           <th scope="col">Golfer</th>
-                          <th scope="col" class="num">Edge</th>
+                          <th scope="col" class="num">Fit</th>
                           <th scope="col">Skill</th>
                         </tr>
                       </thead>
@@ -685,7 +717,7 @@
                       <thead>
                         <tr>
                           <th scope="col">Golfer</th>
-                          <th scope="col" class="num">Edge</th>
+                          <th scope="col" class="num">Fit</th>
                           <th scope="col">Skill</th>
                         </tr>
                       </thead>
@@ -712,6 +744,7 @@
               </section>
               <section class="cb-panel cb-panel--viz">
                 <h3 class="cb-panel-title">Approach shot mix</h3>
+                <p class="cb-panel-sub" id="course-approach-mix-sub">Venue demand from the course model</p>
                 <div class="course-breakdown-viz-grid">
                   <div class="course-breakdown-chart-col">
                     <canvas id="course-approach-donut" width="360" height="360" aria-label="Approach shot distribution donut chart"></canvas>
@@ -971,11 +1004,12 @@
           <section class="cb-panel research-impact-panel">
             <div class="research-boost-head">
               <h3 class="cb-panel-title">Condition impact on markets</h3>
-              <p class="desk-empty" id="research-boost-sub">
-                Pick a market. See how expected value shifts vs the unfiltered baseline, then how that moves Over probability at your posted line. Filter impact shows each active condition alone.
+              <p class="research-impact-lede" id="research-boost-sub">
+                Compare each golfer’s projection under today’s round conditions to their unfiltered baseline — then see how that shift moves Over odds at the posted line.
               </p>
             </div>
             <div class="research-impact-markets" id="research-impact-markets" role="tablist" aria-label="Impact market"></div>
+            <p class="research-impact-hint" id="research-impact-hint" hidden></p>
             <div class="research-impact-kpis" id="research-impact-kpis"></div>
             <div class="research-impact-filters" id="research-impact-filters"></div>
             <div class="cb-table-wrap">
@@ -1311,26 +1345,6 @@
         >
           ?
         </button>
-      </div>
-      <div class="leaderboard-card bbv-card bbv-card-ev" id="bbv-ev-block">
-        <div class="bbv-card-head">
-          <div>
-            <h3 class="bbv-title">Course market leans</h3>
-            <p class="bbv-sub">From Betsperts course metrics · model vs book</p>
-          </div>
-        </div>
-        <div id="bbv-lean-chips-ev" class="bbv-section"></div>
-        <div class="bbv-fit-grid">
-          <div class="bbv-section">
-            <h4 class="bbv-section-title">Model vs book waterfall</h4>
-            <div id="bbv-waterfall"></div>
-          </div>
-          <div class="bbv-section">
-            <h4 class="bbv-section-title">Mismatch finder</h4>
-            <canvas id="bbv-mismatch" width="480" height="300" aria-label="Book vs model mismatch scatter"></canvas>
-            <p class="bbv-caption">Color = green-surface fit. Far above y=x → model likes Under vs book.</p>
-          </div>
-        </div>
       </div>
       <div class="toolbar outrights-toolbar">
         <label class="toolbar-label">Golfer
@@ -1857,7 +1871,7 @@
     </div>
   </dialog>
 
-  <script src="betsperts-betting-viz.js?v=1" defer></script>
-  <script src="app.js?v=398" defer></script>
+  <script src="betsperts-betting-viz.js?v=2" defer></script>
+  <script src="app.js?v=408" defer></script>
 </body>
 </html>

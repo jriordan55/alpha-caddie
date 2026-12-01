@@ -15,15 +15,67 @@ import { normCourseNameKey } from "./course-name-key.mjs";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const WEB = join(__dirname, "..");
 const ROOT = join(WEB, "..");
-const LOOKBACK_YEARS = 3;
+/** Last N tournaments at the venue for finish-correlation course history (~N years when annual). */
+const COURSE_HISTORY_EVENTS = 3;
 const APPROACH_BINS = [
-  { sgKey: "50_100_fw_sg_per_shot", label: "Proximity 50–100" },
-  { sgKey: "100_150_fw_sg_per_shot", label: "Proximity 100–150", boost: 0.01 },
-  { sgKey: "150_200_fw_sg_per_shot", label: "Proximity 150–200", boost: 0.01 },
-  { sgKey: "over_200_fw_sg_per_shot", label: "Proximity 200+" },
-  { sgKey: "under_150_rgh_sg_per_shot", label: "Proximity Rough <150" },
-  { sgKey: "over_150_rgh_sg_per_shot", label: "Proximity Rough 150+" },
+  { sgKey: "50_100_fw_sg_per_shot", countKey: "50_100_fw_shot_count", label: "Proximity 50–100" },
+  { sgKey: "100_150_fw_sg_per_shot", countKey: "100_150_fw_shot_count", label: "Proximity 100–150" },
+  { sgKey: "150_200_fw_sg_per_shot", countKey: "150_200_fw_shot_count", label: "Proximity 150–200" },
+  { sgKey: "over_200_fw_sg_per_shot", countKey: "over_200_fw_shot_count", label: "Proximity 200+" },
+  { sgKey: "under_150_rgh_sg_per_shot", countKey: "under_150_rgh_shot_count", label: "Proximity Rough <150" },
+  { sgKey: "over_150_rgh_sg_per_shot", countKey: "over_150_rgh_shot_count", label: "Proximity Rough 150+" },
 ];
+
+/** Venue approach mix % from course-table long/short + rough (not field YTD counts). */
+function venueApproachMixShares(courseRow) {
+  const shares = new Map();
+  if (!courseRow) return shares;
+  const g150 = Math.max(0, num(courseRow.greater_150_sg, 0));
+  const l150 = Math.max(0, num(courseRow.less_150_sg, 0));
+  const tot = g150 + l150;
+  if (!(tot > 1e-6)) return shares;
+  const rgh = Math.max(0, num(courseRow.rgh_diff, 0));
+  const rghShare = Math.min(0.28, 0.08 + rgh * 0.35);
+  const fwShare = 1 - rghShare;
+  const weights = [
+    fwShare * (l150 / tot) * 0.28,
+    fwShare * (l150 / tot) * 0.72,
+    fwShare * (g150 / tot) * 0.58,
+    fwShare * (g150 / tot) * 0.42,
+    rghShare * (0.55 * (l150 / tot) + 0.2),
+    rghShare * (0.55 * (g150 / tot) + 0.2),
+  ];
+  const sum = weights.reduce((a, b) => a + b, 0) || 1;
+  APPROACH_BINS.forEach((def, i) => shares.set(def.sgKey, (weights[i] / sum) * 100));
+  return shares;
+}
+
+function resolveCourseTableRow(venueRaw, tableJson) {
+  const want = normCourseNameKey(venueRaw);
+  if (!want) return null;
+  const rows = Array.isArray(tableJson?.courses)
+    ? tableJson.courses
+    : Array.isArray(tableJson?.rows)
+      ? tableJson.rows
+      : Array.isArray(tableJson)
+        ? tableJson
+        : [];
+  let best = null;
+  let bestScore = 0;
+  for (const row of rows) {
+    const key = normCourseNameKey(row.course || row.course_name || row.name || "");
+    if (!key) continue;
+    if (key === want) return row;
+    if (want.includes(key) || key.includes(want)) {
+      const score = Math.min(key.length, want.length);
+      if (score > bestScore) {
+        bestScore = score;
+        best = row;
+      }
+    }
+  }
+  return best;
+}
 
 const ALL_COURSES = process.argv.includes("--all-courses");
 
@@ -233,6 +285,16 @@ function playerFormMetric(dgId, key, ctx, deps) {
   }
   if (key === "driving_acc") return num(rh?.dr_accuracy ?? row?.driving_accuracy, NaN);
   if (key === "gir") return num(rh?.gir_pct ?? row?.gir, NaN);
+  if (key === "app_proximity") {
+    const skill = deps.approachByDg.get(id);
+    if (!skill) return NaN;
+    const vals = [];
+    for (const def of APPROACH_BINS) {
+      const v = num(skill[def.sgKey], NaN);
+      if (Number.isFinite(v)) vals.push(v);
+    }
+    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : NaN;
+  }
   if (key.startsWith("appbin:")) return num(deps.approachByDg.get(id)?.[key.slice(7)], NaN);
   if (key.startsWith("rh_green:")) return rhSplit(deps.vizByDg, id, "green", key.slice(9));
   if (key.startsWith("rh_length:")) return rhSplit(deps.vizByDg, id, "length", key.slice(10));
@@ -240,16 +302,74 @@ function playerFormMetric(dgId, key, ctx, deps) {
   return NaN;
 }
 
-function computeKeyStats(entries, ctx, deps, minYear) {
+function courseTournamentKey(r) {
+  const y = Math.round(num(r?.year, NaN));
+  const id = String(r?.event_id || "").trim();
+  const name = String(r?.event_name || "").trim().toLowerCase();
+  if (!Number.isFinite(y) && !id && !name) return "";
+  return `${Number.isFinite(y) ? y : ""}|${id}|${name}`;
+}
+
+/** Normalize course-history dates (ISO or M/D/YYYY) to sortable YYYY-MM-DD. */
+function tournamentSortDate(r) {
+  const play = String(r?.play_date || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(play)) return play.slice(0, 10);
+  const completed = String(r?.event_completed || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(completed)) return completed.slice(0, 10);
+  const mdy = completed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (mdy) {
+    const mm = String(mdy[1]).padStart(2, "0");
+    const dd = String(mdy[2]).padStart(2, "0");
+    return `${mdy[3]}-${mm}-${dd}`;
+  }
+  const y = Math.round(num(r?.year, NaN));
+  return Number.isFinite(y) ? `${y}-12-31` : "";
+}
+
+function selectRecentTournamentKeys(entries, limit = COURSE_HISTORY_EVENTS) {
+  const meta = new Map();
+  for (const e of entries || []) {
+    const r = e.row || e;
+    const key = courseTournamentKey(r);
+    if (!key) continue;
+    const y = Math.round(num(r.year, NaN));
+    const sortDate = tournamentSortDate(r);
+    const prev = meta.get(key);
+    if (!prev || sortDate > prev.sortDate) meta.set(key, { year: y, sortDate });
+  }
+  return new Set(
+    [...meta.entries()]
+      .sort(
+        (a, b) =>
+          (b[1].year || 0) - (a[1].year || 0) ||
+          String(b[1].sortDate || "").localeCompare(String(a[1].sortDate || "")),
+      )
+      .slice(0, Math.max(1, limit))
+      .map(([k]) => k),
+  );
+}
+
+const COURSE_HISTORY_SKILL_KEYS = Object.freeze([
+  { key: "sg_app", label: "SG: Approach" },
+  { key: "sg_ott", label: "SG: Off-the-Tee" },
+  { key: "sg_arg", label: "SG: Around-the-Green" },
+  { key: "sg_putt", label: "SG: Putting" },
+  { key: "gir", label: "GIR" },
+  { key: "fairways", label: "Fairways Hit" },
+]);
+
+/** Player-event sample from last N tournaments at one course. */
+function buildCourseHistorySample(entries, eventLimit = COURSE_HISTORY_EVENTS) {
+  const recentTournaments = selectRecentTournamentKeys(entries, eventLimit);
   const eventMap = new Map();
   let nRounds = 0;
   for (const e of entries || []) {
     const r = e.row || e;
     const dgId = Math.round(num(e.dgId ?? e.dg_id ?? r.dg_id, NaN));
     if (!Number.isFinite(dgId)) continue;
-    const y = Math.round(num(r.year, NaN));
-    if (Number.isFinite(y) && y < minYear) continue;
+    if (recentTournaments.size && !recentTournaments.has(courseTournamentKey(r))) continue;
     nRounds += 1;
+    const y = Math.round(num(r.year, NaN));
     const finish = parseFinishRank(r.fin_text);
     const evKey = `${dgId}|${y}|${String(r.event_id || r.event_name || "").trim().toLowerCase()}`;
     let ev = eventMap.get(evKey);
@@ -304,33 +424,99 @@ function computeKeyStats(entries, ctx, deps, minYear) {
       fairways: avg(ev.fairways),
     });
   }
-
   const finishEvents = events.filter((e) => e.hasFinish);
   const sample = finishEvents.length >= 12 ? finishEvents : events;
+  return { sample, nRounds, nEvents: recentTournaments.size };
+}
+
+/** Finish correlations for core on-course skills (includes non-positive r for tour means). */
+function courseHistorySkillCorrelations(sample, { requirePositive = true } = {}) {
   const out = [];
-  const puttLabel = ctx.greens ? `SG: Putting (${ctx.greens})` : "SG: Putting";
-  const eventCandidates = [
-    { key: "sg_app", label: "SG: Approach" },
-    { key: "sg_ott", label: "SG: Off-the-Tee" },
-    { key: "sg_arg", label: "SG: Around-the-Green" },
-    { key: "sg_putt", label: puttLabel },
-    { key: "sg_t2g", label: "SG: Tee-to-Green" },
-    { key: "gir", label: "GIR" },
-    { key: "fairways", label: "Fairways Hit" },
-  ];
-  for (const c of eventCandidates) {
+  for (const c of COURSE_HISTORY_SKILL_KEYS) {
     const xs = [];
     const ys = [];
-    for (const ev of sample) {
+    for (const ev of sample || []) {
       const x = ev[c.key];
       if (!Number.isFinite(x) || !Number.isFinite(ev.perf)) continue;
       xs.push(x);
       ys.push(ev.perf);
     }
     const r = pearson(xs, ys);
-    if (!Number.isFinite(r) || r <= 0) continue;
+    if (!Number.isFinite(r)) continue;
+    if (requirePositive && r <= 0) continue;
     out.push({ key: c.key, label: c.label, r, n: xs.length, source: "course-history", venueBoost: 0 });
   }
+  return out;
+}
+
+function corrLiftPct(venueR, tourR) {
+  if (!Number.isFinite(venueR) || !Number.isFinite(tourR) || !(Math.abs(tourR) >= 0.05)) return NaN;
+  return (venueR - tourR) / Math.abs(tourR);
+}
+
+/**
+ * Tour baseline = mean venue finish-correlation across courses (each using last 3 events).
+ */
+function computeTourBaselines(manifestCourses) {
+  const buckets = new Map();
+  for (const c of COURSE_HISTORY_SKILL_KEYS) buckets.set(c.key, []);
+  let nCourses = 0;
+  for (const course of manifestCourses || []) {
+    const file = String(course.file || "").trim();
+    if (!file) continue;
+    const j = readJson(join(WEB, "player-history", "by-course", file));
+    if (!j?.entries?.length || j.entries.length < 80) continue;
+    const entries = [];
+    for (const e of j.entries) {
+      const row = e.row && typeof e.row === "object" ? e.row : e;
+      const dgId = Math.round(num(e.dg_id ?? row?.dg_id, NaN));
+      if (!Number.isFinite(dgId)) continue;
+      entries.push({ dgId, row });
+    }
+    const { sample } = buildCourseHistorySample(entries, COURSE_HISTORY_EVENTS);
+    if ((sample?.length || 0) < 20) continue;
+    nCourses += 1;
+    for (const row of courseHistorySkillCorrelations(sample, { requirePositive: false })) {
+      buckets.get(row.key)?.push(row.r);
+    }
+  }
+  const byKey = {};
+  for (const c of COURSE_HISTORY_SKILL_KEYS) {
+    const xs = buckets.get(c.key) || [];
+    if (xs.length < 8) continue;
+    const mean = xs.reduce((a, b) => a + b, 0) / xs.length;
+    byKey[c.key] = {
+      r: Math.round(mean * 1000) / 1000,
+      nVenues: xs.length,
+      label: c.label,
+    };
+  }
+  return { byKey, nCourses, historyEvents: COURSE_HISTORY_EVENTS };
+}
+
+function attachTourBaseline(metrics, tourBaselines) {
+  const byKey = tourBaselines?.byKey || {};
+  return (metrics || []).map((m) => {
+    const key = String(m.key || "");
+    const baseKey = key.startsWith("appbin:") ? "" : key.replace(/^rh_green:.*/, "sg_putt");
+    const tour = byKey[key] || byKey[baseKey] || null;
+    const tourR = num(tour?.r, NaN);
+    const lift = corrLiftPct(num(m.r, NaN), tourR);
+    return {
+      ...m,
+      tourR: Number.isFinite(tourR) ? tourR : null,
+      lift: Number.isFinite(lift) ? Math.round(lift * 1000) / 1000 : null,
+      tourN: tour?.nVenues || null,
+    };
+  });
+}
+
+function computeKeyStats(entries, ctx, deps, tourBaselines = null) {
+  const { sample, nRounds, nEvents } = buildCourseHistorySample(entries, COURSE_HISTORY_EVENTS);
+  const puttLabel = ctx.greens ? `SG: Putting (${ctx.greens})` : "SG: Putting";
+  const out = courseHistorySkillCorrelations(sample, { requirePositive: true }).map((row) =>
+    row.key === "sg_putt" ? { ...row, label: puttLabel } : row,
+  );
 
   const byPlayer = new Map();
   for (const ev of sample) {
@@ -340,54 +526,44 @@ function computeKeyStats(entries, ctx, deps, minYear) {
     byPlayer.set(ev.dgId, prev);
   }
 
+  // Venue-matched RH splits only (not every grass/length/condition in the field).
   const playerCandidates = [];
-  const greenSeen = new Set();
-  const lengthSeen = new Set();
-  const conditionSeen = new Set();
-  for (const dgId of byPlayer.keys()) {
-    const viz = deps.vizByDg?.[String(dgId)];
-    if (!viz) continue;
-    for (const g of viz.greenGrass || []) {
-      const lab = String(g.surface || "").trim();
-      if (!lab || greenSeen.has(lab.toLowerCase())) continue;
-      greenSeen.add(lab.toLowerCase());
-      playerCandidates.push({
-        key: `rh_green:${lab}`,
-        label: `SG: Putting (${lab})`,
-        venueBoost: ctx.preferredRhKeys?.has(`green:${lab.toLowerCase()}`) ? 0.015 : 0,
-      });
-    }
-    for (const g of viz.courseLength || []) {
-      const lab = String(g.label || "").trim();
-      if (!lab || lengthSeen.has(lab.toLowerCase())) continue;
-      lengthSeen.add(lab.toLowerCase());
-      playerCandidates.push({
-        key: `rh_length:${lab}`,
-        label: `Course Length (${lab})`,
-        venueBoost: ctx.preferredRhKeys?.has(`length:${lab.toLowerCase()}`) ? 0.015 : 0,
-      });
-    }
-    for (const g of viz.scoringCondition || []) {
-      const lab = String(g.label || "").trim();
-      if (!lab || conditionSeen.has(lab.toLowerCase())) continue;
-      conditionSeen.add(lab.toLowerCase());
-      playerCandidates.push({
-        key: `rh_condition:${lab}`,
-        label: `Scoring (${lab})`,
-        venueBoost: ctx.preferredRhKeys?.has(`condition:${lab.toLowerCase()}`) ? 0.015 : 0,
-      });
-    }
+  if (ctx.greens) {
+    playerCandidates.push({
+      key: `rh_green:${ctx.greens}`,
+      label: `SG: Putting (${ctx.greens})`,
+      venueBoost: 0.025,
+    });
   }
+  if (ctx.lengthLabel) {
+    playerCandidates.push({
+      key: `rh_length:${ctx.lengthLabel}`,
+      label: `Course Length (${ctx.lengthLabel})`,
+      venueBoost: 0.025,
+    });
+  }
+  if (ctx.difficulty) {
+    playerCandidates.push({
+      key: `rh_condition:${ctx.difficulty}`,
+      label: `Scoring (${ctx.difficulty})`,
+      venueBoost: 0.025,
+    });
+  }
+  const mixShares = venueApproachMixShares(deps.courseRow);
+
+  // Score every approach window with RAW r; pick using venue mix × r.
   for (const def of APPROACH_BINS) {
+    const mixPct = num(mixShares.get(def.sgKey), 0);
     playerCandidates.push({
       key: `appbin:${def.sgKey}`,
       label: def.label,
-      venueBoost: def.boost || 0,
+      venueBoost: 0,
+      mixPct,
     });
   }
   playerCandidates.push(
-    { key: "driving_dist", label: "Driving Distance", venueBoost: 0 },
-    { key: "driving_acc", label: "Driving Accuracy", venueBoost: 0 },
+    { key: "driving_dist", label: "Driving Distance", venueBoost: 0, mixPct: 0 },
+    { key: "driving_acc", label: "Driving Accuracy", venueBoost: 0, mixPct: 0 },
   );
 
   for (const c of playerCandidates) {
@@ -404,30 +580,121 @@ function computeKeyStats(entries, ctx, deps, minYear) {
     out.push({
       key: c.key,
       label: c.label,
-      r: Math.min(0.99, rRaw + (c.venueBoost || 0)),
+      r: rRaw,
       n: xs.length,
-      source: c.key.startsWith("rh_") ? "rabbit-hole" : c.key.startsWith("appbin:") ? "approach-skill" : "player-form",
+      source: c.key.startsWith("rh_")
+        ? "rabbit-hole"
+        : c.key.startsWith("appbin:")
+          ? "approach-skill"
+          : "player-form",
       venueBoost: c.venueBoost || 0,
+      mixPct: c.mixPct || 0,
     });
   }
 
-  out.sort((a, b) => b.r - a.r || (b.venueBoost || 0) - (a.venueBoost || 0));
+  const picked = pickSkillMetrics(attachTourBaseline(out, tourBaselines), 8).map((row) => ({
+    key: row.key,
+    label: row.label,
+    r: Math.round(row.r * 1000) / 1000,
+    n: row.n,
+    source: row.source,
+    tourR: row.tourR,
+    lift: row.lift,
+    tourN: row.tourN,
+  }));
+  return {
+    metrics: picked,
+    nRounds,
+    nPlayers: byPlayer.size,
+    nEvents,
+    historyEvents: COURSE_HISTORY_EVENTS,
+  };
+}
+
+function skillBucket(m) {
+  const k = String(m?.key || "");
+  if (k === "sg_t2g" || k === "sg_total") return "composite";
+  if (
+    k === "app_proximity" ||
+    k.startsWith("appbin:") ||
+    k.startsWith("rh_") ||
+    k === "driving_dist" ||
+    k === "driving_acc" ||
+    k === "gir" ||
+    k === "fairways"
+  ) {
+    return "specific";
+  }
+  if (k.startsWith("sg_")) return "category";
+  return "specific";
+}
+
+function isProximityMetric(m) {
+  const k = String(m?.key || "");
+  const lab = String(m?.label || "");
+  return k === "app_proximity" || k.startsWith("appbin:") || /proximity|approach \d|approach rough/i.test(lab);
+}
+
+/** Prefer venue-specific skills over broad composites like SG: T2G. */
+function pickSkillMetrics(rows, limit = 8) {
+  const sorted = [...(rows || [])].sort(
+    (a, b) =>
+      skillImportanceWeight(b) - skillImportanceWeight(a) ||
+      (b.r || 0) - (a.r || 0) ||
+      (b.venueBoost || 0) - (a.venueBoost || 0),
+  );
+  const proxSorted = [...(rows || [])]
+    .filter((r) => isProximityMetric(r) && (r.r || 0) > 0)
+    .sort(
+      (a, b) =>
+        (b.mixPct || 0) * (b.r || 0) - (a.mixPct || 0) * (a.r || 0) ||
+        (b.mixPct || 0) - (a.mixPct || 0) ||
+        (b.r || 0) - (a.r || 0),
+    );
+  const preferredProx = proxSorted[0] || null;
   const seen = new Set();
   const top = [];
-  for (const row of out) {
-    const lk = row.label.toLowerCase();
-    if (seen.has(lk)) continue;
+  let hasProximity = false;
+  const add = (row) => {
+    const lk = String(row.label || row.key || "")
+      .trim()
+      .toLowerCase();
+    if (!lk || seen.has(lk)) return false;
+    if (isProximityMetric(row)) {
+      if (hasProximity) return false;
+      if (preferredProx && row.key !== preferredProx.key) return false;
+      hasProximity = true;
+    }
     seen.add(lk);
-    top.push({
-      key: row.key,
-      label: row.label,
-      r: Math.round(row.r * 1000) / 1000,
-      n: row.n,
-      source: row.source,
-    });
-    if (top.length >= 5) break;
+    top.push(row);
+    return true;
+  };
+  if (preferredProx) add(preferredProx);
+  for (const row of sorted) {
+    if (top.length >= limit) break;
+    if ((row.venueBoost || 0) > 0 && skillBucket(row) === "specific") add(row);
   }
-  return { metrics: top, nRounds, nPlayers: byPlayer.size };
+  for (const row of sorted) {
+    if (top.length >= limit) break;
+    if (skillBucket(row) === "specific") add(row);
+  }
+  let cats = 0;
+  for (const row of sorted) {
+    if (top.length >= limit) break;
+    if (skillBucket(row) !== "category") continue;
+    // Prefer the specific proximity window over broad SG: Approach.
+    if (hasProximity && String(row.key || "") === "sg_app") continue;
+    if (cats >= 2) continue;
+    if (add(row)) cats += 1;
+  }
+  if (top.length < 3) {
+    for (const row of sorted) {
+      if (top.length >= limit) break;
+      if (skillBucket(row) === "composite") add(row);
+    }
+  }
+  top.sort((a, b) => (b.r || 0) - (a.r || 0));
+  return top;
 }
 
 function percentileRanks(vals) {
@@ -441,31 +708,99 @@ function percentileRanks(vals) {
   return out;
 }
 
-function scoreFieldFits(metrics, ctx, deps, fieldPlayers) {
+/** Fit weight: venue r amplified by lift vs tour baseline. */
+function skillImportanceWeight(m) {
+  const r = Math.max(0, num(m?.r, 0));
+  if (!(r > 0)) return 0;
+  const lift = Number.isFinite(m?.lift) ? num(m.lift, 0) : corrLiftPct(r, num(m?.tourR, NaN));
+  if (!Number.isFinite(lift)) return r;
+  const boost = 1 + Math.max(-0.35, Math.min(1.75, lift));
+  return r * Math.max(0.25, boost);
+}
+
+/** Tour-wide mean/sd for each skill key (all RH/SG/approach players — not this week's field). */
+function buildGlobalSkillBaselines(deps, metricKeys, ctx = {}) {
+  const ids = new Set([
+    ...deps.rhByDg.keys(),
+    ...deps.sgByDg.keys(),
+    ...deps.approachByDg.keys(),
+    ...deps.playersByDg.keys(),
+  ]);
+  const byKey = {};
+  for (const key of metricKeys || []) {
+    const vals = [];
+    for (const id of ids) {
+      const v = playerFormMetric(id, key, ctx, deps);
+      if (Number.isFinite(v)) vals.push(v);
+    }
+    if (vals.length < 20) continue;
+    const { mean, sd } = meanSd(vals);
+    byKey[key] = {
+      mean: Math.round(mean * 1e6) / 1e6,
+      sd: Math.round((sd || 0) * 1e6) / 1e6,
+      n: vals.length,
+    };
+  }
+  return byKey;
+}
+
+function globalSkillZ(v, base) {
+  if (!Number.isFinite(v) || !base || !(num(base.sd, 0) > 1e-9)) return 0;
+  return (v - base.mean) / base.sd;
+}
+
+/** Map tour-relative blended z → continuous fit index (50 ≈ tour avg; not field-ranked). */
+function fitIndexFromTourZ(blendedZ) {
+  const z = Math.max(-3, Math.min(3, num(blendedZ, 0)));
+  return Math.round(50 + 15 * z);
+}
+
+/**
+ * Score field players on a tour-global scale.
+ * Metric cells = absolute form values; fit = tour-calibrated index (not best-in-field → 99).
+ */
+function scoreFieldFits(metrics, ctx, deps, fieldPlayers, skillBaselines = null) {
   if (!metrics.length || !fieldPlayers.length) return [];
+  const baselines =
+    skillBaselines ||
+    buildGlobalSkillBaselines(
+      deps,
+      metrics.map((m) => m.key),
+      ctx,
+    );
   const metricVals = metrics.map((m) => fieldPlayers.map((f) => playerFormMetric(f.dgId, m.key, ctx, deps)));
-  const metricPcts = metricVals.map((col) => percentileRanks(col));
-  const metricZs = metricVals.map((col) => {
-    const { mean, sd } = meanSd(col);
-    return col.map((v) => (Number.isFinite(v) && Number.isFinite(mean) ? (v - mean) / (sd || 1) : 0));
-  });
-  const wSum = metrics.reduce((a, m) => a + Math.max(0, m.r), 0) || 1;
+  const weights = metrics.map((m) => skillImportanceWeight(m));
+  const wSum = weights.reduce((a, w) => a + w, 0) || 1;
   const scored = fieldPlayers.map((f, i) => {
     let score = 0;
-    const pctByKey = {};
+    const absByKey = {};
+    const zByKey = {};
     metrics.forEach((m, mi) => {
-      const z = metricZs[mi][i];
-      score += (Math.max(0, m.r) / wSum) * z;
-      const pct = metricPcts[mi][i];
-      pctByKey[m.key] = Number.isFinite(pct) ? pct : null;
+      const v = metricVals[mi][i];
+      const z = globalSkillZ(v, baselines[m.key]);
+      score += (weights[mi] / wSum) * z;
+      absByKey[m.key] = Number.isFinite(v) ? v : null;
+      zByKey[m.key] = Number.isFinite(v) ? Math.round(z * 100) / 100 : null;
     });
-    return { dgId: f.dgId, name: f.name, raw: score, pctByKey };
+    return {
+      dgId: f.dgId,
+      name: f.name,
+      raw: score,
+      fit: fitIndexFromTourZ(score),
+      absByKey,
+      // Keep pctByKey as tour-z proxy for older UI; paint uses absByKey.
+      pctByKey: zByKey,
+    };
   });
-  const sorted = [...scored].sort((a, b) => a.raw - b.raw);
-  const n = sorted.length;
-  for (let i = 0; i < n; i++) sorted[i].fit = Math.round((i / Math.max(1, n - 1)) * 99);
   scored.sort((a, b) => b.fit - a.fit || b.raw - a.raw);
-  return scored.map(({ dgId, name, fit, pctByKey }) => ({ dgId, name, fit, pctByKey }));
+  return scored.map(({ dgId, name, fit, absByKey, pctByKey, raw }) => ({
+    dgId,
+    name,
+    fit,
+    raw: Math.round(raw * 1000) / 1000,
+    absByKey,
+    pctByKey,
+  }));
 }
 
 function loadProjections() {
@@ -479,7 +814,6 @@ function loadProjections() {
 
 function main() {
   const t0 = Date.now();
-  const minYear = new Date().getFullYear() - (LOOKBACK_YEARS - 1);
   const proj = loadProjections();
   const venueRaw = String(proj.course_used || proj.meta?.course_used || "").trim();
   const eventName = String(proj.event_name || proj.meta?.event_name || "").trim();
@@ -493,6 +827,10 @@ function main() {
     readJson(join(WEB, "approach_skill_ytd.json")) ||
     readJson(join(WEB, "approach_skill_l12.json")) ||
     { players: [] };
+  const courseTable =
+    readJson(join(WEB, "course-table.json")) ||
+    readJson(join(ROOT, "data", "course_table.json")) ||
+    {};
 
   const playersByDg = new Map();
   for (const p of proj.players || []) {
@@ -524,6 +862,7 @@ function main() {
     sgByDg,
     approachByDg,
     vizByDg: viz.playersByDg || {},
+    courseRow: resolveCourseTableRow(venueRaw, courseTable),
   };
 
   const fieldPlayers = [];
@@ -553,6 +892,27 @@ function main() {
     }
   }
 
+  console.log("[course-key-stats] computing tour baselines across course history…");
+  const tourBaselines = computeTourBaselines(manifest.courses || []);
+  console.log(
+    `[course-key-stats] tour baselines from ${tourBaselines.nCourses} venues: ` +
+      Object.entries(tourBaselines.byKey || {})
+        .map(([k, v]) => `${k}=${v.r}`)
+        .join(" · "),
+  );
+
+  const skillBaselineKeys = [
+    ...COURSE_HISTORY_SKILL_KEYS.map((c) => c.key),
+    ...APPROACH_BINS.map((b) => `appbin:${b.sgKey}`),
+    "driving_dist",
+    "driving_acc",
+  ];
+  const primaryCtx = venueContext(facts.byKey || {}, venueRaw);
+  const skillBaselines = buildGlobalSkillBaselines(deps, skillBaselineKeys, primaryCtx);
+  console.log(
+    `[course-key-stats] global skill baselines for ${Object.keys(skillBaselines).length} metrics`,
+  );
+
   const byCourseKey = {};
   let current = null;
 
@@ -560,7 +920,7 @@ function main() {
     const keys = courseKeysForVenue(item.venueRaw, manifest.courses);
     const entries = loadEntriesForKeys(keys, manifest.courses);
     const ctx = venueContext(facts.byKey || {}, item.venueRaw);
-    const { metrics, nRounds, nPlayers } = computeKeyStats(entries, ctx, deps, minYear);
+    const { metrics, nRounds, nPlayers, nEvents } = computeKeyStats(entries, ctx, deps, tourBaselines);
     const primaryKey = keys.find((k) => byCourseKey[k] == null) || normCourseNameKey(item.venueRaw) || keys[0];
     const block = {
       venue: item.venueRaw,
@@ -571,6 +931,8 @@ function main() {
       metrics,
       nRounds,
       nPlayers,
+      nEvents,
+      historyEvents: COURSE_HISTORY_EVENTS,
     };
     for (const k of keys) {
       if (!byCourseKey[k] || (metrics.length && (byCourseKey[k].metrics?.length || 0) < metrics.length)) {
@@ -578,7 +940,7 @@ function main() {
       }
     }
     if (item.primary) {
-      const fits = scoreFieldFits(metrics, ctx, deps, fieldPlayers);
+      const fits = scoreFieldFits(metrics, ctx, deps, fieldPlayers, skillBaselines);
       current = {
         ...block,
         eventName,
@@ -591,8 +953,9 @@ function main() {
 
   const payload = {
     generatedAt: new Date().toISOString(),
-    lookbackYears: LOOKBACK_YEARS,
-    minSeasonYear: minYear,
+    historyEvents: COURSE_HISTORY_EVENTS,
+    tourBaselines,
+    skillBaselines,
     eventName,
     venue: venueRaw,
     current,

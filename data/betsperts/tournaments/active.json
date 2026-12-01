@@ -6,6 +6,16 @@
     "error": [],
     "data": [
       {
+        "TNum": "478",
+        "TourneyName": "Hero World Challenge",
+        "Year": "2026",
+        "CourseID": "232",
+        "SlugName": "",
+        "CurrentActive": "490",
+        "UniqueTournamentID": "2026_478",
+        "CourseName": "Albany GC"
+      },
+      {
         "TNum": "493",
         "TourneyName": "The RSM Classic",
         "Year": "2026",
@@ -49,14 +59,14 @@
     "global_error": "",
     "error": [],
     "data": {
-      "TNum": "493",
+      "TNum": "478",
       "Year": "2026",
-      "TourneyName": "The RSM Classic",
-      "CurrentActive": "480",
+      "TourneyName": "Hero World Challenge",
+      "CurrentActive": "490",
       "courses": [
         {
-          "CourseNum": 776,
-          "CourseName": "Sea Island GC (Seaside)"
+          "CourseNum": 232,
+          "CourseName": "Albany GC"
         }
       ]
     },

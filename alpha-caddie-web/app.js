@@ -282,11 +282,11 @@ function buildDefaultProjectionsPayload() {
     { dg_id: 4, player_name: "Schauffele, Xander", line: 2.5, over_odds: -120, under_odds: -102, market: "Bogeys" },
   ];
   return {
-    event_name: "Bundled demo field — edit buildDefaultProjectionsPayload() in app.js",
-    course_used: "Demo venue",
+    event_name: "",
+    course_used: "",
     display_round_label: "",
     updated_at: "",
-    source: "bundled-demo",
+    source: "offline",
     outrights_model_blend_weight: 1,
     outright_win_score_blend: 0,
     outright_live_score_placement_nudge: false,
@@ -4353,21 +4353,20 @@ function isFileProtocol() {
   return typeof location !== "undefined" && location.protocol === "file:";
 }
 
-function showFileProtocolBanner(on) {
+function showFileProtocolBanner(_on) {
   const el = document.getElementById("file-protocol-banner");
-  if (el) el.hidden = !on;
-}
-
-function setBootError(msg) {
-  const el = document.getElementById("boot-error");
-  if (!el) return;
-  if (msg) {
-    el.textContent = msg;
-    el.hidden = false;
-  } else {
+  if (el) {
     el.textContent = "";
     el.hidden = true;
   }
+}
+
+function setBootError(_msg) {
+  // Client UI stays quiet — never surface fetch/demo/dev diagnostics.
+  const el = document.getElementById("boot-error");
+  if (!el) return;
+  el.textContent = "";
+  el.hidden = true;
 }
 
 function applyPayload(raw) {
@@ -14218,10 +14217,48 @@ async function ensureApproachSkillByDgId() {
 }
 
 /**
- * Venue approach-bin weights from this week's course volume mix (Course Breakdown),
- * falling back to course-table long/short emphasis or equal fairway bins.
+ * Venue approach-bin mix from the course model (course-table long/short + rough),
+ * NOT field YTD shot counts. Returns weights summing to 1 aligned to APPROACH_SKILL_BIN_DEFS.
+ */
+function courseTableVenueApproachBinWeights(courseRow = null) {
+  const weights = APPROACH_SKILL_BIN_DEFS.map(() => 0);
+  if (!courseRow) return weights;
+  const g150 = Math.max(0, num(courseRow.greater_150_sg, 0));
+  const l150 = Math.max(0, num(courseRow.less_150_sg, 0));
+  const tot = g150 + l150;
+  if (!(tot > 1e-6)) return weights;
+  const rgh = Math.max(0, num(courseRow.rgh_diff, 0));
+  const rghShare = Math.min(0.28, 0.08 + rgh * 0.35);
+  const fwShare = 1 - rghShare;
+  weights[0] = fwShare * (l150 / tot) * 0.28;
+  weights[1] = fwShare * (l150 / tot) * 0.72;
+  weights[2] = fwShare * (g150 / tot) * 0.58;
+  weights[3] = fwShare * (g150 / tot) * 0.42;
+  weights[4] = rghShare * (0.55 * (l150 / tot) + 0.2);
+  weights[5] = rghShare * (0.55 * (g150 / tot) + 0.2);
+  const sum = weights.reduce((a, b) => a + b, 0);
+  return sum > 0 ? weights.map((w) => w / sum) : weights;
+}
+
+/** Map of approach sgKey → venue mix % (0–100) from the course model. */
+function courseTableVenueApproachMixPctBySgKey(courseRow = null) {
+  const w = courseTableVenueApproachBinWeights(courseRow);
+  const out = new Map();
+  for (let i = 0; i < APPROACH_SKILL_BIN_DEFS.length; i++) {
+    out.set(APPROACH_SKILL_BIN_DEFS[i].sgKey, (w[i] || 0) * 100);
+  }
+  return out;
+}
+
+/**
+ * Venue approach-bin weights for Course Fit.
+ * Prefer course-table venue mix; optionally blend in explicit impact segments if they
+ * were already computed from the course model (not field YTD).
  */
 function courseFitVenueApproachBinWeights(approachImpact = null, courseRow = null) {
+  const fromCourse = courseTableVenueApproachBinWeights(courseRow);
+  if (fromCourse.some((w) => w > 0)) return fromCourse;
+
   const weights = APPROACH_SKILL_BIN_DEFS.map(() => 0);
   const labelMap = {
     "50-100 yards": 0,
@@ -14232,24 +14269,11 @@ function courseFitVenueApproachBinWeights(approachImpact = null, courseRow = nul
     "Rough 150+ yards": 5,
   };
   for (const x of Array.isArray(approachImpact) ? approachImpact : []) {
+    if (x?.source === "field-ytd") continue;
     const idx = labelMap[String(x.label || "").trim()];
     if (Number.isFinite(idx) && Number.isFinite(x.pct)) weights[idx] = Math.max(0, num(x.pct, 0));
   }
   let sum = weights.reduce((a, b) => a + b, 0);
-  if (!(sum > 0) && courseRow) {
-    const g150 = Math.max(0, num(courseRow.greater_150_sg, 0));
-    const l150 = Math.max(0, num(courseRow.less_150_sg, 0));
-    const tot = g150 + l150;
-    if (tot > 1e-6) {
-      weights[0] = l150 * 0.25;
-      weights[1] = l150 * 0.75;
-      weights[2] = g150 * 0.55;
-      weights[3] = g150 * 0.45;
-      weights[4] = 0.08;
-      weights[5] = 0.08;
-      sum = weights.reduce((a, b) => a + b, 0);
-    }
-  }
   if (!(sum > 0)) {
     for (let i = 0; i < 4; i++) weights[i] = 1;
     sum = 4;
@@ -14524,61 +14548,57 @@ async function renderCourseBreakdownApproach(rows) {
   const legend = document.getElementById("course-approach-legend");
   const impact = document.getElementById("course-approach-impact-list");
   const empty = document.getElementById("course-approach-empty");
+  const titleEl = document.querySelector("#panel-course .cb-panel--viz:nth-of-type(2) .cb-panel-title") ||
+    [...document.querySelectorAll("#panel-course .cb-panel-title")].find((el) =>
+      /approach shot mix/i.test(el.textContent || ""),
+    );
 
-  const bins = [
-    { key: "50_100_fw_shot_count", label: "50-100 yards", desc: "Approach shots from 50-100 yards (fairway)" },
-    { key: "100_150_fw_shot_count", label: "100-150 yards", desc: "Approach shots from 100-150 yards (fairway)" },
-    { key: "150_200_fw_shot_count", label: "150-200 yards", desc: "Approach shots from 150-200 yards (fairway)" },
-    { key: "over_200_fw_shot_count", label: "200+ yards", desc: "Approach shots from 200+ yards (fairway)" },
-    { key: "under_150_rgh_shot_count", label: "Rough < 150 yards", desc: "Approach shots from the rough under 150 yards" },
-    { key: "over_150_rgh_shot_count", label: "Rough 150+ yards", desc: "Approach shots from the rough 150+ yards" },
-  ];
+  const descs = {
+    "50-100 yards (fairway)": "Course-model share of approaches from 50–100 yards",
+    "100-150 yards (fairway)": "Course-model share of approaches from 100–150 yards",
+    "150-200 yards (fairway)": "Course-model share of approaches from 150–200 yards",
+    "200+ yards (fairway)": "Course-model share of approaches from 200+ yards",
+    "Rough < 150 yards": "Course-model share of rough approaches under 150 yards",
+    "Rough 150+ yards": "Course-model share of rough approaches 150+ yards",
+  };
 
-  let asJson = null;
-  try {
-    asJson = await loadApproachSkillYtdJson();
-  } catch {
-    asJson = null;
-  }
+  // Course-model mix needs course_table; first paint often races ahead of that fetch.
+  await loadCourseTableJson().catch(() => null);
 
-  const fieldIds = new Set(rows.map((r) => Math.round(num(r.dg_id, NaN))).filter(Number.isFinite));
-  const totals = bins.map(() => 0);
-  let matched = 0;
-  if (asJson && Array.isArray(asJson.players)) {
-    for (const p of asJson.players) {
-      const id = Math.round(num(p?.dg_id, NaN));
-      if (!Number.isFinite(id) || !fieldIds.has(id)) continue;
-      matched++;
-      bins.forEach((b, i) => {
-        totals[i] += Math.max(0, num(p[b.key], 0));
-      });
-    }
-  }
-
-  const grand = totals.reduce((s, v) => s + v, 0);
-  if (!matched || grand <= 0) {
+  const segmentsRaw = await courseBreakdownApproachImpactSegments(rows);
+  if (!segmentsRaw.length) {
     if (empty) {
-      empty.hidden = false;
-      empty.innerHTML =
-        "No <code>approach_skill_ytd.json</code> data for this field. Run <code>npm run fetch:dg</code> to embed DataGolf approach-skill shot counts.";
+      empty.textContent = "";
+      empty.hidden = true;
     }
+    if (titleEl) titleEl.textContent = "Approach shot mix";
     drawCourseDonut(donut, []);
     if (legend) legend.innerHTML = "";
     if (impact) impact.innerHTML = "";
     return;
   }
   if (empty) empty.hidden = true;
+  if (titleEl) titleEl.textContent = "Approach shot mix";
 
-  const segments = bins.map((b, i) => {
-    const pct = (totals[i] / grand) * 100;
-    return { label: b.label, value: pct, pct, color: COURSE_BREAKDOWN_CHART_COLORS[i], desc: b.desc };
-  });
-
+  const segments = segmentsRaw.map((b, i) => ({
+    label: String(b.label || "").replace(/\s*\(fairway\)/i, ""),
+    value: b.pct,
+    pct: b.pct,
+    color: COURSE_BREAKDOWN_CHART_COLORS[i % COURSE_BREAKDOWN_CHART_COLORS.length],
+    desc: descs[b.label] || "Venue approach demand from the course model",
+  }));
   const sorted = [...segments].sort((a, b) => b.pct - a.pct);
 
-  drawCourseDonut(donut, segments);
-  renderCourseDonutLegend(legend, sorted);
-  renderCourseImpactList(impact, sorted);
+  const paint = () => {
+    drawCourseDonut(donut, segments);
+    renderCourseDonutLegend(legend, sorted);
+    renderCourseImpactList(impact, sorted);
+  };
+  paint();
+  // Redraw once layout has a real width (panel may still be settling).
+  if (donut && (donut.clientWidth || 0) < 40) {
+    requestAnimationFrame(() => requestAnimationFrame(paint));
+  }
 }
 
 function courseBreakdownTopTourValue(benchKey, fmt, fallback) {
@@ -15733,39 +15753,21 @@ function courseBreakdownSgImpactSegments(rows) {
     .sort((a, b) => b.pct - a.pct);
 }
 
-async function courseBreakdownApproachImpactSegments(rows) {
-  const bins = [
-    { key: "50_100_fw_shot_count", label: "50-100 yards" },
-    { key: "100_150_fw_shot_count", label: "100-150 yards" },
-    { key: "150_200_fw_shot_count", label: "150-200 yards" },
-    { key: "over_200_fw_shot_count", label: "200+ yards" },
-    { key: "under_150_rgh_shot_count", label: "Rough < 150 yards" },
-    { key: "over_150_rgh_shot_count", label: "Rough 150+ yards" },
-  ];
-  let asJson = null;
-  try {
-    asJson = await loadApproachSkillYtdJson();
-  } catch {
-    asJson = null;
+async function courseBreakdownApproachImpactSegments(_rows) {
+  const courseRow = courseBreakdownActiveCourseRow();
+  const venueW = courseTableVenueApproachBinWeights(courseRow);
+  if (venueW.some((w) => w > 0)) {
+    return APPROACH_SKILL_BIN_DEFS.map((def, i) => ({
+      label: def.label.replace(/\s*\(fairway\)/i, "").replace(/^Rough/i, "Rough"),
+      pct: (venueW[i] || 0) * 100,
+      source: "course-model",
+      sgKey: def.sgKey,
+    }))
+      .filter((x) => x.pct > 0.5)
+      .sort((a, b) => b.pct - a.pct);
   }
-  const fieldIds = new Set(rows.map((r) => Math.round(num(r.dg_id, NaN))).filter(Number.isFinite));
-  const totals = bins.map(() => 0);
-  let matched = 0;
-  if (asJson?.players?.length) {
-    for (const p of asJson.players) {
-      const id = Math.round(num(p?.dg_id, NaN));
-      if (!fieldIds.has(id)) continue;
-      matched++;
-      bins.forEach((b, i) => {
-        totals[i] += Math.max(0, num(p[b.key], 0));
-      });
-    }
-  }
-  const grand = totals.reduce((s, v) => s + v, 0);
-  if (!matched || grand <= 0) return [];
-  return bins
-    .map((b, i) => ({ label: b.label, pct: (totals[i] / grand) * 100 }))
-    .sort((a, b) => b.pct - a.pct);
+  // Honest fallback only — field YTD is not venue architecture.
+  return [];
 }
 
 function courseBreakdownMetricSnapshots() {
@@ -15999,8 +16001,8 @@ function courseBreakdownApproachLeadersSection(approachImpact, binLeaders) {
   for (const bin of sorted.slice(0, 6)) {
     if (!bin.leaders?.length) continue;
     const names = bin.leaders
-      .map((p) => `${p.name} (${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}/shot, n=${p.n})`)
-      .join("; ");
+      .map((p) => `${p.name} (${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)})`)
+      .join(" · ");
     const vol = (approachImpact || []).find((x) => String(x.label || "").trim().toLowerCase() === String(bin.label || "").split(" (")[0].toLowerCase());
     const volNote = Number.isFinite(vol?.pct) ? ` — ${vol.pct.toFixed(0)}% of approaches here` : "";
     bullets.push(`<strong>${bin.label}${volNote}</strong>: ${names}`);
@@ -16027,6 +16029,7 @@ function courseBreakdownSuccessSkillRows(ctx) {
   const skills = [];
 
   const addSgSkill = (label, why, getter, higherBetter = true, corr = null) => {
+    if (skills.some((s) => String(s.label || "").toLowerCase() === String(label || "").toLowerCase())) return;
     const scored = [];
     for (const r of fieldRows) {
       const v = getter(r);
@@ -16047,10 +16050,13 @@ function courseBreakdownSuccessSkillRows(ctx) {
     });
   };
 
-  // Prefer Course Key Stats correlations (RH + course-history) when available.
+  // Prefer Course Key Stats correlations (RH + course-history) when available —
+  // but keep the slate specific (approach windows / venue RH / driving), not T2G-heavy.
   if (cksMetrics?.length) {
     const ctxRh = cksVenueRhContext();
-    for (const m of cksMetrics.slice(0, 6)) {
+    const picked = cksPickSkillMetrics(cksMetrics, 8);
+    for (const m of picked) {
+      if (cksSkillBucket(m) === "composite") continue;
       const scored = [];
       for (const r of fieldRows) {
         const id = Math.round(num(r.dg_id, NaN));
@@ -16062,18 +16068,69 @@ function courseBreakdownSuccessSkillRows(ctx) {
       if (scored.length < 5) continue;
       scored.sort((a, b) => b.v - a.v);
       const top = scored.slice(0, 3);
-      const fmt = (x) =>
-        Math.abs(x.v) >= 1 ? x.v.toFixed(2) : `${x.v >= 0 ? "+" : ""}${x.v.toFixed(3)}`;
+      const enriched = cksAttachTourBaselines([m])[0] || m;
+      const venueR = num(enriched.r, NaN);
+      const tourR = num(enriched.tourR, NaN);
+      const lift = Number.isFinite(enriched.lift) ? num(enriched.lift, NaN) : cksCorrLift(venueR, tourR);
+      const fmtVal = (v) => cksFormatMetricAbs(m.key, v);
       skills.push({
         label: m.label || m.key,
-        why: m.source === "rabbit-hole" ? "Rabbit Hole condition / length split" : "Course-history finish correlation",
-        corr: num(m.r, NaN),
-        leaders: top.map((x) => ({ name: x.name, value: fmt(x), v: x.v })),
-        leadersText: top.map((x) => `${x.name} (${fmt(x)})`).join("; "),
+        key: m.key,
+        why:
+          m.source === "rabbit-hole"
+            ? "Venue-matched Rabbit Hole split vs finishes here"
+            : m.source === "approach-skill"
+              ? "Venue approach window (course model) · form vs finishes here"
+              : "On-course skill vs finish at this venue",
+        corr: venueR,
+        tourR: Number.isFinite(tourR) ? tourR : null,
+        lift: Number.isFinite(lift) ? lift : null,
+        leaders: top.map((x) => ({ name: x.name, value: fmtVal(x.v), v: x.v })),
+        leadersText: top.map((x) => `${x.name} (${fmtVal(x.v)})`).join(" · "),
       });
     }
-    if (skills.length) return skills;
   }
+
+  const haveLabel = (lab) =>
+    skills.some((s) => String(s.label || "").toLowerCase() === String(lab || "").toLowerCase());
+
+  // At most one proximity window — the highest-volume approach bin at this venue.
+  const alreadyProx = skills.some((s) => cksIsProximityMetric(s));
+  if (!alreadyProx) {
+    let bestBin = null;
+    let bestPct = 0;
+    for (const bin of binLeaders || []) {
+      const vol = (approachImpact || []).find(
+        (x) => String(x.label || "").trim().toLowerCase() === String(bin.label || "").split(" (")[0].toLowerCase(),
+      );
+      const pct = num(vol?.pct, 0);
+      if (!vol || pct < 12 || !bin.leaders?.length) continue;
+      if (pct > bestPct) {
+        bestPct = pct;
+        bestBin = bin;
+      }
+    }
+    if (bestBin) {
+      const label = cksApproachBinDisplayLabel(bestBin);
+      if (!haveLabel(label) && !haveLabel(bestBin.short)) {
+        skills.push({
+          label,
+          why: `${bestPct.toFixed(0)}% of venue approach demand (course model)`,
+          corr: null,
+          leaders: bestBin.leaders.map((p) => ({
+            name: p.name,
+            value: `${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}`,
+            v: p.sg,
+          })),
+          leadersText: bestBin.leaders
+            .map((p) => `${p.name} (${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}/shot)`)
+            .join("; "),
+        });
+      }
+    }
+  }
+
+  if (skills.length >= 4) return skills.slice(0, 8);
 
   const sk = rhFacts?.[0]?.skill_labels || {};
   const hardSkill = (lab) => /difficult|very difficult/i.test(String(lab || ""));
@@ -16145,46 +16202,13 @@ function courseBreakdownSuccessSkillRows(ctx) {
     }
   }
 
-  for (const bin of binLeaders || []) {
-    const vol = (approachImpact || []).find(
-      (x) => String(x.label || "").trim().toLowerCase() === String(bin.label || "").split(" (")[0].toLowerCase(),
-    );
-    if (!vol || num(vol.pct, 0) < 12) continue;
-    if (!bin.leaders?.length) continue;
-    skills.push({
-      label: `Approach SG: ${bin.short}`,
-      why: `${num(vol.pct, 0).toFixed(0)}% of approaches at this course come from this window`,
-      corr: null,
-      leaders: bin.leaders.map((p) => ({
-        name: p.name,
-        value: `${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}`,
-        v: p.sg,
-      })),
-      leadersText: bin.leaders
-        .map((p) => `${p.name} (${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}/shot)`)
-        .join("; "),
-    });
-  }
-
-  const bog = metrics?.find((m) => m.benchKey === "Bogeys");
-  if (bog?.difficulty === "harder") {
-    addSgSkill(
-      "SG: Total (bogey avoidance proxy)",
-      "Bogey rate runs high here — overall ball-striking stability matters more than pure upside",
-      (r) => {
-        const rh = propsRhPlayerRow(r.dg_id);
-        return Number.isFinite(num(rh?.sg_total, NaN)) ? num(rh.sg_total, NaN) : num(r.sg_total, NaN);
-      },
-    );
-  }
-
   if (!skills.length && asMap?.size) {
     addSgSkill("SG: Approach", "Default iron-play separator when venue coeffs are thin", (r) => {
       const rh = propsRhPlayerRow(r.dg_id);
       return Number.isFinite(num(rh?.sg_app, NaN)) ? num(rh.sg_app, NaN) : num(r.sg_app, NaN);
     });
   }
-  return skills;
+  return skills.slice(0, 8);
 }
 
 function courseBreakdownSuccessSkillsSection(ctx) {
@@ -16228,138 +16252,177 @@ function courseBreakdownRhFactChips(facts) {
   return chips;
 }
 
-function courseBreakdownNeedBars(sgImpact, approachImpact, rhFacts) {
+/** Format a compare-bar value for display. */
+function courseBreakdownFmtCompareVal(v, fmt = "num3") {
+  if (!Number.isFinite(v)) return "—";
+  if (fmt === "pct") return `${v.toFixed(1)}%`;
+  if (fmt === "pct0") return `${v.toFixed(0)}%`;
+  if (fmt === "num2") return v.toFixed(2);
+  if (fmt === "num1") return v.toFixed(1);
+  return v.toFixed(3);
+}
+
+/**
+ * Need bars: venue skill demand vs tour average (course-table coeffs),
+ * plus top venue approach windows when available.
+ */
+function courseBreakdownNeedBars(sgImpact, approachImpact, rhFacts, courseRow = null, tourMeans = {}) {
   const bars = [];
-  for (const s of sgImpact || []) {
-    if (!Number.isFinite(s.pct) || s.pct < 8) continue;
-    bars.push({
-      label: s.label,
-      pct: s.pct,
-      note: `${s.pct.toFixed(0)}% of field SG spread`,
-    });
-  }
-  const sk = rhFacts?.[0]?.skill_labels || {};
-  const skillMap = [
-    ["ott", "Off the Tee"],
-    ["app", "Approach"],
-    ["arg", "Around the Green"],
-    ["putt", "Putting"],
+  const means = tourMeans || {};
+  const row = courseRow || {};
+  const skillDefs = [
+    { key: "ott_sg", label: "Off the Tee", rh: "ott" },
+    { key: "app_sg", label: "Approach", rh: "app" },
+    { key: "arg_sg", label: "Around the Green", rh: "arg" },
+    { key: "putt_sg", label: "Putting", rh: "putt" },
   ];
-  for (const [key, label] of skillMap) {
-    const lab = String(sk[key] || "");
-    if (!/difficult|very difficult/i.test(lab)) continue;
-    if (bars.some((b) => b.label === label)) {
-      const hit = bars.find((b) => b.label === label);
-      hit.note = `${hit.note} · RH: ${lab}`;
-      continue;
-    }
-    bars.push({ label, pct: /very/i.test(lab) ? 72 : 58, note: `RH skill demand: ${lab}` });
-  }
-  for (const a of (approachImpact || []).filter((x) => num(x.pct, 0) >= 18).slice(0, 2)) {
+  const sk = rhFacts?.[0]?.skill_labels || {};
+  for (const d of skillDefs) {
+    const venue = num(row[d.key], NaN);
+    const tour = num(means[d.key], NaN);
+    if (!Number.isFinite(venue) && !Number.isFinite(tour)) continue;
+    const rhLab = String(sk[d.rh] || "");
+    const delta = Number.isFinite(venue) && Number.isFinite(tour) ? venue - tour : NaN;
     bars.push({
-      label: a.label,
-      pct: a.pct,
-      note: `${a.pct.toFixed(0)}% of approach volume`,
+      label: d.label,
+      venue: Number.isFinite(venue) ? venue : NaN,
+      tour: Number.isFinite(tour) ? tour : NaN,
+      fmt: "num3",
+      tone: "need",
+      sort: Number.isFinite(delta) ? delta : num(venue, 0),
+      note: /difficult|very difficult/i.test(rhLab)
+        ? `RH: ${rhLab}`
+        : Number.isFinite(delta) && delta > 0.01
+          ? "Above tour demand"
+          : "Venue vs tour skill weight",
     });
   }
-  bars.sort((a, b) => b.pct - a.pct);
+  // Fallback only when course coeffs are missing — approach mix has its own panel.
+  if (!bars.length) {
+    for (const s of sgImpact || []) {
+      if (!Number.isFinite(s.pct) || s.pct < 8) continue;
+      bars.push({
+        label: s.label,
+        venue: s.pct,
+        tour: NaN,
+        fmt: "pct0",
+        tone: "need",
+        sort: s.pct,
+        note: `${s.pct.toFixed(0)}% of field SG spread`,
+      });
+    }
+  }
+  if (!bars.length) {
+    for (const a of (approachImpact || []).filter((x) => num(x.pct, 0) >= 18).slice(0, 2)) {
+      bars.push({
+        label: String(a.label || "").replace(/\s*\(fairway\)/i, ""),
+        venue: num(a.pct, NaN),
+        tour: NaN,
+        fmt: "pct0",
+        tone: "need",
+        sort: num(a.pct, 0),
+        note: a.source === "course-model" ? "Share of venue approach demand" : "Approach mix share",
+      });
+    }
+  }
+  bars.sort((a, b) => num(b.sort, 0) - num(a.sort, 0));
   return bars.slice(0, 6);
 }
 
+/**
+ * Problem bars: venue pressure metrics vs tour average (compare visuals).
+ * Returns the same compare-bar shape as need bars.
+ */
 function courseBreakdownProblemRows(ctx) {
   const { metrics, approach, courseRow, tourMeans, rhFacts } = ctx;
   const rows = [];
-  const fir = metrics.find((m) => m.venueKey === "fir");
-  const gir = metrics.find((m) => m.venueKey === "gir");
-  const bird = metrics.find((m) => m.venueKey === "birdies");
-  const bog = metrics.find((m) => m.venueKey === "bogeys");
-  const scram = metrics.find((m) => m.benchKey === "Scrambling");
+  const means = tourMeans || {};
+  const fir = metrics?.find((m) => m.venueKey === "fir");
+  const gir = metrics?.find((m) => m.venueKey === "gir");
+  const bird = metrics?.find((m) => m.venueKey === "birdies");
+  const bog = metrics?.find((m) => m.venueKey === "bogeys");
+  const scram = metrics?.find((m) => m.benchKey === "Scrambling");
   const f = rhFacts?.[0];
-  const sk = f?.skill_labels || {};
   const rates = f?.rates || {};
 
-  const pushSkill = (factor, lab) => {
-    if (!/difficult|very difficult/i.test(String(lab || ""))) return;
+  const push = (label, venue, tour, fmt, note, sortBoost = 0) => {
+    if (!Number.isFinite(venue) && !Number.isFinite(tour)) return;
     rows.push({
-      factor,
-      venue: String(lab),
-      read: /very/i.test(lab) ? "Elevated demand — separates field" : "Above-average demand",
+      label,
+      venue: Number.isFinite(venue) ? venue : NaN,
+      tour: Number.isFinite(tour) ? tour : NaN,
+      fmt,
+      tone: "warn",
+      sort: (Number.isFinite(venue) && Number.isFinite(tour) ? Math.abs(venue - tour) : num(venue, 0)) + sortBoost,
+      note: note || "",
     });
   };
-  pushSkill("OTT demand", sk.ott);
-  pushSkill("Approach demand", sk.app);
-  pushSkill("Around-green demand", sk.arg);
-  pushSkill("Putting demand", sk.putt);
-  pushSkill("Fairway accuracy", sk.fwy_accuracy);
 
+  if (courseRow && num(courseRow.miss_fw_pen_frac, 0) > num(means.miss_fw_pen_frac, 0) + 0.002) {
+    push(
+      "Missed fairway",
+      num(courseRow.miss_fw_pen_frac, NaN),
+      num(means.miss_fw_pen_frac, NaN),
+      "num3",
+      "Miss is punished here",
+      0.5,
+    );
+  }
+  if (courseRow && num(courseRow.fw_diff, 0) > num(means.fw_diff, 0) + 0.15) {
+    push("Fairway width", num(courseRow.fw_diff, NaN), num(means.fw_diff, NaN), "num2", "Harder fairway profile vs tour");
+  }
+  if (courseRow && num(courseRow.rgh_diff, 0) > num(means.rgh_diff, 0) + 0.05) {
+    push("Rough penalty", num(courseRow.rgh_diff, NaN), num(means.rgh_diff, NaN), "num2", "Above-tour rough difficulty");
+  }
+  if (courseRow && num(courseRow.ott_sg, 0) > num(means.ott_sg, 0) + 0.02) {
+    push("Tee-ball demand", num(courseRow.ott_sg, NaN), num(means.ott_sg, NaN), "num3", "OTT weight above tour");
+  }
+  if (courseRow && num(courseRow.app_sg, 0) > num(means.app_sg, 0) + 0.02) {
+    push("Iron demand", num(courseRow.app_sg, NaN), num(means.app_sg, NaN), "num3", "Approach weight above tour");
+  }
+  if (courseRow && num(courseRow.arg_sg, 0) > Math.max(0.04, num(means.arg_sg, 0) + 0.02)) {
+    push("Short game", num(courseRow.arg_sg, NaN), num(means.arg_sg, NaN), "num3", "ARG weight elevated");
+  }
   if (Number.isFinite(num(rates.fwy_pct, NaN)) && rates.fwy_pct < 58) {
-    rows.push({
-      factor: "Fairway hit rate",
-      venue: `${num(rates.fwy_pct).toFixed(1)}%`,
-      read: "Tight landing zones vs tour",
-    });
+    push("Fairway hit rate", num(rates.fwy_pct, NaN), 61.5, "pct", "Tight landing zones vs tour");
   }
   if (Number.isFinite(num(rates.gir_pct, NaN)) && rates.gir_pct < 62) {
-    rows.push({
-      factor: "GIR rate",
-      venue: `${num(rates.gir_pct).toFixed(1)}%`,
-      read: "Missed greens pile up",
-    });
+    push("GIR rate", num(rates.gir_pct, NaN), 65.5, "pct", "Missed greens pile up");
   }
   if (fir?.difficulty === "harder") {
-    rows.push({
-      factor: "Fairways (venue)",
-      venue: courseBreakdownFormatDisplay("pct", fir.courseDisplay),
-      read: `Tour ${courseBreakdownFormatDisplay("pct", fir.tourDisplay)}`,
-    });
+    push("Fairways hit", num(fir.courseDisplay, NaN), num(fir.tourDisplay, NaN), "pct", "Below tour FIR");
   }
   if (gir?.difficulty === "harder") {
-    rows.push({
-      factor: "GIR (venue)",
-      venue: courseBreakdownFormatDisplay("pct", gir.courseDisplay),
-      read: `Tour ${courseBreakdownFormatDisplay("pct", gir.tourDisplay)}`,
-    });
+    push("Greens hit", num(gir.courseDisplay, NaN), num(gir.tourDisplay, NaN), "pct", "Below tour GIR");
+  }
+  if (scram?.difficulty === "harder") {
+    push("Scrambling", num(scram.courseDisplay, NaN), num(scram.tourDisplay, NaN), "pct", "Harder to save par");
   }
   if (approach?.rghPen?.some((v) => v >= 0.18)) {
     const maxPen = Math.max(...approach.rghPen);
     const idx = approach.rghPen.indexOf(maxPen);
     const zone = approach?.bins?.[idx]?.label || "approach";
-    rows.push({
-      factor: "Rough penalty",
-      venue: `${maxPen.toFixed(2)} strokes`,
-      read: `Peaks in ${zone}`,
-    });
+    push("Rough cost", maxPen, 0.12, "num2", `Peaks in ${zone}`);
   }
   if (bog && bird && Number.isFinite(bog.courseDisplay) && Number.isFinite(bird.courseDisplay)) {
     if (bog.courseDisplay - bird.courseDisplay >= 0.15 || bog.difficulty === "harder") {
-      rows.push({
-        factor: "Bogey pressure",
-        venue: `${courseBreakdownFormatDisplay("num2", bog.courseDisplay)} / rnd`,
-        read: `Birdies ${courseBreakdownFormatDisplay("num2", bird.courseDisplay)} — thin margin`,
-      });
+      push("Bogeys / round", num(bog.courseDisplay, NaN), num(bird.courseDisplay, NaN), "num2", "Bogey rate vs birdie rate");
     }
   }
-  if (scram?.difficulty === "harder") {
-    rows.push({
-      factor: "Scrambling",
-      venue: courseBreakdownFormatDisplay("pct", scram.courseDisplay),
-      read: `Tour ${courseBreakdownFormatDisplay("pct", scram.tourDisplay)}`,
-    });
-  }
-  if (courseRow && num(courseRow.arg_sg, 0) > 0.04) {
-    rows.push({ factor: "Short game", venue: "Elevated", read: "ARG coeff above tour" });
-  }
-  if (courseRow && num(courseRow.miss_fw_pen_frac, 0) > num(tourMeans?.miss_fw_pen_frac, 0) + 0.002) {
-    rows.push({ factor: "Missed fairway", venue: "Punished", read: "Above-tour miss-FW penalty" });
-  }
   if (Number.isFinite(num(f?.grass?.rough_length_in, NaN)) && f.grass.rough_length_in >= 2.5) {
-    rows.push({
-      factor: "Rough length",
-      venue: `${num(f.grass.rough_length_in).toFixed(1)}"`,
-      read: "Thick lies off the short grass",
-    });
+    push("Rough length", num(f.grass.rough_length_in, NaN), 2.0, "num1", "Thick lies off the short grass");
   }
-  return rows.slice(0, 8);
+
+  const seen = new Set();
+  const uniq = [];
+  for (const r of rows) {
+    const k = String(r.label || "").toLowerCase();
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
+    uniq.push(r);
+  }
+  uniq.sort((a, b) => num(b.sort, 0) - num(a.sort, 0));
+  return uniq.slice(0, 6);
 }
 
 function courseBreakdownKeySkillAxisIndices(courseRow, tour5, venue5) {
@@ -16430,7 +16493,57 @@ function courseBreakdownDominantSkillLabel(axisZ, keyIdxs, pickLowest = false) {
   return COURSE_FIT_RADAR_SPOKE_LABELS[pickI] || "";
 }
 
-function courseBreakdownPlayerFitLists(courseRow, fieldRows = null, limit = 5) {
+/**
+ * Who fits / struggles — same tour-relative CKS fit index as Course Key Stats.
+ * Falls back to radar skill scores only when CKS fits are unavailable.
+ */
+function courseBreakdownPlayerFitLists(courseRow, fieldRows = null, limit = 5, cksFits = null) {
+  const emphasisFromMetrics = (metrics) =>
+    (metrics || [])
+      .filter((m) => Number.isFinite(m.r) && m.r > 0)
+      .slice(0, 2)
+      .map((m) => String(m.label || m.key || "").replace(/^SG:\s*/i, ""))
+      .filter(Boolean);
+
+  const fromCks = Array.isArray(cksFits) && cksFits.length
+    ? cksFits
+    : COURSE_KEY_STATS_CACHE?.current?.fits ||
+      APP_WEEK_PRECOMPUTE?.courseKeyStats?.fits ||
+      null;
+
+  if (fromCks?.length) {
+    const ranked = [...fromCks]
+      .filter((x) => x?.name && Number.isFinite(num(x.fit, NaN)))
+      .sort((a, b) => num(b.fit, 0) - num(a.fit, 0) || num(b.raw, 0) - num(a.raw, 0));
+    const fits = ranked.slice(0, limit).map((x) => ({
+      name: x.name,
+      fit: Math.round(num(x.fit, 0)),
+      skillZ: Math.round(num(x.fit, 0)),
+      cat: "Fit",
+      dgId: x.dgId,
+    }));
+    const fitNames = new Set(fits.map((x) => x.name));
+    // Weak = lowest tour-relative fits in the field (never overlap the top fits).
+    const struggles = [...ranked]
+      .reverse()
+      .filter((x) => !fitNames.has(x.name))
+      .slice(0, limit)
+      .map((x) => ({
+        name: x.name,
+        fit: Math.round(num(x.fit, 0)),
+        skillZ: Math.round(num(x.fit, 0)),
+        cat: "Weak",
+        dgId: x.dgId,
+      }));
+    const metrics = COURSE_KEY_STATS_CACHE?.current?.metrics || APP_WEEK_PRECOMPUTE?.courseKeyStats?.metrics;
+    return {
+      fits,
+      struggles,
+      emphasis: emphasisFromMetrics(metrics),
+      eliteCut: ranked.length,
+    };
+  }
+
   if (!courseRow) return { fits: [], struggles: [], emphasis: [], eliteCut: 0 };
   const pool = fieldRows?.length ? fieldRows : courseFitPlayerPool();
   if (!pool.length) return { fits: [], struggles: [], emphasis: [], eliteCut: 0 };
@@ -16444,31 +16557,32 @@ function courseBreakdownPlayerFitLists(courseRow, fieldRows = null, limit = 5) {
     .filter((row) => eliteIds.has(Math.round(num(row.r?.dg_id, NaN))))
     .map((row) => {
       const skillZ = courseBreakdownEliteKeySkillScore(row.axisZ, keyIdxs, venue5, tour5);
+      const fit = cksFitIndexFromTourZ(skillZ);
       return {
         row: row.r,
-        skillZ,
+        skillZ: fit,
+        fit,
         sgTotal: num(row.r?.sg_total, NaN),
         name: displayGolferName(row.r?.player_name || ""),
         catBest: courseBreakdownDominantSkillLabel(row.axisZ, keyIdxs, false),
         catWorst: courseBreakdownDominantSkillLabel(row.axisZ, keyIdxs, true),
       };
     })
-    .filter((x) => x.name && Number.isFinite(x.skillZ));
-  scored.sort((a, b) => b.skillZ - a.skillZ || b.sgTotal - a.sgTotal);
+    .filter((x) => x.name && Number.isFinite(x.fit));
+  scored.sort((a, b) => b.fit - a.fit || b.sgTotal - a.sgTotal);
   const fits = scored.slice(0, limit).map((x) => ({
     ...x,
-    fit: x.skillZ,
-    cat: x.catBest,
+    cat: x.catBest || "Fit",
   }));
   const fitNames = new Set(fits.map((x) => x.name));
-  const strugglePool = [...scored].reverse().filter((x) => x.skillZ <= 0 && !fitNames.has(x.name));
-  const strugglesSource =
-    strugglePool.length >= Math.min(limit, 3) ? strugglePool : [...scored].reverse().filter((x) => !fitNames.has(x.name));
-  const struggles = strugglesSource.slice(0, limit).map((x) => ({
-    ...x,
-    fit: x.skillZ,
-    cat: x.catWorst,
-  }));
+  const struggles = [...scored]
+    .reverse()
+    .filter((x) => !fitNames.has(x.name))
+    .slice(0, limit)
+    .map((x) => ({
+      ...x,
+      cat: x.catWorst || "Weak",
+    }));
   return { fits, struggles, emphasis, eliteCut };
 }
 
@@ -17386,41 +17500,119 @@ function renderCourseBreakdownDashboard(dash) {
     }
   }
 
-  const barsHost = document.getElementById("cb-need-bars");
-  const needEmpty = document.getElementById("cb-need-empty");
-  if (barsHost) {
-    barsHost.replaceChildren();
-    const bars = dash.need || [];
-    if (needEmpty) needEmpty.hidden = bars.length > 0;
-    const maxPct = Math.max(1, ...bars.map((b) => num(b.pct, 0)));
-    for (const b of bars) {
+  const paintCompareBars = (hostId, emptyId, bars, warnTone = false) => {
+    const host = document.getElementById(hostId);
+    const empty = emptyId ? document.getElementById(emptyId) : null;
+    if (!host) return;
+    host.replaceChildren();
+    if (empty) {
+      empty.textContent = "";
+      empty.hidden = true;
+    }
+    const raw = Array.isArray(bars) ? bars : [];
+    if (!raw.length) return;
+    const list = [];
+    for (const src of raw) {
+      const b = { ...src };
+      // Legacy problems table rows ({factor, venue:string, read}).
+      if (b.factor && !b.label) {
+        b.label = b.factor;
+        const venueNum = num(b.venue, NaN);
+        if (!Number.isFinite(venueNum) && !("tour" in b)) continue;
+        b.venue = venueNum;
+        const m = String(b.read || "").match(/Tour\s+(-?\d+(?:\.\d+)?)/i);
+        if (!("tour" in b)) b.tour = m ? num(m[1], NaN) : NaN;
+        b.fmt = b.fmt || "num3";
+        b.note = b.note || String(b.read || "").replace(/Tour\s+-?\d+(?:\.\d+)?\s*[—–-]\s*/i, "").trim();
+      }
+      list.push(b);
+    }
+    if (!list.length) return;
+    const legacyPctMax = Math.max(1, ...list.map((x) => num(x.pct, 0)));
+    for (const b of list) {
+      // Legacy single-pct bars (old bake) → still render.
+      if (!("venue" in b) && Number.isFinite(b.pct)) {
+        const row = document.createElement("div");
+        row.className = "cb-bar-row";
+        row.setAttribute("role", "listitem");
+        const name = document.createElement("div");
+        name.className = "cb-bar-name";
+        name.textContent = b.label;
+        const track = document.createElement("div");
+        track.className = "cb-bar-track";
+        const fill = document.createElement("div");
+        fill.className = `cb-bar-fill${warnTone ? " cb-bar-fill--warn" : ""}`;
+        fill.style.width = `${Math.max(6, (num(b.pct, 0) / legacyPctMax) * 100)}%`;
+        track.appendChild(fill);
+        const val = document.createElement("div");
+        val.className = "cb-bar-val";
+        val.textContent = `${num(b.pct, 0).toFixed(0)}%`;
+        row.appendChild(name);
+        row.appendChild(track);
+        row.appendChild(val);
+        if (b.note) {
+          const note = document.createElement("div");
+          note.className = "cb-bar-note";
+          note.textContent = b.note;
+          row.appendChild(note);
+        }
+        host.appendChild(row);
+        continue;
+      }
+
+      const venue = num(b.venue, NaN);
+      const tour = num(b.tour, NaN);
+      // Per-row scale so mixed units (coeffs vs % vs penalties) stay readable.
+      const rowMax = Math.max(0.001, ...[venue, tour].filter(Number.isFinite).map((v) => Math.abs(v)));
+
       const row = document.createElement("div");
-      row.className = "cb-bar-row";
+      row.className = "cb-bar-row cb-bar-row--compare";
       row.setAttribute("role", "listitem");
       const name = document.createElement("div");
       name.className = "cb-bar-name";
       name.textContent = b.label;
-      const track = document.createElement("div");
-      track.className = "cb-bar-track";
-      const fill = document.createElement("div");
-      fill.className = "cb-bar-fill";
-      fill.style.width = `${Math.max(6, (num(b.pct, 0) / maxPct) * 100)}%`;
-      track.appendChild(fill);
-      const val = document.createElement("div");
-      val.className = "cb-bar-val";
-      val.textContent = Number.isFinite(b.pct) ? `${b.pct.toFixed(0)}%` : "—";
+      const stack = document.createElement("div");
+      stack.className = "cb-compare-stack";
+
+      const mkLine = (kind, value) => {
+        const line = document.createElement("div");
+        line.className = "cb-compare-line";
+        const track = document.createElement("div");
+        track.className = "cb-bar-track";
+        const fill = document.createElement("div");
+        fill.className =
+          kind === "tour"
+            ? "cb-bar-fill cb-bar-fill--tour"
+            : warnTone
+              ? "cb-bar-fill cb-bar-fill--warn"
+              : "cb-bar-fill";
+        const width = Number.isFinite(value) ? Math.max(4, (Math.abs(value) / rowMax) * 100) : 0;
+        fill.style.width = `${width}%`;
+        track.appendChild(fill);
+        const val = document.createElement("div");
+        val.className = `cb-compare-val${kind === "tour" ? " cb-compare-val--tour" : ""}`;
+        val.textContent = courseBreakdownFmtCompareVal(value, b.fmt || "num3");
+        line.appendChild(track);
+        line.appendChild(val);
+        return line;
+      };
+
+      stack.appendChild(mkLine("venue", venue));
+      if (Number.isFinite(tour)) stack.appendChild(mkLine("tour", tour));
       row.appendChild(name);
-      row.appendChild(track);
-      row.appendChild(val);
+      row.appendChild(stack);
       if (b.note) {
         const note = document.createElement("div");
         note.className = "cb-bar-note";
         note.textContent = b.note;
         row.appendChild(note);
       }
-      barsHost.appendChild(row);
+      host.appendChild(row);
     }
-  }
+  };
+
+  paintCompareBars("cb-need-bars", "cb-need-empty", dash.need || [], false);
+  paintCompareBars("cb-problems-bars", "cb-problems-empty", dash.problems || [], true);
 
   const fillTable = (tableId, emptyId, rows, cols) => {
     const table = document.getElementById(tableId);
@@ -17429,7 +17621,10 @@ function renderCourseBreakdownDashboard(dash) {
     if (!tbody) return;
     tbody.replaceChildren();
     if (!rows?.length) {
-      if (empty) empty.hidden = false;
+      if (empty) {
+        empty.textContent = "";
+        empty.hidden = true;
+      }
       return;
     }
     if (empty) empty.hidden = true;
@@ -17447,23 +17642,45 @@ function renderCourseBreakdownDashboard(dash) {
     }
   };
 
-  fillTable("cb-problems-table", "cb-problems-empty", dash.problems, [
-    { get: (r) => r.factor },
-    { get: (r) => r.venue },
-    { get: (r) => r.read },
-  ]);
+  const corrRows = cksAttachTourBaselines(
+    (dash.correlate || []).map((r) => ({
+      ...r,
+      key: r.key || r.label,
+      r: r.corr,
+      tourR: r.tourR,
+      lift: r.lift,
+    })),
+  ).map((r) => ({
+    ...r,
+    corr: r.r,
+    tourR: r.tourR,
+    lift: r.lift,
+  }));
 
-  fillTable("cb-correlate-table", "cb-corr-empty", dash.correlate, [
+  fillTable("cb-correlate-table", "cb-corr-empty", corrRows, [
     { get: (r) => r.label },
     {
-      cls: "num",
+      cls: "num cb-metric-num",
       get: (r) => (Number.isFinite(r.corr) ? r.corr.toFixed(2) : "—"),
     },
     {
-      get: (r) =>
-        (r.leaders || [])
-          .map((x) => `${x.name} (${x.value})`)
-          .join(" · ") || r.leadersText || "—",
+      cls: "num cb-metric-num",
+      get: (r) => (Number.isFinite(r.tourR) ? r.tourR.toFixed(2) : "—"),
+    },
+    {
+      cls: "num cb-metric-num cb-metric-lift",
+      get: (r) => cksFormatCorrLift(Number.isFinite(r.lift) ? r.lift : cksCorrLift(r.corr, r.tourR)),
+    },
+    {
+      cls: "cb-metric-leaders",
+      html: true,
+      get: (r) => {
+        const parts = (r.leaders || []).map(
+          (x) =>
+            `${escapeHtmlText(x.name)} <span class="cb-metric-val">(${escapeHtmlText(String(x.value))})</span>`,
+        );
+        return parts.length ? parts.join(" · ") : escapeHtmlText(r.leadersText || "—");
+      },
     },
   ]);
 
@@ -17474,21 +17691,33 @@ function renderCourseBreakdownDashboard(dash) {
     [
       { get: (r) => r.window },
       {
+        cls: "cb-metric-leaders",
+        html: true,
         get: (r) => {
           const p = r.leaders?.[0];
-          return p ? `${p.name} (${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}, n=${p.n})` : "—";
+          if (!p) return "—";
+          const v = `${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}`;
+          return `${escapeHtmlText(p.name)} <span class="cb-metric-val">(${v})</span>`;
         },
       },
       {
+        cls: "cb-metric-leaders",
+        html: true,
         get: (r) => {
           const p = r.leaders?.[1];
-          return p ? `${p.name} (${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}, n=${p.n})` : "—";
+          if (!p) return "—";
+          const v = `${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}`;
+          return `${escapeHtmlText(p.name)} <span class="cb-metric-val">(${v})</span>`;
         },
       },
       {
+        cls: "cb-metric-leaders",
+        html: true,
         get: (r) => {
           const p = r.leaders?.[2];
-          return p ? `${p.name} (${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}, n=${p.n})` : "—";
+          if (!p) return "—";
+          const v = `${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}`;
+          return `${escapeHtmlText(p.name)} <span class="cb-metric-val">(${v})</span>`;
         },
       },
     ],
@@ -17497,13 +17726,16 @@ function renderCourseBreakdownDashboard(dash) {
   const fitCols = [
     { get: (r) => r.name },
     {
-      cls: "num",
+      cls: "num cb-metric-num cb-fit-edge",
       get: (r) => {
-        const z = r.skillZ ?? r.fit;
-        return Number.isFinite(z) ? `${z >= 0 ? "+" : ""}${z.toFixed(2)}` : "—";
+        const z = Math.round(num(r.skillZ ?? r.fit, NaN));
+        return Number.isFinite(z) ? `${z}%` : "—";
       },
     },
-    { get: (r) => r.cat || "—" },
+    {
+      cls: "cb-fit-skill",
+      get: (r) => r.cat || "—",
+    },
   ];
   fillTable("cb-fits-table", null, dash.fits, fitCols);
   fillTable("cb-struggles-table", null, dash.struggles, fitCols);
@@ -17514,15 +17746,112 @@ async function buildCourseBreakdownInsights(holePars, rows, courseName) {
   await ensureAppWeekPrecomputeLoaded().catch(() => null);
   const bakedDash = APP_WEEK_PRECOMPUTE?.courseBreakdown;
   if (bakedDash?.need || bakedDash?.correlate || bakedDash?.chips) {
+    // Drop stale broad composites and collapse collinear proximity bins from baked lists.
+    let sawProx = false;
+    const correlate = (bakedDash.correlate || []).filter((r) => {
+      const lab = String(r.label || "");
+      if (/tee-to-green|\bsg:\s*total\b/i.test(lab)) return false;
+      if (cksIsProximityMetric(r)) {
+        if (sawProx) return false;
+        sawProx = true;
+      }
+      return true;
+    });
+    // Prefer tour-relative CKS fits over stale field-percentile bake.
+    const cksFitsInstant =
+      APP_WEEK_PRECOMPUTE?.courseKeyStats?.fits ||
+      COURSE_KEY_STATS_CACHE?.current?.fits ||
+      null;
+    const fitInstant = courseBreakdownPlayerFitLists(null, rows, 5, cksFitsInstant);
     renderCourseBreakdownDashboard({
       chips: bakedDash.chips || [],
       need: bakedDash.need || [],
       problems: bakedDash.problems || [],
-      correlate: bakedDash.correlate || [],
+      correlate,
       approachLeaders: bakedDash.approachLeaders || [],
-      fits: bakedDash.fits || [],
-      struggles: bakedDash.struggles || [],
+      fits: fitInstant.fits?.length ? fitInstant.fits : bakedDash.fits || [],
+      struggles: fitInstant.struggles?.length ? fitInstant.struggles : bakedDash.struggles || [],
     });
+    // Refresh problems + correlate + fits from live course model / CKS.
+    void (async () => {
+      try {
+        await Promise.all([
+          ensureCourseKeyStatsLoaded().catch(() => null),
+          ensureApproachSkillByDgId().catch(() => null),
+          ensurePropsRhBootstrap().catch(() => null),
+          loadCourseTableJson().catch(() => null),
+        ]);
+        const courseRow = courseBreakdownActiveCourseRow();
+        const tourMeans = COURSE_TABLE_PAYLOAD?.means || {};
+        const approachMeans = await courseBreakdownFieldApproachMeans().catch(() => null);
+        const approach = approachMeans
+          ? courseBreakdownScaleApproachRow(approachMeans, courseRow || {}, tourMeans)
+          : { bins: [], rghPen: [] };
+        const metrics = courseBreakdownMetricSnapshots();
+        const rhFacts = propsRhCourseFactsForVenue();
+        const liveProblems = courseBreakdownProblemRows({
+          metrics,
+          approach,
+          courseRow,
+          tourMeans,
+          rhFacts,
+        });
+        const approachImpact = await courseBreakdownApproachImpactSegments(rows).catch(() => []);
+        const sgImpact = courseBreakdownSgImpactSegments(rows);
+        const liveNeed = courseBreakdownNeedBars(sgImpact, approachImpact, rhFacts, courseRow, tourMeans);
+        const asMap = await ensureApproachSkillByDgId().catch(() => null);
+        const approachBinLeaders = courseBreakdownApproachBinLeaders(rows, asMap, 3, 15);
+        const cksPayload = COURSE_KEY_STATS_CACHE;
+        const baked = cksResolvePrecomputed(courseName, cksPayload);
+        const cksMetrics = cksAttachTourBaselines(
+          baked?.metrics || cksPayload?.current?.metrics || [],
+          cksPayload?.tourBaselines,
+        );
+        const liveCorr = courseBreakdownSuccessSkillRows({
+          courseRow,
+          tourMeans,
+          fieldRows: rows,
+          approachImpact,
+          binLeaders: approachBinLeaders,
+          driving: null,
+          metrics,
+          asMap,
+          rhFacts,
+          cksMetrics,
+        });
+        const liveFits = courseBreakdownPlayerFitLists(
+          courseRow,
+          rows,
+          5,
+          baked?.fits || cksPayload?.current?.fits || cksFitsInstant,
+        );
+        const volumeOrder = new Map(
+          (approachImpact || []).map((x, i) => [String(x.label || "").trim().toLowerCase(), num(x.pct, 0) || 100 - i]),
+        );
+        const liveApproachLeaders = [...(approachBinLeaders || [])]
+          .sort((a, b) => {
+            const pa = volumeOrder.get(String(a.label || "").toLowerCase()) ?? 0;
+            const pb = volumeOrder.get(String(b.label || "").toLowerCase()) ?? 0;
+            return pb - pa;
+          })
+          .filter((b) => b.leaders?.length)
+          .slice(0, 8)
+          .map((b) => ({ window: b.label, leaders: b.leaders }));
+        if (liveNeed?.length || liveProblems?.length || liveCorr?.length || liveFits.fits?.length) {
+          renderCourseBreakdownDashboard({
+            chips: bakedDash.chips || [],
+            need: liveNeed?.length ? liveNeed : bakedDash.need || [],
+            problems: liveProblems?.length ? liveProblems : bakedDash.problems || [],
+            correlate: liveCorr?.length ? liveCorr : correlate,
+            approachLeaders: liveApproachLeaders.length ? liveApproachLeaders : bakedDash.approachLeaders || [],
+            fits: liveFits.fits?.length ? liveFits.fits : bakedDash.fits || [],
+            struggles: liveFits.struggles?.length ? liveFits.struggles : bakedDash.struggles || [],
+          });
+        }
+      } catch {
+        /* keep baked panels */
+      }
+    })();
     return;
   }
 
@@ -17545,11 +17874,19 @@ async function buildCourseBreakdownInsights(holePars, rows, courseName) {
   const asMap = await ensureApproachSkillByDgId();
   courseFitSetApproachBinWeights(courseFitVenueApproachBinWeights(approachImpact, courseRow));
   const approachBinLeaders = courseBreakdownApproachBinLeaders(rows, asMap, 3, 15);
-  const playerFit = courseBreakdownPlayerFitLists(courseRow, rows);
   const rhFacts = propsRhCourseFactsForVenue();
   const cksPayload = COURSE_KEY_STATS_CACHE;
   const baked = cksResolvePrecomputed(courseName, cksPayload);
-  const cksMetrics = baked?.metrics || cksPayload?.current?.metrics || [];
+  const playerFit = courseBreakdownPlayerFitLists(
+    courseRow,
+    rows,
+    5,
+    baked?.fits || cksPayload?.current?.fits || null,
+  );
+  const cksMetrics = cksAttachTourBaselines(
+    baked?.metrics || cksPayload?.current?.metrics || [],
+    cksPayload?.tourBaselines,
+  );
 
   const correlate = courseBreakdownSuccessSkillRows({
     courseRow,
@@ -17582,7 +17919,7 @@ async function buildCourseBreakdownInsights(holePars, rows, courseName) {
 
   renderCourseBreakdownDashboard({
     chips: courseBreakdownRhFactChips(rhFacts),
-    need: courseBreakdownNeedBars(sgImpact, approachImpact, rhFacts),
+    need: courseBreakdownNeedBars(sgImpact, approachImpact, rhFacts, courseRow, tourMeans),
     problems: courseBreakdownProblemRows({ metrics, approach, courseRow, tourMeans, rhFacts }),
     correlate,
     approachLeaders,
@@ -17594,7 +17931,7 @@ async function buildCourseBreakdownInsights(holePars, rows, courseName) {
 function buildCourseBreakdownTab() {
   const m = DATA?.meta || {};
   const courseName =
-    formatCourseNameForDisplay(String(m.course_used || DATA?.course_used || "").trim()) || "Course";
+    formatCourseNameForDisplay(String(m.course_used || DATA?.course_used || "").trim()) || "";
   const eventName = formatEventNameForDisplay(String(m.event_name || DATA?.event_name || "").trim()) || "";
   let holePars = Array.isArray(m.hole_pars)
     ? m.hole_pars
@@ -17646,9 +17983,9 @@ function buildCourseBreakdownTab() {
   const rows = courseBreakdownFieldRows();
 
   const courseTagSg = document.getElementById("course-sg-impact-course");
-  if (courseTagSg) courseTagSg.textContent = `Course: ${courseName}`;
+  if (courseTagSg) courseTagSg.textContent = courseName ? `Course: ${courseName}` : "";
   const courseTagAp = document.getElementById("course-approach-impact-course");
-  if (courseTagAp) courseTagAp.textContent = `Course: ${courseName}`;
+  if (courseTagAp) courseTagAp.textContent = courseName ? `Course: ${courseName}` : "";
 
   // Legacy info/boxplot/skill hosts are hidden — skip their work.
   void buildCourseBreakdownInsights(holePars, rows, courseName);
@@ -17737,9 +18074,10 @@ function setCourseFitDistPanelVisibility(hasData, emptyMessage = "") {
   const emptyEl = document.getElementById("course-fit-dist-empty");
   const chartsEl = document.getElementById("course-fit-dist-charts");
   if (emptyEl) {
-    emptyEl.hidden = Boolean(hasData);
-    if (!hasData && emptyMessage) emptyEl.textContent = emptyMessage;
+    emptyEl.textContent = "";
+    emptyEl.hidden = true;
   }
+  void emptyMessage;
   if (chartsEl) chartsEl.hidden = !hasData;
 }
 
@@ -18751,6 +19089,7 @@ function cksVenueRhContext() {
     difficulty: f?.difficulty || null,
     lengthLabel: cksYardsToLengthLabel(yards),
     types: f?.course_types || [],
+    courseRow: courseBreakdownActiveCourseRow(),
     preferredRhKeys: new Set(
       [
         f?.grass?.greens?.[0] ? `green:${String(f.grass.greens[0]).toLowerCase()}` : "",
@@ -18829,6 +19168,21 @@ function cksApproachSkillValue(dgId, sgKey) {
   return num(skill?.[sgKey], NaN);
 }
 
+/** Single blended proximity skill across approach windows (avoids 5 highly-correlated bins). */
+function cksApproachProximityValue(dgId) {
+  const id = Math.round(num(dgId, NaN));
+  if (!Number.isFinite(id)) return NaN;
+  const skill = approachSkillByDgIdCache?.get(id);
+  if (!skill) return NaN;
+  const vals = [];
+  for (const def of APPROACH_SKILL_BIN_DEFS) {
+    const v = num(skill[def.sgKey], NaN);
+    if (Number.isFinite(v)) vals.push(v);
+  }
+  if (!vals.length) return NaN;
+  return vals.reduce((a, b) => a + b, 0) / vals.length;
+}
+
 function cksPlayerFormMetric(dgId, key, ctx) {
   const id = Math.round(num(dgId, NaN));
   const row =
@@ -18857,6 +19211,7 @@ function cksPlayerFormMetric(dgId, key, ctx) {
   if (key === "gir") return num(rh?.gir_pct ?? row?.gir, NaN);
   if (key === "prox_fw") return num(row?.prox_fw, NaN);
   if (key === "birdies") return num(rh?.bob_pct ?? row?.birdies, NaN);
+  if (key === "app_proximity") return cksApproachProximityValue(id);
   if (key.startsWith("appbin:")) return cksApproachSkillValue(id, key.slice(7));
   if (key.startsWith("rh_green:")) return cksPlayerRhSplitSg(id, "green", key.slice(9));
   if (key.startsWith("rh_length:")) return cksPlayerRhSplitSg(id, "length", key.slice(10));
@@ -18867,12 +19222,130 @@ function cksPlayerFormMetric(dgId, key, ctx) {
   return NaN;
 }
 
+/** (venue_r − tour_r) / |tour_r| — how much stronger the skill predicts finishes here. */
+function cksCorrLift(venueR, tourR) {
+  if (!Number.isFinite(venueR) || !Number.isFinite(tourR)) return NaN;
+  if (Math.abs(tourR) >= 0.02) return (venueR - tourR) / Math.abs(tourR);
+  return venueR - tourR;
+}
+
+function cksFormatCorrLift(lift) {
+  if (!Number.isFinite(lift)) return "—";
+  const pct = Math.round(lift * 100);
+  if (pct === 0) return "≈ tour";
+  return pct > 0 ? `+${pct}%` : `${pct}%`;
+}
+
+/** Fit / success weight: venue r amplified by how far it beats tour baseline. */
+function cksSkillImportanceWeight(m) {
+  const r = Math.max(0, num(m?.r, 0));
+  if (!(r > 0)) return 0;
+  const lift = Number.isFinite(m?.lift) ? num(m.lift, 0) : cksCorrLift(r, num(m?.tourR, NaN));
+  if (!Number.isFinite(lift)) return r;
+  // Cap amplification so one metric can't dominate thin fields.
+  const boost = 1 + Math.max(-0.35, Math.min(1.75, lift));
+  return r * Math.max(0.25, boost);
+}
+
+/** Resolve a tour-baseline row for a metric key (with sensible proxies). */
+function cksTourBaselineForKey(key, byKey = {}) {
+  const k = String(key || "");
+  if (byKey[k]) return byKey[k];
+  if (k.startsWith("rh_green:")) return byKey.sg_putt || null;
+  if (k.startsWith("appbin:") || k === "app_proximity") return byKey.sg_app || null;
+  if (k === "driving_acc" || k === "fairways") return byKey.fairways || byKey.driving_acc || null;
+  if (k === "driving_dist") return byKey.sg_ott || null;
+  if (k === "gir") return byKey.gir || null;
+  return null;
+}
+
+/** Attach tour-baseline r / lift onto CKS metrics from baked tourBaselines. */
+function cksAttachTourBaselines(metrics, tourBaselines = null) {
+  const byKey =
+    tourBaselines?.byKey ||
+    COURSE_KEY_STATS_CACHE?.tourBaselines?.byKey ||
+    APP_WEEK_PRECOMPUTE?.tourBaselines?.byKey ||
+    {};
+  return (metrics || []).map((m) => {
+    const key = String(m.key || "");
+    const tour = cksTourBaselineForKey(key, byKey);
+    const tourR = Number.isFinite(m.tourR) ? num(m.tourR, NaN) : num(tour?.r, NaN);
+    const venueR = num(m.r, NaN);
+    let lift = Number.isFinite(m.lift) ? num(m.lift, NaN) : cksCorrLift(venueR, tourR);
+    // Always surface a lift when both rs exist — even for near-zero tour baselines.
+    if (!Number.isFinite(lift) && Number.isFinite(venueR) && Number.isFinite(tourR)) {
+      lift = Math.abs(tourR) >= 0.02 ? (venueR - tourR) / Math.abs(tourR) : venueR - tourR;
+    }
+    return {
+      ...m,
+      tourR: Number.isFinite(tourR) ? tourR : null,
+      lift: Number.isFinite(lift) ? Math.round(lift * 1000) / 1000 : null,
+      tourN: tour?.nVenues || m.tourN || null,
+    };
+  });
+}
+
+/** Stable tournament id at a venue: year + event_id/name (not player-event). */
+function cksCourseTournamentKey(r) {
+  const y = Math.round(num(r?.year, NaN));
+  const id = String(r?.event_id || "").trim();
+  const name = String(r?.event_name || "").trim().toLowerCase();
+  if (!Number.isFinite(y) && !id && !name) return "";
+  return `${Number.isFinite(y) ? y : ""}|${id}|${name}`;
+}
+
+/**
+ * Last N tournaments staged at this course (usually ~N years for annual hosts).
+ * Prefer event_completed / play_date, then season year.
+ */
+/** Normalize course-history dates (ISO or M/D/YYYY) to sortable YYYY-MM-DD. */
+function cksTournamentSortDate(r) {
+  const play = String(r?.play_date || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(play)) return play.slice(0, 10);
+  const completed = String(r?.event_completed || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(completed)) return completed.slice(0, 10);
+  const mdy = completed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (mdy) {
+    const mm = String(mdy[1]).padStart(2, "0");
+    const dd = String(mdy[2]).padStart(2, "0");
+    return `${mdy[3]}-${mm}-${dd}`;
+  }
+  const y = Math.round(num(r?.year, NaN));
+  return Number.isFinite(y) ? `${y}-12-31` : "";
+}
+
+function cksSelectRecentTournamentKeys(entries, limit = 3) {
+  const meta = new Map();
+  for (const e of entries || []) {
+    const r = e.row || e;
+    const key = cksCourseTournamentKey(r);
+    if (!key) continue;
+    const y = Math.round(num(r.year, NaN));
+    const sortDate = cksTournamentSortDate(r);
+    const prev = meta.get(key);
+    if (!prev || sortDate > prev.sortDate) meta.set(key, { year: y, sortDate });
+  }
+  return new Set(
+    [...meta.entries()]
+      .sort(
+        (a, b) =>
+          num(b[1].year, 0) - num(a[1].year, 0) ||
+          String(b[1].sortDate || "").localeCompare(String(a[1].sortDate || "")),
+      )
+      .slice(0, Math.max(1, limit))
+      .map(([k]) => k),
+  );
+}
+
+const CKS_COURSE_HISTORY_EVENTS = 3;
+
 /**
  * Correlate course-history skills + every Rabbit Hole condition split + approach bins
  * with finish position. Aggregates to player-event so finish isn't round-duplicated.
+ * Course-history window = last 3 tournaments at the venue (not a calendar-year cut).
  */
 function cksComputeKeyStats(entries, ctx) {
-  const minY = propsRhMinSeasonYear();
+  const recentTournaments = cksSelectRecentTournamentKeys(entries, CKS_COURSE_HISTORY_EVENTS);
   /** @type {Map<string, object>} */
   const eventMap = new Map();
   let nRounds = 0;
@@ -18880,8 +19353,7 @@ function cksComputeKeyStats(entries, ctx) {
     const r = e.row || e;
     const dgId = Math.round(num(e.dgId ?? e.dg_id ?? r.dg_id, NaN));
     if (!Number.isFinite(dgId)) continue;
-    const y = Math.round(num(r.year, NaN));
-    if (Number.isFinite(y) && y < minY) continue;
+    if (recentTournaments.size && !recentTournaments.has(cksCourseTournamentKey(r))) continue;
     nRounds += 1;
     const finish = cksParseFinishRank(r.fin_text);
     const evKey = `${dgId}|${y}|${String(r.event_id || r.event_name || "").trim().toLowerCase()}`;
@@ -18956,13 +19428,12 @@ function cksComputeKeyStats(entries, ctx) {
 
   const out = [];
   const puttLabel = ctx.greens ? `SG: Putting (${ctx.greens})` : "SG: Putting";
-  // Skill / process stats only — skip finish-tautological counting (birdies, putts, bogeys).
+  // Skill / process stats only — skip composites (T2G/Total) and finish-tautological counting.
   const eventCandidates = [
     { key: "sg_app", label: "SG: Approach", invert: false },
     { key: "sg_ott", label: "SG: Off-the-Tee", invert: false },
     { key: "sg_arg", label: "SG: Around-the-Green", invert: false },
     { key: "sg_putt", label: puttLabel, invert: false },
-    { key: "sg_t2g", label: "SG: Tee-to-Green", invert: false },
     { key: "gir", label: "GIR", invert: false },
     { key: "fairways", label: "Fairways Hit", invert: false },
   ];
@@ -18990,63 +19461,48 @@ function cksComputeKeyStats(entries, ctx) {
     byPlayer.set(ev.dgId, prev);
   }
 
+  // Only venue-matched RH splits — not every grass/length/condition in the field universe.
   const playerCandidates = [];
-  const greenSeen = new Set();
-  const lengthSeen = new Set();
-  const conditionSeen = new Set();
-  for (const dgId of byPlayer.keys()) {
-    const viz = PROPS_RH_VIZ?.playersByDg?.[String(dgId)];
-    if (!viz) continue;
-    for (const g of viz.greenGrass || []) {
-      const lab = String(g.surface || "").trim();
-      if (!lab || greenSeen.has(lab.toLowerCase())) continue;
-      greenSeen.add(lab.toLowerCase());
-      playerCandidates.push({
-        key: `rh_green:${lab}`,
-        label: `SG: Putting (${lab})`,
-        venueBoost: ctx.preferredRhKeys?.has(`green:${lab.toLowerCase()}`) ? 0.015 : 0,
-      });
-    }
-    for (const g of viz.courseLength || []) {
-      const lab = String(g.label || "").trim();
-      if (!lab || lengthSeen.has(lab.toLowerCase())) continue;
-      lengthSeen.add(lab.toLowerCase());
-      playerCandidates.push({
-        key: `rh_length:${lab}`,
-        label: `Course Length (${lab})`,
-        venueBoost: ctx.preferredRhKeys?.has(`length:${lab.toLowerCase()}`) ? 0.015 : 0,
-      });
-    }
-    for (const g of viz.scoringCondition || []) {
-      const lab = String(g.label || "").trim();
-      if (!lab || conditionSeen.has(lab.toLowerCase())) continue;
-      conditionSeen.add(lab.toLowerCase());
-      playerCandidates.push({
-        key: `rh_condition:${lab}`,
-        label: `Scoring (${lab})`,
-        venueBoost: ctx.preferredRhKeys?.has(`condition:${lab.toLowerCase()}`) ? 0.015 : 0,
-      });
-    }
+  if (ctx.greens) {
+    playerCandidates.push({
+      key: `rh_green:${ctx.greens}`,
+      label: `SG: Putting (${ctx.greens})`,
+      venueBoost: 0.025,
+    });
+  }
+  if (ctx.lengthLabel) {
+    playerCandidates.push({
+      key: `rh_length:${ctx.lengthLabel}`,
+      label: `Course Length (${ctx.lengthLabel})`,
+      venueBoost: 0.025,
+    });
+  }
+  if (ctx.difficulty) {
+    playerCandidates.push({
+      key: `rh_condition:${ctx.difficulty}`,
+      label: `Scoring (${ctx.difficulty})`,
+      venueBoost: 0.025,
+    });
   }
 
+  // Venue approach demand from the course model (not field YTD shot counts).
+  const courseRow = ctx.courseRow || courseBreakdownActiveCourseRow();
+  const mixShares = courseTableVenueApproachMixPctBySgKey(courseRow);
+
+  // Score every approach window with RAW finish correlation; pick using venue mix.
   for (const def of APPROACH_SKILL_BIN_DEFS) {
-    let label = def.label;
-    if (/100-150/i.test(def.label)) label = "Proximity 100–150";
-    else if (/150-200/i.test(def.label)) label = "Proximity 150–200";
-    else if (/50-100/i.test(def.label)) label = "Proximity 50–100";
-    else if (/200\+/i.test(def.label)) label = "Proximity 200+";
-    else if (/Rough < 150/i.test(def.label)) label = "Proximity Rough <150";
-    else if (/Rough 150/i.test(def.label)) label = "Proximity Rough 150+";
+    const mixPct = num(mixShares.get(def.sgKey), 0);
     playerCandidates.push({
       key: `appbin:${def.sgKey}`,
-      label,
-      venueBoost: /150-200|100-150/i.test(def.label) ? 0.01 : 0,
+      label: cksApproachBinDisplayLabel(def),
+      venueBoost: 0,
+      mixPct,
     });
   }
 
   playerCandidates.push(
-    { key: "driving_dist", label: "Driving Distance", venueBoost: 0 },
-    { key: "driving_acc", label: "Driving Accuracy", venueBoost: 0 },
+    { key: "driving_dist", label: "Driving Distance", venueBoost: 0, mixPct: 0 },
+    { key: "driving_acc", label: "Driving Accuracy", venueBoost: 0, mixPct: 0 },
   );
 
   for (const c of playerCandidates) {
@@ -19060,28 +19516,131 @@ function cksComputeKeyStats(entries, ctx) {
     }
     const rRaw = cksPearson(xs, ys);
     if (!Number.isFinite(rRaw) || rRaw <= 0) continue;
-    const r = Math.min(0.99, rRaw + (c.venueBoost || 0));
     out.push({
       key: c.key,
       label: c.label,
-      r,
+      // Never inflate displayed correlation with mix / venue boosts.
+      r: rRaw,
       n: xs.length,
-      source: c.key.startsWith("rh_") ? "rabbit-hole" : c.key.startsWith("appbin:") ? "approach-skill" : "player-form",
+      source: c.key.startsWith("rh_")
+        ? "rabbit-hole"
+        : c.key.startsWith("appbin:")
+          ? "approach-skill"
+          : "player-form",
       venueBoost: c.venueBoost || 0,
+      mixPct: c.mixPct || 0,
     });
   }
 
-  out.sort((a, b) => b.r - a.r || (b.venueBoost || 0) - (a.venueBoost || 0));
+  const top = cksPickSkillMetrics(out, 8);
+  return {
+    metrics: top,
+    nRounds,
+    nPlayers: byPlayer.size,
+    nEvents: recentTournaments.size,
+    historyEvents: CKS_COURSE_HISTORY_EVENTS,
+  };
+}
+
+function cksApproachBinDisplayLabel(def) {
+  const lab = String(def?.label || def?.short || "");
+  if (/100-150/i.test(lab)) return "Proximity 100–150";
+  if (/150-200/i.test(lab)) return "Proximity 150–200";
+  if (/50-100/i.test(lab)) return "Proximity 50–100";
+  if (/200\+/i.test(lab)) return "Proximity 200+";
+  if (/Rough < 150|under_150_rgh/i.test(lab) || /under_150_rgh/i.test(def?.sgKey || "")) return "Proximity rough <150";
+  if (/Rough 150|over_150_rgh/i.test(lab) || /over_150_rgh/i.test(def?.sgKey || "")) return "Proximity rough 150+";
+  return lab || "Proximity";
+}
+
+/** Prefer venue-specific skills over broad composites like SG: T2G. */
+function cksSkillBucket(m) {
+  const k = String(m?.key || "");
+  if (k === "sg_t2g" || k === "sg_total") return "composite";
+  if (
+    k === "app_proximity" ||
+    k.startsWith("appbin:") ||
+    k.startsWith("rh_") ||
+    k === "driving_dist" ||
+    k === "driving_acc" ||
+    k === "gir" ||
+    k === "fairways"
+  ) {
+    return "specific";
+  }
+  if (k.startsWith("sg_")) return "category";
+  return "specific";
+}
+
+function cksIsProximityMetric(m) {
+  const k = String(m?.key || "");
+  const lab = String(m?.label || "");
+  return k === "app_proximity" || k.startsWith("appbin:") || /proximity|approach \d|approach rough/i.test(lab);
+}
+
+function cksPickSkillMetrics(rows, limit = 8) {
+  const withTour = cksAttachTourBaselines(rows);
+  const sorted = [...withTour].sort(
+    (a, b) =>
+      cksSkillImportanceWeight(b) - cksSkillImportanceWeight(a) ||
+      num(b.r, 0) - num(a.r, 0) ||
+      num(b.venueBoost, 0) - num(a.venueBoost, 0),
+  );
+  // Proximity: venue-demand window with positive finish signal.
+  // Rank by venueMix * r (course architecture × predictive value), require r > 0.
+  const proxSorted = [...(rows || [])]
+    .filter((r) => cksIsProximityMetric(r) && num(r.r, 0) > 0)
+    .sort(
+      (a, b) =>
+        num(b.mixPct, 0) * num(b.r, 0) - num(a.mixPct, 0) * num(a.r, 0) ||
+        num(b.mixPct, 0) - num(a.mixPct, 0) ||
+        num(b.r, 0) - num(a.r, 0),
+    );
+  const preferredProx = proxSorted[0] || null;
+
   const seen = new Set();
   const top = [];
-  for (const row of out) {
-    const lk = row.label.toLowerCase();
-    if (seen.has(lk)) continue;
+  let hasProximity = false;
+  const add = (row) => {
+    const lk = String(row.label || row.key || "")
+      .trim()
+      .toLowerCase();
+    if (!lk || seen.has(lk)) return false;
+    if (cksIsProximityMetric(row)) {
+      if (hasProximity) return false;
+      if (preferredProx && row.key !== preferredProx.key) return false;
+      hasProximity = true;
+    }
     seen.add(lk);
     top.push(row);
-    if (top.length >= 5) break;
+    return true;
+  };
+  if (preferredProx) add(preferredProx);
+  for (const row of sorted) {
+    if (top.length >= limit) break;
+    if (num(row.venueBoost, 0) > 0 && cksSkillBucket(row) === "specific") add(row);
   }
-  return { metrics: top, nRounds, nPlayers: byPlayer.size };
+  for (const row of sorted) {
+    if (top.length >= limit) break;
+    if (cksSkillBucket(row) === "specific") add(row);
+  }
+  // Prefer the specific proximity window over broad SG: Approach when both exist.
+  let cats = 0;
+  for (const row of sorted) {
+    if (top.length >= limit) break;
+    if (cksSkillBucket(row) !== "category") continue;
+    if (hasProximity && String(row.key || "") === "sg_app") continue;
+    if (cats >= 2) continue;
+    if (add(row)) cats += 1;
+  }
+  if (top.length < 3) {
+    for (const row of sorted) {
+      if (top.length >= limit) break;
+      if (cksSkillBucket(row) === "composite") add(row);
+    }
+  }
+  top.sort((a, b) => num(b.r, 0) - num(a.r, 0));
+  return top;
 }
 
 function cksShortMetricLabel(label) {
@@ -19102,7 +19661,7 @@ function cksShortMetricLabel(label) {
     const m = s.match(/\(([^)]+)\)/);
     return m ? `Score ${m[1]}` : "Scoring";
   }
-  if (/proximity/i.test(s)) return s.replace(/^Proximity\s*/i, "Prox ");
+  if (/approach proximity|proximity/i.test(s)) return "Prox";
   if (/driving distance/i.test(s)) return "Dist";
   if (/driving accuracy/i.test(s)) return "Acc";
   if (/^gir$/i.test(s)) return "GIR";
@@ -19124,6 +19683,31 @@ function cksPercentileRanks(vals) {
   return out;
 }
 
+function cksGlobalSkillZ(v, base) {
+  if (!Number.isFinite(v) || !base || !(num(base.sd, 0) > 1e-9)) return 0;
+  return (v - base.mean) / base.sd;
+}
+
+/** Tour-calibrated fit index: 50 ≈ tour avg on venue-weighted skills (not best-in-field → 99). */
+function cksFitIndexFromTourZ(blendedZ) {
+  const z = Math.max(-3, Math.min(3, num(blendedZ, 0)));
+  return Math.round(50 + 15 * z);
+}
+
+function cksFormatMetricAbs(key, v) {
+  if (!Number.isFinite(v)) return "—";
+  const k = String(key || "");
+  if (/gir|fairways|driving_acc|accuracy|pct/i.test(k)) {
+    let pct = v;
+    if (Math.abs(v) <= 1.5) pct = v * 100;
+    // Plain GIR / fairways counts (≈ greens or fairways per round) → % of 18.
+    else if (/^(gir|fairways)$/i.test(k) && v > 1.5 && v <= 18.5) pct = (v / 18) * 100;
+    return `${Math.round(pct)}%`;
+  }
+  if (Math.abs(v) >= 10) return v.toFixed(1);
+  return `${v >= 0 ? "+" : ""}${v.toFixed(2)}`;
+}
+
 function cksScoreFieldFits(metrics, ctx) {
   const field = [];
   const seen = new Set();
@@ -19143,33 +19727,31 @@ function cksScoreFieldFits(metrics, ctx) {
   }
   if (!metrics.length || !field.length) return [];
 
+  const baselines = COURSE_KEY_STATS_CACHE?.skillBaselines || {};
   const metricVals = metrics.map((m) => field.map((f) => cksPlayerFormMetric(f.dgId, m.key, ctx)));
-  const metricPcts = metricVals.map((col) => cksPercentileRanks(col));
-  const metricZs = metricVals.map((col) => {
-    const { mean, sd } = cksMeanSd(col);
-    return col.map((v) => (Number.isFinite(v) && Number.isFinite(mean) ? (v - mean) / (sd || 1) : 0));
-  });
-  const wSum = metrics.reduce((a, m) => a + Math.max(0, m.r), 0) || 1;
+  const weights = metrics.map((m) => cksSkillImportanceWeight(m));
+  const wSum = weights.reduce((a, w) => a + w, 0) || 1;
 
   const scored = field.map((f, i) => {
     let score = 0;
+    const absByKey = {};
     const pctByKey = {};
     metrics.forEach((m, mi) => {
-      const z = metricZs[mi][i];
-      const w = Math.max(0, m.r) / wSum;
-      score += w * z;
-      const pct = metricPcts[mi][i];
-      pctByKey[m.key] = Number.isFinite(pct) ? pct : null;
+      const v = metricVals[mi][i];
+      const z = cksGlobalSkillZ(v, baselines[m.key]);
+      score += (weights[mi] / wSum) * z;
+      absByKey[m.key] = Number.isFinite(v) ? v : null;
+      pctByKey[m.key] = Number.isFinite(v) ? Math.round(z * 100) / 100 : null;
     });
-    return { ...f, raw: score, pctByKey };
+    return {
+      ...f,
+      raw: score,
+      fit: cksFitIndexFromTourZ(score),
+      absByKey,
+      pctByKey,
+    };
   });
 
-  // Map raw z-blend to 0–99 fit via percentile ranks in field.
-  const sorted = [...scored].sort((a, b) => a.raw - b.raw);
-  const n = sorted.length;
-  for (let i = 0; i < n; i++) {
-    sorted[i].fit = Math.round((i / Math.max(1, n - 1)) * 99);
-  }
   scored.sort((a, b) => b.fit - a.fit || b.raw - a.raw);
   return scored;
 }
@@ -19253,6 +19835,8 @@ async function ensureCourseKeyStatsLoaded() {
       eventName: APP_WEEK_PRECOMPUTE.eventName,
       current: APP_WEEK_PRECOMPUTE.courseKeyStats,
       byCourseKey: {},
+      tourBaselines: APP_WEEK_PRECOMPUTE.tourBaselines || null,
+      skillBaselines: APP_WEEK_PRECOMPUTE.skillBaselines || null,
     };
     return COURSE_KEY_STATS_CACHE;
   }
@@ -19314,22 +19898,26 @@ function cksPaintTab({ metrics, nRounds, nPlayers, fits, venueLabel, emptyMessag
   if (!barsEl) return;
 
   if (venueEl) {
-    venueEl.textContent = metrics?.length
-      ? `${venueLabel} · ${nPlayers || 0} players · ${nRounds || 0} rounds`
-      : venueLabel;
+    const label = String(venueLabel || "").trim();
+    const isBlank = !label || label === "—";
+    venueEl.textContent = metrics?.length && !isBlank
+      ? `${label} · ${nPlayers || 0} players · ${nRounds || 0} rounds · last ${CKS_COURSE_HISTORY_EVENTS} events`
+      : isBlank
+        ? ""
+        : label;
   }
   if (emptyEl) {
-    if (!metrics?.length) {
-      emptyEl.hidden = false;
-      emptyEl.textContent = emptyMessage || "No course key stats yet.";
-    } else {
-      emptyEl.hidden = true;
-    }
+    // Missing history → blank panel (no developer / “no shard” copy).
+    emptyEl.textContent = "";
+    emptyEl.hidden = true;
   }
+  void emptyMessage;
 
   barsEl.replaceChildren();
-  const maxR = metrics?.[0]?.r || 1;
-  for (const m of metrics || []) {
+  const enriched = cksAttachTourBaselines(metrics);
+  // Absolute correlation scale (0–1), not rebased so the top venue skill fills the track.
+  const maxR = 1;
+  for (const m of enriched) {
     const row = document.createElement("div");
     row.className = "cks-bar-row";
     row.setAttribute("role", "listitem");
@@ -19338,16 +19926,24 @@ function cksPaintTab({ metrics, nRounds, nPlayers, fits, venueLabel, emptyMessag
     name.textContent = m.label;
     const track = document.createElement("div");
     track.className = "cks-bar-track";
+    const venueR = num(m.r, 0);
+    const tourR = num(m.tourR, NaN);
     const fill = document.createElement("div");
     fill.className = "cks-bar-fill";
-    fill.style.width = `${Math.max(8, Math.round((num(m.r, 0) / maxR) * 100))}%`;
+    fill.style.width = `${Math.max(2, Math.min(100, Math.round((Math.max(0, venueR) / maxR) * 100)))}%`;
     track.appendChild(fill);
-    const val = document.createElement("span");
-    val.className = "cks-bar-val";
-    val.textContent = num(m.r, 0).toFixed(2);
+    if (Number.isFinite(tourR) && tourR > 0) {
+      const mark = document.createElement("span");
+      mark.className = "cks-bar-tour-mark";
+      mark.style.left = `${Math.min(100, Math.max(0, (tourR / maxR) * 100))}%`;
+      mark.title = `Tour avg ${tourR.toFixed(2)}`;
+      track.appendChild(mark);
+    }
     row.appendChild(name);
     row.appendChild(track);
-    row.appendChild(val);
+    row.title = Number.isFinite(tourR)
+      ? `${m.label}: venue r=${venueR.toFixed(2)} · tour r=${tourR.toFixed(2)} · ${cksFormatCorrLift(m.lift)}`
+      : `${m.label}: r=${venueR.toFixed(2)}`;
     barsEl.appendChild(row);
   }
 
@@ -19363,10 +19959,15 @@ function cksPaintTab({ metrics, nRounds, nPlayers, fits, venueLabel, emptyMessag
       nm.textContent = best.name;
       bestPlayerEl.appendChild(nm);
     } else {
-      bestPlayerEl.textContent = "—";
+      bestPlayerEl.textContent = "";
     }
   }
-  if (bestFitEl) bestFitEl.textContent = best ? `${best.fit} fit` : "—";
+  if (bestFitEl) {
+    bestFitEl.textContent = best && Number.isFinite(best.fit) ? `${Math.round(best.fit)}%` : "";
+    bestFitEl.title = best
+      ? "Tour-relative fit index (50% ≈ tour average on venue-weighted skills; not ranked within this field)"
+      : "";
+  }
 
   const theadRow = document.getElementById("cks-field-thead-row");
   if (theadRow) {
@@ -19381,6 +19982,7 @@ function cksPaintTab({ metrics, nRounds, nPlayers, fits, venueLabel, emptyMessag
     theadRow.appendChild(mkTh("#"));
     theadRow.appendChild(mkTh("Golfer"));
     theadRow.appendChild(mkTh("Fit", "num"));
+    theadRow.lastChild.title = "Tour-relative fit (50 = average)";
     for (const m of metrics || []) {
       theadRow.appendChild(mkTh(cksShortMetricLabel(m.label), "num cks-metric-col"));
       theadRow.lastChild.title = m.label;
@@ -19388,6 +19990,7 @@ function cksPaintTab({ metrics, nRounds, nPlayers, fits, venueLabel, emptyMessag
   }
   if (fieldBody) {
     fieldBody.replaceChildren();
+    const baselines = COURSE_KEY_STATS_CACHE?.skillBaselines || {};
     for (let i = 0; i < Math.min(fits?.length || 0, 40); i++) {
       const f = fits[i];
       const tr = document.createElement("tr");
@@ -19401,17 +20004,25 @@ function cksPaintTab({ metrics, nRounds, nPlayers, fits, venueLabel, emptyMessag
       tdG.appendChild(nm);
       const tdF = document.createElement("td");
       tdF.className = "num cks-field-fit";
-      tdF.textContent = String(f.fit);
+      tdF.textContent = Number.isFinite(f.fit) ? `${Math.round(f.fit)}%` : "—";
+      tdF.title = Number.isFinite(f.raw) ? `Tour-z blend ${f.raw >= 0 ? "+" : ""}${num(f.raw, 0).toFixed(2)}` : "";
       tr.appendChild(tdR);
       tr.appendChild(tdG);
       tr.appendChild(tdF);
       for (const m of metrics || []) {
         const td = document.createElement("td");
         td.className = "num cks-field-pct";
-        const pct = f.pctByKey?.[m.key];
-        td.textContent = Number.isFinite(pct) ? `${pct}%` : "—";
-        if (Number.isFinite(pct) && pct >= 75) td.classList.add("cks-field-pct--high");
-        else if (Number.isFinite(pct) && pct <= 25) td.classList.add("cks-field-pct--low");
+        const abs = f.absByKey?.[m.key];
+        const z = f.pctByKey?.[m.key];
+        td.textContent = cksFormatMetricAbs(m.key, abs);
+        const mean = num(baselines[m.key]?.mean, NaN);
+        if (Number.isFinite(abs) && Number.isFinite(mean)) {
+          if (abs > mean) td.classList.add("cks-field-pct--high");
+          else if (abs < mean) td.classList.add("cks-field-pct--low");
+        } else if (Number.isFinite(z)) {
+          if (z >= 0.5) td.classList.add("cks-field-pct--high");
+          else if (z <= -0.5) td.classList.add("cks-field-pct--low");
+        }
         tr.appendChild(td);
       }
       fieldBody.appendChild(tr);
@@ -19429,11 +20040,11 @@ async function buildCourseKeyStatsTab() {
   if (!barsEl) return;
 
   const venueRaw = String(DATA?.meta?.course_used || DATA?.course_used || "").trim();
-  const venueLabel = formatDualOrSingleCourseForDisplay(venueRaw) || "—";
+  const venueLabel = formatDualOrSingleCourseForDisplay(venueRaw) || "";
 
   if (emptyEl) {
-    emptyEl.hidden = false;
-    emptyEl.textContent = "Loading course key stats…";
+    emptyEl.textContent = "";
+    emptyEl.hidden = true;
   }
   barsEl.replaceChildren();
 
@@ -19464,7 +20075,10 @@ async function buildCourseKeyStatsTab() {
   }
 
   // Slow fallback when precompute is missing / stale for this venue.
-  if (emptyEl) emptyEl.textContent = "Computing course key stats…";
+  if (emptyEl) {
+    emptyEl.textContent = "";
+    emptyEl.hidden = true;
+  }
   await Promise.all([
     ensurePropsRhBootstrap().catch(() => null),
     ensureBetspertsCourseFactsLoaded().catch(() => null),
@@ -19485,9 +20099,7 @@ async function buildCourseKeyStatsTab() {
     nPlayers,
     fits,
     venueLabel,
-    emptyMessage: nRounds
-      ? "Not enough overlapping Rabbit Hole / course-history samples yet."
-      : "No course history shard for this venue yet.",
+    emptyMessage: "",
   });
 }
 
@@ -28936,6 +29548,7 @@ async function refreshAll() {
   if (tab === "ou") {
     scheduleBuildOuTable(true);
   } else if (tab === "ev") buildEvTable();
+  else if (tab === "matchups") buildMatchupsTable();
   else if (tab === "matchup-analysis") buildMatchupAnalysisTool();
   else if (tab === "course") {
     buildCourseFitTab();
@@ -29031,9 +29644,18 @@ async function loadProjections(opts = {}) {
     if (silent) {
       updateStatusBar();
     } else {
-      dataSource = "bundled-demo";
-      applyPayload(DEFAULT_PROJECTIONS_PAYLOAD);
-      setBootError(`Could not load ${projectionsJsonUrl()} (${e.message || e}). Using bundled demo.`);
+      // Quiet fallback — never surface fetch/demo internals to the client UI.
+      dataSource = "offline";
+      applyPayload({
+        event_name: "",
+        course_used: "",
+        players: [],
+        props: [],
+        outrights: {},
+        matchups: {},
+        source: "offline",
+      });
+      setBootError("");
       if (isHomeViewActive()) updateHomePage();
       await finishOk();
     }
@@ -31368,13 +31990,97 @@ let researchBoostWired = false;
 let researchImpactMarketKey = "bob";
 
 const RESEARCH_BOOST_MARKETS = Object.freeze([
-  { key: "score", market: "Total score", label: "Score", unit: "strokes", higherBetter: false },
-  { key: "bob", market: "Birdies", label: "BoB", unit: "count", higherBetter: true },
-  { key: "bogey", market: "Bogeys", label: "Bogey+", unit: "count", higherBetter: false },
-  { key: "pars", market: "Pars", label: "Pars", unit: "count", higherBetter: true },
-  { key: "gir", market: "GIR", label: "GIR", unit: "count", higherBetter: true },
-  { key: "fw", market: "Fairways hit", label: "FW", unit: "count", higherBetter: true },
+  {
+    key: "score",
+    market: "Total score",
+    label: "Score",
+    unit: "strokes",
+    higherBetter: false,
+    hint: "A lower expected score under these conditions helps the Over on total score.",
+  },
+  {
+    key: "bob",
+    market: "Birdies or better",
+    label: "Birdies",
+    unit: "count",
+    higherBetter: true,
+    hint: "A higher birdie outlook under these conditions helps the Over on birdies.",
+  },
+  {
+    key: "bogey",
+    market: "Bogeys or worse",
+    label: "Bogeys",
+    unit: "count",
+    higherBetter: false,
+    hint: "Fewer expected bogeys under these conditions helps the Under on bogeys.",
+  },
+  {
+    key: "pars",
+    market: "Pars",
+    label: "Pars",
+    unit: "count",
+    higherBetter: true,
+    hint: "More expected pars under these conditions helps the Over on pars.",
+  },
+  {
+    key: "gir",
+    market: "Greens in regulation",
+    label: "GIR",
+    unit: "count",
+    higherBetter: true,
+    hint: "More expected greens under these conditions helps the Over on GIR.",
+  },
+  {
+    key: "fw",
+    market: "Fairways hit",
+    label: "Fairways",
+    unit: "count",
+    higherBetter: true,
+    hint: "More expected fairways under these conditions helps the Over on fairways.",
+  },
 ]);
+
+/** Turn baked snapshot keys like temp:Cool|tf:L24 into client-facing copy. */
+function researchHumanizeSnapshotToken(token) {
+  const raw = String(token || "").trim();
+  if (!raw || raw === "all") return "";
+  const [dimRaw, ...rest] = raw.split(":");
+  const dim = String(dimRaw || "").toLowerCase();
+  const val = rest.join(":").trim();
+  if (dim === "tf" || dim === "sample") {
+    const m = val.match(/^l(\d+)$/i);
+    if (m) return `Last ${m[1]} rounds`;
+    if (/^ytd$/i.test(val)) return "This season";
+    return val ? `Sample · ${val}` : "Sample window";
+  }
+  if (dim === "temp") return val ? `${val} temperatures` : "Temperature";
+  if (dim === "turf" || dim === "grass") return val ? `${val} turf` : "Turf";
+  if (dim === "wind") return val ? `${val} wind` : "Wind";
+  if (dim === "wave") {
+    if (/^am$/i.test(val)) return "Morning wave";
+    if (/^pm$/i.test(val)) return "Afternoon wave";
+    return val ? `${val} wave` : "Tee wave";
+  }
+  if (dim === "region") return val || "Region";
+  if (!val) return researchTitleCase(dimRaw);
+  return `${researchTitleCase(dimRaw)} · ${val}`;
+}
+
+function researchTitleCase(s) {
+  return String(s || "")
+    .replace(/[_-]+/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function researchHumanizeSnapshotKey(key) {
+  const raw = String(key || "").trim();
+  if (!raw || raw === "all") return "all rounds";
+  const parts = raw
+    .split("|")
+    .map((p) => researchHumanizeSnapshotToken(p))
+    .filter(Boolean);
+  return parts.length ? parts.join(" · ") : raw;
+}
 
 function researchImpactMarketDef() {
   return RESEARCH_BOOST_MARKETS.find((m) => m.key === researchImpactMarketKey) || RESEARCH_BOOST_MARKETS[1];
@@ -31781,44 +32487,61 @@ function paintResearchImpactKpis(kpis, m) {
   const host = document.getElementById("research-impact-kpis");
   if (!host) return;
   host.replaceChildren();
+  const unitNote =
+    m.unit === "strokes" ? "strokes" : m.unit === "count" ? "per round" : "";
   const items = [
     {
-      lab: "Median Δ",
+      lab: "Median shift",
       val: researchFmtDelta(kpis.medianDelta),
       tone: researchDeltaTone(kpis.medianDelta, m.higherBetter),
-      title: `Field median change in expected ${m.market}`,
+      title: `Field median change in expected ${m.market}${unitNote ? ` (${unitNote})` : ""}`,
+      sub: unitNote ? `Expected ${m.market.toLowerCase()}` : `Expected ${m.market.toLowerCase()}`,
+      show: Number.isFinite(kpis.medianDelta),
     },
     {
-      lab: "Over Δ",
+      lab: "Over probability",
       val: researchFmtPp(kpis.medianOverPp),
       tone: researchOverPpTone(kpis.medianOverPp),
       title: "Field median change in Over probability at posted lines",
+      sub: "At posted lines",
+      show: Number.isFinite(kpis.medianOverPp),
     },
     {
-      lab: m.higherBetter ? "% lifted" : "% lowered",
-      val: Number.isFinite(kpis.shareUp) ? `${kpis.shareUp.toFixed(0)}%` : "—",
+      lab: "Field helped",
+      val: Number.isFinite(kpis.shareUp) ? `${kpis.shareUp.toFixed(0)}%` : "",
       tone: "research-flat",
-      title: "Share of field moving the helpful direction for this market",
+      title: m.higherBetter
+        ? "Share of the field whose projection moved up under these conditions"
+        : "Share of the field whose projection moved down under these conditions",
+      sub: m.higherBetter ? "Projection moved up" : "Projection moved down",
+      show: Number.isFinite(kpis.shareUp),
     },
     {
-      lab: "n",
-      val: String(kpis.n || 0),
+      lab: "Golfers",
+      val: kpis.n ? String(kpis.n) : "",
       tone: "research-flat",
-      title: "Golfers with posted lines + matching snapshots",
+      title: "Golfers with a matching condition sample and posted line",
+      sub: "With lines + sample",
+      show: (kpis.n || 0) > 0,
     },
   ];
   for (const it of items) {
+    if (!it.show) continue;
     const card = document.createElement("div");
     card.className = "research-impact-kpi";
     const lab = document.createElement("span");
     lab.className = "research-impact-kpi-lab";
     lab.textContent = it.lab;
     const val = document.createElement("span");
-    val.className = `research-val-chip ${it.tone}`;
+    val.className = `research-impact-kpi-val research-val-chip ${it.tone}`;
     val.textContent = it.val;
     val.title = it.title;
+    const sub = document.createElement("span");
+    sub.className = "research-impact-kpi-sub";
+    sub.textContent = it.sub || "";
     card.appendChild(lab);
     card.appendChild(val);
+    card.appendChild(sub);
     host.appendChild(card);
   }
 }
@@ -31829,25 +32552,35 @@ function paintResearchFilterImpact(cards, m) {
   host.replaceChildren();
   if (!cards.length) {
     const p = document.createElement("p");
-    p.className = "desk-empty";
-    p.textContent = "No condition filters on — turn some on to see per-filter impact.";
+    p.className = "research-impact-filters-empty";
+    p.textContent = "Turn on round conditions above to break out each factor’s impact.";
     host.appendChild(p);
     return;
   }
   const title = document.createElement("div");
   title.className = "research-impact-filters-lab";
-  title.textContent = "Each active filter alone";
+  title.textContent = "Impact of each condition on its own";
   host.appendChild(title);
   const row = document.createElement("div");
   row.className = "research-impact-filters-row";
   for (const c of cards) {
+    if (c.missing || !Number.isFinite(c.delta)) continue;
     const chip = document.createElement("span");
-    chip.className = `research-val-chip ${c.missing ? "research-flat" : researchDeltaTone(c.delta, m.higherBetter)}`;
-    chip.textContent = c.missing ? `${c.label}: n/a` : `${c.label} ${researchFmtDelta(c.delta)}`;
-    chip.title = c.missing
-      ? "No solo snapshot baked for this filter"
-      : `Median Δ expected ${m.market} when only this filter is applied (n=${c.n || 0})`;
+    chip.className = `research-filter-impact-chip research-val-chip ${researchDeltaTone(c.delta, m.higherBetter)}`;
+    const name = document.createElement("span");
+    name.className = "research-filter-impact-name";
+    name.textContent = c.label;
+    const val = document.createElement("span");
+    val.className = "research-filter-impact-val";
+    val.textContent = researchFmtDelta(c.delta);
+    chip.appendChild(name);
+    chip.appendChild(val);
+    chip.title = `Median change in expected ${m.market} when only this condition is applied (${c.n || 0} golfers)`;
     row.appendChild(chip);
+  }
+  if (!row.childNodes.length) {
+    host.replaceChildren();
+    return;
   }
   host.appendChild(row);
 }
@@ -31898,11 +32631,11 @@ function paintResearchBoostTable(rows) {
     theadRow.appendChild(th);
   };
   mk("name", "Golfer");
-  mk("muBase", "Base", "num");
-  mk("muFilt", "Filtered", "num");
-  mk("delta", "Δ", "num");
+  mk("muBase", "Baseline", "num");
+  mk("muFilt", "Conditions", "num");
+  mk("delta", "Change", "num");
   mk("line", "Line", "num");
-  mk("overPp", "Over Δ", "num");
+  mk("overPp", "Over prob.", "num");
 
   const sorted = [...(rows || [])].sort((a, b) => {
     if (researchBoostSortKey === "name") {
@@ -32118,8 +32851,10 @@ function researchUpdateActiveLabel(baked, resolveMeta = null) {
     const used = resolveMeta?.usedKey || key;
     note.textContent =
       key === used
-        ? `Snapshot: ${key}`
-        : `Exact combo missing — using closest baked slice (${used}). Toggle fewer filters or rebuild week precompute.`;
+        ? key === "all"
+          ? "Sample: all rounds"
+          : `Sample: ${researchHumanizeSnapshotKey(key)}`
+        : `Exact filter combo unavailable — showing closest sample (${researchHumanizeSnapshotKey(used)}).`;
   }
 }
 
@@ -32382,11 +33117,20 @@ async function renderResearchCountingFromState() {
   const boostSub = document.getElementById("research-boost-sub");
   if (boostSub) {
     const snap = usedKey || key || "all";
-    const dir = m.higherBetter ? "higher Δ helps Over" : "lower Δ helps Over (e.g. score)";
-    boostSub.textContent =
-      snap === "all"
-        ? `Turn on round-condition filters to see how expected ${m.market} and Over% shift vs baseline (${dir}).`
-        : `${m.market}: filtered vs unfiltered · snapshot ${snap}${key !== usedKey ? ` (closest to ${key})` : ""} · ${dir}.`;
+    const human = researchHumanizeSnapshotKey(snap);
+    if (snap === "all") {
+      boostSub.textContent =
+        `Select round conditions above to see how expected ${m.market.toLowerCase()} shifts versus each golfer’s baseline — and how that moves Over probability at the posted line.`;
+    } else {
+      const approx = key !== usedKey ? " Closest matching sample used." : "";
+      boostSub.textContent =
+        `Showing ${m.market.toLowerCase()} under ${human}, versus the unfiltered baseline.${approx}`;
+    }
+  }
+  const hint = document.getElementById("research-impact-hint");
+  if (hint) {
+    hint.textContent = m.hint || "";
+    hint.hidden = !m.hint;
   }
 }
 
@@ -32420,8 +33164,19 @@ function showAppTab(tab) {
     showHomeView();
     return;
   }
-  // Legacy aliases → five-tab desk.
-  if (tab === "props" || tab === "matchup-analysis" || tab === "ev" || tab === "live-stats" || tab === "live-residuals" || tab === "round-stacks" || tab === "rh-screener" || tab === "field-form" || tab === "parlay-pro" || tab === "results" || tab === "live-prop") {
+  // Legacy aliases → home (kept off the desk nav).
+  if (
+    tab === "props" ||
+    tab === "matchup-analysis" ||
+    tab === "live-stats" ||
+    tab === "live-residuals" ||
+    tab === "round-stacks" ||
+    tab === "rh-screener" ||
+    tab === "field-form" ||
+    tab === "parlay-pro" ||
+    tab === "results" ||
+    tab === "live-prop"
+  ) {
     showHomeView();
     return;
   }
@@ -32460,7 +33215,16 @@ function showAppTab(tab) {
           ouProjExpandedDetail.line,
         );
       }
+      if (window.AlphaCaddieBettingViz?.render) {
+        void window.AlphaCaddieBettingViz.render();
+      }
     });
+  if (tab === "ev") {
+    requestAnimationFrame(() => buildEvTable());
+  }
+  if (tab === "matchups") {
+    requestAnimationFrame(() => buildMatchupsTable());
+  }
   if (tab === "hole-board") {
     requestAnimationFrame(() => void buildHoleBoardTab());
   }

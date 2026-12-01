@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T02:10:06.419Z",
+  "updated_at": "2026-12-01T02:34:35.904Z",
   "event_name": "Hero World Challenge",
   "round": 1,
   "round_label": "R1 — next Thursday (auto, America/New_York)",
@@ -8,37 +8,241 @@
       "cards": [],
       "fetchError": "",
       "count": 0,
-      "fetchedAt": "2026-11-30T02:10:06.419Z"
+      "fetchedAt": "2026-12-01T02:34:35.904Z"
     },
     "prizepicks": {
       "cards": [],
       "fetchError": "PrizePicks partner API does not expose per-pick posted odds for standard lines",
       "count": 0,
-      "fetchedAt": "2026-11-30T02:10:06.420Z"
+      "fetchedAt": "2026-12-01T02:34:35.904Z"
     },
     "sleeper": {
       "cards": [],
-      "fetchError": "",
+      "fetchError": "Book API timed out — try again",
       "count": 0,
-      "fetchedAt": "2026-11-30T02:10:06.420Z"
+      "fetchedAt": "2026-12-01T02:34:35.904Z"
     },
     "underdog": {
       "cards": [],
       "fetchError": "Underdog API HTTP 426",
       "count": 0,
-      "fetchedAt": "2026-11-30T02:10:15.230Z"
+      "fetchedAt": "2026-12-01T02:34:47.922Z"
     },
     "kalshi": {
       "cards": [],
       "fetchError": "",
       "count": 0,
-      "fetchedAt": "2026-11-30T02:10:15.386Z"
+      "fetchedAt": "2026-12-01T02:34:48.094Z"
     },
     "dk_matchups": {
-      "cards": [],
+      "cards": [
+        {
+          "cardKind": "matchup",
+          "cardKey": "mu:17536|29433",
+          "eventName": "Hero World Challenge",
+          "round": 1,
+          "market": "Round matchup",
+          "p1_dg_id": 17536,
+          "p2_dg_id": 29433,
+          "p1_player_name": "Spaun, J.J.",
+          "p2_player_name": "Bridgeman, Jacob",
+          "p1_short": "J.J. Spaun",
+          "p2_short": "Jacob Bridgeman",
+          "p1BookOdds": {
+            "kind": "american",
+            "raw": -112,
+            "display": "-112"
+          },
+          "p2BookOdds": {
+            "kind": "american",
+            "raw": -112,
+            "display": "-112"
+          },
+          "p1PayoutMultiplier": 1.8928571428571428,
+          "p2PayoutMultiplier": 1.8928571428571428,
+          "oddsSource": "draftkings_matchups",
+          "bookId": "dk_matchups",
+          "gradeable": true,
+          "fetchedAt": "2026-12-01T02:34:48.095Z"
+        },
+        {
+          "cardKind": "matchup",
+          "cardKey": "mu:17646|19895",
+          "eventName": "Hero World Challenge",
+          "round": 1,
+          "market": "Round matchup",
+          "p1_dg_id": 17646,
+          "p2_dg_id": 19895,
+          "p1_player_name": "Fitzpatrick, Matt",
+          "p2_player_name": "Schauffele, Xander",
+          "p1_short": "Matt Fitzpatrick",
+          "p2_short": "Xander Schauffele",
+          "p1BookOdds": {
+            "kind": "american",
+            "raw": -102,
+            "display": "-102"
+          },
+          "p2BookOdds": {
+            "kind": "american",
+            "raw": -124,
+            "display": "-124"
+          },
+          "p1PayoutMultiplier": 1.9803921568627452,
+          "p2PayoutMultiplier": 1.8064516129032258,
+          "oddsSource": "draftkings_matchups",
+          "bookId": "dk_matchups",
+          "gradeable": true,
+          "fetchedAt": "2026-12-01T02:34:48.095Z"
+        },
+        {
+          "cardKind": "matchup",
+          "cardKey": "mu:29197|29767",
+          "eventName": "Hero World Challenge",
+          "round": 1,
+          "market": "Round matchup",
+          "p1_dg_id": 29197,
+          "p2_dg_id": 29767,
+          "p1_player_name": "Brennan, Michael",
+          "p2_player_name": "Gerard, Ryan",
+          "p1_short": "Michael Brennan",
+          "p2_short": "Ryan Gerard",
+          "p1BookOdds": {
+            "kind": "american",
+            "raw": -104,
+            "display": "-104"
+          },
+          "p2BookOdds": {
+            "kind": "american",
+            "raw": -122,
+            "display": "-122"
+          },
+          "p1PayoutMultiplier": 1.9615384615384617,
+          "p2PayoutMultiplier": 1.819672131147541,
+          "oddsSource": "draftkings_matchups",
+          "bookId": "dk_matchups",
+          "gradeable": true,
+          "fetchedAt": "2026-12-01T02:34:48.095Z"
+        },
+        {
+          "cardKind": "matchup",
+          "cardKey": "mu:19483|27774",
+          "eventName": "Hero World Challenge",
+          "round": 1,
+          "market": "Round matchup",
+          "p1_dg_id": 19483,
+          "p2_dg_id": 27774,
+          "p1_player_name": "Burns, Sam",
+          "p2_player_name": "Gotterup, Chris",
+          "p1_short": "Sam Burns",
+          "p2_short": "Chris Gotterup",
+          "p1BookOdds": {
+            "kind": "american",
+            "raw": -118,
+            "display": "-118"
+          },
+          "p2BookOdds": {
+            "kind": "american",
+            "raw": -106,
+            "display": "-106"
+          },
+          "p1PayoutMultiplier": 1.847457627118644,
+          "p2PayoutMultiplier": 1.9433962264150944,
+          "oddsSource": "draftkings_matchups",
+          "bookId": "dk_matchups",
+          "gradeable": true,
+          "fetchedAt": "2026-12-01T02:34:48.095Z"
+        },
+        {
+          "cardKind": "matchup",
+          "cardKey": "mu:18417|24766",
+          "eventName": "Hero World Challenge",
+          "round": 1,
+          "market": "Round matchup",
+          "p1_dg_id": 18417,
+          "p2_dg_id": 24766,
+          "p1_player_name": "Scheffler, Scottie",
+          "p2_player_name": "Kim, Tom",
+          "p1_short": "Scottie Scheffler",
+          "p2_short": "Tom Kim",
+          "p1BookOdds": {
+            "kind": "american",
+            "raw": -235,
+            "display": "-235"
+          },
+          "p2BookOdds": {
+            "kind": "american",
+            "raw": 188,
+            "display": "+188"
+          },
+          "p1PayoutMultiplier": 1.425531914893617,
+          "p2PayoutMultiplier": 2.88,
+          "oddsSource": "draftkings_matchups",
+          "bookId": "dk_matchups",
+          "gradeable": true,
+          "fetchedAt": "2026-12-01T02:34:48.095Z"
+        },
+        {
+          "cardKind": "matchup",
+          "cardKey": "mu:14609|26096",
+          "eventName": "Hero World Challenge",
+          "round": 1,
+          "market": "Round matchup",
+          "p1_dg_id": 14609,
+          "p2_dg_id": 26096,
+          "p1_player_name": "Kim, Si Woo",
+          "p2_player_name": "Bhatia, Akshay",
+          "p1_short": "Si Woo Kim",
+          "p2_short": "Akshay Bhatia",
+          "p1BookOdds": {
+            "kind": "american",
+            "raw": -164,
+            "display": "-164"
+          },
+          "p2BookOdds": {
+            "kind": "american",
+            "raw": 130,
+            "display": "+130"
+          },
+          "p1PayoutMultiplier": 1.6097560975609757,
+          "p2PayoutMultiplier": 2.3,
+          "oddsSource": "draftkings_matchups",
+          "bookId": "dk_matchups",
+          "gradeable": true,
+          "fetchedAt": "2026-12-01T02:34:48.095Z"
+        },
+        {
+          "cardKind": "matchup",
+          "cardKey": "mu:5321|14139",
+          "eventName": "Hero World Challenge",
+          "round": 1,
+          "market": "Round matchup",
+          "p1_dg_id": 5321,
+          "p2_dg_id": 14139,
+          "p1_player_name": "Woods, Tiger",
+          "p2_player_name": "Thomas, Justin",
+          "p1_short": "Tiger Woods",
+          "p2_short": "Justin Thomas",
+          "p1BookOdds": {
+            "kind": "american",
+            "raw": 265,
+            "display": "+265"
+          },
+          "p2BookOdds": {
+            "kind": "american",
+            "raw": -370,
+            "display": "-370"
+          },
+          "p1PayoutMultiplier": 3.65,
+          "p2PayoutMultiplier": 1.2702702702702702,
+          "oddsSource": "draftkings_matchups",
+          "bookId": "dk_matchups",
+          "gradeable": true,
+          "fetchedAt": "2026-12-01T02:34:48.095Z"
+        }
+      ],
       "fetchError": "",
-      "count": 0,
-      "fetchedAt": "2026-11-30T02:10:15.387Z"
+      "count": 7,
+      "fetchedAt": "2026-12-01T02:34:48.095Z"
     }
   }
 }
