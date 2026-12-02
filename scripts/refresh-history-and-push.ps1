@@ -49,13 +49,41 @@ function Resolve-GolfRepoRoot([string] $ScriptsDir) {
   return [string](Resolve-Path (Join-Path $ScriptsDir "..")).Path
 }
 
+function Resolve-NodeExe {
+  $cmd = Get-Command node.exe -ErrorAction SilentlyContinue
+  if ($cmd -and $cmd.Source) { return [string]$cmd.Source }
+  if ($cmd -and $cmd.Path) { return [string]$cmd.Path }
+  $candidates = @(
+    (Join-Path $env:LOCALAPPDATA "Programs\cursor\resources\app\resources\helpers\node.exe"),
+    (Join-Path $env:ProgramFiles "nodejs\node.exe"),
+    (Join-Path ${env:ProgramFiles(x86)} "nodejs\node.exe")
+  )
+  foreach ($c in $candidates) {
+    if ($c -and (Test-Path -LiteralPath $c)) { return $c }
+  }
+  throw "node.exe not found (install Node.js or open from Cursor so helpers/node.exe exists)."
+}
+
 function Invoke-NpmCli([Parameter(ValueFromRemainingArguments = $true)][string[]] $NpmArgs) {
   $npmCmd = Get-Command npm.cmd -ErrorAction SilentlyContinue
   if (-not $npmCmd) {
-    $npmCmd = Get-Command npm -ErrorAction Stop
+    $npmCmd = Get-Command npm -ErrorAction SilentlyContinue
   }
-  $exe = if ($npmCmd.Path) { $npmCmd.Path } else { $npmCmd.Source }
-  & $exe @NpmArgs
+  if ($npmCmd) {
+    $exe = if ($npmCmd.Path) { $npmCmd.Path } else { $npmCmd.Source }
+    & $exe @NpmArgs
+    return
+  }
+  # No npm on PATH (common on Task Scheduler / Cursor-only machines): use `node --run`.
+  $node = Resolve-NodeExe
+  if ($NpmArgs.Count -ge 2 -and "$($NpmArgs[0])" -eq "run") {
+    $scriptName = [string]$NpmArgs[1]
+    $rest = @()
+    if ($NpmArgs.Count -gt 2) { $rest = $NpmArgs[2..($NpmArgs.Count - 1)] }
+    & $node --run $scriptName @rest
+    return
+  }
+  throw "npm.cmd not found and args are not 'run <script>': $($NpmArgs -join ' ')"
 }
 
 function Run-Npm([string] $Label, [Parameter(ValueFromRemainingArguments = $true)][string[]] $NpmArgs) {
@@ -486,7 +514,7 @@ function Stage-LiveWeekFieldHistoryShards([string] $RepoRoot, [string] $WebRoot)
     $projNames += @("projections.json", "projections-pga.json")
   }
   if ($tour -eq "" -or $tour -match "euro") {
-    $projNames += "projections-euro.json"
+    $projNames += @("projections-euro.json", "projections-euro-b.json")
   }
   $seen = @{}
   $staged = 0
@@ -631,9 +659,12 @@ if (-not (Test-Path $webDataDir)) {
 Copy-PublishMirror (Join-Path $webRoot "live-in-play.json") (Join-Path $webDataDir "live-in-play.json") "live-in-play.json -> website/public/data/live-in-play.json"
 Copy-PublishMirror (Join-Path $webRoot "live-in-play-pga.json") (Join-Path $webDataDir "live-in-play-pga.json") "live-in-play-pga.json -> website/public/data/live-in-play-pga.json"
 Copy-PublishMirror (Join-Path $webRoot "live-in-play-euro.json") (Join-Path $webDataDir "live-in-play-euro.json") "live-in-play-euro.json -> website/public/data/live-in-play-euro.json"
+Copy-PublishMirror (Join-Path $webRoot "live-in-play-euro-b.json") (Join-Path $webDataDir "live-in-play-euro-b.json") "live-in-play-euro-b.json -> website/public/data/live-in-play-euro-b.json"
 Copy-PublishMirror (Join-Path $webRoot "projections.json") (Join-Path $webDataDir "projections.json") "projections.json -> website/public/data/projections.json"
 Copy-PublishMirror (Join-Path $webRoot "projections-pga.json") (Join-Path $webDataDir "projections-pga.json") "projections-pga.json -> website/public/data/projections-pga.json"
 Copy-PublishMirror (Join-Path $webRoot "projections-euro.json") (Join-Path $webDataDir "projections-euro.json") "projections-euro.json -> website/public/data/projections-euro.json"
+Copy-PublishMirror (Join-Path $webRoot "projections-euro-b.json") (Join-Path $webDataDir "projections-euro-b.json") "projections-euro-b.json -> website/public/data/projections-euro-b.json"
+Copy-PublishMirror (Join-Path $webRoot "data/euro-events.json") (Join-Path $webDataDir "euro-events.json") "euro-events.json -> website/public/data/euro-events.json"
 Copy-PublishMirror (Join-Path $webRoot "course-table.json") (Join-Path $webDataDir "course-table.json") "course-table.json -> website/public/data/course-table.json"
 Copy-PublishMirror (Join-Path $webRoot "approach_skill_ytd.json") (Join-Path $webDataDir "approach_skill_ytd.json") "approach_skill_ytd.json -> website/public/data/approach_skill_ytd.json"
 Copy-PublishMirror (Join-Path $webRoot "approach_skill_l12.json") (Join-Path $webDataDir "approach_skill_l12.json") "approach_skill_l12.json -> website/public/data/approach_skill_l12.json"
@@ -650,7 +681,20 @@ $artifacts = @(
   "alpha-caddie-web/styles.css",
   "alpha-caddie-web/package.json",
   "alpha-caddie-web/projections.json",
+  "alpha-caddie-web/projections-pga.json",
+  "alpha-caddie-web/projections-euro.json",
+  "alpha-caddie-web/projections-euro-b.json",
   "alpha-caddie-web/live-in-play.json",
+  "alpha-caddie-web/live-in-play-pga.json",
+  "alpha-caddie-web/live-in-play-euro.json",
+  "alpha-caddie-web/live-in-play-euro-b.json",
+  "alpha-caddie-web/data/euro-events.json",
+  "alpha-caddie-web/data/app_week_precompute.json",
+  "alpha-caddie-web/data/app_week_precompute-euro.json",
+  "alpha-caddie-web/data/app_week_precompute-euro-b.json",
+  "alpha-caddie-web/data/course_key_stats.json",
+  "alpha-caddie-web/data/course_key_stats-euro.json",
+  "alpha-caddie-web/data/course_key_stats-euro-b.json",
   "alpha-caddie-web/approach_skill_ytd.json",
   "alpha-caddie-web/approach_skill_l12.json",
   "alpha-caddie-web/course-table.json",

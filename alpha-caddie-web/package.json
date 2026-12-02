@@ -127,6 +127,7 @@
     "build:course-hole-sg": "node scripts/build-player-course-hole-sg.mjs",
     "build:course-hole-sg:plays": "node scripts/build-player-course-hole-sg.mjs --plays",
     "supplement:pga-dg-map": "node scripts/supplement-pga-dg-map.mjs",
+    "supplement:betsperts-dg-map": "node scripts/supplement-betsperts-dg-map.mjs",
     "merge:round-sg-distance": "node scripts/merge-round-sg-distance-into-history.mjs",
     "build:results": "node scripts/build-results-backtest.mjs",
     "backtest:odds-csv": "node scripts/backtest-odds-csv.mjs",

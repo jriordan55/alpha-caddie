@@ -1744,6 +1744,110 @@ async function main() {
     process.exit(1);
   }
 
+  const euroFieldSource = String(process.env.GOLF_EURO_FIELD_SOURCE || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[_-]+/g, "");
+  const useInplayField =
+    (TOUR === "euro" || TOUR === "dp") && (euroFieldSource === "inplay" || euroFieldSource === "live");
+
+  let tourForFeeds = TOUR;
+  /** @type {any} */
+  let fieldRaw = null;
+  /** @type {Array<{dg_id:number,player_name:string,country:string}>} */
+  let fieldRows = [];
+  let event_name = "";
+  let course_used = "";
+  let field_updates_course_used = "";
+  let skipSchedule =
+    String(process.env.GOLF_SKIP_GET_SCHEDULE_FIELD_ANCHOR || "").trim() === "1" || useInplayField;
+  let anchor = null;
+
+  if (useInplayField) {
+    /**
+     * Concurrent DP World weeks: /field-updates?tour=euro is one event while preds/in-play
+     * can still be the other. Build a synthetic field from in-play for slot B publishes.
+     */
+    console.log("[fetch-dg] GOLF_EURO_FIELD_SOURCE=inplay — building field from preds/in-play…");
+    const ipRaw = await fetchDg(
+      "/preds/in-play",
+      {
+        tour: "euro",
+        dead_heat: process.env.GOLF_IN_PLAY_DEAD_HEAT || "no",
+        odds_format: process.env.GOLF_IN_PLAY_ODDS_FORMAT || "percent",
+        file_format: "json",
+      },
+      key,
+    );
+    const ipInfo = ipRaw?.info && typeof ipRaw.info === "object" ? ipRaw.info : {};
+    event_name = String(ipInfo.event_name || ipRaw?.event_name || "").trim();
+    const ipRows = Array.isArray(ipRaw?.data) ? ipRaw.data : [];
+    if (!event_name || ipRows.length < 8) {
+      console.error(
+        `[fetch-dg] in-play euro field unusable (event="${event_name}", n=${ipRows.length})`,
+      );
+      process.exit(1);
+    }
+    let holeStats = null;
+    try {
+      holeStats = await fetchDg("/preds/live-hole-stats", { tour: "euro", file_format: "json" }, key);
+    } catch (e) {
+      console.warn("[fetch-dg] live-hole-stats (inplay field):", e.message || e);
+    }
+    const holeCourse = String(
+      (Array.isArray(holeStats?.courses) &&
+        (holeStats.courses[0]?.course_name || holeStats.courses[0]?.name)) ||
+        holeStats?.course_name ||
+        "",
+    ).trim();
+    const rowCourse = String(ipRows.find((r) => r?.course)?.course || "").trim();
+    // preds/in-play often uses short course codes ("LK"); prefer schedule venue when available.
+    let scheduleCourse = "";
+    try {
+      const sched = await fetchDg("/get-schedule", { tour: "euro", upcoming_only: "no", file_format: "json" }, key);
+      const rows = flattenScheduleEventRows(sched);
+      const hit = rows.find((r) => {
+        const nm = String(r?.event_name || r?.name || "").trim();
+        return nm && fieldCandidateMatchesSchedule(nm, event_name);
+      });
+      scheduleCourse = String(hit?.course || hit?.course_name || "").trim();
+    } catch (e) {
+      console.warn("[fetch-dg] schedule course lookup (inplay field):", e.message || e);
+    }
+    const shortCode = rowCourse.length > 0 && rowCourse.length <= 4;
+    course_used = scheduleCourse || holeCourse || (shortCode ? "" : rowCourse) || rowCourse;
+    fieldRows = [];
+    for (const p of ipRows) {
+      const dg_id = Math.round(num(p.dg_id ?? p.dgId, NaN));
+      const player_name = String(p.player_name || p.name || "").trim();
+      if (!Number.isFinite(dg_id) || !player_name) continue;
+      fieldRows.push({
+        dg_id,
+        player_name,
+        country: String(p.country || "").trim(),
+      });
+    }
+    tourForFeeds = "euro";
+    fieldRaw = {
+      event_name,
+      event_id: ipInfo.event_id ?? ipRaw?.event_id ?? null,
+      course_name: course_used,
+      current_round: ipInfo.current_round ?? ipRaw?.current_round ?? null,
+      field: fieldRows.map((r) => ({ ...r })),
+      tour: "euro",
+      last_updated: ipInfo.last_update || ipRaw?.last_update || null,
+      _synthetic_from: "preds/in-play",
+    };
+    field_updates_course_used = course_used;
+    course_used = resolveEventCourseUsed({
+      eventName: event_name,
+      courseUsed: course_used,
+      fieldRaw,
+    });
+    console.log(
+      `[fetch-dg] in-play field tour=euro "${event_name}" (${fieldRows.length} players, course="${course_used}")`,
+    );
+  } else {
   console.log("Fetching field-updates (comparing tours)…");
   const toursTry = fieldUpdatesTourCandidates(TOUR);
   const minPlayers = Math.max(8, Number(process.env.GOLF_FIELD_UPDATES_MIN_PLAYERS || "30"));
@@ -1768,9 +1872,6 @@ async function main() {
     process.exit(1);
   }
 
-  const skipSchedule =
-    String(process.env.GOLF_SKIP_GET_SCHEDULE_FIELD_ANCHOR || "").trim() === "1";
-  let anchor = null;
   if (!skipSchedule) {
     anchor = await fetchCanonicalScheduleAnchor(TOUR, key);
     if (anchor) {
@@ -1850,13 +1951,13 @@ async function main() {
     return toursTry.indexOf(a.tour) - toursTry.indexOf(b.tour);
   });
   const win = poolUse[0];
-  const tourForFeeds = win.tour;
-  const fieldRaw = win.raw;
-  const fieldRows = win.fieldRowsTry;
-  let event_name = String(fieldRaw.event_name || fieldRaw.eventName || "").trim();
-  let course_used = String(fieldRaw.course_name || fieldRaw.courseName || fieldRaw.course || "").trim();
+  tourForFeeds = win.tour;
+  fieldRaw = win.raw;
+  fieldRows = win.fieldRowsTry;
+  event_name = String(fieldRaw.event_name || fieldRaw.eventName || "").trim();
+  course_used = String(fieldRaw.course_name || fieldRaw.courseName || fieldRaw.course || "").trim();
   /** Before preds/pre-tournament may relabel `course_used`, remember field-updates’ course for hole-par validation. */
-  const field_updates_course_used = course_used;
+  field_updates_course_used = course_used;
   if (!skipSchedule && anchor?.name && fieldCandidateMatchesSchedule(event_name, anchor.name)) {
     event_name = anchor.name;
   }
@@ -1875,6 +1976,7 @@ async function main() {
     `[field-updates] chose tour=${tourForFeeds} "${event_name || "(unnamed)"}" (${fieldRows.length} players, ts=${win.ts}); scanned:`,
     scored.map((s) => `${s.tour}:${s.n}`).join(", ")
   );
+  }
 
   const byDg = new Map(fieldRows.map((r) => [r.dg_id, r]));
 
@@ -2975,13 +3077,28 @@ async function main() {
   }
 
   let outrights = {};
-  try {
-    console.log("Fetching DataGolf betting-tools/outrights for finish-position EV data…");
-    const dgOutrights = await fetchDataGolfOutrightsApi({ apiKey: key, tour: tourForFeeds, oddsFormat: "percent" });
-    for (const msg of dgOutrights.logs || []) console.log("[datagolf-outrights]", msg);
-    outrights = dgOutrights.outrights || {};
-  } catch (e) {
-    console.warn("[datagolf-outrights] skipped; fetch:book-odds can merge sportsbook lines later:", e.message || e);
+  const skipDgOutrights =
+    String(process.env.GOLF_SKIP_DG_OUTRIGHTS || "").trim() === "1" || useInplayField;
+  if (skipDgOutrights) {
+    console.log(
+      "[datagolf-outrights] skipped (GOLF_SKIP_DG_OUTRIGHTS or in-play euro slot — DG euro outrights follow field-updates event)",
+    );
+  } else {
+    try {
+      console.log("Fetching DataGolf betting-tools/outrights for finish-position EV data…");
+      const dgOutrights = await fetchDataGolfOutrightsApi({
+        apiKey: key,
+        tour: tourForFeeds,
+        oddsFormat: "percent",
+      });
+      for (const msg of dgOutrights.logs || []) console.log("[datagolf-outrights]", msg);
+      outrights = dgOutrights.outrights || {};
+    } catch (e) {
+      console.warn(
+        "[datagolf-outrights] skipped; fetch:book-odds can merge sportsbook lines later:",
+        e.message || e,
+      );
+    }
   }
 
   /** betting-tools/matchups — same markets as Shiny (decimal odds); stored raw for browser (no CORS). */

@@ -369,9 +369,11 @@ let DATA = {
 
 /** Active league for every tab. PGA and DP World events stay in separate files; a player's history shards include both. */
 const OU_TOUR_STORAGE_KEY = "alphaCaddie.ouTour";
+const OU_EURO_EVENT_SLOT_KEY = "alphaCaddie.euroEventSlot";
 const OU_TOUR_PROJECTIONS_URL = Object.freeze({
   pga: "projections-pga.json",
   euro: "projections-euro.json",
+  "euro-b": "projections-euro-b.json",
 });
 let ouProjectionsTour = (() => {
   try {
@@ -381,6 +383,17 @@ let ouProjectionsTour = (() => {
     return "pga";
   }
 })();
+/** Concurrent DP World event slot: a = field-updates euro, b = second event when published. */
+let ouEuroEventSlot = (() => {
+  try {
+    const v = String(localStorage.getItem(OU_EURO_EVENT_SLOT_KEY) || "a").trim().toLowerCase();
+    return v === "b" ? "b" : "a";
+  } catch (_) {
+    return "a";
+  }
+})();
+let ouEuroEventsCatalog = null;
+let ouEuroEventsLoadPromise = null;
 let ouTourProjectionsData = null;
 let ouTourProjectionsLoadPromise = null;
 
@@ -392,9 +405,126 @@ function ouProjectionsPayload() {
   return DATA;
 }
 
+function ouEuroAvailableEvents() {
+  const evs = Array.isArray(ouEuroEventsCatalog?.events) ? ouEuroEventsCatalog.events : [];
+  return evs.filter((e) => e && (e.slot === "a" || e.slot === "b") && e.available !== false);
+}
+
 function ouProjectionsJsonUrlForTour(tour) {
   const t = tour === "euro" ? "euro" : "pga";
+  if (t === "euro" && ouEuroEventSlot === "b") return OU_TOUR_PROJECTIONS_URL["euro-b"];
   return OU_TOUR_PROJECTIONS_URL[t] || "projections.json";
+}
+
+function weekPrecomputeUrlForTour(tour = ouProjectionsTour) {
+  if (tour === "euro") {
+    return ouEuroEventSlot === "b"
+      ? "data/app_week_precompute-euro-b.json"
+      : "data/app_week_precompute-euro.json";
+  }
+  return "data/app_week_precompute.json";
+}
+
+function courseKeyStatsUrlForTour(tour = ouProjectionsTour) {
+  if (tour === "euro") {
+    return ouEuroEventSlot === "b" ? "data/course_key_stats-euro-b.json" : "data/course_key_stats-euro.json";
+  }
+  return "data/course_key_stats.json";
+}
+
+async function loadOuEuroEventsCatalog(opts = {}) {
+  if (ouEuroEventsCatalog && !opts.force) return ouEuroEventsCatalog;
+  if (ouEuroEventsLoadPromise && !opts.force) return ouEuroEventsLoadPromise;
+  ouEuroEventsLoadPromise = (async () => {
+    try {
+      const res = await fetch(cacheBustFetchUrl("data/euro-events.json"), { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      ouEuroEventsCatalog = await res.json();
+    } catch (_) {
+      ouEuroEventsCatalog = { events: [], pending: [] };
+    }
+    return ouEuroEventsCatalog;
+  })();
+  try {
+    return await ouEuroEventsLoadPromise;
+  } finally {
+    ouEuroEventsLoadPromise = null;
+  }
+}
+
+function syncOuEuroEventToggleUi() {
+  const available = ouEuroAvailableEvents();
+  const show = ouProjectionsTour === "euro" && available.length > 1;
+  const nav = document.getElementById("euro-event-toggle");
+  const ouWrap = document.getElementById("ou-euro-event-toggle");
+  const ouBtns = document.getElementById("ou-euro-event-toggle-btns");
+  const fill = (host, withLabelWrap) => {
+    if (!host) return;
+    host.hidden = !show;
+    if (!show) {
+      if (!withLabelWrap) host.innerHTML = "";
+      return;
+    }
+    const target = withLabelWrap ? ouBtns : host;
+    if (!target) return;
+    target.innerHTML = "";
+    for (const ev of available) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ou-toggle-btn";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("data-euro-event-slot", ev.slot === "b" ? "b" : "a");
+      btn.title = String(ev.name || "");
+      btn.textContent = String(ev.short_name || ev.name || `Event ${ev.slot}`).slice(0, 28);
+      const on = (ev.slot === "b" ? "b" : "a") === ouEuroEventSlot;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.addEventListener("click", () => {
+        void setOuEuroEventSlot(ev.slot === "b" ? "b" : "a");
+      });
+      target.appendChild(btn);
+    }
+  };
+  fill(nav, false);
+  if (ouWrap) {
+    ouWrap.hidden = !show;
+    fill(ouWrap, true);
+  }
+  if (show && !available.some((e) => (e.slot === "b" ? "b" : "a") === ouEuroEventSlot)) {
+    ouEuroEventSlot = available[0].slot === "b" ? "b" : "a";
+  }
+}
+
+async function setOuEuroEventSlot(slot) {
+  const next = slot === "b" ? "b" : "a";
+  if (next === ouEuroEventSlot && ouProjectionsTour === "euro") {
+    syncOuEuroEventToggleUi();
+    return;
+  }
+  ouEuroEventSlot = next;
+  try {
+    localStorage.setItem(OU_EURO_EVENT_SLOT_KEY, next);
+  } catch (_) {}
+  invalidateOuTourProjectionCaches();
+  syncOuEuroEventToggleUi();
+  if (ouProjectionsTour === "euro") {
+    await loadProjections({ reloadSidecar: false });
+  }
+}
+
+function invalidateWeekTourSidecarCaches() {
+  APP_WEEK_PRECOMPUTE = null;
+  APP_WEEK_PRECOMPUTE_TOUR = null;
+  appWeekPrecomputeLoadPromise = null;
+  COURSE_KEY_STATS_CACHE = null;
+  COURSE_KEY_STATS_TOUR = null;
+  courseKeyStatsLoadPromise = null;
+  appWeekPrefetchStarted = false;
+  DASH_LEADIN_CACHE = null;
+  DASH_LEADIN_TOUR = null;
+  dashLeadinLoadPromise = null;
+  researchLastRows = [];
+  researchLastBaked = null;
 }
 
 function invalidateOuTourProjectionCaches() {
@@ -419,6 +549,7 @@ function invalidateOuTourProjectionCaches() {
   ouCzrRoundPropsCacheSig = "";
   ouCzrRoundPropsCache = [];
   invalidateOuProjectionAvgCaches();
+  invalidateWeekTourSidecarCaches();
 }
 
 function syncOuTourToggleUi() {
@@ -428,6 +559,7 @@ function syncOuTourToggleUi() {
     btn.classList.toggle("active", on);
     btn.setAttribute("aria-selected", on ? "true" : "false");
   });
+  syncOuEuroEventToggleUi();
 }
 
 async function loadOuTourProjections(tour, opts = {}) {
@@ -439,7 +571,7 @@ async function loadOuTourProjections(tour, opts = {}) {
   if (ouTourProjectionsData && !opts.force) return ouTourProjectionsData;
   if (ouTourProjectionsLoadPromise && !opts.force) return ouTourProjectionsLoadPromise;
   ouTourProjectionsLoadPromise = (async () => {
-    const urls = [ouProjectionsJsonUrlForTour("euro"), "projections.json"];
+    const urls = [ouProjectionsJsonUrlForTour("euro"), "projections-euro.json", "projections.json"];
     let lastErr = null;
     for (const base of urls) {
       try {
@@ -474,6 +606,9 @@ async function setOuProjectionsTour(tour) {
     localStorage.setItem(OU_TOUR_STORAGE_KEY, next);
   } catch (_) {}
   invalidateOuTourProjectionCaches();
+  if (next === "euro") {
+    await loadOuEuroEventsCatalog({ force: true });
+  }
   syncOuTourToggleUi();
   await loadProjections({ reloadSidecar: false });
 }
@@ -741,6 +876,21 @@ function enforceCourseDisplayAcronyms(label) {
     .replace(/\b(tpc)\b/gi, "TPC")
     .replace(/\(tpc\b/gi, "(TPC")
     .replace(/\btpc-/gi, "TPC-");
+}
+
+/** Lead-in / history stubs often store "delhi gc", "gary player cc". */
+function formatLeadInCourseNameForDisplay(raw) {
+  let s = String(raw || "").trim();
+  if (!s) return "";
+  s = s
+    .replace(/\bg\s*&\s*cc\b/gi, "Golf & Country Club")
+    .replace(/\bgcc\b/gi, "Golf & Country Club")
+    .replace(/\bgc\b/gi, "Golf Club")
+    .replace(/\bcc\b/gi, "Country Club");
+  const pretty = formatCourseNameForDisplay(s) || s;
+  return pretty.replace(/\b(De|Del|Da|Do|Dos|Das|Of|At|And|The|La|Le|Los|Las)\b/g, (w, i) =>
+    i === 0 ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : w.toLowerCase(),
+  );
 }
 
 function tournamentDateStartIso() {
@@ -1610,7 +1760,7 @@ function propsRhCategorySliceSeries(dgId, cond = propsRhConditionState()) {
     return {
       date: label,
       actual: v,
-      course: "Rabbit Hole",
+      course: "Course form",
       playerName: "",
       dgId: id,
       _aggregate: true,
@@ -1662,7 +1812,7 @@ function propsRhWindowSeriesForPlayer(dgId) {
     out.push({
       date: label,
       actual: v,
-      course: "Rabbit Hole",
+      course: "Course form",
       playerName: "",
       dgId: id,
       _aggregate: true,
@@ -1681,7 +1831,7 @@ function propsRhWindowSeriesForPlayer(dgId) {
     out.push({
       date: key.replace("season-", ""),
       actual: v,
-      course: "Rabbit Hole",
+      course: "Course form",
       playerName: "",
       dgId: id,
       _aggregate: true,
@@ -1725,7 +1875,7 @@ function propsRhChartSeriesForPlayer(dgId, statKey = "sg_total") {
     {
       date: propsRhTimeframeLabel(),
       actual: v,
-      course: "Rabbit Hole",
+      course: "Course form",
       playerName: "",
       dgId: id,
       _aggregate: true,
@@ -1760,7 +1910,7 @@ function renderPropsTrendsRabbitHoleFast() {
   if (!propsRhBootstrapped) {
     if (empty) {
       empty.hidden = false;
-      empty.textContent = "Loading Rabbit Hole…";
+      empty.textContent = "Loading form…";
     }
     drawPropsTrendCanvas([], NaN, "sg_total");
     propsRhKpiPatchFromPlayer(null);
@@ -1787,7 +1937,7 @@ function renderPropsTrendsRabbitHoleFast() {
     if (empty) {
       empty.hidden = false;
       empty.textContent = Number.isFinite(dg)
-        ? "No Rabbit Hole windows for this golfer yet."
+        ? "No form windows for this golfer yet."
         : "Pick a golfer.";
     }
     drawPropsTrendCanvas([], line, chartStat);
@@ -1816,7 +1966,7 @@ function paintPropsRhSourcePill(on, detail = "") {
   const el = document.getElementById("props-rh-source-pill");
   if (!el) return;
   el.hidden = !on;
-  el.textContent = detail ? `Rabbit Hole · ${detail}` : "Rabbit Hole";
+  el.textContent = detail ? `Course form · ${detail}` : "Course form";
 }
 
 function propsRhKpiPatchFromPlayer(rhRow) {
@@ -1856,7 +2006,7 @@ function propsRhKpiPatchFromPlayer(rhRow) {
   host.replaceChildren();
   const eyebrow = document.createElement("span");
   eyebrow.className = "props-rh-kpis-eyebrow";
-  eyebrow.textContent = propsRhFiltersAreActive() ? "Rabbit Hole · filtered" : "Rabbit Hole";
+  eyebrow.textContent = propsRhFiltersAreActive() ? "Course form · filtered" : "Course form";
   host.appendChild(eyebrow);
   addSg("SG:TOT", rhRow.sg_total);
   addSg("OTT", rhRow.sg_ott);
@@ -2340,7 +2490,10 @@ function projectionsJsonUrl() {
     const q = new URLSearchParams(window.location.search).get("projections");
     if (q != null && String(q).trim()) return String(q).trim();
   } catch (_) {}
-  return ouProjectionsTour === "euro" ? "projections-euro.json" : "projections-pga.json";
+  if (ouProjectionsTour === "euro") {
+    return ouEuroEventSlot === "b" ? "projections-euro-b.json" : "projections-euro.json";
+  }
+  return "projections-pga.json";
 }
 
 /** Same-origin fetches can still reuse a cached body; bust query on polls so book odds / +EV stay current. */
@@ -2365,6 +2518,9 @@ function liveInPlayJsonUrl() {
   }
   const base = projectionsJsonUrl().trim();
   if (!base) return "live-in-play.json";
+  if (/projections-euro-b\.json(?:$|\?)/.test(base)) {
+    return base.replace(/projections-euro-b\.json/, "live-in-play-euro-b.json");
+  }
   if (/projections-euro\.json(?:$|\?)/.test(base)) return base.replace(/projections-euro\.json/, "live-in-play-euro.json");
   if (/projections-pga\.json(?:$|\?)/.test(base)) return base.replace(/projections-pga\.json/, "live-in-play-pga.json");
   try {
@@ -4369,6 +4525,97 @@ function setBootError(_msg) {
   el.hidden = true;
 }
 
+/**
+ * DataGolf often splits one H2H / 3-ball across multiple match_list rows (different book subsets).
+ * Merge by player ids so Matchups / Odds show one row with combined odds.
+ */
+function mergeDuplicateMatchupRows(list) {
+  if (!Array.isArray(list) || list.length < 2) return Array.isArray(list) ? list : [];
+  /** @type {Map<string, object>} */
+  const byKey = new Map();
+  const order = [];
+
+  const mergeOddsMaps = (into, add) => {
+    if (!add || typeof add !== "object") return into;
+    for (const [book, v] of Object.entries(add)) {
+      if (v == null) continue;
+      if (into[book] == null) into[book] = v;
+      else if (typeof into[book] === "object" && typeof v === "object" && !Array.isArray(v)) {
+        into[book] = { ...into[book], ...v };
+      }
+    }
+    return into;
+  };
+
+  for (const raw of list) {
+    if (!raw || typeof raw !== "object") continue;
+    const id1 = Math.round(num(raw.p1_dg_id, NaN));
+    const id2 = Math.round(num(raw.p2_dg_id, NaN));
+    const id3 = Math.round(num(raw.p3_dg_id, NaN));
+    const has3 = Number.isFinite(id3) && id3 > 0;
+    if (!Number.isFinite(id1) || !Number.isFinite(id2)) continue;
+
+    const ids = has3 ? [id1, id2, id3].sort((a, b) => a - b) : [Math.min(id1, id2), Math.max(id1, id2)];
+    const key = `${has3 ? "3" : "2"}:${ids.join("|")}`;
+
+    let row = byKey.get(key);
+    if (!row) {
+      row = {
+        ...raw,
+        p1_dg_id: has3 ? id1 : Math.min(id1, id2) === id1 ? id1 : id2,
+        p2_dg_id: has3 ? id2 : Math.min(id1, id2) === id1 ? id2 : id1,
+        p1_player_name: raw.p1_player_name,
+        p2_player_name: raw.p2_player_name,
+        odds: raw.odds && typeof raw.odds === "object" ? { ...raw.odds } : {},
+      };
+      // Canonicalize 2-ball orientation to ascending dg ids so merges line up.
+      if (!has3 && id1 > id2) {
+        row.p1_dg_id = id2;
+        row.p2_dg_id = id1;
+        row.p1_player_name = raw.p2_player_name;
+        row.p2_player_name = raw.p1_player_name;
+        const flipped = {};
+        for (const [book, v] of Object.entries(row.odds || {})) {
+          if (v && typeof v === "object" && !Array.isArray(v) && ("p1" in v || "p2" in v)) {
+            flipped[book] = { ...v, p1: v.p2, p2: v.p1 };
+          } else {
+            flipped[book] = v;
+          }
+        }
+        row.odds = flipped;
+      }
+      if (has3) {
+        row.p3_dg_id = id3;
+        row.p3_player_name = raw.p3_player_name;
+      }
+      byKey.set(key, row);
+      order.push(key);
+      continue;
+    }
+
+    // Align incoming sides to the stored canonical orientation.
+    let addOdds = raw.odds && typeof raw.odds === "object" ? { ...raw.odds } : {};
+    if (!has3) {
+      const sameOrder = Math.round(num(raw.p1_dg_id, NaN)) === Math.round(num(row.p1_dg_id, NaN));
+      if (!sameOrder) {
+        const flipped = {};
+        for (const [book, v] of Object.entries(addOdds)) {
+          if (v && typeof v === "object" && !Array.isArray(v) && ("p1" in v || "p2" in v)) {
+            flipped[book] = { ...v, p1: v.p2, p2: v.p1 };
+          } else {
+            flipped[book] = v;
+          }
+        }
+        addOdds = flipped;
+      }
+    }
+    row.odds = mergeOddsMaps(row.odds || {}, addOdds);
+    if (!row.ties && raw.ties) row.ties = raw.ties;
+  }
+
+  return order.map((k) => byKey.get(k)).filter(Boolean);
+}
+
 function applyPayload(raw) {
   const prevFieldFp = playerDgFingerprint(DATA.players);
   const players = Array.isArray(raw.players) ? raw.players : [];
@@ -4400,6 +4647,24 @@ function applyPayload(raw) {
   }
   if (!matchups || !Object.keys(matchups).length) {
     matchups = buildDemoMatchupsFromPlayers(players);
+  }
+
+  // DataGolf sometimes returns match_list as a status string ("No … offered right now."),
+  // and can emit the same pair multiple times with disjoint book subsets — merge those.
+  if (matchups && typeof matchups === "object") {
+    const fixed = {};
+    for (const [k, pack] of Object.entries(matchups)) {
+      if (!pack || typeof pack !== "object" || Array.isArray(pack)) {
+        fixed[k] = pack;
+        continue;
+      }
+      const list = pack.match_list;
+      fixed[k] = {
+        ...pack,
+        match_list: Array.isArray(list) ? mergeDuplicateMatchupRows(list) : [],
+      };
+    }
+    matchups = fixed;
   }
 
   DATA = {
@@ -5074,9 +5339,9 @@ function ouPlayerMarketAverageTitle(market, hit) {
     const metric = hit.label || hit.metric || ouModelMarketKey(market) || "stat";
     const n = Math.round(num(hit?.n, 0));
     if (!Number.isFinite(hit?.avg) && hit.display === "—") {
-      return `Rabbit Hole ${metric} · ${filt} — no data`;
+      return `Form ${metric} · ${filt} — no data`;
     }
-    return n > 0 ? `Rabbit Hole ${metric} · ${filt} · n=${n}` : `Rabbit Hole ${metric} · ${filt}`;
+    return n > 0 ? `Form ${metric} · ${filt} · n=${n}` : `Form ${metric} · ${filt}`;
   }
   const label = ouProjAvgWindowLabel(hit?.windowMode);
   const n = Math.round(num(hit?.n, 0));
@@ -10163,6 +10428,411 @@ function selectedOuProjBookFilter() {
   return String(document.getElementById("ou-proj-book-filter")?.value ?? "best").trim().toLowerCase();
 }
 
+/** —— Price any line (Projections) — model distribution vs book prices —— */
+const PAL_STATE = {
+  round: null,
+  market: "GIR",
+  lineTouched: false,
+  roundTouched: false,
+  wired: false,
+};
+
+function palParseAmericanOdds(raw) {
+  const s = String(raw ?? "")
+    .trim()
+    .replace(/[^\d+\-.]/g, "");
+  if (!s || s === "-" || s === "+" || s === ".") return NaN;
+  const v = Number(s);
+  if (!Number.isFinite(v) || v === 0) return NaN;
+  return Math.round(v);
+}
+
+function palActiveMarket() {
+  const on = document.querySelector("#pal-stat .pal-seg-btn.is-on");
+  const m = String(on?.dataset?.palStat || PAL_STATE.market || "GIR");
+  return m === "Fairways hit" ? "Fairways hit" : "GIR";
+}
+
+function palActiveRound() {
+  const on = document.querySelector("#pal-round .pal-seg-btn.is-on");
+  const r = Math.round(num(on?.dataset?.palRound, NaN));
+  if (Number.isFinite(r) && r >= 1 && r <= 4) return r;
+  if (Number.isFinite(PAL_STATE.round)) return PAL_STATE.round;
+  return getOuRound() || getModelRoundForEv() || 1;
+}
+
+function palMaxAttempts(market) {
+  if (market === "Fairways hit") return Math.max(1, fairwayHolesModeledFromData());
+  return 18;
+}
+
+function palDefaultLineForMu(mu, market) {
+  if (!Number.isFinite(mu)) return market === "Fairways hit" ? 8.5 : 12.5;
+  const half = enforceHalfLine(mu);
+  const maxN = palMaxAttempts(market);
+  return clamp(half, 0.5, maxN - 0.5);
+}
+
+function palPlayerOptions() {
+  const seen = new Map();
+  for (const p of DATA?.players || []) {
+    const id = Math.round(num(p.dg_id, NaN));
+    if (!Number.isFinite(id)) continue;
+    if (seen.has(id)) continue;
+    if (isPlayerEliminatedFromEvent(p)) continue;
+    seen.set(id, {
+      dgId: id,
+      name: displayGolferName(p.player_name || "") || String(p.player_name || ""),
+      raw: String(p.player_name || ""),
+    });
+  }
+  return [...seen.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function palSelectedPlayerRow() {
+  const sel = document.getElementById("pal-player");
+  const dgId = Math.round(num(sel?.value, NaN));
+  const round = palActiveRound();
+  if (!Number.isFinite(dgId)) return null;
+  const hit = (DATA?.players || []).find(
+    (p) => Math.round(num(p.dg_id, NaN)) === dgId && samePlayerRound(p, round),
+  );
+  if (hit) return hit;
+  return projectionPlayerRowForModel(dgId, round);
+}
+
+function palFillPlayerSelect(keepId = null) {
+  const sel = document.getElementById("pal-player");
+  if (!sel) return;
+  const opts = palPlayerOptions();
+  const want = Number.isFinite(num(keepId, NaN))
+    ? Math.round(num(keepId))
+    : Math.round(num(sel.value, NaN));
+  const prev = sel.value;
+  sel.replaceChildren();
+  if (!opts.length) {
+    const o = document.createElement("option");
+    o.value = "";
+    o.textContent = "No field loaded";
+    sel.appendChild(o);
+    return;
+  }
+  for (const p of opts) {
+    const o = document.createElement("option");
+    o.value = String(p.dgId);
+    o.textContent = p.name;
+    sel.appendChild(o);
+  }
+  if (Number.isFinite(want) && opts.some((p) => p.dgId === want)) sel.value = String(want);
+  else if (prev && opts.some((p) => String(p.dgId) === prev)) sel.value = prev;
+  else sel.value = String(opts[0].dgId);
+}
+
+function palSyncRoundButtons() {
+  const host = document.getElementById("pal-round");
+  if (!host) return;
+  const roundsPresent = new Set(
+    (DATA?.players || [])
+      .map((p) => Math.round(num(p.round, NaN)))
+      .filter((r) => r >= 1 && r <= 4),
+  );
+  let active = PAL_STATE.roundTouched ? palActiveRound() : getOuRound() || getModelRoundForEv() || 1;
+  if (!roundsPresent.has(active) && roundsPresent.size) {
+    active = [...roundsPresent].sort((a, b) => a - b)[0];
+  }
+  PAL_STATE.round = active;
+  for (const btn of host.querySelectorAll(".pal-seg-btn")) {
+    const r = Math.round(num(btn.dataset.palRound, NaN));
+    const available = !roundsPresent.size || roundsPresent.has(r);
+    btn.disabled = !available;
+    btn.classList.toggle("is-on", available && r === active);
+    btn.setAttribute("aria-pressed", available && r === active ? "true" : "false");
+  }
+}
+
+function palSyncStatButtons() {
+  const host = document.getElementById("pal-stat");
+  if (!host) return;
+  const market = palActiveMarket();
+  PAL_STATE.market = market;
+  for (const btn of host.querySelectorAll(".pal-seg-btn")) {
+    const on = String(btn.dataset.palStat) === market;
+    btn.classList.toggle("is-on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+}
+
+function palPlayerMetaLine(player, round) {
+  if (!player) return "—";
+  const bits = [`R${round}`];
+  const tee = formatDgTeetimeEasternDisplay(playerDgTeetimeForRound(player));
+  if (tee && tee !== "—") bits.push(tee);
+  const course =
+    playerTeeCourseShortLabel(player) ||
+    formatCourseNameForDisplay(String(player.dg_course_name || DATA?.meta?.course_used || "").trim());
+  if (course) bits.push(course);
+  const wind = num(player.weather_wind_mph, NaN);
+  if (Number.isFinite(wind)) bits.push(`${Math.round(wind)} mph wind`);
+  return bits.join(" · ");
+}
+
+function drawPalDistribution(canvas, market, player, line, mu, sig) {
+  const ctx = canvas?.getContext?.("2d");
+  if (!ctx) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const cssW = Math.max(280, Math.floor(canvas.clientWidth || 640));
+  const cssH = 160;
+  canvas.width = Math.round(cssW * dpr);
+  canvas.height = Math.round(cssH * dpr);
+  canvas.style.width = `${cssW}px`;
+  canvas.style.height = `${cssH}px`;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cssW, cssH);
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  ctx.fillStyle = isLight ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.22)";
+  ctx.fillRect(0, 0, cssW, cssH);
+  const pad = { l: 10, r: 10, t: 8, b: 22 };
+  const innerW = cssW - pad.l - pad.r;
+  const innerH = cssH - pad.t - pad.b;
+  if (!Number.isFinite(mu) || !Number.isFinite(sig) || sig <= 0) {
+    ctx.fillStyle = isLight ? "#757575" : "#8a8f94";
+    ctx.font = "12px IBM Plex Sans, system-ui, sans-serif";
+    ctx.fillText("Need a model projection for this player / round.", pad.l, pad.t + 28);
+    return;
+  }
+  const maxN = palMaxAttempts(market);
+  let lo = Math.max(0, Math.floor(mu - 3.1 * sig));
+  let hi = Math.min(maxN, Math.ceil(mu + 3.1 * sig));
+  const lineBucket = Number.isFinite(line) ? ouProjLineBucketInt(line) : NaN;
+  if (Number.isFinite(lineBucket)) {
+    lo = Math.min(lo, Math.max(0, lineBucket - 3));
+    hi = Math.max(hi, Math.min(maxN, lineBucket + 5));
+  }
+  if (hi - lo < 6) hi = Math.min(maxN, lo + 6);
+  const keys = [];
+  for (let k = lo; k <= hi; k++) keys.push(k);
+  const probs = keys.map((k) => ouProjDiscreteBinProb(mu, sig, k));
+  const maxP = Math.max(1e-6, ...probs.map((p) => (Number.isFinite(p) ? p : 0)));
+  const slotW = innerW / keys.length;
+  const barW = Math.max(5, slotW * 0.68);
+  const underFill = isLight ? "rgba(134,201,168,0.85)" : "rgba(0,208,136,0.28)";
+  const overFill = isLight ? "#00734c" : "#00d088";
+  const lineFill = isLight ? "#b54708" : "#e4b022";
+  ctx.font = "10px IBM Plex Sans, system-ui, sans-serif";
+  ctx.textAlign = "center";
+  for (let i = 0; i < keys.length; i++) {
+    const k = keys[i];
+    const p = Number.isFinite(probs[i]) ? probs[i] : 0;
+    const barH = (p / maxP) * innerH * 0.92;
+    const cx = pad.l + (i + 0.5) * slotW;
+    const x0 = cx - barW / 2;
+    const y0 = pad.t + innerH - barH;
+    const yBase = pad.t + innerH;
+    let fill = underFill;
+    if (Number.isFinite(lineBucket)) {
+      if (k === lineBucket) fill = lineFill;
+      else if (k > lineBucket) fill = overFill;
+    }
+    ctx.fillStyle = fill;
+    ctx.fillRect(x0, y0, barW, Math.max(1, yBase - y0));
+    ctx.fillStyle = isLight ? "#757575" : "#8a8f94";
+    ctx.fillText(String(k), cx, cssH - 6);
+  }
+}
+
+function renderPriceAnyLine(opts = {}) {
+  const card = document.getElementById("price-any-line");
+  if (!card) return;
+  if (!DATA?.players?.length) return;
+
+  if (opts.refreshPlayers !== false) palFillPlayerSelect(opts.keepPlayerId);
+  palSyncRoundButtons();
+  palSyncStatButtons();
+
+  const market = palActiveMarket();
+  const round = palActiveRound();
+  const player = palSelectedPlayerRow();
+  const lineEl = document.getElementById("pal-line");
+  const overEl = document.getElementById("pal-odds-over");
+  const underEl = document.getElementById("pal-odds-under");
+
+  const mu = player ? ouProjectedMean(market, player, OU_PROJ_TABLE_MEAN_OPTS) : NaN;
+  let sig = player ? propPricingSigmaForOu(market, player, mu, OU_PROJ_TABLE_MEAN_OPTS) : NaN;
+  if (!Number.isFinite(sig) || sig < 0.05) sig = Math.max(0.55, Math.abs(mu) * 0.08);
+
+  if (!PAL_STATE.lineTouched && Number.isFinite(mu) && lineEl && document.activeElement !== lineEl) {
+    lineEl.value = String(palDefaultLineForMu(mu, market));
+  }
+
+  let line = enforceHalfLine(num(String(lineEl?.value || "").replace(/[^\d.\-]/g, ""), NaN));
+  if (!Number.isFinite(line)) line = palDefaultLineForMu(mu, market);
+  const overAm = palParseAmericanOdds(overEl?.value);
+  const underAm = palParseAmericanOdds(underEl?.value);
+
+  const nameEl = document.getElementById("pal-player-name");
+  const subEl = document.getElementById("pal-player-sub");
+  const avatarHost = document.getElementById("pal-avatar");
+  const projNum = document.getElementById("pal-proj-num");
+  const projCap = document.getElementById("pal-proj-cap");
+  const modelOverEl = document.getElementById("pal-model-over");
+  const modelFairEl = document.getElementById("pal-model-fair");
+  const bookOverEl = document.getElementById("pal-book-over");
+  const bookSubEl = document.getElementById("pal-book-sub");
+  const bestHost = document.getElementById("pal-best");
+  const bestLab = document.getElementById("pal-best-lab");
+  const bestVal = document.getElementById("pal-best-val");
+  const bestSub = document.getElementById("pal-best-sub");
+  const canvas = document.getElementById("pal-chart");
+
+  if (nameEl) nameEl.textContent = player ? displayGolferName(player.player_name || "") : "—";
+  if (subEl) subEl.textContent = palPlayerMetaLine(player, round);
+  if (avatarHost) {
+    avatarHost.replaceChildren();
+    if (player) {
+      avatarHost.appendChild(
+        createPlayerAvatarEl({
+          dg_id: player.dg_id,
+          player_name: player.player_name,
+          size: 44,
+        }),
+      );
+    }
+  }
+
+  const maxN = palMaxAttempts(market);
+  if (projNum) projNum.textContent = Number.isFinite(mu) ? mu.toFixed(1) : "—";
+  if (projCap) {
+    projCap.textContent =
+      market === "Fairways hit" ? `PROJ OF ${maxN}` : `PROJ OF ${maxN}`;
+  }
+
+  drawPalDistribution(canvas, market, player, line, mu, sig);
+
+  const pOver = player && Number.isFinite(line)
+    ? clampProb01(modelProbOverMarket(market, player, line, OU_PROJ_TABLE_MEAN_OPTS))
+    : NaN;
+  const pUnder = Number.isFinite(pOver) ? clampProb01(1 - pOver) : NaN;
+  if (modelOverEl) {
+    modelOverEl.textContent = Number.isFinite(pOver) ? `${Math.round(pOver * 100)}%` : "—";
+  }
+  if (modelFairEl) {
+    modelFairEl.textContent = Number.isFinite(pOver)
+      ? `fair ${formatAmerican(americanFromImpliedProb(pOver))}`
+      : "—";
+  }
+
+  const bookFairOver =
+    Number.isFinite(overAm) && Number.isFinite(underAm)
+      ? propsNoVigOverProb(overAm, underAm)
+      : Number.isFinite(overAm)
+        ? impliedProbFromAmerican(overAm)
+        : NaN;
+  if (bookOverEl) {
+    bookOverEl.textContent = Number.isFinite(bookFairOver)
+      ? `${Math.round(bookFairOver * 100)}%`
+      : "—";
+  }
+  if (bookSubEl) {
+    bookSubEl.textContent =
+      Number.isFinite(overAm) && Number.isFinite(underAm)
+        ? "margin removed"
+        : Number.isFinite(overAm)
+          ? "from over price"
+          : "enter book prices";
+  }
+
+  const roiOver = Number.isFinite(pOver) && Number.isFinite(overAm) ? propPricingExpectedRoi(pOver, overAm) : NaN;
+  const roiUnder =
+    Number.isFinite(pUnder) && Number.isFinite(underAm) ? propPricingExpectedRoi(pUnder, underAm) : NaN;
+
+  let bestSide = null;
+  let bestRoi = NaN;
+  let bestAm = NaN;
+  if (Number.isFinite(roiOver) && (!Number.isFinite(roiUnder) || roiOver >= roiUnder)) {
+    bestSide = "over";
+    bestRoi = roiOver;
+    bestAm = overAm;
+  } else if (Number.isFinite(roiUnder)) {
+    bestSide = "under";
+    bestRoi = roiUnder;
+    bestAm = underAm;
+  }
+
+  if (bestHost && bestLab && bestVal && bestSub) {
+    bestHost.classList.remove("is-under", "is-flat");
+    if (!bestSide || !Number.isFinite(bestRoi)) {
+      bestHost.classList.add("is-flat");
+      bestLab.textContent = "Best";
+      bestVal.textContent = "—";
+      bestSub.textContent = "Enter a price to size EV";
+    } else {
+      if (bestSide === "under") bestHost.classList.add("is-under");
+      bestLab.textContent = `Best: ${bestSide === "over" ? "Over" : "Under"}`;
+      const pct = bestRoi * 100;
+      bestVal.textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%`;
+      bestSub.textContent = `per $1 at ${formatAmerican(bestAm)}`;
+    }
+  }
+}
+
+function initPriceAnyLineOnce() {
+  if (PAL_STATE.wired) return;
+  const card = document.getElementById("price-any-line");
+  if (!card) return;
+  PAL_STATE.wired = true;
+  PAL_STATE.round = getOuRound() || getModelRoundForEv() || 1;
+  PAL_STATE.market = "GIR";
+
+  const playerSel = document.getElementById("pal-player");
+  const lineEl = document.getElementById("pal-line");
+  const overEl = document.getElementById("pal-odds-over");
+  const underEl = document.getElementById("pal-odds-under");
+
+  playerSel?.addEventListener("change", () => {
+    PAL_STATE.lineTouched = false;
+    renderPriceAnyLine({ refreshPlayers: false });
+  });
+  document.getElementById("pal-round")?.addEventListener("click", (ev) => {
+    const btn = ev.target?.closest?.("[data-pal-round]");
+    if (!btn || btn.disabled) return;
+    const r = Math.round(num(btn.dataset.palRound, NaN));
+    if (!Number.isFinite(r)) return;
+    PAL_STATE.round = r;
+    PAL_STATE.roundTouched = true;
+    PAL_STATE.lineTouched = false;
+    for (const b of document.querySelectorAll("#pal-round .pal-seg-btn")) {
+      const on = Math.round(num(b.dataset.palRound, NaN)) === r;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    renderPriceAnyLine({ refreshPlayers: false });
+  });
+  document.getElementById("pal-stat")?.addEventListener("click", (ev) => {
+    const btn = ev.target?.closest?.("[data-pal-stat]");
+    if (!btn) return;
+    PAL_STATE.market = String(btn.dataset.palStat || "GIR");
+    PAL_STATE.lineTouched = false;
+    for (const b of document.querySelectorAll("#pal-stat .pal-seg-btn")) {
+      const on = String(b.dataset.palStat) === PAL_STATE.market;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    renderPriceAnyLine({ refreshPlayers: false });
+  });
+  lineEl?.addEventListener("input", () => {
+    PAL_STATE.lineTouched = true;
+    renderPriceAnyLine({ refreshPlayers: false });
+  });
+  overEl?.addEventListener("input", () => renderPriceAnyLine({ refreshPlayers: false }));
+  underEl?.addEventListener("input", () => renderPriceAnyLine({ refreshPlayers: false }));
+
+  let resizeT = 0;
+  window.addEventListener("resize", () => {
+    window.clearTimeout(resizeT);
+    resizeT = window.setTimeout(() => renderPriceAnyLine({ refreshPlayers: false }), 120);
+  });
+}
+
 function buildOuTable() {
   const buildGen = ++ouTableBuildGen;
   if (!PLAYER_HEADSHOTS) {
@@ -10173,6 +10843,12 @@ function buildOuTable() {
   }
   ensureOuMarketFilterValid();
   populateOuCourseFilterOptions();
+  initPriceAnyLineOnce();
+  try {
+    renderPriceAnyLine();
+  } catch (_) {
+    /* keep table path alive */
+  }
   const table = document.getElementById("table-ou");
   if (!table) return;
   updateOuDkStatusNoteVisibility();
@@ -11941,8 +12617,8 @@ function collectUnifiedEvRows() {
   const elim = dgIdsEliminatedFromEventPostCut();
   const mpack = DATA.matchups || {};
   for (const mk of ["tournament_matchups", "round_matchups", "3_balls"]) {
-    const list = mpack[mk] && mpack[mk].match_list;
-    if (!Array.isArray(list)) continue;
+    const list = mergeDuplicateMatchupRows(mpack[mk] && mpack[mk].match_list);
+    if (!list.length) continue;
     const marketLabel =
       mk === "tournament_matchups" ? "Tournament Matchups" : mk === "round_matchups" ? "Round Matchups" : "3 Balls";
     for (const m of list) {
@@ -12368,17 +13044,19 @@ function buildEvTable() {
 
 /**
  * P(player 1 beats player 2) for one round / multi-day context.
- * Uses a Gaussian difference with stroke-scale noise; old 0.35·√2 SD (~0.5) was far too tight vs
- * single-round variance, which produced bogus ~−2000 “fair” prices.
+ * μ is per-round SG. Round matchups use ~one-round difference noise (~2.85).
+ * Tournament matchups must use ~4-round difference noise (~2.85·√4 ≈ 5.7); the old
+ * 1.55 was tighter than a single round and pinned near-even books at the ±733 clamp.
  */
 function matchupWinProb(mu1, mu2, marketKind) {
   if (!Number.isFinite(mu1) || !Number.isFinite(mu2)) return NaN;
   const sigmaDiff =
     marketKind === "tournament_matchups"
-      ? 1.55
+      ? 5.7
       : 2.85;
   const d = (mu1 - mu2) / sigmaDiff;
-  return clamp(normalCdf(d), 0.12, 0.88);
+  // Soft tails — avoid the old 12%/88% hard pin that printed as ±733 forever.
+  return clamp(normalCdf(d), 0.08, 0.92);
 }
 
 /** Win shares for a 3-ball (lowest score wins); softmax on mu_sg so similar skills stay ~⅓ each. */
@@ -16017,209 +16695,437 @@ function courseBreakdownApproachLeadersSection(approachImpact, binLeaders) {
   };
 }
 
-/**
- * Skills that historically / model-wise correlate with scoring at this venue, plus who in the
- * field ranks best on each. Uses course-table coeffs, approach mix, RH skill labels, and CKS r.
- * Returns structured rows for the Course Breakdown dashboard tables.
- */
-function courseBreakdownSuccessSkillRows(ctx) {
-  const { courseRow, tourMeans, fieldRows, approachImpact, binLeaders, driving, metrics, asMap, rhFacts, cksMetrics } =
-    ctx;
-  if (!fieldRows?.length) return [];
-  const skills = [];
+/** Format strokes gained for Course Breakdown gainers / penalized. */
+function courseBreakdownFmtSkillVal(v, key = "") {
+  if (!Number.isFinite(v)) return "—";
+  // Course profile speaks in strokes gained — avoid % accuracy / rate displays here.
+  const k = String(key || "").toLowerCase();
+  if (/acc|fairway|gir|pct|rate/.test(k) && Math.abs(v) > 1.5) {
+    // Likely a 0–100 rate slipped through; don't present as SG.
+    return "—";
+  }
+  if (Math.abs(v) >= 1) return `${v >= 0 ? "+" : ""}${v.toFixed(2)}`;
+  return `${v >= 0 ? "+" : ""}${v.toFixed(2)}`;
+}
 
-  const addSgSkill = (label, why, getter, higherBetter = true, corr = null) => {
-    if (skills.some((s) => String(s.label || "").toLowerCase() === String(label || "").toLowerCase())) return;
-    const scored = [];
-    for (const r of fieldRows) {
-      const v = getter(r);
-      if (!Number.isFinite(v)) continue;
-      scored.push({ name: displayGolferName(r.player_name || ""), v, dg_id: Math.round(num(r.dg_id, NaN)) });
-    }
-    if (scored.length < 5) return;
-    scored.sort((a, b) => (higherBetter ? b.v - a.v : a.v - b.v));
-    const top = scored.slice(0, 3);
-    const fmt = (x) =>
-      Math.abs(x.v) >= 1 ? x.v.toFixed(2) : `${x.v >= 0 ? "+" : ""}${x.v.toFixed(3)}`;
-    skills.push({
-      label,
-      why,
-      corr: Number.isFinite(corr) ? corr : null,
-      leaders: top.map((x) => ({ name: x.name, value: fmt(x), v: x.v })),
-      leadersText: top.map((x) => `${x.name} (${fmt(x)})`).join("; "),
+/** Rank this week's field on a Rabbit Hole / form getter → gainers (+) and penalized (−). */
+function courseBreakdownRankFieldSkill(fieldRows, getter, key = "") {
+  const scored = [];
+  for (const r of fieldRows || []) {
+    const v = getter(r);
+    if (!Number.isFinite(v)) continue;
+    scored.push({
+      name: displayGolferName(r.player_name || "") || String(r.player_name || ""),
+      v,
+      dg_id: Math.round(num(r.dg_id, NaN)),
     });
+  }
+  if (scored.length < 4) return null;
+  const byBest = [...scored].sort((a, b) => b.v - a.v);
+  const byWorst = [...scored].sort((a, b) => a.v - b.v);
+  const gainers = byBest.filter((x) => x.v > 0).slice(0, 3);
+  const penalized = byWorst.filter((x) => x.v < 0).slice(0, 3);
+  const fmt = (x) => ({ name: x.name, value: courseBreakdownFmtSkillVal(x.v, key), v: x.v });
+  return {
+    n: scored.length,
+    scored,
+    gainers: (gainers.length ? gainers : byBest.slice(0, 3)).map(fmt),
+    penalized: (penalized.length ? penalized : byWorst.slice(0, 3)).map(fmt),
+    leaders: (gainers.length ? gainers : byBest.slice(0, 3)).map(fmt),
+  };
+}
+
+/** RH viz split value for one player (green / length / scoring condition). */
+function courseBreakdownRhSplitSg(dgId, kind, label) {
+  const viz = propsRhVizPlayer(dgId);
+  if (!viz || !label) return NaN;
+  const want = String(label).toLowerCase();
+  if (kind === "green") {
+    const hit = (viz.greenGrass || []).find((r) => String(r.surface || "").toLowerCase() === want);
+    return num(hit?.sg, NaN);
+  }
+  if (kind === "length") {
+    const hit = (viz.courseLength || []).find((r) => String(r.label || "").toLowerCase() === want);
+    return num(hit?.sg, NaN);
+  }
+  if (kind === "condition") {
+    const hit = (viz.scoringCondition || []).find((r) => String(r.label || "").toLowerCase() === want);
+    return num(hit?.sg, NaN);
+  }
+  return NaN;
+}
+
+/**
+ * Demand label → fractional lift on strokes gained for that category.
+ * +1.0 = +100% SG weight vs a neutral / average profile.
+ */
+function courseBreakdownDemandLift(label) {
+  const s = String(label || "")
+    .trim()
+    .toLowerCase();
+  if (!s || s === "average" || s === "mixed" || s === "—" || s === "-") return NaN;
+  if (s.includes("very difficult") || s === "very high" || s === "very long" || s === "very fast") return 1.5;
+  if (s.includes("difficult") || s === "high" || s === "long" || s === "fast" || s === "narrow") return 1.0;
+  if (s.includes("above average") || s === "elevated" || s === "driver heavy") return 0.5;
+  if (/bermuda|bent|poa|paspalum/.test(s)) return 0.35;
+  if (s.includes("very easy") || s === "very low" || s === "very short" || s === "very slow") return -1.0;
+  if (s.includes("easy") || s === "low" || s === "short" || s === "slow") return -0.5;
+  return NaN;
+}
+
+/** Always render lift as % increase/decrease on strokes gained. */
+function courseBreakdownFmtSgLiftPct(lift) {
+  if (!Number.isFinite(lift) || Math.abs(lift) < 0.025) return "—";
+  const pct = Math.round(lift * 100);
+  if (pct === 0) return "—";
+  return `${pct > 0 ? "+" : ""}${pct}%`;
+}
+
+/** @deprecated alias — lift is always an SG % now */
+function courseBreakdownFmtDemandLift(lift) {
+  return courseBreakdownFmtSgLiftPct(lift);
+}
+
+/**
+ * When demand has no intensity label, infer a % SG lift from field separation.
+ * ~2.0 SG top−bottom quartile ≈ +100% lift.
+ */
+function courseBreakdownFieldSpreadLift(scored) {
+  const vals = (scored || []).map((x) => x.v).filter(Number.isFinite);
+  if (vals.length < 8) return NaN;
+  vals.sort((a, b) => a - b);
+  const n = vals.length;
+  const lo = vals.slice(0, Math.max(1, Math.floor(n * 0.25)));
+  const hi = vals.slice(Math.ceil(n * 0.75));
+  const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  const spread = mean(hi) - mean(lo);
+  if (!(Math.abs(spread) > 0.05)) return NaN;
+  return Math.max(-1.5, Math.min(1.5, spread / 2));
+}
+
+function courseBreakdownFmtSpreadLift(spread) {
+  return courseBreakdownFmtSgLiftPct(spread);
+}
+
+/** Client-side venue trait overrides (mirrors build-course-key-stats). */
+function courseBreakdownVenueTraitOverride(venueRaw = "") {
+  const ck = normCourseNameKey(
+    venueRaw ||
+      DATA?.meta?.course_used ||
+      DATA?.course_used ||
+      COURSE_KEY_STATS_CACHE?.current?.venue ||
+      "",
+  );
+  if (!ck) return {};
+  if (/albany/.test(ck)) {
+    return {
+      lengthLabel: "Long",
+      greens: "Bermuda",
+      treelined: true,
+      windy: true,
+      courseTypes: ["Parkland"],
+    };
+  }
+  if (/gary player/.test(ck)) {
+    return {
+      lengthLabel: "Long",
+      greens: "Bent",
+      missedFwyPenalty: "High",
+      roughPenalty: "High",
+      treelined: true,
+      windy: true,
+      courseTypes: ["Parkland"],
+    };
+  }
+  return {};
+}
+
+/**
+ * Full course-profile characteristic slate (Josh / RH style) for this venue.
+ * Long / Short / Bent / Bermuda / Difficult / Driver heavy / High MFW / Treelined / Windy / …
+ */
+function courseBreakdownVenueCharacteristicDefs(ctx = {}) {
+  const rhFacts = ctx.rhFacts || propsRhCourseFactsForVenue() || [];
+  const f = rhFacts[0] || null;
+  const sk = f?.skill_labels || {};
+  const cks = COURSE_KEY_STATS_CACHE?.current || APP_WEEK_PRECOMPUTE?.courseKeyStats || {};
+  const traitChips = Array.isArray(cks.traits) ? cks.traits : [];
+  const rhCtx = cksVenueRhContext();
+  const override = courseBreakdownVenueTraitOverride(
+    ctx.courseRow?.course_name || cks.venue || DATA?.meta?.course_used || "",
+  );
+  const yards = num(ctx.courseRow?.yardage, num(f?.yards, NaN));
+  const lengthLabel =
+    override.lengthLabel ||
+    (traitChips.find((t) => /^(very\s+)?(long|short)$/i.test(String(t))) || null) ||
+    rhCtx.lengthLabel ||
+    (yards >= 7500 ? "Very Long" : yards >= 7200 ? "Long" : yards > 0 && yards < 6800 ? "Short" : null);
+  const greens =
+    override.greens ||
+    traitChips.find((t) => /bermuda|bent|poa|paspalum/i.test(String(t))) ||
+    rhCtx.greens ||
+    f?.grass?.greens?.[0] ||
+    null;
+  const difficulty = rhCtx.difficulty || f?.difficulty || null;
+  const courseTypes = override.courseTypes || f?.course_types || [];
+  const missedFwy = override.missedFwyPenalty || sk.missed_fairway_penalty || null;
+  const roughPen = override.roughPenalty || sk.rough_penalty || null;
+  const treelined =
+    override.treelined === true ||
+    traitChips.some((t) => /treeline|parkland/i.test(String(t))) ||
+    courseTypes.some((t) => /parkland|tree|woodland/i.test(String(t)));
+  const windy = override.windy === true || traitChips.some((t) => /windy/i.test(String(t)));
+
+  const defs = [];
+  const push = (row) => {
+    if (!row?.label) return;
+    if (defs.some((d) => String(d.label).toLowerCase() === String(row.label).toLowerCase())) return;
+    defs.push({ ...row, niche: true });
   };
 
-  // Prefer Course Key Stats correlations (RH + course-history) when available —
-  // but keep the slate specific (approach windows / venue RH / driving), not T2G-heavy.
-  if (cksMetrics?.length) {
-    const ctxRh = cksVenueRhContext();
-    const picked = cksPickSkillMetrics(cksMetrics, 8);
-    for (const m of picked) {
-      if (cksSkillBucket(m) === "composite") continue;
-      const scored = [];
-      for (const r of fieldRows) {
-        const id = Math.round(num(r.dg_id, NaN));
-        if (!Number.isFinite(id)) continue;
-        const v = cksPlayerFormMetric(id, m.key, ctxRh);
-        if (!Number.isFinite(v)) continue;
-        scored.push({ name: displayGolferName(r.player_name || ""), v, dg_id: id });
-      }
-      if (scored.length < 5) continue;
-      scored.sort((a, b) => b.v - a.v);
-      const top = scored.slice(0, 3);
-      const enriched = cksAttachTourBaselines([m])[0] || m;
-      const venueR = num(enriched.r, NaN);
-      const tourR = num(enriched.tourR, NaN);
-      const lift = Number.isFinite(enriched.lift) ? num(enriched.lift, NaN) : cksCorrLift(venueR, tourR);
-      const fmtVal = (v) => cksFormatMetricAbs(m.key, v);
-      skills.push({
-        label: m.label || m.key,
-        key: m.key,
-        why:
-          m.source === "rabbit-hole"
-            ? "Venue-matched Rabbit Hole split vs finishes here"
-            : m.source === "approach-skill"
-              ? "Venue approach window (course model) · form vs finishes here"
-              : "On-course skill vs finish at this venue",
-        corr: venueR,
-        tourR: Number.isFinite(tourR) ? tourR : null,
-        lift: Number.isFinite(lift) ? lift : null,
-        leaders: top.map((x) => ({ name: x.name, value: fmtVal(x.v), v: x.v })),
-        leadersText: top.map((x) => `${x.name} (${fmtVal(x.v)})`).join(" · "),
-      });
-    }
+  if (lengthLabel && !/^average$/i.test(String(lengthLabel))) {
+    push({
+      key: `rh_length:${lengthLabel}`,
+      label: `SG · ${lengthLabel} courses`,
+      kind: "rh",
+      rhKind: "length",
+      rhLabel: lengthLabel,
+      demand: lengthLabel,
+    });
+  }
+  if (greens) {
+    push({
+      key: `rh_green:${greens}`,
+      label: `SG · ${greens} greens`,
+      kind: "rh",
+      rhKind: "green",
+      rhLabel: greens,
+      demand: greens,
+    });
+  }
+  if (difficulty && !/^average$/i.test(String(difficulty))) {
+    push({
+      key: `rh_condition:${difficulty}`,
+      label: `SG · ${difficulty} scoring`,
+      kind: "rh",
+      rhKind: "condition",
+      rhLabel: difficulty,
+      demand: difficulty,
+    });
   }
 
+  // Niche demand profile → strokes-gained proxies (every non-average lift).
+  const nichePairs = [
+    { fact: "ott", label: "SG: Off-the-Tee", formKey: "sg_ott" },
+    { fact: "app", label: "SG: Approach", formKey: "sg_app" },
+    { fact: "arg", label: "SG: Around-the-Green", formKey: "sg_arg" },
+    { fact: "putt", label: "SG: Putting", formKey: "sg_putt" },
+    { fact: "fwy_accuracy", label: "SG: Off-the-Tee (fairway demand)", formKey: "sg_ott" },
+    { fact: "gir_accuracy", label: "SG: Approach (GIR demand)", formKey: "sg_app" },
+    { fact: "ott_club", label: null, formKey: null },
+    { fact: "missed_fairway_penalty", label: "SG: Off-the-Tee (missed-FW penalty)", formKey: "sg_ott" },
+    { fact: "rough_penalty", label: "SG: Around-the-Green (rough penalty)", formKey: "sg_arg" },
+    { fact: "scrambling_rough", label: "SG: Around-the-Green (rough)", formKey: "sg_arg" },
+    { fact: "scrambling_short_grass", label: "SG: Around-the-Green (short grass)", formKey: "sg_arg" },
+    { fact: "sand_saves", label: "SG: Around-the-Green (sand)", formKey: "sg_arg" },
+    { fact: "putt_inside_15", label: "SG: Putting (< 15 ft)", formKey: "sg_putt" },
+    { fact: "putt_outside_15", label: "SG: Putting (> 15 ft)", formKey: "sg_putt" },
+    { fact: "three_putt_avd", label: "SG: Putting (3-putt avoidance)", formKey: "sg_putt" },
+    { fact: "par3_scoring", label: "SG: Approach (par-3)", formKey: "sg_app" },
+    { fact: "par4_scoring", label: "SG: Approach (par-4)", formKey: "sg_app" },
+    { fact: "par5_scoring", label: "SG: Off-the-Tee (par-5)", formKey: "sg_ott" },
+    { fact: "water_danger", label: "SG: Off-the-Tee (water)", formKey: "sg_ott" },
+    { fact: "rough_length", label: "SG: Around-the-Green (rough length)", formKey: "sg_arg" },
+  ];
+  for (const row of nichePairs) {
+    const demand = sk[row.fact];
+    if (demand == null || demand === "") continue;
+    if (row.fact === "ott_club") {
+      if (/driver heavy/i.test(String(demand))) {
+        push({ key: "sg_ott", label: "SG: Off-the-Tee (driver-heavy)", kind: "form", formKey: "sg_ott", demand });
+      } else if (/less than driver/i.test(String(demand))) {
+        push({
+          key: "sg_ott",
+          label: "SG: Off-the-Tee (less-than-driver)",
+          kind: "form",
+          formKey: "sg_ott",
+          demand,
+        });
+      }
+      continue;
+    }
+    if (/^(average|mixed|—|-)$/i.test(String(demand).trim())) continue;
+    const lift = courseBreakdownDemandLift(demand);
+    // Keep elevated / depressed / High / Long / Difficult — skip flat zeros.
+    if (!Number.isFinite(lift) && !/high|long|difficult|narrow|fast|elevated/i.test(String(demand))) continue;
+    push({
+      key: row.formKey || row.fact,
+      label: row.label,
+      kind: "form",
+      formKey: row.formKey,
+      demand,
+    });
+  }
+
+  // Trait / override-driven characteristics (always include when active) — SG language.
+  if (/high/i.test(String(missedFwy || "")) || traitChips.some((t) => /missed.?fw/i.test(String(t)))) {
+    push({
+      key: "sg_ott",
+      label: "SG: Off-the-Tee (missed-FW penalty)",
+      kind: "form",
+      formKey: "sg_ott",
+      demand: missedFwy || "High",
+    });
+  }
+  if (/high/i.test(String(roughPen || "")) || traitChips.some((t) => /rough penalty/i.test(String(t)))) {
+    push({
+      key: "sg_arg",
+      label: "SG: Around-the-Green (rough penalty)",
+      kind: "form",
+      formKey: "sg_arg",
+      demand: roughPen || "High",
+    });
+  }
+  if (treelined) {
+    push({
+      key: "sg_ott",
+      label: "SG: Off-the-Tee (treelined)",
+      kind: "form",
+      formKey: "sg_ott",
+      demand: "Elevated",
+    });
+  }
+  if (windy) {
+    push({
+      key: "sg_t2g",
+      label: "SG: Tee-to-Green (windy)",
+      kind: "form",
+      formKey: "sg_t2g",
+      demand: "Elevated",
+    });
+  }
+  if (traitChips.some((t) => /driver.?heavy/i.test(String(t))) || /driver heavy/i.test(String(sk.ott_club || ""))) {
+    push({
+      key: "sg_ott",
+      label: "SG: Off-the-Tee (driver-heavy)",
+      kind: "form",
+      formKey: "sg_ott",
+      demand: "Driver Heavy",
+    });
+  }
+
+  // Remaining CKS trait chips not already covered.
+  for (const t of traitChips) {
+    const val = String(t || "").trim();
+    if (!val) continue;
+    if (defs.some((d) => String(d.label).toLowerCase().includes(val.toLowerCase()))) continue;
+    if (/^(very\s+)?(long|short)$/i.test(val)) continue;
+    if (/bermuda|bent|poa|paspalum|treeline|windy|parkland|missed|rough|driver/i.test(val)) continue;
+    push({
+      key: `trait:${val}`,
+      label: val,
+      kind: "form",
+      formKey: "sg_t2g",
+      demand: val,
+    });
+  }
+  return defs;
+}
+
+/**
+ * Skills / characteristics that correlate with scoring here, with field gainers (+SG)
+ * and who gets penalized (−SG). Prefer niche RH traits, then CKS venue correlates.
+ */
+/**
+ * Course profile characteristics only (no SG-correlation / Venue-r rows).
+ * Every active RH / trait characteristic with demand lift + field gainers/penalized.
+ */
+function courseBreakdownSuccessSkillRows(ctx) {
+  const { fieldRows } = ctx || {};
+  if (!fieldRows?.length) return [];
+  const skills = [];
+  const ctxRh = cksVenueRhContext();
   const haveLabel = (lab) =>
     skills.some((s) => String(s.label || "").toLowerCase() === String(lab || "").toLowerCase());
 
-  // At most one proximity window — the highest-volume approach bin at this venue.
-  const alreadyProx = skills.some((s) => cksIsProximityMetric(s));
-  if (!alreadyProx) {
-    let bestBin = null;
-    let bestPct = 0;
-    for (const bin of binLeaders || []) {
-      const vol = (approachImpact || []).find(
-        (x) => String(x.label || "").trim().toLowerCase() === String(bin.label || "").split(" (")[0].toLowerCase(),
+  for (const def of courseBreakdownVenueCharacteristicDefs(ctx)) {
+    if (haveLabel(def.label)) continue;
+    let ranked = null;
+    if (def.kind === "rh") {
+      ranked = courseBreakdownRankFieldSkill(
+        fieldRows,
+        (r) => courseBreakdownRhSplitSg(Math.round(num(r.dg_id, NaN)), def.rhKind, def.rhLabel),
+        def.key,
       );
-      const pct = num(vol?.pct, 0);
-      if (!vol || pct < 12 || !bin.leaders?.length) continue;
-      if (pct > bestPct) {
-        bestPct = pct;
-        bestBin = bin;
+      // Fall back to a form proxy when RH length/green/condition splits aren't loaded yet.
+      if (!ranked) {
+        const fallbackKey =
+          def.rhKind === "length" ? "sg_ott" : def.rhKind === "green" ? "sg_putt" : def.rhKind === "condition" ? "sg_t2g" : null;
+        if (fallbackKey) {
+          ranked = courseBreakdownRankFieldSkill(
+            fieldRows,
+            (r) => cksPlayerFormMetric(Math.round(num(r.dg_id, NaN)), fallbackKey, ctxRh),
+            fallbackKey,
+          );
+        }
       }
+    } else if (def.kind === "form" && def.formKey) {
+      ranked = courseBreakdownRankFieldSkill(
+        fieldRows,
+        (r) => cksPlayerFormMetric(Math.round(num(r.dg_id, NaN)), def.formKey, ctxRh),
+        def.formKey,
+      );
     }
-    if (bestBin) {
-      const label = cksApproachBinDisplayLabel(bestBin);
-      if (!haveLabel(label) && !haveLabel(bestBin.short)) {
-        skills.push({
-          label,
-          why: `${bestPct.toFixed(0)}% of venue approach demand (course model)`,
-          corr: null,
-          leaders: bestBin.leaders.map((p) => ({
-            name: p.name,
-            value: `${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}`,
-            v: p.sg,
-          })),
-          leadersText: bestBin.leaders
-            .map((p) => `${p.name} (${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}/shot)`)
-            .join("; "),
-        });
-      }
-    }
-  }
+    if (!ranked) continue;
 
-  if (skills.length >= 4) return skills.slice(0, 8);
+    const demandLift = courseBreakdownDemandLift(def.demand);
+    const spreadLift = courseBreakdownFieldSpreadLift(ranked.scored);
+    let lift = Number.isFinite(demandLift) ? demandLift : NaN;
+    let liftText = courseBreakdownFmtSgLiftPct(demandLift);
+    if (liftText === "—" && Number.isFinite(spreadLift)) {
+      lift = spreadLift;
+      liftText = courseBreakdownFmtSgLiftPct(spreadLift);
+    }
 
-  const sk = rhFacts?.[0]?.skill_labels || {};
-  const hardSkill = (lab) => /difficult|very difficult/i.test(String(lab || ""));
-
-  if (courseRow) {
-    const ottGap = num(courseRow.ott_sg, 0) - num(tourMeans?.ott_sg, 0);
-    const appGap = num(courseRow.app_sg, 0) - num(tourMeans?.app_sg, 0);
-    const argGap = num(courseRow.arg_sg, 0) - num(tourMeans?.arg_sg, 0);
-    const puttGap = num(courseRow.putt_sg, 0) - num(tourMeans?.putt_sg, 0);
-    const fwW = num(courseRow.fw_width, NaN);
-    const fwM = num(tourMeans?.fw_width, NaN);
-
-    if (ottGap >= 0.01 || hardSkill(sk.ott) || (driving && driving.bomber >= 6)) {
-      addSgSkill(
-        "SG: Off the Tee",
-        sk.ott ? `RH OTT demand: ${sk.ott}` : "Course model and driver-hole profile reward tee-ball quality/length here",
-        (r) => {
-          const rh = propsRhPlayerRow(r.dg_id);
-          return Number.isFinite(num(rh?.sg_ott, NaN)) ? num(rh.sg_ott, NaN) : num(r.sg_ott, NaN);
-        },
-      );
-    }
-    if (Number.isFinite(fwW) && Number.isFinite(fwM) && fwW < fwM - 1.5) {
-      addSgSkill(
-        "Driving accuracy",
-        `Fairways average ${fwW.toFixed(0)} yds (tour ${fwM.toFixed(0)}) — accuracy separates the field`,
-        (r) => {
-          const rh = propsRhPlayerRow(r.dg_id);
-          return Number.isFinite(num(rh?.dr_accuracy, NaN)) ? num(rh.dr_accuracy, NaN) : playerDrivingAccuracyFrac(r);
-        },
-      );
-    }
-    if (appGap >= 0.01 || hardSkill(sk.app) || (approachImpact || []).some((x) => num(x.pct, 0) >= 20)) {
-      addSgSkill(
-        "SG: Approach",
-        sk.app ? `RH APP demand: ${sk.app}` : "Iron play is a primary strokes-gained separator on this setup",
-        (r) => {
-          const rh = propsRhPlayerRow(r.dg_id);
-          return Number.isFinite(num(rh?.sg_app, NaN)) ? num(rh.sg_app, NaN) : num(r.sg_app, NaN);
-        },
-      );
-    }
-    if (argGap >= 0.015 || hardSkill(sk.arg)) {
-      addSgSkill(
-        "SG: Around the Green",
-        sk.arg ? `RH ARG demand: ${sk.arg}` : "Short-game coefficient is elevated vs tour mean at this venue",
-        (r) => {
-          const rh = propsRhPlayerRow(r.dg_id);
-          return Number.isFinite(num(rh?.sg_arg, NaN)) ? num(rh.sg_arg, NaN) : num(r.sg_arg, NaN);
-        },
-      );
-    }
-    if (puttGap >= 0.015 || hardSkill(sk.putt)) {
-      addSgSkill(
-        "SG: Putting",
-        sk.putt ? `RH putt demand: ${sk.putt}` : "Putting coefficient is elevated — lag and make % show up on the card",
-        (r) => {
-          const rh = propsRhPlayerRow(r.dg_id);
-          return Number.isFinite(num(rh?.sg_putt, NaN)) ? num(rh.sg_putt, NaN) : num(r.sg_putt, NaN);
-        },
-      );
-    }
-    if (driving && driving.shortPen < -0.5) {
-      addSgSkill(
-        "Driving distance",
-        `Short drives cost ~${Math.abs(driving.shortPen).toFixed(2)} SG/round across ${driving.driverHoles} driver holes`,
-        (r) => playerDrivingDistanceYds(r),
-      );
-    }
-  }
-
-  if (!skills.length && asMap?.size) {
-    addSgSkill("SG: Approach", "Default iron-play separator when venue coeffs are thin", (r) => {
-      const rh = propsRhPlayerRow(r.dg_id);
-      return Number.isFinite(num(rh?.sg_app, NaN)) ? num(rh.sg_app, NaN) : num(r.sg_app, NaN);
+    skills.push({
+      label: def.label,
+      key: def.key || def.label,
+      why: "Course profile · strokes gained",
+      corr: null,
+      tourR: null,
+      lift: Number.isFinite(lift) ? lift : null,
+      liftText,
+      leaders: ranked.gainers,
+      leadersText: ranked.gainers.map((x) => `${x.name} (${x.value})`).join(" · "),
+      gainers: ranked.gainers,
+      penalized: ranked.penalized,
+      penalizedText: ranked.penalized.map((x) => `${x.name} (${x.value})`).join(" · "),
+      niche: true,
     });
   }
-  return skills.slice(0, 8);
+
+  skills.sort(
+    (a, b) =>
+      Math.abs(num(b.lift, 0)) - Math.abs(num(a.lift, 0)) ||
+      String(a.label).localeCompare(String(b.label)),
+  );
+  return skills;
 }
 
 function courseBreakdownSuccessSkillsSection(ctx) {
   const skills = courseBreakdownSuccessSkillRows(ctx);
   if (!skills.length) return null;
   return {
-    title: "Skills that correlate with success here",
+    title: "Course profile characteristics",
     paragraphs: [
-      "These are the traits the course model, approach mix, and venue scoring profile point to. Leaders are from this week's field (Rabbit Hole / approach-skill YTD).",
+      "Venue traits with % lift on strokes gained. Gainers and penalized are this week's field in strokes gained on the matching category.",
     ],
-    bullets: skills.map((s) => `<strong>${s.label}</strong>: ${s.why}. Best in field — ${s.leadersText}.`),
+    bullets: skills.map(
+      (s) =>
+        `<strong>${s.label}</strong>${s.liftText && s.liftText !== "—" ? ` · ${s.liftText} SG lift` : ""}: gainers — ${s.leadersText}${
+          s.penalizedText ? `; penalized — ${s.penalizedText}` : ""
+        }.`,
+    ),
   };
 }
 
@@ -16246,8 +17152,23 @@ function courseBreakdownRhFactChips(facts) {
     add(`${prefix}ARG`, sk.arg, "skill");
     add(`${prefix}Putt`, sk.putt, "skill");
     add(`${prefix}Fwy Acc`, sk.fwy_accuracy, "skill");
+    add(`${prefix}OTT Club`, sk.ott_club, "skill");
+    add(`${prefix}Missed FW`, sk.missed_fairway_penalty, "skill");
+    add(`${prefix}Rough Pen`, sk.rough_penalty, "skill");
+    add(`${prefix}Scram Rough`, sk.scrambling_rough, "skill");
     if (Number.isFinite(num(f.rates?.fwy_pct, NaN))) add(`${prefix}FIR`, `${num(f.rates.fwy_pct).toFixed(1)}%`);
     if (Number.isFinite(num(f.rates?.gir_pct, NaN))) add(`${prefix}GIR`, `${num(f.rates.gir_pct).toFixed(1)}%`);
+  }
+  // Trait chips from CKS (Long / Treelined / High MFW / Bent / Windy…).
+  const traits =
+    COURSE_KEY_STATS_CACHE?.current?.traits ||
+    APP_WEEK_PRECOMPUTE?.courseKeyStats?.traits ||
+    [];
+  for (const t of traits) {
+    const val = String(t || "").trim();
+    if (!val) continue;
+    if (chips.some((c) => String(c.val).toLowerCase() === val.toLowerCase())) continue;
+    chips.push({ lab: "Trait", val, kind: "type" });
   }
   return chips;
 }
@@ -17421,23 +18342,8 @@ function courseBreakdownGenerateInsightSections(ctx) {
   }
 
   const propIdeas = courseBreakdownPropMarketIdeas(metrics, basis, courseRow, weatherCtx);
+  void playerFit;
 
-  const fitParagraphs = [];
-  if (playerFit.emphasis?.length && playerFit.eliteCut) {
-    fitParagraphs.push(
-      `Among the top ${playerFit.eliteCut} players by SG:Total, who rates best and worst on ${playerFit.emphasis.join(" and ")} — the skills this course rewards most.`,
-    );
-  } else if (playerFit.emphasis?.length) {
-    fitParagraphs.push(
-      `Field leaders on ${playerFit.emphasis.join(" and ")} — the skills this course rewards most vs tour average.`,
-    );
-  } else if (playerFit.fits.length) {
-    fitParagraphs.push("Course-table fit blends each player's SG profile with this venue's skill demands.");
-  } else {
-    fitParagraphs.push("Player fit lists need course-table data. Run npm run build:course-table.");
-  }
-
-  const approachLeadersSection = courseBreakdownApproachLeadersSection(approachImpact, approachBinLeaders);
   const successSkillsSection = courseBreakdownSuccessSkillsSection({
     courseRow,
     tourMeans,
@@ -17466,12 +18372,6 @@ function courseBreakdownGenerateInsightSections(ctx) {
       bullets: problemBullets,
     },
     ...(successSkillsSection ? [successSkillsSection] : []),
-    ...(approachLeadersSection ? [approachLeadersSection] : []),
-    {
-      title: "Who fits vs. who struggles",
-      paragraphs: fitParagraphs,
-      playerFit: playerFit,
-    },
     {
       title: "Prop markets to consider",
       paragraphs:
@@ -17611,8 +18511,8 @@ function renderCourseBreakdownDashboard(dash) {
     }
   };
 
-  paintCompareBars("cb-need-bars", "cb-need-empty", dash.need || [], false);
-  paintCompareBars("cb-problems-bars", "cb-problems-empty", dash.problems || [], true);
+  // Top “need / problems” compare bars removed — repetitive with CKS + characteristic table.
+  void paintCompareBars;
 
   const fillTable = (tableId, emptyId, rows, cols) => {
     const table = document.getElementById(tableId);
@@ -17642,103 +18542,63 @@ function renderCourseBreakdownDashboard(dash) {
     }
   };
 
-  const corrRows = cksAttachTourBaselines(
-    (dash.correlate || []).map((r) => ({
-      ...r,
-      key: r.key || r.label,
-      r: r.corr,
-      tourR: r.tourR,
-      lift: r.lift,
-    })),
-  ).map((r) => ({
-    ...r,
-    corr: r.r,
-    tourR: r.tourR,
-    lift: r.lift,
-  }));
+  // Characteristics only — drop stale SG-correlation / proximity / Venue-r rows from bakes.
+  const corrRows = (dash.correlate || []).filter((r) => {
+    if (r?.niche) return true;
+    const lab = String(r?.label || "");
+    if (!lab) return false;
+    if (/^sg\s*:/i.test(lab) || /tee-to-green|\bsg:\s*total\b/i.test(lab)) return false;
+    if (cksIsProximityMetric(r)) return false;
+    if (/proximity|approach distance|driving distance/i.test(lab)) return false;
+    return true;
+  });
 
-  fillTable("cb-correlate-table", "cb-corr-empty", corrRows, [
+  const fmtLeaderList = (list, fallbackText) => {
+    const parts = (list || []).map(
+      (x) =>
+        `${escapeHtmlText(x.name)} <span class="cb-metric-val">(${escapeHtmlText(String(x.value))})</span>`,
+    );
+    return parts.length ? parts.join(" · ") : escapeHtmlText(fallbackText || "—");
+  };
+
+  const fmtLiftCell = (r) => {
+    if (r.liftText && /%/.test(String(r.liftText))) return r.liftText;
+    if (typeof r.lift === "string" && /%/.test(r.lift)) return r.lift;
+    if (Number.isFinite(r.lift)) return courseBreakdownFmtSgLiftPct(r.lift);
+    if (r.liftText) {
+      // Coerce legacy "+1.83 SG" bake cells into a % when possible.
+      const m = String(r.liftText).match(/([+-]?\d+(?:\.\d+)?)\s*sg/i);
+      if (m) return courseBreakdownFmtSgLiftPct(num(m[1], NaN) / 2);
+    }
+    return "—";
+  };
+
+  fillTable("cb-correlate-table", null, corrRows, [
     { get: (r) => r.label },
     {
-      cls: "num cb-metric-num",
-      get: (r) => (Number.isFinite(r.corr) ? r.corr.toFixed(2) : "—"),
-    },
-    {
-      cls: "num cb-metric-num",
-      get: (r) => (Number.isFinite(r.tourR) ? r.tourR.toFixed(2) : "—"),
-    },
-    {
       cls: "num cb-metric-num cb-metric-lift",
-      get: (r) => cksFormatCorrLift(Number.isFinite(r.lift) ? r.lift : cksCorrLift(r.corr, r.tourR)),
+      get: (r) => fmtLiftCell(r),
     },
     {
-      cls: "cb-metric-leaders",
+      cls: "cb-metric-leaders cb-metric-gainers",
       html: true,
-      get: (r) => {
-        const parts = (r.leaders || []).map(
-          (x) =>
-            `${escapeHtmlText(x.name)} <span class="cb-metric-val">(${escapeHtmlText(String(x.value))})</span>`,
-        );
-        return parts.length ? parts.join(" · ") : escapeHtmlText(r.leadersText || "—");
-      },
+      get: (r) => fmtLeaderList(r.gainers || r.leaders, r.leadersText),
+    },
+    {
+      cls: "cb-metric-leaders cb-metric-penalized",
+      html: true,
+      get: (r) => fmtLeaderList(r.penalized, r.penalizedText),
     },
   ]);
+  const corrEmpty = document.getElementById("cb-corr-empty");
+  if (corrEmpty) {
+    corrEmpty.textContent = corrRows.length
+      ? ""
+      : "Load course history to rank profile characteristics.";
+    corrEmpty.hidden = corrRows.length > 0;
+  }
 
-  fillTable(
-    "cb-approach-leaders-table",
-    "cb-approach-leaders-empty",
-    dash.approachLeaders,
-    [
-      { get: (r) => r.window },
-      {
-        cls: "cb-metric-leaders",
-        html: true,
-        get: (r) => {
-          const p = r.leaders?.[0];
-          if (!p) return "—";
-          const v = `${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}`;
-          return `${escapeHtmlText(p.name)} <span class="cb-metric-val">(${v})</span>`;
-        },
-      },
-      {
-        cls: "cb-metric-leaders",
-        html: true,
-        get: (r) => {
-          const p = r.leaders?.[1];
-          if (!p) return "—";
-          const v = `${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}`;
-          return `${escapeHtmlText(p.name)} <span class="cb-metric-val">(${v})</span>`;
-        },
-      },
-      {
-        cls: "cb-metric-leaders",
-        html: true,
-        get: (r) => {
-          const p = r.leaders?.[2];
-          if (!p) return "—";
-          const v = `${p.sg >= 0 ? "+" : ""}${p.sg.toFixed(3)}`;
-          return `${escapeHtmlText(p.name)} <span class="cb-metric-val">(${v})</span>`;
-        },
-      },
-    ],
-  );
-
-  const fitCols = [
-    { get: (r) => r.name },
-    {
-      cls: "num cb-metric-num cb-fit-edge",
-      get: (r) => {
-        const z = Math.round(num(r.skillZ ?? r.fit, NaN));
-        return Number.isFinite(z) ? `${z}%` : "—";
-      },
-    },
-    {
-      cls: "cb-fit-skill",
-      get: (r) => r.cat || "—",
-    },
-  ];
-  fillTable("cb-fits-table", null, dash.fits, fitCols);
-  fillTable("cb-struggles-table", null, dash.struggles, fitCols);
+  // Approach distance leaders + course-fit leaders removed (dashboard / repetitive).
 }
 
 async function buildCourseBreakdownInsights(holePars, rows, courseName) {
@@ -17746,59 +18606,36 @@ async function buildCourseBreakdownInsights(holePars, rows, courseName) {
   await ensureAppWeekPrecomputeLoaded().catch(() => null);
   const bakedDash = APP_WEEK_PRECOMPUTE?.courseBreakdown;
   if (bakedDash?.need || bakedDash?.correlate || bakedDash?.chips) {
-    // Drop stale broad composites and collapse collinear proximity bins from baked lists.
-    let sawProx = false;
     const correlate = (bakedDash.correlate || []).filter((r) => {
+      if (r?.niche) return true;
       const lab = String(r.label || "");
-      if (/tee-to-green|\bsg:\s*total\b/i.test(lab)) return false;
-      if (cksIsProximityMetric(r)) {
-        if (sawProx) return false;
-        sawProx = true;
-      }
-      return true;
+      if (!lab || /^sg\s*:/i.test(lab) || /tee-to-green|\bsg:\s*total\b/i.test(lab)) return false;
+      if (cksIsProximityMetric(r)) return false;
+      if (/proximity|approach distance|driving distance/i.test(lab)) return false;
+      return Boolean(r.liftText || r.niche || /courses|greens|treeline|windy|penalty|driver|bermuda|bent|rough|missed/i.test(lab));
     });
-    // Prefer tour-relative CKS fits over stale field-percentile bake.
-    const cksFitsInstant =
-      APP_WEEK_PRECOMPUTE?.courseKeyStats?.fits ||
-      COURSE_KEY_STATS_CACHE?.current?.fits ||
-      null;
-    const fitInstant = courseBreakdownPlayerFitLists(null, rows, 5, cksFitsInstant);
     renderCourseBreakdownDashboard({
       chips: bakedDash.chips || [],
-      need: bakedDash.need || [],
-      problems: bakedDash.problems || [],
+      need: [],
+      problems: [],
       correlate,
-      approachLeaders: bakedDash.approachLeaders || [],
-      fits: fitInstant.fits?.length ? fitInstant.fits : bakedDash.fits || [],
-      struggles: fitInstant.struggles?.length ? fitInstant.struggles : bakedDash.struggles || [],
     });
-    // Refresh problems + correlate + fits from live course model / CKS.
+    // Refresh characteristics from live RH / form splits.
     void (async () => {
       try {
         await Promise.all([
           ensureCourseKeyStatsLoaded().catch(() => null),
           ensureApproachSkillByDgId().catch(() => null),
           ensurePropsRhBootstrap().catch(() => null),
+          ensurePropsRhVizLoaded().catch(() => null),
+          ensureOuRhStatsLoaded().catch(() => null),
           loadCourseTableJson().catch(() => null),
         ]);
         const courseRow = courseBreakdownActiveCourseRow();
         const tourMeans = COURSE_TABLE_PAYLOAD?.means || {};
-        const approachMeans = await courseBreakdownFieldApproachMeans().catch(() => null);
-        const approach = approachMeans
-          ? courseBreakdownScaleApproachRow(approachMeans, courseRow || {}, tourMeans)
-          : { bins: [], rghPen: [] };
         const metrics = courseBreakdownMetricSnapshots();
         const rhFacts = propsRhCourseFactsForVenue();
-        const liveProblems = courseBreakdownProblemRows({
-          metrics,
-          approach,
-          courseRow,
-          tourMeans,
-          rhFacts,
-        });
         const approachImpact = await courseBreakdownApproachImpactSegments(rows).catch(() => []);
-        const sgImpact = courseBreakdownSgImpactSegments(rows);
-        const liveNeed = courseBreakdownNeedBars(sgImpact, approachImpact, rhFacts, courseRow, tourMeans);
         const asMap = await ensureApproachSkillByDgId().catch(() => null);
         const approachBinLeaders = courseBreakdownApproachBinLeaders(rows, asMap, 3, 15);
         const cksPayload = COURSE_KEY_STATS_CACHE;
@@ -17819,33 +18656,14 @@ async function buildCourseBreakdownInsights(holePars, rows, courseName) {
           rhFacts,
           cksMetrics,
         });
-        const liveFits = courseBreakdownPlayerFitLists(
-          courseRow,
-          rows,
-          5,
-          baked?.fits || cksPayload?.current?.fits || cksFitsInstant,
-        );
-        const volumeOrder = new Map(
-          (approachImpact || []).map((x, i) => [String(x.label || "").trim().toLowerCase(), num(x.pct, 0) || 100 - i]),
-        );
-        const liveApproachLeaders = [...(approachBinLeaders || [])]
-          .sort((a, b) => {
-            const pa = volumeOrder.get(String(a.label || "").toLowerCase()) ?? 0;
-            const pb = volumeOrder.get(String(b.label || "").toLowerCase()) ?? 0;
-            return pb - pa;
-          })
-          .filter((b) => b.leaders?.length)
-          .slice(0, 8)
-          .map((b) => ({ window: b.label, leaders: b.leaders }));
-        if (liveNeed?.length || liveProblems?.length || liveCorr?.length || liveFits.fits?.length) {
+        if (liveCorr?.length) {
           renderCourseBreakdownDashboard({
-            chips: bakedDash.chips || [],
-            need: liveNeed?.length ? liveNeed : bakedDash.need || [],
-            problems: liveProblems?.length ? liveProblems : bakedDash.problems || [],
-            correlate: liveCorr?.length ? liveCorr : correlate,
-            approachLeaders: liveApproachLeaders.length ? liveApproachLeaders : bakedDash.approachLeaders || [],
-            fits: liveFits.fits?.length ? liveFits.fits : bakedDash.fits || [],
-            struggles: liveFits.struggles?.length ? liveFits.struggles : bakedDash.struggles || [],
+            chips: courseBreakdownRhFactChips(rhFacts).length
+              ? courseBreakdownRhFactChips(rhFacts)
+              : bakedDash.chips || [],
+            need: [],
+            problems: [],
+            correlate: liveCorr,
           });
         }
       } catch {
@@ -17868,8 +18686,8 @@ async function buildCourseBreakdownInsights(holePars, rows, courseName) {
   const approach = approachMeans
     ? courseBreakdownScaleApproachRow(approachMeans, courseRow || {}, tourMeans)
     : { bins: [], rghPen: [] };
+  void approach;
   const driving = courseRow ? courseBreakdownDrivingModel(courseRow, tourMeans, holePars) : null;
-  const sgImpact = courseBreakdownSgImpactSegments(rows);
   const approachImpact = await courseBreakdownApproachImpactSegments(rows);
   const asMap = await ensureApproachSkillByDgId();
   courseFitSetApproachBinWeights(courseFitVenueApproachBinWeights(approachImpact, courseRow));
@@ -17877,12 +18695,6 @@ async function buildCourseBreakdownInsights(holePars, rows, courseName) {
   const rhFacts = propsRhCourseFactsForVenue();
   const cksPayload = COURSE_KEY_STATS_CACHE;
   const baked = cksResolvePrecomputed(courseName, cksPayload);
-  const playerFit = courseBreakdownPlayerFitLists(
-    courseRow,
-    rows,
-    5,
-    baked?.fits || cksPayload?.current?.fits || null,
-  );
   const cksMetrics = cksAttachTourBaselines(
     baked?.metrics || cksPayload?.current?.metrics || [],
     cksPayload?.tourBaselines,
@@ -17901,30 +18713,11 @@ async function buildCourseBreakdownInsights(holePars, rows, courseName) {
     cksMetrics,
   });
 
-  const volumeOrder = new Map(
-    (approachImpact || []).map((x, i) => [String(x.label || "").trim().toLowerCase(), num(x.pct, 0) || 100 - i]),
-  );
-  const approachLeaders = [...(approachBinLeaders || [])]
-    .sort((a, b) => {
-      const pa = volumeOrder.get(String(a.label || "").toLowerCase()) ?? 0;
-      const pb = volumeOrder.get(String(b.label || "").toLowerCase()) ?? 0;
-      return pb - pa;
-    })
-    .filter((b) => b.leaders?.length)
-    .slice(0, 8)
-    .map((b) => ({
-      window: b.label,
-      leaders: b.leaders,
-    }));
-
   renderCourseBreakdownDashboard({
     chips: courseBreakdownRhFactChips(rhFacts),
-    need: courseBreakdownNeedBars(sgImpact, approachImpact, rhFacts, courseRow, tourMeans),
-    problems: courseBreakdownProblemRows({ metrics, approach, courseRow, tourMeans, rhFacts }),
+    need: [],
+    problems: [],
     correlate,
-    approachLeaders,
-    fits: playerFit.fits || [],
-    struggles: playerFit.struggles || [],
   });
 }
 
@@ -19065,6 +19858,13 @@ function cksParseFinishRank(finText) {
   return m ? Math.round(num(m[1], NaN)) : NaN;
 }
 
+/** Win-weighted success score — keeps wins / contenders dominant over mid-pack noise. */
+function cksFinishSuccessScore(finish) {
+  const f = num(finish, NaN);
+  if (!Number.isFinite(f) || f <= 0) return NaN;
+  return Math.pow(Math.max(1, f), -0.7);
+}
+
 function cksYardsToLengthLabel(yards) {
   const y = num(yards, NaN);
   if (!Number.isFinite(y) || y <= 0) return null;
@@ -19140,6 +19940,58 @@ async function cksGatherCourseEntries(venueRaw) {
       entries.push(e);
     }
   }
+  if (entries.length >= 40) return entries;
+  // DP World hosts often have no by-course shard — scan this week's field by-dg files.
+  const fromDg = await cksGatherCourseEntriesFromFieldByDg(venueRaw);
+  return fromDg.length > entries.length ? fromDg : entries;
+}
+
+/** Lightweight venue archive from field player-history/by-dg (when by-course is missing). */
+async function cksGatherCourseEntriesFromFieldByDg(venueRaw) {
+  const keys = cksCourseKeysForVenue(venueRaw);
+  const eventNeedle = normCourseNameKey(
+    String(DATA?.meta?.event_name || DATA?.event_name || ""),
+  );
+  const eventTokens = eventNeedle
+    .split(/\s+/)
+    .filter((t) => t.length >= 4 && !["golf", "challenge", "open", "championship", "honour", "hosted"].includes(t));
+  const ids = [];
+  const seenId = new Set();
+  for (const p of DATA?.players || []) {
+    const id = Math.round(num(p.dg_id, NaN));
+    if (!Number.isFinite(id) || seenId.has(id)) continue;
+    seenId.add(id);
+    ids.push(id);
+  }
+  const entries = [];
+  const seen = new Set();
+  await Promise.all(
+    ids.map(async (dgId) => {
+      try {
+        const res = await fetch(cacheBustFetchUrl(`player-history/by-dg/${dgId}.json`), { cache: "force-cache" });
+        if (!res.ok) return;
+        const j = await res.json();
+        const rounds = Array.isArray(j) ? j : Array.isArray(j?.rounds) ? j.rounds : [];
+        for (const row of rounds) {
+          const courseKey = normCourseNameKey(row?.course_name || "");
+          const eventKey = normCourseNameKey(row?.event_name || "");
+          const courseHit = courseKey && keys.some((k) => courseKey.includes(k) || k.includes(courseKey));
+          const eventHit = eventTokens.some((t) => eventKey.includes(t) || courseKey.includes(t));
+          if (!courseHit && !eventHit) continue;
+          const sk = Math.round(num(row?.sortKey, NaN));
+          const dk =
+            Number.isFinite(sk) && sk > 0
+              ? `${dgId}|${sk}`
+              : `${dgId}|${row?.year}|${row?.round_num}|${eventKey}`;
+          if (seen.has(dk)) continue;
+          seen.add(dk);
+          entries.push({ dgId, row: { ...row, dg_id: dgId } });
+        }
+      } catch {
+        /* ignore missing shards */
+      }
+    }),
+  );
   return entries;
 }
 
@@ -19268,6 +20120,10 @@ function cksAttachTourBaselines(metrics, tourBaselines = null) {
     {};
   return (metrics || []).map((m) => {
     const key = String(m.key || "");
+    // Form-history (DP World / zeroed ShotLink) is not comparable to PGA venue ShotLink baselines.
+    if (String(m.source || "") === "form-history") {
+      return { ...m, tourR: null, lift: null, tourN: null };
+    }
     const tour = cksTourBaselineForKey(key, byKey);
     const tourR = Number.isFinite(m.tourR) ? num(m.tourR, NaN) : num(tour?.r, NaN);
     const venueR = num(m.r, NaN);
@@ -19355,12 +20211,14 @@ function cksComputeKeyStats(entries, ctx) {
     if (!Number.isFinite(dgId)) continue;
     if (recentTournaments.size && !recentTournaments.has(cksCourseTournamentKey(r))) continue;
     nRounds += 1;
+    const y = Math.round(num(r.year, NaN));
     const finish = cksParseFinishRank(r.fin_text);
     const evKey = `${dgId}|${y}|${String(r.event_id || r.event_name || "").trim().toLowerCase()}`;
     let ev = eventMap.get(evKey);
     if (!ev) {
       ev = {
         dgId,
+        year: y,
         finish: NaN,
         n: 0,
         sg_app: 0,
@@ -19403,10 +20261,12 @@ function cksComputeKeyStats(entries, ctx) {
     if (ev.n < 1) continue;
     const avg = (sum, count = ev.n) => (count > 0 ? sum / count : NaN);
     const hasFinish = Number.isFinite(ev.finish);
-    const perf = hasFinish ? -ev.finish : avg(ev.sg_total);
+    const perf = hasFinish ? cksFinishSuccessScore(ev.finish) : avg(ev.sg_total);
     if (!Number.isFinite(perf)) continue;
     events.push({
       dgId: ev.dgId,
+      year: ev.year,
+      finish: ev.finish,
       perf,
       hasFinish,
       sg_app: avg(ev.sg_app),
@@ -19414,6 +20274,7 @@ function cksComputeKeyStats(entries, ctx) {
       sg_arg: avg(ev.sg_arg),
       sg_putt: avg(ev.sg_putt),
       sg_t2g: avg(ev.sg_t2g),
+      sg_total: avg(ev.sg_total),
       gir: avg(ev.gir),
       fairways: avg(ev.fairways),
       putts: avg(ev.putts, ev.n_putts),
@@ -19426,6 +20287,40 @@ function cksComputeKeyStats(entries, ctx) {
   const finishEvents = events.filter((e) => e.hasFinish);
   const sample = finishEvents.length >= 12 ? finishEvents : events;
 
+  // DP World rounds often zero out SG splits — fill from current form when the player is in-field.
+  let formHydrated = 0;
+  for (const ev of sample) {
+    const compMag =
+      Math.abs(num(ev.sg_app, 0)) +
+      Math.abs(num(ev.sg_ott, 0)) +
+      Math.abs(num(ev.sg_arg, 0)) +
+      Math.abs(num(ev.sg_putt, 0));
+    if (compMag > 1e-6) continue;
+    const app = cksPlayerFormMetric(ev.dgId, "sg_app", ctx);
+    const ott = cksPlayerFormMetric(ev.dgId, "sg_ott", ctx);
+    const arg = cksPlayerFormMetric(ev.dgId, "sg_arg", ctx);
+    const putt = cksPlayerFormMetric(ev.dgId, "sg_putt", ctx);
+    const tot = cksPlayerFormMetric(ev.dgId, "sg_total", ctx);
+    if (![app, ott, arg, putt, tot].some((v) => Number.isFinite(v))) continue;
+    if (Number.isFinite(app)) ev.sg_app = app;
+    if (Number.isFinite(ott)) ev.sg_ott = ott;
+    if (Number.isFinite(arg)) ev.sg_arg = arg;
+    if (Number.isFinite(putt)) ev.sg_putt = putt;
+    if (Number.isFinite(tot)) ev.sg_total = tot;
+    const gir = cksPlayerFormMetric(ev.dgId, "gir", ctx);
+    const fw = cksPlayerFormMetric(ev.dgId, "fairways", ctx);
+    if (Number.isFinite(gir)) ev.gir = gir;
+    if (Number.isFinite(fw)) ev.fairways = fw;
+    // Prefer form birdie rate over in-event counts when hydrating.
+    const row =
+      DATA.players.find((p) => Math.round(num(p.dg_id, NaN)) === ev.dgId && samePlayerRound(p, 1)) ||
+      DATA.players.find((p) => Math.round(num(p.dg_id, NaN)) === ev.dgId);
+    const bird = num(row?.birdies ?? row?.birdie_avg, NaN);
+    if (Number.isFinite(bird)) ev.birdies = bird;
+    formHydrated += 1;
+  }
+  const formHeavy = formHydrated >= Math.max(8, Math.floor((sample?.length || 0) * 0.5));
+
   const out = [];
   const puttLabel = ctx.greens ? `SG: Putting (${ctx.greens})` : "SG: Putting";
   // Skill / process stats only — skip composites (T2G/Total) and finish-tautological counting.
@@ -19437,6 +20332,13 @@ function cksComputeKeyStats(entries, ctx) {
     { key: "gir", label: "GIR", invert: false },
     { key: "fairways", label: "Fairways Hit", invert: false },
   ];
+  if (formHeavy) {
+    // Birdies only from form — in-event birdies are tautological with finish/win.
+    eventCandidates.push(
+      { key: "sg_total", label: "SG: Total", invert: false },
+      { key: "birdies", label: "Birdies", invert: false },
+    );
+  }
   for (const c of eventCandidates) {
     const xs = [];
     const ys = [];
@@ -19449,7 +20351,16 @@ function cksComputeKeyStats(entries, ctx) {
     }
     const r = cksPearson(xs, ys);
     if (!Number.isFinite(r) || r <= 0) continue;
-    out.push({ key: c.key, label: c.label, r, n: xs.length, source: "course-history", venueBoost: 0 });
+    out.push({
+      key: c.key,
+      label: c.label,
+      r,
+      n: xs.length,
+      source: formHeavy ? "form-history" : "course-history",
+      venueBoost: 0,
+      tourR: formHeavy ? null : undefined,
+      lift: formHeavy ? null : undefined,
+    });
   }
 
   // Player-level avg finish at this course (finish-backed when possible).
@@ -19532,13 +20443,117 @@ function cksComputeKeyStats(entries, ctx) {
     });
   }
 
-  const top = cksPickSkillMetrics(out, 8);
+  const top = cksPickSkillMetrics(out, 8, { formHeavy });
   return {
     metrics: top,
     nRounds,
     nPlayers: byPlayer.size,
     nEvents: recentTournaments.size,
     historyEvents: CKS_COURSE_HISTORY_EVENTS,
+    source: formHeavy ? "form-history" : "course-history",
+  };
+}
+
+/**
+ * When the venue has no course-history shards (common on DP World), approximate
+ * "what wins here" from this week's field: correlate skills vs win% / score model.
+ */
+function cksSynthesizeMetricsFromField(ctx) {
+  const sample = [];
+  const seen = new Set();
+  for (const p of DATA?.players || []) {
+    const dgId = Math.round(num(p.dg_id, NaN));
+    if (!Number.isFinite(dgId) || seen.has(dgId)) continue;
+    if ((DATA.players || []).some((x) => Math.round(num(x.dg_id, NaN)) === dgId && samePlayerRound(x, 1))) {
+      if (!samePlayerRound(p, 1)) continue;
+    }
+    seen.add(dgId);
+    const win = num(p.win, NaN);
+    const total = num(p.total_score, NaN);
+    const perf = Number.isFinite(win) ? win : Number.isFinite(total) ? -total : num(p.sg_total, NaN);
+    if (!Number.isFinite(perf)) continue;
+    sample.push({ dgId, perf });
+  }
+  if (sample.length < 8) {
+    return { metrics: [], nRounds: 0, nPlayers: sample.length, nEvents: 0, source: "field-model" };
+  }
+
+  const puttLabel = ctx?.greens ? `SG: Putting (${ctx.greens})` : "SG: Putting";
+  const candidates = [
+    { key: "sg_app", label: "SG: Approach" },
+    { key: "sg_ott", label: "SG: Off-the-Tee" },
+    { key: "sg_arg", label: "SG: Around-the-Green" },
+    { key: "sg_putt", label: puttLabel },
+    { key: "gir", label: "GIR" },
+    { key: "fairways", label: "Fairways Hit" },
+    { key: "driving_dist", label: "Driving Distance" },
+    { key: "driving_acc", label: "Driving Accuracy" },
+  ];
+  if (ctx?.greens) {
+    candidates.push({ key: `rh_green:${ctx.greens}`, label: `SG: Putting (${ctx.greens})` });
+  }
+  if (ctx?.lengthLabel) {
+    candidates.push({ key: `rh_length:${ctx.lengthLabel}`, label: `Course Length (${ctx.lengthLabel})` });
+  }
+  if (ctx?.difficulty) {
+    candidates.push({ key: `rh_condition:${ctx.difficulty}`, label: `Scoring (${ctx.difficulty})` });
+  }
+
+  const out = [];
+  for (const c of candidates) {
+    const xs = [];
+    const ys = [];
+    for (const row of sample) {
+      const x = cksPlayerFormMetric(row.dgId, c.key, ctx);
+      if (!Number.isFinite(x)) continue;
+      xs.push(x);
+      ys.push(row.perf);
+    }
+    const r = cksPearson(xs, ys);
+    if (!Number.isFinite(r) || r <= 0.05) continue;
+    out.push({
+      key: c.key,
+      label: c.label,
+      r: Math.round(r * 1000) / 1000,
+      n: xs.length,
+      source: "field-model",
+      venueBoost: 0,
+    });
+  }
+
+  // Always surface core SG categories using tour baselines when field r is thin.
+  if (out.length < 3) {
+    const byKey =
+      COURSE_KEY_STATS_CACHE?.tourBaselines?.byKey ||
+      APP_WEEK_PRECOMPUTE?.tourBaselines?.byKey ||
+      {};
+    for (const c of [
+      { key: "sg_app", label: "SG: Approach" },
+      { key: "sg_ott", label: "SG: Off-the-Tee" },
+      { key: "sg_arg", label: "SG: Around-the-Green" },
+      { key: "sg_putt", label: puttLabel },
+    ]) {
+      if (out.some((m) => m.key === c.key)) continue;
+      const tourR = num(byKey[c.key]?.r, NaN);
+      if (!Number.isFinite(tourR) || tourR <= 0) continue;
+      out.push({
+        key: c.key,
+        label: c.label,
+        r: Math.round(tourR * 1000) / 1000,
+        n: sample.length,
+        source: "tour-baseline",
+        venueBoost: 0,
+        tourR,
+      });
+    }
+  }
+
+  return {
+    metrics: cksPickSkillMetrics(out, 8),
+    nRounds: 0,
+    nPlayers: sample.length,
+    nEvents: 0,
+    source: "field-model",
   };
 }
 
@@ -19554,11 +20569,13 @@ function cksApproachBinDisplayLabel(def) {
 }
 
 /** Prefer venue-specific skills over broad composites like SG: T2G. */
-function cksSkillBucket(m) {
+function cksSkillBucket(m, { formHeavy = false } = {}) {
   const k = String(m?.key || "");
+  if (k === "sg_total" && (formHeavy || String(m?.source || "") === "form-history")) return "category";
   if (k === "sg_t2g" || k === "sg_total") return "composite";
   if (
     k === "app_proximity" ||
+    k === "corr_course_form" ||
     k.startsWith("appbin:") ||
     k.startsWith("rh_") ||
     k === "driving_dist" ||
@@ -19578,7 +20595,25 @@ function cksIsProximityMetric(m) {
   return k === "app_proximity" || k.startsWith("appbin:") || /proximity|approach \d|approach rough/i.test(lab);
 }
 
-function cksPickSkillMetrics(rows, limit = 8) {
+/** Hard rule: at most one proximity / approach-window row in any CKS list. */
+function cksEnforceSingleProximity(rows) {
+  const list = Array.isArray(rows) ? rows : [];
+  const prox = list
+    .filter((r) => cksIsProximityMetric(r) && num(r.r, 0) > 0)
+    .sort(
+      (a, b) =>
+        num(b.mixPct, 0) * num(b.r, 0) - num(a.mixPct, 0) * num(a.r, 0) ||
+        num(b.mixPct, 0) - num(a.mixPct, 0) ||
+        num(b.r, 0) - num(a.r, 0),
+    );
+  if (prox.length <= 1) return list;
+  const keepKey = String(prox[0].key || prox[0].label || "");
+  return list.filter((r) => !cksIsProximityMetric(r) || String(r.key || r.label || "") === keepKey);
+}
+
+function cksPickSkillMetrics(rows, limit = 8, opts = {}) {
+  const formHeavy = !!opts.formHeavy;
+  const bucketOpts = { formHeavy };
   const withTour = cksAttachTourBaselines(rows);
   const sorted = [...withTour].sort(
     (a, b) =>
@@ -19618,29 +20653,30 @@ function cksPickSkillMetrics(rows, limit = 8) {
   if (preferredProx) add(preferredProx);
   for (const row of sorted) {
     if (top.length >= limit) break;
-    if (num(row.venueBoost, 0) > 0 && cksSkillBucket(row) === "specific") add(row);
+    if (num(row.venueBoost, 0) > 0 && cksSkillBucket(row, bucketOpts) === "specific") add(row);
   }
   for (const row of sorted) {
     if (top.length >= limit) break;
-    if (cksSkillBucket(row) === "specific") add(row);
+    if (cksSkillBucket(row, bucketOpts) === "specific") add(row);
   }
   // Prefer the specific proximity window over broad SG: Approach when both exist.
   let cats = 0;
+  const catCap = formHeavy ? 4 : 2;
   for (const row of sorted) {
     if (top.length >= limit) break;
-    if (cksSkillBucket(row) !== "category") continue;
+    if (cksSkillBucket(row, bucketOpts) !== "category") continue;
     if (hasProximity && String(row.key || "") === "sg_app") continue;
-    if (cats >= 2) continue;
+    if (cats >= catCap) continue;
     if (add(row)) cats += 1;
   }
   if (top.length < 3) {
     for (const row of sorted) {
       if (top.length >= limit) break;
-      if (cksSkillBucket(row) === "composite") add(row);
+      if (cksSkillBucket(row, bucketOpts) === "composite") add(row);
     }
   }
   top.sort((a, b) => num(b.r, 0) - num(a.r, 0));
-  return top;
+  return cksEnforceSingleProximity(top);
 }
 
 function cksShortMetricLabel(label) {
@@ -19760,20 +20796,35 @@ let cksFieldExpanded = false;
 let cksWired = false;
 let cksRenderGen = 0;
 let COURSE_KEY_STATS_CACHE = null;
+let COURSE_KEY_STATS_TOUR = null;
 let courseKeyStatsLoadPromise = null;
 let APP_WEEK_PRECOMPUTE = null;
+let APP_WEEK_PRECOMPUTE_TOUR = null;
 let appWeekPrecomputeLoadPromise = null;
 let appWeekPrefetchStarted = false;
 
 async function ensureAppWeekPrecomputeLoaded() {
-  if (APP_WEEK_PRECOMPUTE) return APP_WEEK_PRECOMPUTE;
+  const want = ouProjectionsTour === "euro" ? "euro" : "pga";
+  if (APP_WEEK_PRECOMPUTE && APP_WEEK_PRECOMPUTE_TOUR === want) return APP_WEEK_PRECOMPUTE;
+  if (APP_WEEK_PRECOMPUTE_TOUR && APP_WEEK_PRECOMPUTE_TOUR !== want) {
+    APP_WEEK_PRECOMPUTE = null;
+    COURSE_KEY_STATS_CACHE = null;
+    COURSE_KEY_STATS_TOUR = null;
+  }
   if (appWeekPrecomputeLoadPromise) return appWeekPrecomputeLoadPromise;
   appWeekPrecomputeLoadPromise = (async () => {
     try {
-      const res = await fetch(cacheBustFetchUrl("data/app_week_precompute.json"), { cache: "no-store" });
-      if (res.ok) APP_WEEK_PRECOMPUTE = await res.json();
+      const res = await fetch(cacheBustFetchUrl(weekPrecomputeUrlForTour(want)), { cache: "no-store" });
+      if (res.ok) {
+        APP_WEEK_PRECOMPUTE = await res.json();
+        APP_WEEK_PRECOMPUTE_TOUR = want;
+      } else {
+        APP_WEEK_PRECOMPUTE = null;
+        APP_WEEK_PRECOMPUTE_TOUR = want;
+      }
     } catch {
       APP_WEEK_PRECOMPUTE = null;
+      APP_WEEK_PRECOMPUTE_TOUR = want;
     }
     return APP_WEEK_PRECOMPUTE;
   })().finally(() => {
@@ -19826,9 +20877,60 @@ function prefetchAppWeekSidecars(pre = APP_WEEK_PRECOMPUTE) {
   void ensureOuRhStatsLoaded().catch(() => null);
 }
 
+let COURSE_VENUE_RANKS_CACHE = null;
+let courseVenueRanksLoadPromise = null;
+
+async function ensureCourseVenueRanksLoaded() {
+  if (COURSE_VENUE_RANKS_CACHE) return COURSE_VENUE_RANKS_CACHE;
+  if (courseVenueRanksLoadPromise) return courseVenueRanksLoadPromise;
+  courseVenueRanksLoadPromise = (async () => {
+    try {
+      const res = await fetch(cacheBustFetchUrl("data/course_venue_ranks.json"), { cache: "no-store" });
+      COURSE_VENUE_RANKS_CACHE = res.ok ? await res.json() : null;
+    } catch {
+      COURSE_VENUE_RANKS_CACHE = null;
+    }
+    return COURSE_VENUE_RANKS_CACHE;
+  })().finally(() => {
+    courseVenueRanksLoadPromise = null;
+  });
+  return courseVenueRanksLoadPromise;
+}
+
+function cksAliasRankCourseKey(raw) {
+  const ck = normCourseNameKey(raw);
+  if (!ck) return "";
+  if (ck === "albany gc" || ck === "albany golf club" || ck === "albany" || ck === "albany golf") {
+    return "albany golf club";
+  }
+  if (ck.includes("gary player")) return "gary player cc";
+  return ck;
+}
+
+function cksLookupVenueRanks(venueRaw, baked = null) {
+  if (baked?.predictiveness || baked?.courseHistory) {
+    return {
+      predictiveness: baked.predictiveness || null,
+      courseHistory: baked.courseHistory || null,
+    };
+  }
+  const byKey = COURSE_VENUE_RANKS_CACHE?.byKey || {};
+  const want = cksAliasRankCourseKey(venueRaw);
+  if (want && byKey[want]) return byKey[want];
+  if (!want) return { predictiveness: null, courseHistory: null };
+  for (const [k, v] of Object.entries(byKey)) {
+    if (want.includes(k) || k.includes(want)) return v;
+  }
+  return { predictiveness: null, courseHistory: null };
+}
+
 async function ensureCourseKeyStatsLoaded() {
-  if (COURSE_KEY_STATS_CACHE) return COURSE_KEY_STATS_CACHE;
-  if (APP_WEEK_PRECOMPUTE?.courseKeyStats?.metrics?.length) {
+  const want = ouProjectionsTour === "euro" ? "euro" : "pga";
+  if (COURSE_KEY_STATS_CACHE && COURSE_KEY_STATS_TOUR === want) return COURSE_KEY_STATS_CACHE;
+  if (COURSE_KEY_STATS_TOUR && COURSE_KEY_STATS_TOUR !== want) {
+    COURSE_KEY_STATS_CACHE = null;
+  }
+  if (APP_WEEK_PRECOMPUTE_TOUR === want && APP_WEEK_PRECOMPUTE?.courseKeyStats?.metrics?.length) {
     COURSE_KEY_STATS_CACHE = {
       generatedAt: APP_WEEK_PRECOMPUTE.generatedAt,
       venue: APP_WEEK_PRECOMPUTE.venue,
@@ -19838,15 +20940,23 @@ async function ensureCourseKeyStatsLoaded() {
       tourBaselines: APP_WEEK_PRECOMPUTE.tourBaselines || null,
       skillBaselines: APP_WEEK_PRECOMPUTE.skillBaselines || null,
     };
+    COURSE_KEY_STATS_TOUR = want;
     return COURSE_KEY_STATS_CACHE;
   }
   if (courseKeyStatsLoadPromise) return courseKeyStatsLoadPromise;
   courseKeyStatsLoadPromise = (async () => {
     try {
-      const res = await fetch(cacheBustFetchUrl("data/course_key_stats.json"), { cache: "no-store" });
-      if (res.ok) COURSE_KEY_STATS_CACHE = await res.json();
+      const res = await fetch(cacheBustFetchUrl(courseKeyStatsUrlForTour(want)), { cache: "no-store" });
+      if (res.ok) {
+        COURSE_KEY_STATS_CACHE = await res.json();
+        COURSE_KEY_STATS_TOUR = want;
+      } else {
+        COURSE_KEY_STATS_CACHE = null;
+        COURSE_KEY_STATS_TOUR = want;
+      }
     } catch {
       COURSE_KEY_STATS_CACHE = null;
+      COURSE_KEY_STATS_TOUR = want;
     }
     return COURSE_KEY_STATS_CACHE;
   })().finally(() => {
@@ -19887,7 +20997,103 @@ function wireCourseKeyStatsUi() {
   });
 }
 
-function cksPaintTab({ metrics, nRounds, nPlayers, fits, venueLabel, emptyMessage }) {
+function cksFormatVenueRank(rankObj) {
+  if (!rankObj || !Number.isFinite(num(rankObj.rank, NaN)) || !Number.isFinite(num(rankObj.of, NaN))) return "";
+  const rank = Math.round(num(rankObj.rank, NaN));
+  const of = Math.round(num(rankObj.of, NaN));
+  const pct = Number.isFinite(num(rankObj.percentile, NaN))
+    ? Math.round(num(rankObj.percentile, NaN))
+    : Math.round(100 * (1 - (rank - 1) / Math.max(1, of)));
+  return `#${rank} / ${of} · ${pct}th pct`;
+}
+
+function cksPaintVenueRanks(predictiveness, courseHistory) {
+  const host = document.getElementById("cks-ranks");
+  const predEl = document.getElementById("cks-rank-predictiveness");
+  const histEl = document.getElementById("cks-rank-history");
+  if (!host || !predEl || !histEl) return;
+  const predTxt = cksFormatVenueRank(predictiveness);
+  const histTxt = cksFormatVenueRank(courseHistory);
+  predEl.textContent = predTxt || "—";
+  histEl.textContent = histTxt || "—";
+  host.hidden = !(predTxt || histTxt);
+}
+
+function cksCorrelatedNamesFromFacts(venueRaw) {
+  const facts = BETSPERTS_COURSE_FACTS?.byKey || {};
+  const want = normCourseNameKey(venueRaw);
+  if (!want) return [];
+  let rec = facts[want] || null;
+  if (!rec) {
+    for (const [k, v] of Object.entries(facts)) {
+      if (want.includes(k) || k.includes(want)) {
+        rec = v;
+        break;
+      }
+    }
+  }
+  if (!rec) return [];
+  const fromObj = (Array.isArray(rec.correlated) ? rec.correlated : [])
+    .map((c) => String(c?.name || c?.key || "").trim())
+    .filter(Boolean);
+  if (fromObj.length) return fromObj.slice(0, 12);
+  return (Array.isArray(rec.correlated_names) ? rec.correlated_names : [])
+    .map((n) => String(n || "").trim())
+    .filter(Boolean)
+    .slice(0, 12);
+}
+
+function cksPaintCorrelatedCourses(list) {
+  const host = document.getElementById("cks-correlated");
+  const listEl = document.getElementById("cks-correlated-list");
+  if (!host || !listEl) return;
+  const names = (Array.isArray(list) ? list : [])
+    .map((x) => (typeof x === "string" ? x : x?.name || x?.key || ""))
+    .map((s) => String(s || "").trim())
+    .filter(Boolean)
+    .slice(0, 12);
+  if (!names.length) {
+    listEl.textContent = "";
+    host.hidden = true;
+    return;
+  }
+  listEl.textContent = names.join(" · ");
+  host.hidden = false;
+}
+
+function cksPaintTraitChips(traits) {
+  const host = document.getElementById("cks-traits");
+  if (!host) return;
+  host.replaceChildren();
+  const chips = (Array.isArray(traits) ? traits : [])
+    .map((t) => String(t || "").trim())
+    .filter(Boolean)
+    .slice(0, 8);
+  if (!chips.length) {
+    host.hidden = true;
+    return;
+  }
+  for (const label of chips) {
+    const el = document.createElement("span");
+    el.className = "cks-trait-chip";
+    el.textContent = label;
+    host.appendChild(el);
+  }
+  host.hidden = false;
+}
+
+function cksPaintTab({
+  metrics,
+  nRounds,
+  nPlayers,
+  fits,
+  venueLabel,
+  emptyMessage,
+  predictiveness,
+  courseHistory,
+  correlated,
+  traits,
+}) {
   const barsEl = document.getElementById("cks-bars");
   const emptyEl = document.getElementById("cks-empty");
   const venueEl = document.getElementById("cks-venue-line");
@@ -19901,7 +21107,9 @@ function cksPaintTab({ metrics, nRounds, nPlayers, fits, venueLabel, emptyMessag
     const label = String(venueLabel || "").trim();
     const isBlank = !label || label === "—";
     venueEl.textContent = metrics?.length && !isBlank
-      ? `${label} · ${nPlayers || 0} players · ${nRounds || 0} rounds · last ${CKS_COURSE_HISTORY_EVENTS} events`
+      ? nRounds > 0
+        ? `${label} · ${nPlayers || 0} players · ${nRounds || 0} rounds · last ${CKS_COURSE_HISTORY_EVENTS} events`
+        : `${label} · field-model skills (no venue archive yet)`
       : isBlank
         ? ""
         : label;
@@ -19914,7 +21122,8 @@ function cksPaintTab({ metrics, nRounds, nPlayers, fits, venueLabel, emptyMessag
   void emptyMessage;
 
   barsEl.replaceChildren();
-  const enriched = cksAttachTourBaselines(metrics);
+  // Exactly 3 “what wins here” skills — one proximity max via enforce.
+  const enriched = cksAttachTourBaselines(cksEnforceSingleProximity(metrics)).slice(0, 3);
   // Absolute correlation scale (0–1), not rebased so the top venue skill fills the track.
   const maxR = 1;
   for (const m of enriched) {
@@ -19946,6 +21155,10 @@ function cksPaintTab({ metrics, nRounds, nPlayers, fits, venueLabel, emptyMessag
       : `${m.label}: r=${venueR.toFixed(2)}`;
     barsEl.appendChild(row);
   }
+
+  cksPaintTraitChips(traits);
+  cksPaintVenueRanks(predictiveness, courseHistory);
+  cksPaintCorrelatedCourses(correlated);
 
   const best = fits?.[0];
   if (bestPlayerEl) {
@@ -19983,7 +21196,7 @@ function cksPaintTab({ metrics, nRounds, nPlayers, fits, venueLabel, emptyMessag
     theadRow.appendChild(mkTh("Golfer"));
     theadRow.appendChild(mkTh("Fit", "num"));
     theadRow.lastChild.title = "Tour-relative fit (50 = average)";
-    for (const m of metrics || []) {
+    for (const m of enriched) {
       theadRow.appendChild(mkTh(cksShortMetricLabel(m.label), "num cks-metric-col"));
       theadRow.lastChild.title = m.label;
     }
@@ -20009,7 +21222,7 @@ function cksPaintTab({ metrics, nRounds, nPlayers, fits, venueLabel, emptyMessag
       tr.appendChild(tdR);
       tr.appendChild(tdG);
       tr.appendChild(tdF);
-      for (const m of metrics || []) {
+      for (const m of enriched) {
         const td = document.createElement("td");
         td.className = "num cks-field-pct";
         const abs = f.absByKey?.[m.key];
@@ -20032,6 +21245,791 @@ function cksPaintTab({ metrics, nRounds, nPlayers, fits, venueLabel, emptyMessag
   void ensurePlayerHeadshotsLoaded().then(() => hydrateVisiblePlayerAvatars());
 }
 
+const COURSE_FIT_TOOL = {
+  wired: false,
+  venueKey: "",
+  compareKey: "",
+  search: "",
+  paintGen: 0,
+};
+
+let COURSE_COR_MATRIX_CACHE = null;
+let courseCorMatrixLoadPromise = null;
+
+async function ensureCourseCorMatrixLoaded() {
+  if (COURSE_COR_MATRIX_CACHE) return COURSE_COR_MATRIX_CACHE;
+  if (courseCorMatrixLoadPromise) return courseCorMatrixLoadPromise;
+  courseCorMatrixLoadPromise = (async () => {
+    try {
+      const res = await fetch(cacheBustFetchUrl("data/course_cor_matrix.json"), { cache: "no-store" });
+      if (!res.ok) throw new Error(String(res.status));
+      COURSE_COR_MATRIX_CACHE = await res.json();
+    } catch {
+      COURSE_COR_MATRIX_CACHE = { neighbors: {} };
+    } finally {
+      courseCorMatrixLoadPromise = null;
+    }
+    return COURSE_COR_MATRIX_CACHE;
+  })();
+  return courseCorMatrixLoadPromise;
+}
+
+/** SharpSide DNA = share of finish-predictiveness (venue r), not course-table SG coeffs. */
+const CFT_SG_DNA_KEYS = [
+  { key: "sg_ott", short: "ott", label: "Off the tee" },
+  { key: "sg_app", short: "app", label: "Approach" },
+  { key: "sg_arg", short: "arg", label: "Around the green" },
+  { key: "sg_putt", short: "putt", label: "Putting" },
+];
+
+function cftNormalizeDnaShares(rawByShort) {
+  const vals = CFT_SG_DNA_KEYS.map((k) => Math.max(0, num(rawByShort?.[k.short], 0)));
+  const sum = vals.reduce((a, b) => a + b, 0) || 1;
+  const out = {};
+  CFT_SG_DNA_KEYS.forEach((k, i) => {
+    out[k.short] = vals[i] / sum;
+  });
+  return out;
+}
+
+function cftTourBaselineR(key) {
+  const byKey =
+    COURSE_KEY_STATS_CACHE?.tourBaselines?.byKey ||
+    APP_WEEK_PRECOMPUTE?.tourBaselines?.byKey ||
+    {};
+  return num(byKey?.[key]?.r, NaN);
+}
+
+function cftTourDnaShares() {
+  const raw = {};
+  for (const k of CFT_SG_DNA_KEYS) {
+    const r = cftTourBaselineR(k.key);
+    raw[k.short] = Number.isFinite(r) ? Math.max(0, r) : 0.25;
+  }
+  return cftNormalizeDnaShares(raw);
+}
+
+/** DNA shares from CKS finish-correlation metrics (SharpSide-aligned). */
+function cftDnaSharesFromMetrics(metrics) {
+  const by = Object.fromEntries((metrics || []).map((m) => [String(m.key || ""), m]));
+  const raw = {};
+  for (const k of CFT_SG_DNA_KEYS) {
+    const m = by[k.key];
+    const venueR = num(m?.r, NaN);
+    if (Number.isFinite(venueR)) raw[k.short] = Math.max(0, venueR);
+    else {
+      const tourR = cftTourBaselineR(k.key);
+      raw[k.short] = Number.isFinite(tourR) ? Math.max(0, tourR) : 0;
+    }
+  }
+  return cftNormalizeDnaShares(raw);
+}
+
+/** @deprecated CT coeff path — kept only as last-resort fallback. */
+function cftDnaShares(ctRow) {
+  const w = courseRequirementSgWeights(ctRow || {});
+  return cftNormalizeDnaShares({
+    ott: w.sg_ott,
+    app: w.sg_app,
+    arg: w.sg_arg,
+    putt: w.sg_putt,
+  });
+}
+
+function cftMergeFullSgMetrics(bakedMetrics, computedMetrics) {
+  const by = new Map();
+  for (const m of computedMetrics || []) {
+    if (m?.key) by.set(String(m.key), m);
+  }
+  for (const m of bakedMetrics || []) {
+    if (!m?.key) continue;
+    const k = String(m.key);
+    if (!by.has(k) || Number.isFinite(num(m.r, NaN))) by.set(k, { ...(by.get(k) || {}), ...m });
+  }
+  // Always ensure four SG DNA keys exist (fill from tour baseline if venue r unknown).
+  for (const k of CFT_SG_DNA_KEYS) {
+    if (by.has(k.key) && Number.isFinite(num(by.get(k.key).r, NaN))) continue;
+    const tourR = cftTourBaselineR(k.key);
+    by.set(k.key, {
+      key: k.key,
+      label: k.label,
+      r: Number.isFinite(tourR) ? tourR : 0.25,
+      tourR: Number.isFinite(tourR) ? tourR : null,
+      lift: 0,
+      source: "tour-baseline-fill",
+    });
+  }
+  return cksAttachTourBaselines([...by.values()]);
+}
+
+async function cftLoadFullSgMetrics(venueRaw, baked) {
+  const bakedMetrics = Array.isArray(baked?.metrics) ? baked.metrics : [];
+  const hasAll = CFT_SG_DNA_KEYS.every((k) =>
+    bakedMetrics.some((m) => m.key === k.key && Number.isFinite(num(m.r, NaN))),
+  );
+  if (hasAll) return cftMergeFullSgMetrics(bakedMetrics, []);
+  try {
+    const entries = venueRaw ? await cksGatherCourseEntries(venueRaw) : [];
+    if (entries?.length) {
+      const ctx = cksVenueRhContext();
+      const { metrics } = cksComputeKeyStats(entries, ctx);
+      return cftMergeFullSgMetrics(bakedMetrics, metrics || []);
+    }
+  } catch (_) {
+    /* fall through */
+  }
+  return cftMergeFullSgMetrics(bakedMetrics, []);
+}
+
+function cftScoreSpreadFromBucket(bucket) {
+  const vals = [];
+  for (const e of bucket?.entries || []) {
+    const s = num(e?.row?.round_score ?? e?.row?.score, NaN);
+    if (Number.isFinite(s) && s > 50 && s < 110) vals.push(s);
+  }
+  if (vals.length < 12) return NaN;
+  const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+  let ss = 0;
+  for (const v of vals) ss += (v - mean) ** 2;
+  return Math.sqrt(ss / vals.length);
+}
+
+function cftDaySwingFromBucket(bucket) {
+  /** @type {Map<string, number[]>} */
+  const byEv = new Map();
+  for (const e of bucket?.entries || []) {
+    const r = e?.row;
+    if (!r) continue;
+    const s = num(r.round_score ?? r.score, NaN);
+    if (!Number.isFinite(s)) continue;
+    const dg = Math.round(num(e.dgId ?? r.dg_id, NaN));
+    const ev = `${dg}|${String(r.event_name || "").trim().toLowerCase()}|${historyRoundSeasonYear(r)}`;
+    if (!byEv.has(ev)) byEv.set(ev, []);
+    byEv.get(ev).push({ rn: Math.round(num(r.round_num ?? r.round, NaN)), s });
+  }
+  const deltas = [];
+  for (const list of byEv.values()) {
+    list.sort((a, b) => a.rn - b.rn);
+    for (let i = 1; i < list.length; i++) {
+      if (!Number.isFinite(list[i].rn) || !Number.isFinite(list[i - 1].rn)) continue;
+      if (list[i].rn !== list[i - 1].rn + 1) continue;
+      deltas.push(Math.abs(list[i].s - list[i - 1].s));
+    }
+  }
+  if (deltas.length < 8) return NaN;
+  return deltas.reduce((a, b) => a + b, 0) / deltas.length;
+}
+
+function cftPctPts(share, tourShare) {
+  if (!Number.isFinite(share) || !Number.isFinite(tourShare)) return NaN;
+  return Math.round((share - tourShare) * 100);
+}
+
+function cftFmtPctShare(share) {
+  if (!Number.isFinite(share)) return "—";
+  return `${Math.round(share * 100)}%`;
+}
+
+function cftFmtSignedPts(pts) {
+  if (!Number.isFinite(pts)) return "";
+  return pts > 0 ? `+${pts}` : String(pts);
+}
+
+function cftFmtStrokes(v) {
+  if (!Number.isFinite(v)) return "—";
+  const s = v >= 0 ? `+${v.toFixed(2)}` : v.toFixed(2);
+  return s;
+}
+
+function cftCourseOptions() {
+  const keys = Object.keys(COURSE_TABLE_PAYLOAD?.byNormKey || {}).sort((a, b) => a.localeCompare(b));
+  const eventVk = propsEventVenueCourseKey() || normCourseNameKey(String(DATA?.meta?.course_used || "").trim());
+  if (eventVk && !keys.includes(eventVk)) keys.unshift(eventVk);
+  return keys;
+}
+
+function cftFillCourseSelect(sel, selected, opts = {}) {
+  if (!sel) return;
+  const keys = cftCourseOptions();
+  const prev = String(selected || sel.value || "");
+  sel.replaceChildren();
+  for (const ck of keys) {
+    if (opts.exclude && ck === opts.exclude) continue;
+    const o = document.createElement("option");
+    o.value = ck;
+    o.textContent = courseFitPrettyCourseKey(ck);
+    sel.appendChild(o);
+  }
+  if (prev && [...sel.options].some((o) => o.value === prev)) sel.value = prev;
+  else if (keys.length) sel.value = keys[0];
+}
+
+function cftTraitChips(venueKey, ctRow, baked) {
+  const chips = [];
+  const yards = num(ctRow?.yardage ?? baked?.lengthYds, NaN);
+  if (Number.isFinite(yards) && yards > 0) chips.push(`${Math.round(yards).toLocaleString()} yds`);
+  for (const t of baked?.traits || []) {
+    const s = String(t || "").trim();
+    if (s) chips.push(s);
+  }
+  const fact = betspertsCourseFactForNormKey(venueKey);
+  for (const t of fact?.types || fact?.traits || []) {
+    const s = String(t || "").trim();
+    if (s && !chips.includes(s)) chips.push(s);
+  }
+  const greens = String(fact?.greens || baked?.greens || "").trim();
+  if (greens && !chips.some((c) => c.toLowerCase().includes("green"))) chips.push(`${greens} greens`);
+  return chips.slice(0, 6);
+}
+
+function cftDnaHeadline(shares, tour) {
+  const rows = CFT_SG_DNA_KEYS.map((k) => ({
+    key: k.short,
+    label: k.label,
+    share: shares[k.short],
+    tour: tour[k.short],
+  }));
+  rows.sort((a, b) => cftPctPts(b.share, b.tour) - cftPctPts(a.share, a.tour));
+  const top = rows[0];
+  if (!top || !Number.isFinite(top.share)) return "What separates the field here";
+  const pts = cftPctPts(top.share, top.tour);
+  if (pts >= 3) return `${top.label} separates the field here more than most courses`;
+  if (pts <= -3) return `${top.label} matters less here than on a typical tour stop`;
+  return `${top.label} still carries the largest share of the scoring spread`;
+}
+
+function cftPaintDna(venueKey, ctRow, baked, dnaMetrics, scoreMeta = {}) {
+  const title = document.getElementById("cft-dna-title");
+  const sub = document.getElementById("cft-dna-sub");
+  const traits = document.getElementById("cft-traits");
+  const bars = document.getElementById("cft-dna-bars");
+  const grid = document.getElementById("cft-stat-grid");
+  const shares = cftDnaSharesFromMetrics(dnaMetrics);
+  const tour = cftTourDnaShares();
+  const courseName = courseFitPrettyCourseKey(venueKey) || "This course";
+  if (title) title.textContent = cftDnaHeadline(shares, tour);
+  if (sub) {
+    const nRounds = Math.round(num(baked?.nRounds ?? scoreMeta.nRounds, NaN));
+    sub.textContent = Number.isFinite(nRounds) && nRounds > 0
+      ? `What separates the leaderboard at ${courseName}, next to the tour average (${nRounds.toLocaleString()} rounds). Tour tick = tour-average finish-predictiveness share.`
+      : `Finish-predictiveness shares at ${courseName} vs tour average (CKS venue r).`;
+  }
+  if (traits) {
+    traits.replaceChildren();
+    for (const chip of cftTraitChips(venueKey, ctRow, baked)) {
+      const el = document.createElement("span");
+      el.className = "cft-trait";
+      el.textContent = chip;
+      traits.appendChild(el);
+    }
+  }
+  if (bars) {
+    bars.replaceChildren();
+    for (const k of CFT_SG_DNA_KEYS) {
+      const share = shares[k.short];
+      const tShare = tour[k.short];
+      const row = document.createElement("div");
+      row.className = "cft-dna-row";
+      row.setAttribute("role", "listitem");
+      const name = document.createElement("span");
+      name.className = "cft-dna-name";
+      name.textContent = k.label;
+      const track = document.createElement("div");
+      track.className = "cft-dna-track";
+      const fill = document.createElement("div");
+      fill.className = "cft-dna-fill";
+      fill.style.width = `${Math.max(3, Math.round((share || 0) * 100))}%`;
+      track.appendChild(fill);
+      if (Number.isFinite(tShare)) {
+        const mark = document.createElement("span");
+        mark.className = "cft-dna-tour";
+        mark.style.left = `${Math.max(0, Math.min(100, Math.round(tShare * 100)))}%`;
+        mark.title = `Tour avg ${cftFmtPctShare(tShare)}`;
+        track.appendChild(mark);
+      }
+      const val = document.createElement("span");
+      val.className = "cft-dna-val";
+      const pts = cftPctPts(share, tShare);
+      val.textContent = `${cftFmtPctShare(share)}${Number.isFinite(pts) ? ` ${cftFmtSignedPts(pts)}` : ""}`;
+      row.appendChild(name);
+      row.appendChild(track);
+      row.appendChild(val);
+      bars.appendChild(row);
+    }
+  }
+  if (grid) {
+    grid.replaceChildren();
+    const means = COURSE_TABLE_PAYLOAD?.means || {};
+    const fact = betspertsCourseFactForNormKey(venueKey);
+    const ms = fact?.metric_summary || {};
+    const fmtNum = (v, d = 2) => (Number.isFinite(v) ? v.toFixed(d) : "—");
+    const fmtPct = (v) => (Number.isFinite(v) ? `${Math.round(v)}%` : "—");
+    const fmtYds = (v) => (Number.isFinite(v) ? `${Math.round(v)} yds` : "—");
+    const items = [
+      ["Scoring vs par", num(ctRow?.adj_score_to_par ?? ms.scoring_avg, NaN), num(means.adj_score_to_par ?? ms.tour_scoring_avg, NaN), (v) => fmtNum(v)],
+      ["Score spread", num(scoreMeta.scoreSd, NaN), num(scoreMeta.tourScoreSd, 3.08), (v) => (Number.isFinite(v) ? `${v.toFixed(2)} SD` : "—")],
+      ["Day-to-day swing", num(scoreMeta.daySwing, NaN), num(scoreMeta.tourDaySwing, 1.8), (v) => (Number.isFinite(v) ? `${v.toFixed(1)} str` : "—")],
+      ["Driving distance", num(ctRow?.adj_driving_distance ?? ms.driving_distance, NaN), num(means.adj_driving_distance ?? ms.tour_driving_distance, NaN), fmtYds],
+      ["Fairways hit", num(ctRow?.adj_driving_accuracy, NaN) * 100 || num(ms.driving_accuracy_pct, NaN), num(means.adj_driving_accuracy, NaN) * 100 || num(ms.tour_driving_accuracy_pct, NaN), fmtPct],
+      ["Greens hit", num(ctRow?.adj_gir, NaN) * 100 || num(ms.gir_pct, NaN), num(means.adj_gir, NaN) * 100 || num(ms.tour_gir_pct, NaN), fmtPct],
+      ["Approach FW prox.", num(scoreMeta.fwProx, NaN), num(scoreMeta.tourFwProx, NaN), (v) => (Number.isFinite(v) ? `${v.toFixed(0)} ft` : "—")],
+      ["Approach RGH prox.", num(scoreMeta.rghProx, NaN), num(scoreMeta.tourRghProx, NaN), (v) => (Number.isFinite(v) ? `${v.toFixed(0)} ft` : "—")],
+    ];
+    for (const [lab, v, t, fmt] of items) {
+      if (!Number.isFinite(v) && !Number.isFinite(t)) continue;
+      const card = document.createElement("div");
+      card.className = "cft-stat-card";
+      card.innerHTML = `<span class="cft-stat-lab">${lab}</span><strong>${fmt(v)}</strong><span class="cft-stat-tour">tour ${fmt(t)}</span>`;
+      grid.appendChild(card);
+    }
+  }
+  return shares;
+}
+
+function cftCorNeighbor(venueKey, otherKey) {
+  const neighbors = COURSE_COR_MATRIX_CACHE?.neighbors?.[venueKey] || [];
+  const hit = neighbors.find((n) => normCourseNameKey(n.course) === otherKey);
+  if (hit) return hit;
+  const rev = COURSE_COR_MATRIX_CACHE?.neighbors?.[otherKey] || [];
+  return rev.find((n) => normCourseNameKey(n.course) === venueKey) || null;
+}
+
+function cftStyleMatchPct(aShares, bShares) {
+  const av = [aShares?.ott, aShares?.app, aShares?.arg, aShares?.putt];
+  const bv = [bShares?.ott, bShares?.app, bShares?.arg, bShares?.putt];
+  if (!av.every(Number.isFinite) || !bv.every(Number.isFinite)) return NaN;
+  const d = Math.hypot(av[0] - bv[0], av[1] - bv[1], av[2] - bv[2], av[3] - bv[3]);
+  return Math.round(100 / (1 + d * 4));
+}
+
+function cftSamePlayersGainLabel(cor) {
+  if (!Number.isFinite(cor)) return "—";
+  if (cor >= 0.35) return "Some";
+  if (cor >= 0.15) return "Faint";
+  if (cor > -0.05) return "None";
+  return "Inverse";
+}
+
+function cftPaintAlike(venueKey, ctRow, venueShares) {
+  const tbody = document.querySelector("#cft-alike-table tbody");
+  const empty = document.getElementById("cft-alike-empty");
+  const title = document.getElementById("cft-alike-title");
+  if (!tbody) return;
+  const similar = courseFitSimilarCoursesFromCourseTable(venueKey, ctRow);
+  // Re-rank primarily by DNA style match when we have venue DNA shares.
+  const ranked = similar.map((s) => {
+    const other = resolveCourseTableRowForNormKey(s.ck);
+    const otherMetrics = COURSE_KEY_STATS_CACHE?.byCourseKey?.[s.ck]?.metrics || [];
+    const otherShares = otherMetrics.length
+      ? cftDnaSharesFromMetrics(otherMetrics)
+      : cftDnaShares(other);
+    const style = cftStyleMatchPct(venueShares, otherShares);
+    const neigh = cftCorNeighbor(venueKey, s.ck);
+    const styleSim = Number.isFinite(style) ? style / 100 : num(s.sim, 0);
+    const corBoost = Math.max(0, num(neigh?.cor, 0)) * 0.08;
+    return {
+      ...s,
+      other,
+      otherShares,
+      style,
+      neigh,
+      blend: styleSim * 0.85 + num(s.sim, 0) * 0.1 + corBoost,
+    };
+  });
+  ranked.sort((a, b) => b.blend - a.blend);
+  tbody.replaceChildren();
+  if (!ranked.length) {
+    if (empty) empty.hidden = false;
+    if (title) title.textContent = "Closest matches";
+    return;
+  }
+  if (empty) empty.hidden = true;
+  if (title) title.textContent = `Closest match: ${courseFitPrettyCourseKey(ranked[0].ck)}`;
+  if (!COURSE_FIT_TOOL.compareKey || !ranked.some((s) => s.ck === COURSE_FIT_TOOL.compareKey)) {
+    COURSE_FIT_TOOL.compareKey = ranked[0].ck;
+  }
+  for (const s of ranked.slice(0, 10)) {
+    const tr = document.createElement("tr");
+    tr.className = "cft-alike-row";
+    tr.dataset.ck = s.ck;
+    if (s.ck === COURSE_FIT_TOOL.compareKey) tr.classList.add("is-on");
+    const simScore = Math.round(clamp(s.blend, 0, 1) * 100);
+    tr.innerHTML = `
+      <td><button type="button" class="cft-linkish" data-cft-compare="${escapeHtml(s.ck)}">${escapeHtml(courseFitPrettyCourseKey(s.ck))}</button></td>
+      <td class="num">${simScore}</td>
+      <td class="num">${Number.isFinite(s.style) ? `${s.style}%` : "—"}</td>
+      <td class="num">${cftSamePlayersGainLabel(num(s.neigh?.cor, NaN))}</td>
+      <td class="num">${Number.isFinite(num(s.neigh?.n, NaN)) ? Math.round(num(s.neigh.n, 0)) : "—"}</td>`;
+    tbody.appendChild(tr);
+  }
+}
+
+function cftCompareStatRows(aRow, bRow, aShares, bShares) {
+  const aS = aShares || cftDnaShares(aRow);
+  const bS = bShares || cftDnaShares(bRow);
+  return [
+    { lab: "Fairways hit", a: num(aRow?.adj_driving_accuracy, NaN) * 100, b: num(bRow?.adj_driving_accuracy, NaN) * 100, fmt: (v) => `${Math.round(v)}%` },
+    { lab: "Greens hit", a: num(aRow?.adj_gir, NaN) * 100, b: num(bRow?.adj_gir, NaN) * 100, fmt: (v) => `${Math.round(v)}%` },
+    { lab: "Driving distance", a: num(aRow?.adj_driving_distance, NaN), b: num(bRow?.adj_driving_distance, NaN), fmt: (v) => `${Math.round(v)} yds` },
+    { lab: "Scoring vs par", a: num(aRow?.adj_score_to_par, NaN), b: num(bRow?.adj_score_to_par, NaN), fmt: (v) => v.toFixed(2) },
+    { lab: "Putting decides", a: aS.putt * 100, b: bS.putt * 100, fmt: (v) => `${Math.round(v)}%` },
+    { lab: "Approach decides", a: aS.app * 100, b: bS.app * 100, fmt: (v) => `${Math.round(v)}%` },
+    { lab: "Off the tee decides", a: aS.ott * 100, b: bS.ott * 100, fmt: (v) => `${Math.round(v)}%` },
+    { lab: "Short game decides", a: aS.arg * 100, b: bS.arg * 100, fmt: (v) => `${Math.round(v)}%` },
+  ];
+}
+
+function cftPaintCompare(venueKey, compareKey, venueShares) {
+  const title = document.getElementById("cft-cross-title");
+  const meta = document.getElementById("cft-compare-meta");
+  const host = document.getElementById("cft-compare-bars");
+  const kpis = document.getElementById("cft-cross-kpis");
+  const aName = courseFitPrettyCourseKey(venueKey);
+  const bName = courseFitPrettyCourseKey(compareKey);
+  if (title) title.textContent = `${aName} vs ${bName}`;
+  const aRow = resolveCourseTableRowForNormKey(venueKey);
+  const bRow = resolveCourseTableRowForNormKey(compareKey);
+  const bMetrics = COURSE_KEY_STATS_CACHE?.byCourseKey?.[compareKey]?.metrics || [];
+  const bShares = bMetrics.length ? cftDnaSharesFromMetrics(bMetrics) : cftDnaShares(bRow);
+  const aShares = venueShares || cftDnaShares(aRow);
+  if (meta) {
+    const aChips = cftTraitChips(venueKey, aRow, null).join(" · ") || "—";
+    const bChips = cftTraitChips(compareKey, bRow, null).join(" · ") || "—";
+    meta.innerHTML = `<div><strong>${escapeHtml(aName)}</strong><span>${escapeHtml(aChips)}</span></div><div><strong>${escapeHtml(bName)}</strong><span>${escapeHtml(bChips)}</span></div>`;
+  }
+  if (host) {
+    host.replaceChildren();
+    const legend = document.createElement("div");
+    legend.className = "cft-compare-legend";
+    legend.innerHTML = `<span class="cft-leg cft-leg--a">${escapeHtml(aName)}</span><span class="cft-leg cft-leg--b">${escapeHtml(bName)}</span><span class="cft-leg cft-leg--tour">tour average</span>`;
+    host.appendChild(legend);
+    for (const row of cftCompareStatRows(aRow, bRow, aShares, bShares)) {
+      if (!Number.isFinite(row.a) && !Number.isFinite(row.b)) continue;
+      const wrap = document.createElement("div");
+      wrap.className = "cft-compare-row";
+      const lo = Math.min(row.a, row.b, 0);
+      const hi = Math.max(row.a, row.b, 1);
+      const span = Math.max(1e-6, hi - lo);
+      const pct = (v) => `${Math.max(4, Math.min(100, ((v - lo) / span) * 100))}%`;
+      const means = COURSE_TABLE_PAYLOAD?.means || {};
+      let tourV = NaN;
+      if (row.lab === "Fairways hit") tourV = num(means.adj_driving_accuracy, NaN) * 100;
+      else if (row.lab === "Greens hit") tourV = num(means.adj_gir, NaN) * 100;
+      else if (row.lab === "Driving distance") tourV = num(means.adj_driving_distance, NaN);
+      else if (row.lab === "Scoring vs par") tourV = num(means.adj_score_to_par, NaN);
+      else {
+        const tour = cftTourDnaShares();
+        if (row.lab.startsWith("Putting")) tourV = tour.putt * 100;
+        else if (row.lab.startsWith("Approach")) tourV = tour.app * 100;
+        else if (row.lab.startsWith("Off the tee")) tourV = tour.ott * 100;
+        else if (row.lab.startsWith("Short game")) tourV = tour.arg * 100;
+      }
+      wrap.innerHTML = `
+        <div class="cft-compare-lab">${escapeHtml(row.lab)}</div>
+        <div class="cft-compare-tracks">
+          <div class="cft-compare-track"><i class="cft-compare-fill cft-compare-fill--a" style="width:${pct(row.a)}"></i>${Number.isFinite(tourV) ? `<b class="cft-compare-tour" style="left:${pct(tourV)}"></b>` : ""}</div>
+          <div class="cft-compare-track"><i class="cft-compare-fill cft-compare-fill--b" style="width:${pct(row.b)}"></i>${Number.isFinite(tourV) ? `<b class="cft-compare-tour" style="left:${pct(tourV)}"></b>` : ""}</div>
+        </div>
+        <div class="cft-compare-vals"><span>${Number.isFinite(row.a) ? row.fmt(row.a) : "—"}</span><span>${Number.isFinite(row.b) ? row.fmt(row.b) : "—"}</span></div>`;
+      host.appendChild(wrap);
+    }
+  }
+  if (kpis) {
+    kpis.replaceChildren();
+    const neigh = cftCorNeighbor(venueKey, compareKey);
+    const style = cftStyleMatchPct(aShares, bShares);
+    const cards = [
+      ["Style match", Number.isFinite(style) ? `${style}%` : "—", "DNA share similarity"],
+      ["Same players gain?", cftSamePlayersGainLabel(num(neigh?.cor, NaN)), "Residual overperformance link"],
+      ["Overlap sample", Number.isFinite(num(neigh?.n, NaN)) ? String(Math.round(num(neigh.n, 0))) : "—", "Players in residual matrix"],
+    ];
+    for (const [lab, val, hint] of cards) {
+      const el = document.createElement("div");
+      el.className = "cft-cross-kpi";
+      el.innerHTML = `<span class="cft-stat-lab">${escapeHtml(lab)}</span><strong>${escapeHtml(val)}</strong><span class="cft-stat-tour">${escapeHtml(hint)}</span>`;
+      kpis.appendChild(el);
+    }
+  }
+}
+
+/** SharpSide-like fit parts: DNA-weighted skills + accuracy/distance match. */
+function cftPlayerFitParts(player, ctRow, shares, absByKey) {
+  const m = mergedPlayerRowForDrivingFields(player);
+  const means = COURSE_TABLE_PAYLOAD?.means || {};
+  const parts = [];
+  const putt = num(absByKey?.sg_putt ?? m.sg_putt, NaN);
+  if (Number.isFinite(putt)) parts.push({ lab: "Putting", v: putt * (shares?.putt || 0.25) * 0.9 });
+  const arg = num(absByKey?.sg_arg ?? m.sg_arg, NaN);
+  if (Number.isFinite(arg)) parts.push({ lab: "Short game", v: arg * (shares?.arg || 0.25) * 0.9 });
+  const app = num(absByKey?.sg_app ?? m.sg_app, NaN);
+  if (Number.isFinite(app)) parts.push({ lab: "Approach", v: app * (shares?.app || 0.25) * 0.75 });
+  const ott = num(absByKey?.sg_ott ?? m.sg_ott, NaN);
+  if (Number.isFinite(ott)) parts.push({ lab: "OTT", v: ott * (shares?.ott || 0.25) * 0.55 });
+
+  const acc = playerDrivingAccuracyFrac(m);
+  const courseAcc = num(ctRow?.adj_driving_accuracy, num(means.adj_driving_accuracy, 0.6));
+  if (Number.isFinite(acc) && Number.isFinite(courseAcc)) {
+    parts.push({ lab: "Accuracy", v: (acc - courseAcc) * (0.9 + (shares?.ott || 0.2)) });
+  }
+  const dist = playerDrivingDistanceYds(m);
+  const courseDist = num(ctRow?.adj_driving_distance, num(means.adj_driving_distance, 290));
+  if (Number.isFinite(dist) && Number.isFinite(courseDist)) {
+    const delta = dist - courseDist;
+    const accuracyCourse = courseAcc >= 0.64 || courseDist <= 286;
+    if (accuracyCourse) {
+      parts.push({ lab: "Short hitter", v: (-delta) * 0.0035 * (0.55 + (1 - (shares?.ott || 0.25))) });
+    } else {
+      parts.push({ lab: delta >= 0 ? "Bomber" : "Short hitter", v: delta * 0.0028 * (0.4 + (shares?.ott || 0.25)) });
+    }
+  }
+  parts.sort((a, b) => Math.abs(b.v) - Math.abs(a.v));
+  const strokes = clamp(
+    parts.reduce((s, p) => s + (Number.isFinite(p.v) ? p.v : 0), 0),
+    -0.45,
+    0.45,
+  );
+  const why = parts
+    .filter((p) => Math.abs(p.v) >= 0.02)
+    .slice(0, 2)
+    .map((p) => `${p.lab} ${cftFmtStrokes(p.v)}`)
+    .join(" · ");
+  return { strokes, why: why || "—" };
+}
+
+function cftPaintField(venueKey, ctRow, baked, shares) {
+  const tbody = document.querySelector("#cft-field-table tbody");
+  const empty = document.getElementById("cft-field-empty");
+  const title = document.getElementById("cft-field-title");
+  const sub = document.getElementById("cft-field-sub");
+  const courseName = courseFitPrettyCourseKey(venueKey);
+  if (title) title.textContent = `Who fits ${courseName}`;
+  if (sub) {
+    sub.textContent =
+      "Extra strokes/rd from skill match to this course (DNA-weighted SG + accuracy/distance), on top of overall level. Use it to separate similar players.";
+  }
+  if (!tbody) return;
+  const q = String(COURSE_FIT_TOOL.search || "").trim().toLowerCase();
+  const venueName = String(DATA?.meta?.course_used || courseName || "").trim();
+  const players = courseFitPlayerPool();
+  const fitById = new Map((baked?.fits || []).map((f) => [Math.round(num(f.dgId, NaN)), f]));
+  const dnaShares = shares || cftDnaSharesFromMetrics(baked?.metrics || []);
+  const rows = [];
+  let unscored = 0;
+  for (const p of players) {
+    const id = Math.round(num(p.dg_id, NaN));
+    const name = displayGolferName(p.player_name || "") || String(p.player_name || "");
+    if (q && !name.toLowerCase().includes(q)) continue;
+    const bakedFit = fitById.get(id);
+    const parts = cftPlayerFitParts(p, ctRow, dnaShares, bakedFit?.absByKey);
+    let strokes = parts.strokes;
+    // Blend CKS tour-relative raw when available (keeps ranking honest to venue winners).
+    if (Number.isFinite(num(bakedFit?.raw, NaN))) {
+      strokes = clamp(0.55 * parts.strokes + 0.45 * num(bakedFit.raw, 0) * 0.18, -0.45, 0.45);
+    }
+    if (!Number.isFinite(strokes)) {
+      unscored += 1;
+      continue;
+    }
+    const form = num(p.betsperts_sg_l12 ?? p.sg_total, NaN);
+    const hist = courseHistoryMuBonusAdaptive(historyRoundsChronoNewestFirst(id), venueName);
+    const starts = hist.venueRounds;
+    rows.push({
+      id,
+      name,
+      strokes,
+      why: parts.why,
+      form,
+      here:
+        starts > 0
+          ? `${Math.max(1, Math.round(starts / 4))} starts · ${cftFmtStrokes(hist.bonus)}`
+          : "debut",
+      fitIdx: num(bakedFit?.fit, NaN),
+    });
+  }
+  rows.sort((a, b) => {
+    const av = num(a.strokes, -999);
+    const bv = num(b.strokes, -999);
+    if (bv !== av) return bv - av;
+    return a.name.localeCompare(b.name);
+  });
+  tbody.replaceChildren();
+  if (!rows.length) {
+    if (empty) {
+      empty.hidden = false;
+      empty.textContent = unscored
+        ? `${unscored} players without enough form to score.`
+        : "Load projections for this field to score course fit.";
+    }
+    return;
+  }
+  if (empty) {
+    empty.hidden = unscored <= 0;
+    if (unscored > 0) empty.textContent = `${unscored} players without enough form to score.`;
+  }
+  rows.forEach((r, i) => {
+    const tr = document.createElement("tr");
+    const golfer = document.createElement("td");
+    golfer.className = "cft-golfer-cell";
+    golfer.appendChild(createPlayerAvatarEl({ dg_id: r.id, player_name: r.name, size: 28 }));
+    const nm = document.createElement("span");
+    nm.textContent = r.name;
+    golfer.appendChild(nm);
+    tr.innerHTML = `<td class="num">${i + 1}</td>`;
+    tr.appendChild(golfer);
+    const fitTd = document.createElement("td");
+    fitTd.className = "num";
+    fitTd.textContent = cftFmtStrokes(r.strokes);
+    tr.appendChild(fitTd);
+    const whyTd = document.createElement("td");
+    whyTd.textContent = r.why;
+    tr.appendChild(whyTd);
+    const formTd = document.createElement("td");
+    formTd.className = "num";
+    formTd.textContent = Number.isFinite(r.form) ? cftFmtStrokes(r.form) : "—";
+    tr.appendChild(formTd);
+    const hereTd = document.createElement("td");
+    hereTd.textContent = r.here;
+    tr.appendChild(hereTd);
+    tbody.appendChild(tr);
+  });
+  hydrateVisiblePlayerAvatars();
+}
+
+function wireCourseFitToolOnce() {
+  if (COURSE_FIT_TOOL.wired) return;
+  COURSE_FIT_TOOL.wired = true;
+  document.getElementById("cft-course-select")?.addEventListener("change", (ev) => {
+    COURSE_FIT_TOOL.venueKey = String(ev.target?.value || "");
+    COURSE_FIT_TOOL.compareKey = "";
+    void buildCourseFitToolTab();
+  });
+  document.getElementById("cft-compare-select")?.addEventListener("change", (ev) => {
+    COURSE_FIT_TOOL.compareKey = String(ev.target?.value || "");
+    const vk = COURSE_FIT_TOOL.venueKey || propsEventVenueCourseKey();
+    cftPaintCompare(vk, COURSE_FIT_TOOL.compareKey, COURSE_FIT_TOOL.shares);
+    document.querySelectorAll("#cft-alike-table tbody tr").forEach((tr) => {
+      tr.classList.toggle("is-on", tr.dataset.ck === COURSE_FIT_TOOL.compareKey);
+    });
+  });
+  document.getElementById("cft-alike-table")?.addEventListener("click", (ev) => {
+    const btn = ev.target?.closest?.("[data-cft-compare]");
+    if (!btn) return;
+    COURSE_FIT_TOOL.compareKey = String(btn.getAttribute("data-cft-compare") || "");
+    const cmp = document.getElementById("cft-compare-select");
+    if (cmp) cmp.value = COURSE_FIT_TOOL.compareKey;
+    const vk = COURSE_FIT_TOOL.venueKey || propsEventVenueCourseKey();
+    cftPaintCompare(vk, COURSE_FIT_TOOL.compareKey, COURSE_FIT_TOOL.shares);
+    document.querySelectorAll("#cft-alike-table tbody tr").forEach((tr) => {
+      tr.classList.toggle("is-on", tr.dataset.ck === COURSE_FIT_TOOL.compareKey);
+    });
+  });
+  document.getElementById("cft-field-search")?.addEventListener("input", (ev) => {
+    COURSE_FIT_TOOL.search = String(ev.target?.value || "");
+    const vk = COURSE_FIT_TOOL.venueKey || propsEventVenueCourseKey();
+    const ctRow = resolveCourseTableRowForNormKey(vk);
+    const baked = cksResolvePrecomputed(String(DATA?.meta?.course_used || ""), COURSE_KEY_STATS_CACHE);
+    cftPaintField(vk, ctRow, baked, COURSE_FIT_TOOL.shares);
+  });
+}
+
+function cftProximityFromFacts(venueKey) {
+  const fact = betspertsCourseFactForNormKey(venueKey);
+  const rows = fact?.metrics?.Approach?.rows || fact?.metrics?.approach?.rows || [];
+  const pick = (label, col) => {
+    const hit = rows.find((r) => String(r?.[col] || r?.metric || r?.name || "").toLowerCase().includes(label));
+    if (!hit) return { course: NaN, tour: NaN };
+    return {
+      course: num(hit["5-Year Course AVG"] ?? hit.course_avg ?? hit.value, NaN),
+      tour: num(hit["PGA Tour AVG"] ?? hit.tour_avg, NaN),
+    };
+  };
+  // Prefer explicit proximity rows when present.
+  let fw = { course: NaN, tour: NaN };
+  let rgh = { course: NaN, tour: NaN };
+  for (const r of rows) {
+    const name = String(r?.Stat || r?.stat || r?.metric || r?.name || "").toLowerCase();
+    const course = num(r["5-Year Course AVG"] ?? r.course_avg ?? r.value, NaN);
+    const tour = num(r["PGA Tour AVG"] ?? r.tour_avg, NaN);
+    if (name.includes("fairway") && name.includes("prox")) fw = { course, tour };
+    if (name.includes("rough") && name.includes("prox")) rgh = { course, tour };
+  }
+  void pick;
+  return { fw, rgh };
+}
+
+async function buildCourseFitToolTab() {
+  wireCourseFitToolOnce();
+  const gen = ++COURSE_FIT_TOOL.paintGen;
+  const meta = document.getElementById("cft-hero-meta");
+  await Promise.all([
+    loadCourseTableJson().catch(() => null),
+    ensureCourseKeyStatsLoaded().catch(() => null),
+    ensureCourseCorMatrixLoaded().catch(() => null),
+    ensureBetspertsCourseFactsLoaded().catch(() => null),
+    ensureAppWeekPrecomputeLoaded().catch(() => null),
+    ensurePlayerHeadshotsLoaded().catch(() => null),
+  ]);
+  if (gen !== COURSE_FIT_TOOL.paintGen) return;
+
+  const eventVk = propsEventVenueCourseKey() || normCourseNameKey(String(DATA?.meta?.course_used || "").trim());
+  if (!COURSE_FIT_TOOL.venueKey) COURSE_FIT_TOOL.venueKey = eventVk;
+  cftFillCourseSelect(document.getElementById("cft-course-select"), COURSE_FIT_TOOL.venueKey);
+  COURSE_FIT_TOOL.venueKey = String(document.getElementById("cft-course-select")?.value || eventVk);
+  const venueKey = COURSE_FIT_TOOL.venueKey;
+  const ctRow = resolveCourseTableRowForNormKey(venueKey);
+  const venueRaw = String(DATA?.meta?.course_used || ctRow?.course || "").trim();
+  const baked = cksResolvePrecomputed(venueRaw, COURSE_KEY_STATS_CACHE);
+  const evName = formatEventNameForDisplay(DATA?.meta?.event_name || baked?.eventName || "") || "This week";
+  if (meta) {
+    const nCourses = Object.keys(COURSE_TABLE_PAYLOAD?.byNormKey || {}).length;
+    const nEvents = Math.round(num(baked?.nEvents ?? baked?.historyEvents, NaN));
+    meta.textContent = Number.isFinite(nEvents)
+      ? `${nCourses || "—"} courses · ${nEvents} recent events at this venue · This week: ${evName}`
+      : `${nCourses || "—"} courses in table · This week: ${evName}`;
+  }
+
+  // Full 4-skill DNA (CKS finish r) — may hydrate putt from course history.
+  const dnaMetrics = await cftLoadFullSgMetrics(venueRaw || venueKey, baked);
+  if (gen !== COURSE_FIT_TOOL.paintGen) return;
+
+  // Score SD / day-swing from venue shard when available.
+  let scoreMeta = { nRounds: baked?.nRounds };
+  try {
+    const bucket = await ensurePropsCourseIndexForKeyAsync(venueKey);
+    if (gen !== COURSE_FIT_TOOL.paintGen) return;
+    scoreMeta.scoreSd = cftScoreSpreadFromBucket(bucket);
+    scoreMeta.daySwing = cftDaySwingFromBucket(bucket);
+    if (!Number.isFinite(scoreMeta.nRounds) && bucket?.entries?.length) {
+      scoreMeta.nRounds = bucket.entries.length;
+    }
+  } catch (_) {
+    /* optional */
+  }
+  const prox = cftProximityFromFacts(venueKey);
+  scoreMeta.fwProx = prox.fw.course;
+  scoreMeta.tourFwProx = prox.fw.tour;
+  scoreMeta.rghProx = prox.rgh.course;
+  scoreMeta.tourRghProx = prox.rgh.tour;
+
+  const shares = cftPaintDna(venueKey, ctRow, baked, dnaMetrics, scoreMeta);
+  COURSE_FIT_TOOL.shares = shares;
+  COURSE_FIT_TOOL.dnaMetrics = dnaMetrics;
+  cftPaintAlike(venueKey, ctRow, shares);
+  cftFillCourseSelect(document.getElementById("cft-compare-select"), COURSE_FIT_TOOL.compareKey, {
+    exclude: venueKey,
+  });
+  if (!COURSE_FIT_TOOL.compareKey) {
+    COURSE_FIT_TOOL.compareKey = String(document.getElementById("cft-compare-select")?.value || "");
+  } else {
+    const cmp = document.getElementById("cft-compare-select");
+    if (cmp && [...cmp.options].some((o) => o.value === COURSE_FIT_TOOL.compareKey)) {
+      cmp.value = COURSE_FIT_TOOL.compareKey;
+    }
+  }
+  cftPaintCompare(venueKey, COURSE_FIT_TOOL.compareKey, shares);
+  cftPaintField(venueKey, ctRow, baked, shares);
+}
+
 async function buildCourseKeyStatsTab() {
   wireCourseKeyStatsUi();
   const gen = ++cksRenderGen;
@@ -20047,10 +22045,17 @@ async function buildCourseKeyStatsTab() {
     emptyEl.hidden = true;
   }
   barsEl.replaceChildren();
+  cksPaintTraitChips(null);
+  cksPaintVenueRanks(null, null);
+  cksPaintCorrelatedCourses(null);
 
   // Fast path: week precompute / course_key_stats.json (built in refresh pipeline).
   // Do NOT call ensurePropsRhBootstrap here — it parses ~5MB of RH viz + course facts.
-  await ensureAppWeekPrecomputeLoaded().catch(() => null);
+  await Promise.all([
+    ensureAppWeekPrecomputeLoaded().catch(() => null),
+    ensureCourseVenueRanksLoaded().catch(() => null),
+    ensureBetspertsCourseFactsLoaded().catch(() => null),
+  ]);
   const pre = await ensureCourseKeyStatsLoaded().catch(() => null);
   if (gen !== cksRenderGen) return;
   const baked = cksResolvePrecomputed(venueRaw, pre);
@@ -20060,12 +22065,21 @@ async function buildCourseKeyStatsTab() {
       : baked.bestFit
         ? [baked.bestFit]
         : [];
+    const ranks = cksLookupVenueRanks(venueRaw, baked);
+    const correlated =
+      (Array.isArray(baked.correlated) && baked.correlated.length
+        ? baked.correlated
+        : cksCorrelatedNamesFromFacts(venueRaw)) || [];
     cksPaintTab({
       metrics: baked.metrics,
       nRounds: baked.nRounds,
       nPlayers: baked.nPlayers,
       fits,
       venueLabel,
+      predictiveness: ranks.predictiveness,
+      courseHistory: ranks.courseHistory,
+      correlated,
+      traits: baked.traits || [],
     });
     void ensurePlayerHeadshotsLoaded().then(() => {
       if (gen !== cksRenderGen) return;
@@ -20091,21 +22105,49 @@ async function buildCourseKeyStatsTab() {
   const entries = venueRaw ? await cksGatherCourseEntries(venueRaw) : [];
   if (gen !== cksRenderGen) return;
   const ctx = cksVenueRhContext();
-  const { metrics, nRounds, nPlayers } = cksComputeKeyStats(entries, ctx);
+  let { metrics, nRounds, nPlayers } = cksComputeKeyStats(entries, ctx);
+  // DP World / new hosts often have no ShotLink course-history shards — fall back
+  // to this week's field model so What wins here / Best in field still paint.
+  if (!metrics?.length) {
+    const synth = cksSynthesizeMetricsFromField(ctx);
+    metrics = synth.metrics || [];
+    nRounds = synth.nRounds || 0;
+    nPlayers = synth.nPlayers || 0;
+  }
   const fits = cksScoreFieldFits(metrics, ctx);
+  await ensureCourseVenueRanksLoaded().catch(() => null);
+  const ranks = cksLookupVenueRanks(venueRaw, null);
+  if (COURSE_KEY_STATS_CACHE && metrics?.length) {
+    COURSE_KEY_STATS_CACHE.current = {
+      ...(COURSE_KEY_STATS_CACHE.current || {}),
+      venue: venueRaw,
+      venueLabel,
+      metrics: (metrics || []).slice(0, 3),
+      fits,
+      nRounds,
+      nPlayers,
+      source: entries.length ? "course-history" : "field-model",
+      predictiveness: ranks.predictiveness,
+      courseHistory: ranks.courseHistory,
+    };
+  }
   cksPaintTab({
-    metrics,
+    metrics: (metrics || []).slice(0, 3),
     nRounds,
     nPlayers,
     fits,
     venueLabel,
     emptyMessage: "",
+    predictiveness: ranks.predictiveness,
+    courseHistory: ranks.courseHistory,
+    correlated: COURSE_KEY_STATS_CACHE?.current?.correlated || [],
+    traits: COURSE_KEY_STATS_CACHE?.current?.traits || [],
   });
 }
 
 function buildCourseFitTab() {
-  // Course Fit UI replaced by Course Key Stats (same tab id).
-  void buildCourseKeyStatsTab();
+  // Course tab = SharpSide-style Course Fit tool (DNA / alike / crossover / field).
+  void buildCourseFitToolTab();
   return;
   const capEl = document.getElementById("course-fit-radar-caption");
   const legEl = document.getElementById("course-fit-radar-legend");
@@ -20421,8 +22463,8 @@ function buildMatchupsTable() {
   const msel = document.getElementById("matchups-market");
   const key = msel ? msel.value : "round_matchups";
   const pack = DATA.matchups && DATA.matchups[key];
-  const list = pack && pack.match_list;
-  if (typeof list === "string") {
+  const listRaw = pack && pack.match_list;
+  if (typeof listRaw === "string") {
     if (note) {
       note.hidden = true;
       note.textContent = "";
@@ -20430,7 +22472,8 @@ function buildMatchupsTable() {
     return;
   }
   if (note) note.hidden = true;
-  if (!Array.isArray(list) || !list.length) {
+  const list = mergeDuplicateMatchupRows(Array.isArray(listRaw) ? listRaw : []);
+  if (!list.length) {
     return;
   }
   const r = getModelRoundForEv();
@@ -29545,17 +31588,22 @@ async function refreshAll() {
     fillLivePropGolferSelect();
   }
 
+  // Course / Dashboard / Research are tour-scoped — always rebuild so a DP↔PGA
+  // toggle never leaves PGA-baked panels painted under a DP World field (and vice versa).
+  void ensureAppWeekPrecomputeLoaded()
+    .catch(() => null)
+    .then(() => {
+      buildCourseFitTab();
+      void buildDashboardTab();
+      void buildResearchTab();
+    });
+
   if (tab === "ou") {
     scheduleBuildOuTable(true);
   } else if (tab === "ev") buildEvTable();
   else if (tab === "matchups") buildMatchupsTable();
   else if (tab === "matchup-analysis") buildMatchupAnalysisTool();
-  else if (tab === "course") {
-    buildCourseFitTab();
-    buildCourseBreakdownTab();
-  } else if (tab === "hole-board") void buildHoleBoardTab();
-  else if (tab === "dashboard") void buildDashboardTab();
-  else if (tab === "research") void buildResearchTab();
+  else if (tab === "hole-board") void buildHoleBoardTab();
 
   const pm = document.getElementById("panel-matchups");
   if (pm && !pm.hidden) buildMatchupsTable();
@@ -31532,30 +33580,43 @@ function dashCksMetricRowField(key) {
 
 /** @type {object|null} */
 let DASH_LEADIN_CACHE = null;
+let DASH_LEADIN_TOUR = null;
 let dashLeadinLoadPromise = null;
 
+function dashLeadInUrlForTour(tour = ouProjectionsTour) {
+  return tour === "euro" ? "data/lead_in_correlation-euro.json" : "data/lead_in_correlation.json";
+}
+
 async function ensureDashLeadInLoaded() {
-  if (DASH_LEADIN_CACHE) return DASH_LEADIN_CACHE;
+  const want = ouProjectionsTour === "euro" ? "euro" : "pga";
+  if (DASH_LEADIN_CACHE && DASH_LEADIN_TOUR === want) return DASH_LEADIN_CACHE;
+  if (DASH_LEADIN_TOUR && DASH_LEADIN_TOUR !== want) DASH_LEADIN_CACHE = null;
   if (dashLeadinLoadPromise) return dashLeadinLoadPromise;
   dashLeadinLoadPromise = (async () => {
     try {
-      const res = await fetch(cacheBustFetchUrl("data/lead_in_correlation.json"), { cache: "no-store" });
+      const res = await fetch(cacheBustFetchUrl(dashLeadInUrlForTour(want)), { cache: "no-store" });
       if (res.ok) {
         const live = await res.json();
         // Prefer live file when it has the course×skill table (years combined).
         if (live?.byCourse?.rows?.length || live?.cumulative?.length) {
           DASH_LEADIN_CACHE = live;
+          DASH_LEADIN_TOUR = want;
           return DASH_LEADIN_CACHE;
         }
       }
     } catch {
       /* fall through */
     }
-    const baked = APP_WEEK_PRECOMPUTE?.dashboard?.leadIn;
-    if (baked) {
+    await ensureAppWeekPrecomputeLoaded().catch(() => null);
+    const baked =
+      APP_WEEK_PRECOMPUTE_TOUR === want ? APP_WEEK_PRECOMPUTE?.dashboard?.leadIn : null;
+    if (baked?.cumulative?.length || baked?.byCourse?.rows?.length) {
       DASH_LEADIN_CACHE = baked;
+      DASH_LEADIN_TOUR = want;
       return DASH_LEADIN_CACHE;
     }
+    DASH_LEADIN_CACHE = null;
+    DASH_LEADIN_TOUR = want;
     return null;
   })().finally(() => {
     dashLeadinLoadPromise = null;
@@ -31591,7 +33652,12 @@ function paintDashLeadIn(leadIn) {
 
   if (!leadIn?.cumulative?.length) {
     if (title) title.textContent = "Cumulative lead-in correlation";
-    if (sub) sub.textContent = "Run npm run build:lead-in after projections load to bake this event’s rolling lead-in chart.";
+    if (sub) {
+      sub.textContent =
+        ouProjectionsTour === "euro"
+          ? "Lead-in chart unavailable for this DP World venue yet — key-stat form below still uses this week’s field."
+          : "Lead-in chart not ready for this event yet — key-stat form below still uses this week’s field.";
+    }
     svg.replaceChildren();
     if (legend) legend.replaceChildren();
     if (tbody) tbody.replaceChildren();
@@ -31736,7 +33802,9 @@ function paintDashLeadIn(leadIn) {
     for (const row of leadIn.byCourse?.rows || []) {
       const tr = document.createElement("tr");
       const tdC = document.createElement("td");
-      tdC.textContent = String(row.course || "—");
+      tdC.textContent =
+        formatLeadInCourseNameForDisplay(row.course || row.course_key || "") ||
+        String(row.course || "—");
       tr.appendChild(tdC);
       for (const k of ["OTT", "APP", "ARG", "PUTT", "TOT"]) {
         const td = document.createElement("td");
@@ -31927,7 +33995,7 @@ async function buildDashboardTab() {
   const typeTitle = document.getElementById("dash-type-title");
   const typeSub = document.getElementById("dash-type-sub");
   if (typeTitle) typeTitle.textContent = typeLabel ? `This course type / surface — ${typeLabel}` : "This course type / surface";
-  if (typeSub) typeSub.textContent = typeRows.length ? "" : "Open after week precompute for RH surface ranks.";
+  if (typeSub) typeSub.textContent = typeRows.length ? "" : "Open after week precompute for surface ranks.";
   paintDeskLeaderTable("dash-type-table", typeRows.slice(0, 12), [
     (r) => ({ text: r.name }),
     (r) => ({ text: r.label }),
@@ -33134,14 +35202,1114 @@ async function renderResearchCountingFromState() {
   }
 }
 
+/** —— Research analytics: Form tracker / Conditions & draw / Leaderboard trends —— */
+const RESEARCH_ANALYTICS = {
+  view: "players",
+  formWindow: 24,
+  formDrawAdj: false,
+  trendsFinish: "all",
+  trendsWindow: 24,
+  wired: false,
+  ptMetric: "total",
+  ptSide: "under",
+  ptWindow: "20",
+  ptScope: "all",
+  ptSearch: "",
+  ptSort: "hit",
+  ptLineByDg: new Map(),
+  ptPaintGen: 0,
+  ptHistoryReady: false,
+};
+
+function ptSeasonYear() {
+  return PROPS_TREND_DISPLAY_SEASON_YEAR;
+}
+
+function ptVenueKey() {
+  return propsEventVenueCourseKey();
+}
+
+function ptMarketLabel(statKey) {
+  return ouMarketKeyFromStatKey(statKey || RESEARCH_ANALYTICS.ptMetric);
+}
+
+function ptLineStep(statKey) {
+  return propsStatUsesTenthLineStep(statKey) ? 0.1 : 0.5;
+}
+
+function ptCourseRoundsFromShard(dgId) {
+  const id = Math.round(num(dgId, NaN));
+  const vk = ptVenueKey();
+  if (!Number.isFinite(id) || !vk) return [];
+  const bucket = propsGetSingleCourseBucketSync(vk);
+  if (!bucket?.entries?.length) return [];
+  const rows = [];
+  for (const e of bucket.entries) {
+    if (courseWindowEntryDgId(e) !== id) continue;
+    const r = e.row;
+    if (!r || historyRoundIsPlaceholderAllMarketsZero(r)) continue;
+    rows.push(r);
+  }
+  rows.sort((a, b) => historyRoundChronoKey(b) - historyRoundChronoKey(a));
+  return rows;
+}
+
+function ptRoundPoolForPlayer(dgId, opts = {}) {
+  const id = Math.round(num(dgId, NaN));
+  if (!Number.isFinite(id)) return [];
+  const scope = opts.scope || RESEARCH_ANALYTICS.ptScope;
+  const forceCourse = Boolean(opts.forceCourse) || scope === "course";
+  if (forceCourse) {
+    const fromShard = ptCourseRoundsFromShard(id);
+    if (fromShard.length) return fromShard;
+    const vk = ptVenueKey();
+    if (!vk) return [];
+    return historyRoundsChronoNewestFirst(id).filter((r) => normCourseNameKey(r.course_name) === vk);
+  }
+  return historyRoundsChronoNewestFirst(id);
+}
+
+function ptWindowRounds(pool, windowKey) {
+  const w = String(windowKey || RESEARCH_ANALYTICS.ptWindow);
+  if (w === "ytd") {
+    const y = ptSeasonYear();
+    return pool.filter((r) => historyRoundSeasonYear(r) === y);
+  }
+  if (w === "course") return pool;
+  const n = Math.round(num(w, 20));
+  if (!Number.isFinite(n) || n <= 0) return pool.slice(0, 20);
+  return pool.slice(0, n);
+}
+
+function ptDefaultLineForPlayer(player, statKey) {
+  const id = Math.round(num(player?.dg_id, NaN));
+  const market = ptMarketLabel(statKey);
+  const mu = ouProjectedMean(market, player, OU_PROJ_TABLE_MEAN_OPTS);
+  const book =
+    propsTrendPickQuoteForBook(player, market, mu, "draftkings") ||
+    propsTrendPickQuoteForBook(player, market, mu, "fanduel");
+  if (book && Number.isFinite(book.line)) return clampPropLineForMarket(statKey, book.line);
+  if (Number.isFinite(mu)) return clampPropLineForMarket(statKey, snapPropLineForMarket(statKey, mu));
+  const venue = propsTrendFieldVenueKpiFallback(statKey);
+  if (Number.isFinite(venue)) return clampPropLineForMarket(statKey, snapPropLineForMarket(statKey, venue));
+  return clampPropLineForMarket(statKey, defaultPropLineForStat(statKey));
+}
+
+function ptLineForPlayer(player, statKey) {
+  const id = Math.round(num(player?.dg_id, NaN));
+  if (Number.isFinite(id) && RESEARCH_ANALYTICS.ptLineByDg.has(id)) {
+    return clampPropLineForMarket(statKey, RESEARCH_ANALYTICS.ptLineByDg.get(id));
+  }
+  return ptDefaultLineForPlayer(player, statKey);
+}
+
+function ptHitSide(actual, line, side) {
+  if (!Number.isFinite(actual) || !Number.isFinite(line)) return "push";
+  if (actual === line) return "push";
+  if (side === "over") return actual > line ? "hit" : "miss";
+  return actual < line ? "hit" : "miss";
+}
+
+function ptHitStats(statKey, line, rounds, side) {
+  const st = propsFullHitStatsFromRoundList(statKey, line, rounds);
+  const sideKey = side === "over" ? "over" : "under";
+  const hits = sideKey === "over" ? st.over : st.under;
+  const rate = sideKey === "over" ? st.overRate : st.underRate;
+  return { valid: st.valid, hits, rate, avg: propsTrendMeanActual(statKey, rounds) };
+}
+
+function ptSparklineSvg(rounds, statKey, line, side) {
+  const vals = [];
+  for (const r of rounds) {
+    const a = actualForRoundRow(statKey, r);
+    if (!Number.isFinite(a)) continue;
+    vals.push(a);
+  }
+  const n = vals.length;
+  if (!n) return "";
+  const w = 220;
+  const h = 56;
+  const padX = 2;
+  const padY = 4;
+  const gap = 1.5;
+  const barW = Math.max(2, (w - padX * 2 - gap * (n - 1)) / n);
+  const minV = Math.min(...vals, Number.isFinite(line) ? line : vals[0]);
+  const maxV = Math.max(...vals, Number.isFinite(line) ? line : vals[0]);
+  const span = Math.max(0.5, maxV - minV);
+  const yFor = (v) => {
+    const t = (v - minV) / span;
+    return padY + (1 - t) * (h - padY * 2);
+  };
+  const parts = [];
+  parts.push(`<svg class="pt-spark" viewBox="0 0 ${w} ${h}" width="100%" height="56" aria-hidden="true">`);
+  if (Number.isFinite(line)) {
+    const ly = yFor(line);
+    parts.push(
+      `<line x1="${padX}" y1="${ly.toFixed(1)}" x2="${(w - padX).toFixed(1)}" y2="${ly.toFixed(1)}" class="pt-spark-line" />`,
+    );
+  }
+  for (let i = 0; i < n; i++) {
+    const a = vals[n - 1 - i];
+    const outcome = ptHitSide(a, line, side);
+    const x = padX + i * (barW + gap);
+    const y0 = yFor(a);
+    const yBase = yFor(Number.isFinite(line) ? line : (minV + maxV) / 2);
+    const top = Math.min(y0, yBase);
+    const bh = Math.max(2, Math.abs(y0 - yBase));
+    parts.push(
+      `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" class="pt-spark-bar pt-spark-bar--${outcome}" />`,
+    );
+  }
+  parts.push("</svg>");
+  return parts.join("");
+}
+
+function ptCourseAvgPillsHtml() {
+  const items = [
+    ["Course avg score", propsTrendFieldVenueKpiFallback("total")],
+    ["Course avg fairways", propsTrendFieldVenueKpiFallback("fairways")],
+    ["Course avg greens", propsTrendFieldVenueKpiFallback("gir")],
+    ["Course avg birdies+", propsTrendFieldVenueKpiFallback("birdies")],
+  ];
+  return items
+    .map(([lab, v]) => {
+      const txt = Number.isFinite(v) ? (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(1)) : "—";
+      return `<span class="pt-avg-pill"><span class="pt-avg-lab">${lab}</span><strong>${txt}</strong></span>`;
+    })
+    .join("");
+}
+
+function ptBuildPlayerCardModel(player) {
+  const statKey = RESEARCH_ANALYTICS.ptMetric;
+  const side = RESEARCH_ANALYTICS.ptSide;
+  const id = Math.round(num(player.dg_id, NaN));
+  const name = displayGolferName(player.player_name || "") || String(player.player_name || "");
+  const line = ptLineForPlayer(player, statKey);
+  const forceCourse = RESEARCH_ANALYTICS.ptWindow === "course" || RESEARCH_ANALYTICS.ptScope === "course";
+  const pool = ptRoundPoolForPlayer(id, { forceCourse });
+  const asPlayedPool = ptRoundPoolForPlayer(id, { scope: "all" });
+  const coursePool = ptRoundPoolForPlayer(id, { forceCourse: true });
+  const windowRounds = ptWindowRounds(forceCourse ? pool : asPlayedPool, RESEARCH_ANALYTICS.ptWindow);
+  const primary = ptHitStats(statKey, line, windowRounds, side);
+  const market = ptMarketLabel(statKey);
+  const proj = ouProjectedMean(market, player, OU_PROJ_TABLE_MEAN_OPTS);
+  const vs = Number.isFinite(proj) && Number.isFinite(line) ? proj - line : NaN;
+  const windows = {
+    l5: ptHitStats(statKey, line, ptWindowRounds(forceCourse ? pool : asPlayedPool, "5"), side),
+    l10: ptHitStats(statKey, line, ptWindowRounds(forceCourse ? pool : asPlayedPool, "10"), side),
+    l20: ptHitStats(statKey, line, ptWindowRounds(forceCourse ? pool : asPlayedPool, "20"), side),
+    ytd: ptHitStats(statKey, line, ptWindowRounds(asPlayedPool, "ytd"), side),
+    course: ptHitStats(statKey, line, coursePool, side),
+  };
+  return {
+    id,
+    name,
+    player,
+    line,
+    proj,
+    vs,
+    primary,
+    windows,
+    spark: ptSparklineSvg(windowRounds, statKey, line, side),
+    sampleN: windowRounds.length,
+  };
+}
+
+function ptFmtPct(rate) {
+  if (!Number.isFinite(rate)) return "—";
+  return `${Math.round(rate * 100)}%`;
+}
+
+function ptFmtFrac(hits, valid) {
+  if (!valid) return "—";
+  return `${hits} of ${valid}`;
+}
+
+function ptFmtAvg(avg) {
+  if (!Number.isFinite(avg)) return "—";
+  return Math.abs(avg - Math.round(avg)) < 1e-9 ? String(Math.round(avg)) : avg.toFixed(1);
+}
+
+function ptActiveWindowLabel() {
+  const w = String(RESEARCH_ANALYTICS.ptWindow);
+  if (w === "ytd") return String(ptSeasonYear());
+  if (w === "course") return "COURSE";
+  return `L${w}`;
+}
+
+function paintPlayerTrendsHeader() {
+  const title = document.getElementById("pt-title");
+  const venueLine = document.getElementById("pt-venue-line");
+  const avgs = document.getElementById("pt-course-avgs");
+  const ev = formatEventNameForDisplay(DATA?.meta?.event_name || "") || "This event";
+  const course = formatDualOrSingleCourseForDisplay(String(DATA?.meta?.course_used || "").trim()) || "Venue";
+  const par = Math.round(num(DATA?.meta?.course_par_18, 72)) || 72;
+  const nFw = fairwayHolesModeledFromData();
+  if (title) title.textContent = `Player trends — ${ev}`;
+  if (venueLine) {
+    const bits = [course, `Par ${par}`];
+    if (Number.isFinite(nFw) && nFw > 0) bits.push(`${Math.round(nFw)} fairways`);
+    bits.push("rolling hit rates · field history");
+    venueLine.textContent = bits.join(" · ");
+  }
+  if (avgs) avgs.innerHTML = ptCourseAvgPillsHtml();
+}
+
+function paintPlayerTrendsCards() {
+  const host = document.getElementById("pt-cards");
+  const empty = document.getElementById("pt-empty");
+  const status = document.getElementById("pt-status");
+  if (!host) return;
+  const players = roundProjectionPlayersForOuRound();
+  const q = String(RESEARCH_ANALYTICS.ptSearch || "")
+    .trim()
+    .toLowerCase();
+  let models = [];
+  for (const p of players) {
+    const name = displayGolferName(p.player_name || "") || String(p.player_name || "");
+    if (q && !name.toLowerCase().includes(q)) continue;
+    models.push(ptBuildPlayerCardModel(p));
+  }
+  const sort = RESEARCH_ANALYTICS.ptSort;
+  models.sort((a, b) => {
+    if (sort === "name") return a.name.localeCompare(b.name);
+    if (sort === "proj") {
+      const av = num(a.proj, NaN);
+      const bv = num(b.proj, NaN);
+      if (Number.isFinite(av) && Number.isFinite(bv)) return av - bv;
+      if (Number.isFinite(av)) return -1;
+      if (Number.isFinite(bv)) return 1;
+      return a.name.localeCompare(b.name);
+    }
+    if (sort === "avg") {
+      const av = num(a.primary.avg, NaN);
+      const bv = num(b.primary.avg, NaN);
+      if (Number.isFinite(av) && Number.isFinite(bv)) return av - bv;
+      if (Number.isFinite(av)) return -1;
+      if (Number.isFinite(bv)) return 1;
+      return a.name.localeCompare(b.name);
+    }
+    const ar = num(a.primary.rate, -1);
+    const br = num(b.primary.rate, -1);
+    if (br !== ar) return br - ar;
+    return a.name.localeCompare(b.name);
+  });
+
+  host.replaceChildren();
+  if (!models.length) {
+    if (empty) empty.hidden = false;
+    if (status) {
+      status.hidden = false;
+      status.textContent = RESEARCH_ANALYTICS.ptHistoryReady
+        ? "No players match this filter."
+        : "Loading field history…";
+    }
+    return;
+  }
+  if (empty) empty.hidden = true;
+  if (status) {
+    status.hidden = RESEARCH_ANALYTICS.ptHistoryReady;
+    if (!RESEARCH_ANALYTICS.ptHistoryReady) status.textContent = "Loading field history…";
+  }
+
+  const winLab = ptActiveWindowLabel();
+  const sideLab = RESEARCH_ANALYTICS.ptSide === "over" ? "Over" : "Under";
+  const frag = document.createDocumentFragment();
+  for (const m of models) {
+    const card = document.createElement("article");
+    card.className = "pt-card";
+    card.dataset.dgId = String(m.id);
+
+    const head = document.createElement("header");
+    head.className = "pt-card-head";
+    head.appendChild(createPlayerAvatarEl({ dg_id: m.id, player_name: m.name, size: 40 }));
+    const idBlock = document.createElement("div");
+    idBlock.className = "pt-card-id";
+    const nm = document.createElement("div");
+    nm.className = "pt-card-name";
+    nm.textContent = m.name;
+    idBlock.appendChild(nm);
+    const sub = document.createElement("div");
+    sub.className = "pt-card-sub";
+    sub.textContent = `${sideLab} · ${winLab}`;
+    idBlock.appendChild(sub);
+    head.appendChild(idBlock);
+    card.appendChild(head);
+
+    const lineRow = document.createElement("div");
+    lineRow.className = "pt-line-row";
+    const minus = document.createElement("button");
+    minus.type = "button";
+    minus.className = "pt-line-btn";
+    minus.dataset.ptLineAdj = "-";
+    minus.textContent = "−";
+    minus.setAttribute("aria-label", "Lower line");
+    const lineBox = document.createElement("div");
+    lineBox.className = "pt-line-box";
+    const lineLab = document.createElement("span");
+    lineLab.className = "pt-line-lab";
+    lineLab.textContent = "Line";
+    const lineVal = document.createElement("strong");
+    lineVal.className = "pt-line-val";
+    lineVal.textContent = Number.isFinite(m.line) ? formatPropLineValueForInput(m.line, RESEARCH_ANALYTICS.ptMetric) : "—";
+    lineBox.appendChild(lineLab);
+    lineBox.appendChild(lineVal);
+    const plus = document.createElement("button");
+    plus.type = "button";
+    plus.className = "pt-line-btn";
+    plus.dataset.ptLineAdj = "+";
+    plus.textContent = "+";
+    plus.setAttribute("aria-label", "Raise line");
+    lineRow.appendChild(minus);
+    lineRow.appendChild(lineBox);
+    lineRow.appendChild(plus);
+    card.appendChild(lineRow);
+
+    const hit = document.createElement("div");
+    hit.className = "pt-hit-block";
+    const pct = document.createElement("div");
+    pct.className = "pt-hit-pct";
+    pct.textContent = ptFmtPct(m.primary.rate);
+    const meta = document.createElement("div");
+    meta.className = "pt-hit-meta";
+    meta.innerHTML = `<span>${ptFmtFrac(m.primary.hits, m.primary.valid)}</span><span>avg ${ptFmtAvg(m.primary.avg)}</span>`;
+    hit.appendChild(pct);
+    hit.appendChild(meta);
+    card.appendChild(hit);
+
+    const proj = document.createElement("div");
+    proj.className = "pt-proj-row";
+    const vsTxt = Number.isFinite(m.vs) ? `${m.vs >= 0 ? "+" : ""}${m.vs.toFixed(1)} vs line` : "— vs line";
+    proj.innerHTML = `<span>Proj <strong>${Number.isFinite(m.proj) ? m.proj.toFixed(1) : "—"}</strong></span><span class="pt-proj-vs">${vsTxt}</span>`;
+    card.appendChild(proj);
+
+    const sparkWrap = document.createElement("div");
+    sparkWrap.className = "pt-spark-wrap";
+    sparkWrap.innerHTML =
+      m.spark ||
+      `<div class="pt-spark-empty">No chartable rounds</div>`;
+    const sparkAxis = document.createElement("div");
+    sparkAxis.className = "pt-spark-axis";
+    sparkAxis.innerHTML = `<span>${m.sampleN || 0} rounds ago</span><span>last round</span>`;
+    sparkWrap.appendChild(sparkAxis);
+    card.appendChild(sparkWrap);
+
+    const table = document.createElement("div");
+    table.className = "pt-win-table";
+    const cells = [
+      ["L5", m.windows.l5],
+      ["L10", m.windows.l10],
+      ["L20", m.windows.l20],
+      [String(ptSeasonYear()), m.windows.ytd],
+      ["COURSE", m.windows.course],
+    ];
+    for (const [lab, st] of cells) {
+      const cell = document.createElement("div");
+      cell.className = "pt-win-cell";
+      cell.innerHTML = `<span class="pt-win-lab">${lab}</span><strong>${ptFmtPct(st.rate)}</strong><span class="pt-win-frac">${ptFmtFrac(st.hits, st.valid)}</span>`;
+      table.appendChild(cell);
+    }
+    card.appendChild(table);
+    frag.appendChild(card);
+  }
+  host.appendChild(frag);
+  hydrateVisiblePlayerAvatars();
+}
+
+async function ensurePlayerTrendsHistoryReady() {
+  const seasonYear = ptSeasonYear();
+  const ids = [...propsFieldPlayerDgIds()];
+  const tasks = [ensurePropsFieldPlayerHistoryLoaded({ seasonYear, ids })];
+  const ck = ptVenueKey();
+  // Always prefetch venue shard so COURSE hit rates are complete without career fetches.
+  if (ck) tasks.push(ensurePropsCourseIndexForKeyAsync(ck));
+  await Promise.all(tasks.map((p) => Promise.resolve(p).catch(() => null)));
+  RESEARCH_ANALYTICS.ptHistoryReady = true;
+}
+
+async function paintPlayerTrends() {
+  const gen = ++RESEARCH_ANALYTICS.ptPaintGen;
+  paintPlayerTrendsHeader();
+  paintPlayerTrendsCards();
+  await ensurePlayerTrendsHistoryReady();
+  if (gen !== RESEARCH_ANALYTICS.ptPaintGen) return;
+  paintPlayerTrendsCards();
+}
+
+function wirePlayerTrendsOnce() {
+  if (RESEARCH_ANALYTICS.ptWired) return;
+  RESEARCH_ANALYTICS.ptWired = true;
+  document.getElementById("pt-metric-tabs")?.addEventListener("click", (ev) => {
+    const btn = ev.target?.closest?.("[data-pt-metric]");
+    if (!btn) return;
+    RESEARCH_ANALYTICS.ptMetric = String(btn.dataset.ptMetric || "total");
+    RESEARCH_ANALYTICS.ptLineByDg.clear();
+    for (const b of document.querySelectorAll("#pt-metric-tabs .pt-metric-tab")) {
+      b.classList.toggle("is-on", b.dataset.ptMetric === RESEARCH_ANALYTICS.ptMetric);
+    }
+    void paintPlayerTrends();
+  });
+  document.getElementById("pt-side")?.addEventListener("click", (ev) => {
+    const btn = ev.target?.closest?.("[data-pt-side]");
+    if (!btn) return;
+    RESEARCH_ANALYTICS.ptSide = String(btn.dataset.ptSide || "under");
+    for (const b of document.querySelectorAll("#pt-side .pal-seg-btn")) {
+      b.classList.toggle("is-on", b.dataset.ptSide === RESEARCH_ANALYTICS.ptSide);
+    }
+    paintPlayerTrendsCards();
+  });
+  document.getElementById("pt-window")?.addEventListener("click", (ev) => {
+    const btn = ev.target?.closest?.("[data-pt-window]");
+    if (!btn) return;
+    RESEARCH_ANALYTICS.ptWindow = String(btn.dataset.ptWindow || "20");
+    for (const b of document.querySelectorAll("#pt-window .pal-seg-btn")) {
+      b.classList.toggle("is-on", b.dataset.ptWindow === RESEARCH_ANALYTICS.ptWindow);
+    }
+    void paintPlayerTrends();
+  });
+  document.getElementById("pt-scope")?.addEventListener("click", (ev) => {
+    const btn = ev.target?.closest?.("[data-pt-scope]");
+    if (!btn) return;
+    RESEARCH_ANALYTICS.ptScope = String(btn.dataset.ptScope || "all");
+    for (const b of document.querySelectorAll("#pt-scope .pal-seg-btn")) {
+      b.classList.toggle("is-on", b.dataset.ptScope === RESEARCH_ANALYTICS.ptScope);
+    }
+    void paintPlayerTrends();
+  });
+  document.getElementById("pt-search")?.addEventListener("input", (ev) => {
+    RESEARCH_ANALYTICS.ptSearch = String(ev.target?.value || "");
+    paintPlayerTrendsCards();
+  });
+  document.getElementById("pt-sort")?.addEventListener("change", (ev) => {
+    RESEARCH_ANALYTICS.ptSort = String(ev.target?.value || "hit");
+    paintPlayerTrendsCards();
+  });
+  document.getElementById("pt-cards")?.addEventListener("click", (ev) => {
+    const btn = ev.target?.closest?.("[data-pt-line-adj]");
+    if (!btn) return;
+    const card = btn.closest(".pt-card");
+    const id = Math.round(num(card?.dataset?.dgId, NaN));
+    if (!Number.isFinite(id)) return;
+    const dir = btn.dataset.ptLineAdj === "+" ? 1 : -1;
+    const player = roundProjectionPlayersForOuRound().find((p) => Math.round(num(p.dg_id, NaN)) === id);
+    if (!player) return;
+    const sk = RESEARCH_ANALYTICS.ptMetric;
+    const cur = ptLineForPlayer(player, sk);
+    const step = ptLineStep(sk);
+    const next = clampPropLineForMarket(sk, snapPropLineForMarket(sk, cur + dir * step));
+    if (!Number.isFinite(next)) return;
+    RESEARCH_ANALYTICS.ptLineByDg.set(id, next);
+    paintPlayerTrendsCards();
+  });
+}
+
+function researchPlayerFormBundle(player) {
+  const id = Math.round(num(player?.dg_id, NaN));
+  const win =
+    player?.betsperts_form_windows?.average ||
+    propsRhVizPlayer(id)?.windows?.average ||
+    {};
+  const rh = propsRhPlayerRow(id) || {};
+  const l12 = num(win["round-12"]?.sg_tot ?? player?.betsperts_sg_l12 ?? rh.sg_total, NaN);
+  const l24 = num(win["round-24"]?.sg_tot ?? player?.betsperts_sg_l24, NaN);
+  const l50 = num(win["round-50"]?.sg_tot ?? player?.betsperts_sg_l50 ?? win.all?.sg_tot, NaN);
+  return {
+    id,
+    name: displayGolferName(player?.player_name || "") || String(player?.player_name || ""),
+    l12,
+    l24,
+    l50,
+    ott: num(win["round-12"]?.sg_ott ?? player?.sg_ott ?? rh.sg_ott, NaN),
+    app: num(win["round-12"]?.sg_app ?? player?.sg_app ?? rh.sg_app, NaN),
+    arg: num(win["round-12"]?.sg_arg ?? player?.sg_arg ?? rh.sg_arg, NaN),
+    putt: num(win["round-12"]?.sg_putt ?? player?.sg_putt ?? rh.sg_putt, NaN),
+    muSg: modeledMuSgFromRow(player),
+    player,
+  };
+}
+
+function researchFormValueForWindow(bundle, windowN) {
+  const w = Math.round(num(windowN, 24));
+  if (w <= 12) return bundle.l12;
+  if (w <= 24) return Number.isFinite(bundle.l24) ? bundle.l24 : bundle.l12;
+  return Number.isFinite(bundle.l50) ? bundle.l50 : Number.isFinite(bundle.l24) ? bundle.l24 : bundle.l12;
+}
+
+/** Momentum: shorter window minus longer baseline in the same stretch. */
+function researchFormTrend(bundle, windowN) {
+  const w = Math.round(num(windowN, 24));
+  if (w <= 12) {
+    const base = Number.isFinite(bundle.l24) ? bundle.l24 : bundle.l50;
+    if (Number.isFinite(bundle.l12) && Number.isFinite(base)) return bundle.l12 - base;
+    return NaN;
+  }
+  if (w <= 24) {
+    if (Number.isFinite(bundle.l12) && Number.isFinite(bundle.l24)) return bundle.l12 - bundle.l24;
+    if (Number.isFinite(bundle.l12) && Number.isFinite(bundle.l50)) return bundle.l12 - bundle.l50;
+    return NaN;
+  }
+  if (Number.isFinite(bundle.l24) && Number.isFinite(bundle.l50)) return bundle.l24 - bundle.l50;
+  if (Number.isFinite(bundle.l12) && Number.isFinite(bundle.l50)) return bundle.l12 - bundle.l50;
+  return NaN;
+}
+
+function researchUniqueFieldPlayers() {
+  const seen = new Set();
+  const out = [];
+  const round = getOuRound() || getModelRoundForEv() || 1;
+  for (const p of DATA?.players || []) {
+    const id = Math.round(num(p.dg_id, NaN));
+    if (!Number.isFinite(id) || seen.has(id)) continue;
+    if (isPlayerEliminatedFromEvent(p)) continue;
+    // Prefer active model round row when present.
+    const row =
+      (DATA.players || []).find((x) => Math.round(num(x.dg_id, NaN)) === id && samePlayerRound(x, round)) || p;
+    seen.add(id);
+    out.push(row);
+  }
+  return out;
+}
+
+function researchBuildFormRows() {
+  const windowN = RESEARCH_ANALYTICS.formWindow;
+  const adj = RESEARCH_ANALYTICS.formDrawAdj;
+  const fieldDiffs = [];
+  const rows = [];
+  for (const p of researchUniqueFieldPlayers()) {
+    const b = researchPlayerFormBundle(p);
+    let form = researchFormValueForWindow(b, windowN);
+    const trend = researchFormTrend(b, windowN);
+    let drawEdge = NaN;
+    if (adj) {
+      // Easier weather than field mean → positive draw SG (same sign as -difficulty delta vs field).
+      const d = weatherDifficultyDeltaForProjectionRow(p);
+      if (Number.isFinite(d)) {
+        drawEdge = -d;
+        fieldDiffs.push(d);
+      }
+    }
+    rows.push({ ...b, form, trend, drawEdge });
+  }
+  if (adj && fieldDiffs.length) {
+    const meanD = fieldDiffs.reduce((a, b) => a + b, 0) / fieldDiffs.length;
+    for (const r of rows) {
+      if (!Number.isFinite(r.drawEdge)) continue;
+      // Relative draw vs field, then fold into displayed form.
+      const rel = -(weatherDifficultyDeltaForProjectionRow(r.player) - meanD);
+      r.drawEdge = rel;
+      if (Number.isFinite(r.form)) r.form = r.form + rel * 0.85;
+    }
+  }
+  return rows.filter((r) => Number.isFinite(r.form));
+}
+
+function drawResearchFormScatter(canvas, rows) {
+  const ctx = canvas?.getContext?.("2d");
+  if (!ctx) return;
+  const frame = canvas.closest(".research-form-chart-frame") || canvas.parentElement;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const frameW = Math.floor(frame?.clientWidth || canvas.clientWidth || 0);
+  const cssW = Math.max(360, frameW > 16 ? frameW - 16 : 720);
+  const cssH = Math.max(300, Math.min(460, Math.round(cssW * 0.42)));
+  canvas.width = Math.round(cssW * dpr);
+  canvas.height = Math.round(cssH * dpr);
+  canvas.style.width = "100%";
+  canvas.style.height = `${cssH}px`;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cssW, cssH);
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  ctx.fillStyle = isLight ? "#f7f7f7" : "#0a0c0e";
+  ctx.fillRect(0, 0, cssW, cssH);
+  const pad = { l: 52, r: 18, t: 18, b: 40 };
+  const innerW = cssW - pad.l - pad.r;
+  const innerH = cssH - pad.t - pad.b;
+  const usable = (rows || []).filter((r) => Number.isFinite(r.form) && Number.isFinite(r.trend));
+  if (usable.length < 3) {
+    ctx.fillStyle = isLight ? "#757575" : "#8a8f94";
+    ctx.font = "13px IBM Plex Sans, system-ui, sans-serif";
+    ctx.fillText("Need form windows (L12 / L24 / L50) for the field.", pad.l, pad.t + 28);
+    return;
+  }
+  const xs = usable.map((r) => r.form);
+  const ys = usable.map((r) => r.trend);
+  let xMin = Math.min(...xs);
+  let xMax = Math.max(...xs);
+  let yMin = Math.min(...ys);
+  let yMax = Math.max(...ys);
+  const xPad = Math.max(0.2, (xMax - xMin) * 0.1);
+  const yPad = Math.max(0.1, (yMax - yMin) * 0.14);
+  xMin -= xPad;
+  xMax += xPad;
+  yMin -= yPad;
+  yMax += yPad;
+  const xScale = (v) => pad.l + ((v - xMin) / (xMax - xMin || 1)) * innerW;
+  const yScale = (v) => pad.t + innerH - ((v - yMin) / (yMax - yMin || 1)) * innerH;
+
+  // Plot frame
+  ctx.fillStyle = isLight ? "rgba(0,0,0,0.03)" : "rgba(255,255,255,0.02)";
+  ctx.fillRect(pad.l, pad.t, innerW, innerH);
+  ctx.strokeStyle = isLight ? "rgba(0,0,0,0.12)" : "rgba(255,255,255,0.12)";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(pad.l + 0.5, pad.t + 0.5, innerW - 1, innerH - 1);
+
+  if (yMin < 0 && yMax > 0) {
+    const y0 = yScale(0);
+    ctx.strokeStyle = isLight ? "rgba(0,0,0,0.18)" : "rgba(255,255,255,0.18)";
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath();
+    ctx.moveTo(pad.l, y0);
+    ctx.lineTo(pad.l + innerW, y0);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  if (xMin < 0 && xMax > 0) {
+    const x0 = xScale(0);
+    ctx.strokeStyle = isLight ? "rgba(0,0,0,0.18)" : "rgba(255,255,255,0.18)";
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath();
+    ctx.moveTo(x0, pad.t);
+    ctx.lineTo(x0, pad.t + innerH);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  const ranked = [...usable].sort((a, b) => b.form - a.form || b.trend - a.trend);
+  const topIds = new Set(ranked.slice(0, 6).map((r) => r.id));
+  for (const r of usable) {
+    const x = xScale(r.form);
+    const y = yScale(r.trend);
+    const hot = topIds.has(r.id);
+    ctx.beginPath();
+    ctx.fillStyle = hot
+      ? isLight
+        ? "#00734c"
+        : "#00e39a"
+      : isLight
+        ? "rgba(0,115,76,0.28)"
+        : "rgba(0,227,154,0.28)";
+    ctx.arc(x, y, hot ? 5 : 3.25, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Labels only for top form — keep inside plot bounds, avoid pile-ups.
+  ctx.font = "11px IBM Plex Sans, system-ui, sans-serif";
+  ctx.textBaseline = "middle";
+  const placed = [];
+  for (const r of ranked.slice(0, 6)) {
+    const label = r.name.split(" ").slice(-1)[0] || r.name;
+    let x = xScale(r.form) + 8;
+    let y = yScale(r.trend);
+    const tw = ctx.measureText(label).width;
+    if (x + tw > pad.l + innerW - 4) x = xScale(r.form) - tw - 8;
+    x = clamp(x, pad.l + 4, pad.l + innerW - tw - 4);
+    y = clamp(y, pad.t + 10, pad.t + innerH - 10);
+    let tries = 0;
+    while (tries < 6 && placed.some((p) => Math.abs(p.y - y) < 13 && Math.abs(p.x - x) < tw + 8)) {
+      y += 12;
+      tries += 1;
+    }
+    if (y > pad.t + innerH - 8) continue;
+    placed.push({ x, y });
+    ctx.fillStyle = isLight ? "rgba(255,255,255,0.86)" : "rgba(8,12,15,0.78)";
+    ctx.fillRect(x - 3, y - 7, tw + 6, 14);
+    ctx.fillStyle = isLight ? "#111" : "#f4f6f5";
+    ctx.textAlign = "left";
+    ctx.fillText(label, x, y);
+  }
+
+  ctx.fillStyle = isLight ? "#757575" : "#8b9198";
+  ctx.font = "11px IBM Plex Sans, system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  ctx.fillText("Form →", pad.l + innerW / 2, cssH - 12);
+  ctx.save();
+  ctx.translate(16, pad.t + innerH / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText("Trend (recent − earlier)", 0, 0);
+  ctx.restore();
+}
+
+function paintResearchFormTracker() {
+  const rows = researchBuildFormRows();
+  const note = document.getElementById("research-form-chart-note");
+  const empty = document.getElementById("research-form-empty");
+  const lede = document.getElementById("research-form-lede");
+  const eventName = formatEventNameForDisplay(String(DATA?.meta?.event_name || DATA?.event_name || "").trim());
+  if (lede) {
+    lede.textContent = `${rows.length} players in this field · L${RESEARCH_ANALYTICS.formWindow} form${
+      RESEARCH_ANALYTICS.formDrawAdj ? " · draw-adjusted" : ""
+    }${eventName ? ` · ${eventName}` : ""}`;
+  }
+  const canvas = document.getElementById("research-form-scatter");
+  const paintChart = () => drawResearchFormScatter(canvas, rows);
+  paintChart();
+  // Re-measure after the full-width layout settles so the chart fills the column.
+  requestAnimationFrame(() => requestAnimationFrame(paintChart));
+  if (note) {
+    note.textContent = rows.length
+      ? "Dots = field · labeled = top form · dashed lines = average form / flat trend"
+      : "";
+  }
+  if (empty) empty.hidden = rows.length > 0;
+
+  const byTrend = [...rows].filter((r) => Number.isFinite(r.trend)).sort((a, b) => b.trend - a.trend);
+  paintDeskLeaderTable("research-form-up-table", byTrend.slice(0, 8), [
+    (r) => ({ text: r.name }),
+    (r) => ({ text: deskFmtSg(r.form), cls: "num" }),
+    (r) => ({ text: deskFmtSg(r.trend), cls: "num" }),
+  ]);
+  paintDeskLeaderTable("research-form-down-table", [...byTrend].reverse().slice(0, 8), [
+    (r) => ({ text: r.name }),
+    (r) => ({ text: deskFmtSg(r.form), cls: "num" }),
+    (r) => ({ text: deskFmtSg(r.trend), cls: "num" }),
+  ]);
+  const board = [...rows].sort((a, b) => b.form - a.form || b.trend - a.trend).slice(0, 20);
+  paintDeskLeaderTable(
+    "research-form-board-table",
+    board.map((r, i) => ({ ...r, rank: i + 1 })),
+    [
+      (r) => ({ text: String(r.rank), cls: "num" }),
+      (r) => ({ text: r.name }),
+      (r) => ({ text: deskFmtSg(r.form), cls: "num" }),
+      (r) => ({ text: deskFmtSg(r.trend), cls: "num" }),
+      (r) => ({ text: deskFmtSg(r.ott), cls: "num" }),
+      (r) => ({ text: deskFmtSg(r.app), cls: "num" }),
+      (r) => ({ text: deskFmtSg(r.arg), cls: "num" }),
+      (r) => ({ text: deskFmtSg(r.putt), cls: "num" }),
+    ],
+  );
+}
+
+function researchDrawEdgeRows() {
+  const players = researchUniqueFieldPlayers();
+  const diffs = [];
+  const rows = [];
+  for (const p of players) {
+    const d = weatherDifficultyDeltaForProjectionRow(p);
+    if (!Number.isFinite(d)) continue;
+    diffs.push(d);
+    const b = researchPlayerFormBundle(p);
+    rows.push({
+      ...b,
+      difficulty: d,
+      tee: formatDgTeetimeEasternDisplay(playerDgTeetimeForRound(p)),
+      wave: String(p.dg_tee_wave || "").trim(),
+      form: researchFormValueForWindow(b, 24),
+    });
+  }
+  if (!rows.length) return { rows: [], meanD: NaN, am: null, pm: null };
+  const meanD = diffs.reduce((a, b) => a + b, 0) / diffs.length;
+  for (const r of rows) {
+    // Positive = easier than field (gains strokes from draw).
+    r.drawSg = -(r.difficulty - meanD);
+  }
+  rows.sort((a, b) => b.drawSg - a.drawSg);
+  const slots = DATA?.meta?.forecast_wave_slots || {};
+  const am = slots.morning || null;
+  const pm = slots.afternoon || null;
+  return { rows, meanD, am, pm };
+}
+
+function paintResearchConditionsDraw() {
+  const { rows, am, pm } = researchDrawEdgeRows();
+  const empty = document.getElementById("research-cond-empty");
+  const lede = document.getElementById("research-cond-lede");
+  const kpis = document.getElementById("research-cond-kpis");
+  const waves = document.getElementById("research-cond-waves");
+  if (empty) empty.hidden = rows.length > 0;
+
+  const amD = am ? weatherDifficultyDeltaFromSnapshot(am) : NaN;
+  const pmD = pm ? weatherDifficultyDeltaFromSnapshot(pm) : NaN;
+  const waveGap = Number.isFinite(amD) && Number.isFinite(pmD) ? pmD - amD : NaN;
+  if (lede) {
+    if (Number.isFinite(waveGap) && Math.abs(waveGap) >= 0.05) {
+      const fav = waveGap > 0 ? "AM" : "PM";
+      lede.textContent = `The ${fav} wave looks about ${Math.abs(waveGap).toFixed(1)} strokes easier on your weather model for this round.`;
+    } else {
+      lede.textContent =
+        "Forecast difficulty by tee time from your weather model — who gets the easier start.";
+    }
+  }
+
+  if (kpis) {
+    kpis.replaceChildren();
+    const mk = (lab, val, sub) => {
+      const d = document.createElement("div");
+      d.className = "research-cond-kpi";
+      d.innerHTML = `<div class="research-cond-kpi-lab">${escapeHtmlText(lab)}</div>
+        <div class="research-cond-kpi-val">${escapeHtmlText(val)}</div>
+        <div class="research-cond-kpi-sub">${escapeHtmlText(sub || "")}</div>`;
+      kpis.appendChild(d);
+    };
+    mk(
+      "Wave gap",
+      Number.isFinite(waveGap) ? `${waveGap > 0 ? "AM +" : "PM +"}${Math.abs(waveGap).toFixed(2)} SG` : "—",
+      "Easier wave vs the other",
+    );
+    mk(
+      "Field with tee weather",
+      String(rows.length),
+      "Players with a forecast at tee time",
+    );
+    const spread =
+      rows.length >= 2 ? rows[0].drawSg - rows[rows.length - 1].drawSg : NaN;
+    mk(
+      "Draw spread",
+      Number.isFinite(spread) ? `${spread.toFixed(2)} SG` : "—",
+      "Best draw − toughest draw",
+    );
+  }
+
+  if (waves) {
+    waves.replaceChildren();
+    const paintWave = (label, snap, diff, tough) => {
+      const d = document.createElement("div");
+      d.className = `research-cond-wave${tough ? " is-tough" : ""}`;
+      const compact = formatWeatherSnapshotCompact(snap) || "No forecast slot";
+      d.innerHTML = `<div class="research-cond-kpi-lab">${escapeHtmlText(label)}</div>
+        <div class="research-cond-kpi-val">${Number.isFinite(diff) ? `${diff >= 0 ? "+" : ""}${diff.toFixed(2)} diff` : "—"}</div>
+        <div class="research-cond-kpi-sub">${escapeHtmlText(compact)}</div>`;
+      waves.appendChild(d);
+    };
+    if (am || pm) {
+      const amTougher = Number.isFinite(amD) && Number.isFinite(pmD) ? amD > pmD : false;
+      paintWave("Morning wave", am, amD, amTougher);
+      paintWave("Afternoon wave", pm, pmD, !amTougher && Number.isFinite(pmD));
+    }
+  }
+
+  paintDeskLeaderTable("research-draw-good-table", rows.slice(0, 10), [
+    (r) => ({ text: r.name }),
+    (r) => ({ text: r.tee || "—" }),
+    (r) => ({ text: deskFmtSg(r.drawSg), cls: "num" }),
+    (r) => ({ text: deskFmtSg(r.form), cls: "num" }),
+  ]);
+  paintDeskLeaderTable("research-draw-bad-table", [...rows].reverse().slice(0, 10), [
+    (r) => ({ text: r.name }),
+    (r) => ({ text: r.tee || "—" }),
+    (r) => ({ text: deskFmtSg(r.drawSg), cls: "num" }),
+    (r) => ({ text: deskFmtSg(r.form), cls: "num" }),
+  ]);
+}
+
+function researchTrendsSkillRows() {
+  const cks =
+    COURSE_KEY_STATS_CACHE?.current ||
+    APP_WEEK_PRECOMPUTE?.courseKeyStats ||
+    {};
+  let metrics = Array.isArray(cks.metrics) ? cks.metrics.slice() : [];
+  metrics = cksAttachTourBaselines(metrics, APP_WEEK_PRECOMPUTE?.tourBaselines || cks.tourBaselines);
+  metrics = metrics.filter((m) => {
+    const lab = String(m.label || m.key || "");
+    if (/tee-to-green|\bsg:\s*total\b/i.test(lab)) return false;
+    if (cksSkillBucket(m) === "composite") return false;
+    return Number.isFinite(num(m.r, NaN)) || Number.isFinite(num(m.lift, NaN));
+  });
+  const finish = RESEARCH_ANALYTICS.trendsFinish;
+  // Soft re-weight: win lean favors higher |r|; top10 same but keep more counting skills.
+  metrics.sort((a, b) => {
+    const ra = Math.abs(num(a.r, 0));
+    const rb = Math.abs(num(b.r, 0));
+    if (finish === "win") return rb - ra || num(b.lift, 0) - num(a.lift, 0);
+    if (finish === "top10") return rb - ra || num(b.lift, 0) - num(a.lift, 0);
+    return rb - ra || num(b.lift, 0) - num(a.lift, 0);
+  });
+  return metrics.slice(0, 10);
+}
+
+function researchTrendsFieldOnMetric(metric) {
+  const windowN = RESEARCH_ANALYTICS.trendsWindow;
+  const ctx = typeof cksVenueRhContext === "function" ? cksVenueRhContext() : null;
+  const key = String(metric?.key || "");
+  const rows = [];
+  for (const p of researchUniqueFieldPlayers()) {
+    const id = Math.round(num(p.dg_id, NaN));
+    let skill = NaN;
+    if (key && typeof cksPlayerFormMetric === "function") {
+      skill = cksPlayerFormMetric(id, key, ctx);
+    }
+    const b = researchPlayerFormBundle(p);
+    if (!Number.isFinite(skill)) {
+      if (/ott/i.test(key)) skill = b.ott;
+      else if (/app/i.test(key)) skill = b.app;
+      else if (/arg/i.test(key)) skill = b.arg;
+      else if (/putt/i.test(key)) skill = b.putt;
+      else skill = researchFormValueForWindow(b, windowN);
+    }
+    if (!Number.isFinite(skill)) continue;
+    rows.push({
+      name: b.name,
+      skill,
+      form: researchFormValueForWindow(b, windowN),
+      muSg: b.muSg,
+    });
+  }
+  rows.sort((a, b) => b.skill - a.skill);
+  return rows;
+}
+
+function paintResearchLeaderboardTrends() {
+  const skills = researchTrendsSkillRows();
+  const empty = document.getElementById("research-trends-empty");
+  const lede = document.getElementById("research-trends-lede");
+  const title = document.getElementById("research-trends-skills-title");
+  const venue =
+    formatCourseNameForDisplay(String(DATA?.meta?.course_used || DATA?.course_used || "").trim()) ||
+    APP_WEEK_PRECOMPUTE?.venue ||
+    "this venue";
+  if (lede) {
+    lede.textContent = `Skills that lined up with finishes at ${venue}, then this week’s field ranked on the top skill (L${RESEARCH_ANALYTICS.trendsWindow}).`;
+  }
+  if (title) {
+    const focus =
+      RESEARCH_ANALYTICS.trendsFinish === "win"
+        ? "win lean"
+        : RESEARCH_ANALYTICS.trendsFinish === "top10"
+          ? "top-10 lean"
+          : "finish correlation";
+    title.textContent = `What separated finishes here · ${focus}`;
+  }
+  if (empty) empty.hidden = skills.length > 0;
+
+  const fieldCache = new Map();
+  paintDeskLeaderTable(
+    "research-trends-skills-table",
+    skills.map((m) => {
+      const leaders = researchTrendsFieldOnMetric(m).slice(0, 3);
+      fieldCache.set(m.key || m.label, leaders);
+      const lift = Number.isFinite(num(m.lift, NaN))
+        ? courseBreakdownFmtSgLiftPct(num(m.lift, NaN))
+        : courseBreakdownFmtSgLiftPct(cksCorrLift(num(m.r, NaN), num(m.tourR, NaN)));
+      return {
+        label: m.label || m.key,
+        r: num(m.r, NaN),
+        liftText: lift,
+        leaders: leaders.map((x) => `${x.name} (${deskFmtSg(x.skill)})`).join(" · ") || "—",
+      };
+    }),
+    [
+      (r) => ({ text: r.label }),
+      (r) => ({ text: Number.isFinite(r.r) ? r.r.toFixed(2) : "—", cls: "num" }),
+      (r) => ({ text: r.liftText || "—", cls: "num" }),
+      (r) => ({ text: r.leaders }),
+    ],
+  );
+
+  const top = skills[0];
+  const fieldRows = top ? researchTrendsFieldOnMetric(top) : [];
+  paintDeskLeaderTable(
+    "research-trends-field-table",
+    fieldRows.slice(0, 25).map((r, i) => ({ ...r, rank: i + 1 })),
+    [
+      (r) => ({ text: String(r.rank), cls: "num" }),
+      (r) => ({ text: r.name }),
+      (r) => ({ text: deskFmtSg(r.skill), cls: "num" }),
+      (r) => ({ text: deskFmtSg(r.form), cls: "num" }),
+      (r) => ({ text: deskFmtSg(r.muSg), cls: "num" }),
+    ],
+  );
+}
+
+function researchShowView(view) {
+  const v = String(view || "players");
+  RESEARCH_ANALYTICS.view = v;
+  for (const btn of document.querySelectorAll("#research-subnav .research-subnav-btn")) {
+    const on = btn.getAttribute("data-research-view") === v;
+    btn.classList.toggle("is-on", on);
+  }
+  for (const id of ["players", "form", "conditions", "trends", "counting"]) {
+    const el = document.getElementById(`research-view-${id}`);
+    if (el) el.hidden = id !== v;
+  }
+  const label = document.getElementById("research-active-label");
+  if (label) {
+    if (v === "players") label.textContent = "Player trends — rolling / YTD / course hit rates";
+    else if (v === "form") label.textContent = "Form tracker — who’s playing well in this field";
+    else if (v === "conditions") label.textContent = "Conditions & draw — weather model by tee wave";
+    else if (v === "trends") label.textContent = "Leaderboard trends — skills that separate finishes here";
+    else label.textContent = "Counting rates & condition impact on markets";
+  }
+}
+
+async function paintResearchAnalyticsViews() {
+  if (RESEARCH_ANALYTICS.view === "players") {
+    wirePlayerTrendsOnce();
+    await paintPlayerTrends();
+    return;
+  }
+  await ensureAppWeekPrecomputeLoaded().catch(() => null);
+  await ensureCourseKeyStatsLoaded().catch(() => null);
+  await ensurePropsRhBootstrap().catch(() => null);
+  await ensureOuRhStatsLoaded().catch(() => null);
+  paintResearchFormTracker();
+  paintResearchConditionsDraw();
+  paintResearchLeaderboardTrends();
+}
+
+function wireResearchAnalyticsOnce() {
+  if (RESEARCH_ANALYTICS.wired) return;
+  RESEARCH_ANALYTICS.wired = true;
+  wirePlayerTrendsOnce();
+  document.getElementById("research-subnav")?.addEventListener("click", (ev) => {
+    const btn = ev.target?.closest?.("[data-research-view]");
+    if (!btn) return;
+    researchShowView(btn.getAttribute("data-research-view"));
+    if (RESEARCH_ANALYTICS.view === "counting") void renderResearchCountingFromState();
+    else void paintResearchAnalyticsViews();
+  });
+  document.getElementById("research-form-window")?.addEventListener("click", (ev) => {
+    const btn = ev.target?.closest?.("[data-form-window]");
+    if (!btn) return;
+    RESEARCH_ANALYTICS.formWindow = Math.round(num(btn.dataset.formWindow, 24));
+    for (const b of document.querySelectorAll("#research-form-window .pal-seg-btn")) {
+      b.classList.toggle("is-on", Math.round(num(b.dataset.formWindow, NaN)) === RESEARCH_ANALYTICS.formWindow);
+    }
+    paintResearchFormTracker();
+  });
+  document.getElementById("research-form-draw-adj")?.addEventListener("change", (ev) => {
+    RESEARCH_ANALYTICS.formDrawAdj = Boolean(ev.target?.checked);
+    paintResearchFormTracker();
+  });
+  document.getElementById("research-trends-finish")?.addEventListener("click", (ev) => {
+    const btn = ev.target?.closest?.("[data-trends-finish]");
+    if (!btn) return;
+    RESEARCH_ANALYTICS.trendsFinish = String(btn.dataset.trendsFinish || "all");
+    for (const b of document.querySelectorAll("#research-trends-finish .pal-seg-btn")) {
+      b.classList.toggle("is-on", b.dataset.trendsFinish === RESEARCH_ANALYTICS.trendsFinish);
+    }
+    paintResearchLeaderboardTrends();
+  });
+  document.getElementById("research-trends-window")?.addEventListener("click", (ev) => {
+    const btn = ev.target?.closest?.("[data-trends-window]");
+    if (!btn) return;
+    RESEARCH_ANALYTICS.trendsWindow = Math.round(num(btn.dataset.trendsWindow, 24));
+    for (const b of document.querySelectorAll("#research-trends-window .pal-seg-btn")) {
+      b.classList.toggle("is-on", Math.round(num(b.dataset.trendsWindow, NaN)) === RESEARCH_ANALYTICS.trendsWindow);
+    }
+    paintResearchLeaderboardTrends();
+  });
+  let resizeT = 0;
+  window.addEventListener("resize", () => {
+    window.clearTimeout(resizeT);
+    resizeT = window.setTimeout(() => {
+      if (RESEARCH_ANALYTICS.view === "form") paintResearchFormTracker();
+    }, 140);
+  });
+}
+
 async function buildResearchTab() {
   wireResearchFiltersOnce();
+  wireResearchAnalyticsOnce();
   await ensureAppWeekPrecomputeLoaded().catch(() => null);
   const baked = APP_WEEK_PRECOMPUTE?.research;
   paintResearchVenueStrip(baked);
   paintResearchFilterChips(baked);
-
-  await renderResearchCountingFromState();
+  researchShowView(RESEARCH_ANALYTICS.view || "players");
+  if (RESEARCH_ANALYTICS.view === "counting") {
+    await renderResearchCountingFromState();
+  } else {
+    await paintResearchAnalyticsViews();
+  }
 }
 
 function showHomeView() {
@@ -33199,7 +36367,6 @@ function showAppTab(tab) {
   if (tab === "course") {
     requestAnimationFrame(() => {
       buildCourseFitTab();
-      buildCourseBreakdownTab();
     });
   }
   if (tab === "ou")
@@ -35048,9 +38215,10 @@ document.addEventListener("DOMContentLoaded", () => {
       void setOuProjectionsTour(t);
     });
   });
-  syncOuTourToggleUi();
 
   void (async () => {
+    await loadOuEuroEventsCatalog().catch(() => null);
+    syncOuTourToggleUi();
     await loadProjections();
     startProjectionsPolling();
   })();

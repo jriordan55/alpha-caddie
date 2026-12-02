@@ -8,13 +8,19 @@
  * Full depth (weather archive, hole props, ROI backtests, full history rebuild):
  *   npm run refresh:live:full
  */
-import { existsSync, mkdirSync } from "fs";
+import { existsSync, mkdirSync, readFileSync } from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { spawnSync } from "child_process";
 import { dkOuScrapeEnv, liveProjectionPipelineEnv, requireDkOuEnv } from "./projection-pipeline-env.mjs";
 import { resolveOuIncrementalSinceIso } from "./tracker-incremental.mjs";
-import { liveInPlayFilename, liveProjectionToursFromEnv, projectionsFilename } from "./golf-tours.mjs";
+import {
+  euroLiveInPlayFilename,
+  euroProjectionsFilename,
+  liveInPlayFilename,
+  liveProjectionToursFromEnv,
+  projectionsFilename,
+} from "./golf-tours.mjs";
 import { robustMirrorPairs } from "./robust-copy-file.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -57,14 +63,15 @@ function buildBaseEnv() {
  * @param {string} rel
  * @param {string} label
  * @param {Record<string, string>} [extraEnv]
- * @param {{ optional?: boolean }} [opts]
+ * @param {{ optional?: boolean, args?: string[] }} [opts]
  */
 function run(rel, label, extraEnv = {}, opts = {}) {
   const optional = !!opts.optional;
   const script = path.join(WEB_ROOT, "scripts", rel);
+  const args = Array.isArray(opts.args) ? opts.args : [];
   console.log(`\n[refresh:live] ${label}…\n`);
   const t0 = Date.now();
-  const r = spawnSync(process.execPath, [script], {
+  const r = spawnSync(process.execPath, [script, ...args], {
     cwd: WEB_ROOT,
     stdio: "inherit",
     env: { ...buildBaseEnv(), ...extraEnv },
@@ -93,6 +100,9 @@ async function mirrorPublishArtifacts() {
     [path.join(WEB_ROOT, "projections-pga.json"), path.join(destDir, "projections-pga.json")],
     [path.join(WEB_ROOT, "live-in-play-euro.json"), path.join(destDir, "live-in-play-euro.json")],
     [path.join(WEB_ROOT, "projections-euro.json"), path.join(destDir, "projections-euro.json")],
+    [path.join(WEB_ROOT, "live-in-play-euro-b.json"), path.join(destDir, "live-in-play-euro-b.json")],
+    [path.join(WEB_ROOT, "projections-euro-b.json"), path.join(destDir, "projections-euro-b.json")],
+    [path.join(WEB_ROOT, "data", "euro-events.json"), path.join(destDir, "euro-events.json")],
     [path.join(WEB_ROOT, "course-table.json"), path.join(destDir, "course-table.json")],
     [path.join(WEB_ROOT, "approach_skill_ytd.json"), path.join(destDir, "approach_skill_ytd.json")],
     [
@@ -100,8 +110,24 @@ async function mirrorPublishArtifacts() {
       path.join(destDir, "course_key_stats.json"),
     ],
     [
+      path.join(WEB_ROOT, "data", "course_key_stats-euro.json"),
+      path.join(destDir, "course_key_stats-euro.json"),
+    ],
+    [
+      path.join(WEB_ROOT, "data", "course_key_stats-euro-b.json"),
+      path.join(destDir, "course_key_stats-euro-b.json"),
+    ],
+    [
       path.join(WEB_ROOT, "data", "app_week_precompute.json"),
       path.join(destDir, "app_week_precompute.json"),
+    ],
+    [
+      path.join(WEB_ROOT, "data", "app_week_precompute-euro.json"),
+      path.join(destDir, "app_week_precompute-euro.json"),
+    ],
+    [
+      path.join(WEB_ROOT, "data", "app_week_precompute-euro-b.json"),
+      path.join(destDir, "app_week_precompute-euro-b.json"),
     ],
     [
       path.join(WEB_ROOT, "paper-book", "paper-book-lines.json"),
@@ -187,6 +213,47 @@ for (const tour of tours) {
       ? softOpt
       : {},
   );
+}
+
+// Concurrent DP World: discover slot B (distinct in-play or same-week schedule) and publish it.
+if (tours.includes("euro") && !envTruthy("GOLF_SKIP_EURO_CONCURRENT_SLOT_B", false)) {
+  run("discover-euro-concurrent-events.mjs", "Discover concurrent DP World events", {}, softOpt);
+  const euroEventsPath = path.join(WEB_ROOT, "data", "euro-events.json");
+  let slotB = null;
+  try {
+    if (existsSync(euroEventsPath)) {
+      const catalog = JSON.parse(readFileSync(euroEventsPath, "utf8"));
+      slotB = (catalog.events || []).find((e) => e && e.slot === "b" && e.available);
+    }
+  } catch (e) {
+    console.warn("[refresh:live] WARN: could not read euro-events.json:", e.message || e);
+  }
+  if (slotB) {
+    const src = String(slotB.source || "").toLowerCase();
+    const inplay = src.includes("in-play") || src.includes("inplay");
+    console.log(
+      `\n[refresh:live] DP World slot B: "${slotB.name}" (source=${slotB.source}) → ${euroProjectionsFilename("b")}\n`,
+    );
+    run(
+      "refresh-live-tour.mjs",
+      `Live projections (euro slot B: ${slotB.short_name || slotB.name})`,
+      {
+        GOLF_DATAGOLF_TOUR: "euro",
+        GOLF_TOUR: "euro",
+        GOLF_PROJECTIONS_FILE: euroProjectionsFilename("b"),
+        GOLF_LIVE_IN_PLAY_FILE: euroLiveInPlayFilename("b"),
+        GOLF_EURO_FIELD_SOURCE: inplay ? "inplay" : "field",
+        GOLF_SKIP_GET_SCHEDULE_FIELD_ANCHOR: inplay ? "1" : "0",
+        // DG euro outrights/pret follow field-updates (slot A); don't overwrite slot B.
+        GOLF_SKIP_DG_OUTRIGHTS: inplay ? "1" : process.env.GOLF_SKIP_DG_OUTRIGHTS || "0",
+        GOLF_SKIP_PAPER_BOOK_BAKE: "1",
+      },
+      softOpt,
+    );
+    run("discover-euro-concurrent-events.mjs", "Refresh euro-events.json after slot B", {}, softOpt);
+  } else {
+    console.log("\n[refresh:live] No available DP World slot B event this week.\n");
+  }
 }
 
 // Absolute weather gate for the primary projections.json (never soft).
@@ -322,6 +389,33 @@ run(
   {},
   softOpt,
 );
+if (tours.includes("euro")) {
+  run(
+    "build-app-precompute.mjs",
+    "App week precompute (euro) → data/app_week_precompute-euro.json",
+    {
+      GOLF_DATAGOLF_TOUR: "euro",
+      GOLF_TOUR: "euro",
+      GOLF_PROJECTIONS_FILE: euroProjectionsFilename("a"),
+      GOLF_LIVE_IN_PLAY_FILE: euroLiveInPlayFilename("a"),
+    },
+    { ...softOpt, args: ["--tour=euro"] },
+  );
+  if (existsSync(path.join(WEB_ROOT, euroProjectionsFilename("b")))) {
+    run(
+      "build-app-precompute.mjs",
+      "App week precompute (euro slot B) → data/app_week_precompute-euro-b.json",
+      {
+        GOLF_DATAGOLF_TOUR: "euro",
+        GOLF_TOUR: "euro",
+        GOLF_PROJECTIONS_FILE: euroProjectionsFilename("b"),
+        GOLF_LIVE_IN_PLAY_FILE: euroLiveInPlayFilename("b"),
+      },
+      { ...softOpt, args: ["--tour=euro", "--slot=b"] },
+    );
+  }
+}
+
 
 await mirrorPublishArtifacts();
 

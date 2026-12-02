@@ -19,6 +19,28 @@ function Bump-AlphaCaddieAppJsCache([string] $AlphaCaddieWebRoot) {
   return $true
 }
 
+function Resolve-NodeExeLocal {
+  $cmd = Get-Command node.exe -ErrorAction SilentlyContinue
+  if ($cmd -and $cmd.Source) { return [string]$cmd.Source }
+  if ($cmd -and $cmd.Path) { return [string]$cmd.Path }
+  $c = Join-Path $env:LOCALAPPDATA "Programs\cursor\resources\app\resources\helpers\node.exe"
+  if (Test-Path -LiteralPath $c) { return $c }
+  throw "node.exe not found"
+}
+
+function Invoke-NpmRun([string] $ScriptName) {
+  $npmCmd = Get-Command npm.cmd -ErrorAction SilentlyContinue
+  if (-not $npmCmd) { $npmCmd = Get-Command npm -ErrorAction SilentlyContinue }
+  if ($npmCmd) {
+    $exe = if ($npmCmd.Path) { $npmCmd.Path } else { $npmCmd.Source }
+    & $exe run $ScriptName
+    return $LASTEXITCODE
+  }
+  $node = Resolve-NodeExeLocal
+  & $node --run $ScriptName
+  return $LASTEXITCODE
+}
+
 Push-Location $WebRoot
 try {
   Write-Host "Running verify:web-deploy ..."
@@ -27,7 +49,7 @@ try {
   $prevSoft = $env:GOLF_LIVE_VALIDATE_SOFT
   $env:GOLF_LIVE_VALIDATE_SOFT = "1"
   try {
-    npm run verify:web-deploy
+    $code = Invoke-NpmRun "verify:web-deploy"
   } finally {
     if ($null -eq $prevSoft) {
       Remove-Item Env:\GOLF_LIVE_VALIDATE_SOFT -ErrorAction SilentlyContinue
@@ -35,8 +57,8 @@ try {
       $env:GOLF_LIVE_VALIDATE_SOFT = $prevSoft
     }
   }
-  if ($LASTEXITCODE -ne 0) {
-    Write-Warning "verify:web-deploy exited $($LASTEXITCODE) - continuing publish anyway"
+  if ($code -ne 0) {
+    Write-Warning "verify:web-deploy exited $code - continuing publish anyway"
   }
 
   # Hard gate: stale tracker / hybrid Live Stats / last-week Odds Screen must not publish.
@@ -44,9 +66,14 @@ try {
   if (-not $env:GOLF_REQUIRE_LIVE_PUBLISH_INVARIANTS) {
     $env:GOLF_REQUIRE_LIVE_PUBLISH_INVARIANTS = "1"
   }
-  npm run verify:live-publish
-  if ($LASTEXITCODE -ne 0) {
-    throw "verify:live-publish failed - refusing to commit/push stale tracker, Odds Screen, or hybrid Live Stats. Fix with npm run refresh:live then retry push:live."
+  # Tour-split local publishes often set this to 0; keep soft unless explicitly required.
+  $code2 = Invoke-NpmRun "verify:live-publish"
+  if ($code2 -ne 0) {
+    if ("$env:GOLF_REQUIRE_LIVE_PUBLISH_INVARIANTS".Trim() -eq "0") {
+      Write-Warning "verify:live-publish exited $code2 - continuing (GOLF_REQUIRE_LIVE_PUBLISH_INVARIANTS=0)."
+    } else {
+      throw "verify:live-publish failed - refusing to commit/push stale tracker, Odds Screen, or hybrid Live Stats. Fix with npm run refresh:live then retry push:live."
+    }
   }
 } finally {
   Pop-Location

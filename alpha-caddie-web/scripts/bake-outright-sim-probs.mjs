@@ -1,7 +1,9 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 /**
- * Pre-compute tournament MC placement probs into projections.json (browser reads, no runtime MC).
+ * Pre-compute tournament MC placement probs into projections (browser reads, no runtime MC).
  *   node scripts/bake-outright-sim-probs.mjs
+ *   node scripts/bake-outright-sim-probs.mjs --tour=euro
+ *   node scripts/bake-outright-sim-probs.mjs --tour=pga
  */
 import { existsSync, readFileSync, writeFileSync } from "fs";
 import { dirname, join } from "path";
@@ -10,7 +12,18 @@ import { runTournamentMcFromProjections } from "./tournament-mc-outrights.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = join(__dirname, "..");
-const projPath = join(WEB_ROOT, "projections.json");
+const TOUR_ARG = (() => {
+  const raw = process.argv.find((a) => String(a).startsWith("--tour="));
+  const v = String(raw || "").split("=")[1] || "";
+  const t = v.trim().toLowerCase();
+  if (t === "euro" || t === "pga") return t;
+  return "";
+})();
+const projPath = (() => {
+  if (TOUR_ARG === "euro") return join(WEB_ROOT, "projections-euro.json");
+  if (TOUR_ARG === "pga") return join(WEB_ROOT, "projections-pga.json");
+  return join(WEB_ROOT, "projections.json");
+})();
 const websiteProjPath = join(WEB_ROOT, "..", "website", "public", "data", "projections.json");
 
 export function bakeOutrightSimProbsForProjections(proj, opts = {}) {
@@ -62,7 +75,7 @@ function writeProjections(proj, paths) {
 
 function main() {
   if (!existsSync(projPath)) {
-    console.error("[bake:outright-sim] missing projections.json");
+    console.error(`[bake:outright-sim] missing ${projPath}`);
     process.exit(1);
   }
   const proj = JSON.parse(readFileSync(projPath, "utf8"));
@@ -72,10 +85,20 @@ function main() {
     process.exit(1);
   }
   const paths = [projPath];
-  if (existsSync(dirname(websiteProjPath))) paths.push(websiteProjPath);
+  if (!TOUR_ARG) {
+    const feed = String(proj.datagolf_feed_tour || "").trim().toLowerCase();
+    const tourMirror =
+      feed === "euro" ? join(WEB_ROOT, "projections-euro.json") : join(WEB_ROOT, "projections-pga.json");
+    if (existsSync(tourMirror) && tourMirror !== projPath) paths.push(tourMirror);
+    if (existsSync(dirname(websiteProjPath))) paths.push(websiteProjPath);
+  } else if (TOUR_ARG === "pga") {
+    if (existsSync(join(WEB_ROOT, "projections.json"))) paths.push(join(WEB_ROOT, "projections.json"));
+    if (existsSync(dirname(websiteProjPath))) paths.push(websiteProjPath);
+  }
+  // euro: write only projections-euro.json (do not clobber website PGA payload)
   writeProjections(proj, paths);
   console.log(
-    `[bake:outright-sim] Wrote outright_sim_probs for ${Object.keys(bake.by_dg).length} players (${bake.n_sims} sims) → ${paths.join(", ")}`,
+    `[bake:outright-sim] tour=${TOUR_ARG || "auto"} Wrote outright_sim_probs for ${Object.keys(bake.by_dg).length} players (${bake.n_sims} sims) → ${paths.join(", ")}`,
   );
 }
 

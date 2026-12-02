@@ -8,16 +8,27 @@
  * with the current slate instead of Augusta.
  *
  *   node scripts/build-lead-in-correlation.mjs
- *   → data/lead_in_correlation.json
+ *   node scripts/build-lead-in-correlation.mjs --tour=euro
+ *   → data/lead_in_correlation.json | lead_in_correlation-euro.json
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 import { normCourseNameKey } from "./course-name-key.mjs";
 
 const WEB = join(dirname(fileURLToPath(import.meta.url)), "..");
 const HISTORY = join(WEB, "player_round_history.json");
-const OUT = join(WEB, "data", "lead_in_correlation.json");
+const BY_DG_DIR = join(WEB, "player-history", "by-dg");
+const TOUR_ARG = (() => {
+  const raw = process.argv.find((a) => String(a).startsWith("--tour="));
+  const v = String(raw || "").split("=")[1] || "";
+  return v.trim().toLowerCase() === "euro" ? "euro" : "pga";
+})();
+const OUT = join(
+  WEB,
+  "data",
+  TOUR_ARG === "euro" ? "lead_in_correlation-euro.json" : "lead_in_correlation.json",
+);
 const WEEKS = Math.max(8, Math.min(20, Number(process.env.GOLF_LEADIN_WEEKS || 16) || 16));
 const MIN_YEAR = Math.round(Number(process.env.GOLF_LEADIN_MIN_YEAR || 2019) || 2019);
 /** Inclusive upper bound — through “now” (not a fixed end season). */
@@ -112,9 +123,40 @@ function courseKeysFromVenue(venue) {
   const out = new Set();
   for (const p of parts) {
     const k = normCourseNameKey(p);
-    if (k) out.add(k);
+    if (!k) continue;
+    out.add(k);
+    // History shards often shorten "Gary Player Country Club" → "gary player cc".
+    out.add(k.replace(/\bcountry club\b/g, "cc").replace(/\bgolf club\b/g, "gc").replace(/\s+/g, " ").trim());
+    const tokens = k.split(/\s+/).filter(Boolean);
+    if (tokens.length >= 2) out.add(tokens.slice(0, 2).join(" "));
   }
-  return [...out];
+  return [...out].filter(Boolean);
+}
+
+function cleanRoundsFromBag(rounds) {
+  const cleaned = [];
+  for (const r of rounds || []) {
+    const ms = parseMs(r.play_date || r.event_completed);
+    if (!Number.isFinite(ms) || ms > MAX_MS) continue;
+    const y = Math.round(num(r.year, NaN)) || new Date(ms).getUTCFullYear();
+    if (y < MIN_YEAR) continue;
+    cleaned.push({
+      ms,
+      year: y,
+      event_name: String(r.event_name || ""),
+      event_id: String(r.event_id || ""),
+      course_key: normCourseNameKey(r.course_name || r.course || ""),
+      course_name: String(r.course_name || ""),
+      fin: num(String(r.fin_text || "").replace(/[^0-9.]/g, ""), NaN),
+      sg_ott: num(r.sg_ott, NaN),
+      sg_app: num(r.sg_app, NaN),
+      sg_arg: num(r.sg_arg, NaN),
+      sg_putt: num(r.sg_putt, NaN),
+      sg_total: num(r.sg_total, NaN),
+    });
+  }
+  cleaned.sort((a, b) => a.ms - b.ms);
+  return cleaned;
 }
 
 function loadPlayerRounds(history) {
@@ -124,29 +166,25 @@ function loadPlayerRounds(history) {
     const dg = Math.round(num(idRaw, NaN));
     if (!Number.isFinite(dg)) continue;
     const rounds = Array.isArray(bag) ? bag : bag?.rounds || [];
-    const cleaned = [];
-    for (const r of rounds) {
-      const ms = parseMs(r.play_date || r.event_completed);
-      if (!Number.isFinite(ms) || ms > MAX_MS) continue;
-      const y = Math.round(num(r.year, NaN)) || new Date(ms).getUTCFullYear();
-      if (y < MIN_YEAR) continue;
-      cleaned.push({
-        ms,
-        year: y,
-        event_name: String(r.event_name || ""),
-        event_id: String(r.event_id || ""),
-        course_key: normCourseNameKey(r.course_name || r.course || ""),
-        course_name: String(r.course_name || ""),
-        fin: num(String(r.fin_text || "").replace(/[^0-9.]/g, ""), NaN),
-        sg_ott: num(r.sg_ott, NaN),
-        sg_app: num(r.sg_app, NaN),
-        sg_arg: num(r.sg_arg, NaN),
-        sg_putt: num(r.sg_putt, NaN),
-        sg_total: num(r.sg_total, NaN),
-      });
-    }
-    cleaned.sort((a, b) => a.ms - b.ms);
+    const cleaned = cleanRoundsFromBag(rounds);
     if (cleaned.length) byDg.set(dg, cleaned);
+  }
+  // Offline stub history is empty — fall back to player-history/by-dg shards.
+  if (!byDg.size && existsSync(BY_DG_DIR)) {
+    const files = readdirSync(BY_DG_DIR).filter((f) => f.endsWith(".json"));
+    console.log(`[lead-in] history stub empty — loading ${files.length} by-dg shards…`);
+    for (const f of files) {
+      const dg = Math.round(num(f.replace(/\.json$/i, ""), NaN));
+      if (!Number.isFinite(dg)) continue;
+      try {
+        const j = JSON.parse(readFileSync(join(BY_DG_DIR, f), "utf8"));
+        const rounds = Array.isArray(j) ? j : j?.rounds || [];
+        const cleaned = cleanRoundsFromBag(rounds);
+        if (cleaned.length) byDg.set(dg, cleaned);
+      } catch {
+        /* skip bad shard */
+      }
+    }
   }
   return byDg;
 }
@@ -194,15 +232,38 @@ function findEditions(byDg, eventName, courseKeys) {
   for (const ed of editions.values()) {
     if (ed.players.size < MIN_PAIR) continue;
     for (const pl of ed.players.values()) {
-      // Higher outcome = better. Prefer mean SG; else inverse finish.
-      if (pl.n > 0) pl.outcome = pl.sg / pl.n;
-      else if (Number.isFinite(pl.fin)) pl.outcome = -pl.fin;
+      // Higher outcome = better. Prefer finish (event success); mean SG only as fallback.
+      // Using mean SG as the primary target made pillar cors look inverted/noisy on DP World
+      // weeks where total SG and finish can diverge across thin samples.
+      if (Number.isFinite(pl.fin)) pl.outcome = -pl.fin;
+      else if (pl.n > 0) pl.outcome = pl.sg / pl.n;
       else pl.outcome = NaN;
     }
     out.push(ed);
   }
   out.sort((a, b) => a.year - b.year);
   return out;
+}
+
+/** Expand DG stub names ("delhi gc", "gary player cc") into display labels. */
+function prettyCourseName(raw) {
+  let s = String(raw || "").trim();
+  if (!s) return "";
+  s = s
+    .replace(/\bg\s*&\s*cc\b/gi, "Golf & Country Club")
+    .replace(/\bgcc\b/gi, "Golf & Country Club")
+    .replace(/\bgc\b/gi, "Golf Club")
+    .replace(/\bcc\b/gi, "Country Club");
+  s = s.replace(/\b\w+/g, (w) => {
+    const lower = w.toLowerCase();
+    if (["de", "del", "da", "do", "dos", "das", "of", "at", "and", "the", "la", "le", "los", "las"].includes(lower)) {
+      return lower;
+    }
+    if (lower === "tpc") return "TPC";
+    return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+  });
+  // Keep leading article capitalized.
+  return s.replace(/^(de|del|da|do|dos|das|of|at|and|the|la|le|los|las)\b/i, (m) => m.charAt(0).toUpperCase() + m.slice(1).toLowerCase());
 }
 
 function meanSkill(rounds, skill, loMs, hiMs) {
@@ -265,7 +326,9 @@ function computeByCourseCors(editions, byDg) {
       for (const r of rounds) {
         if (r.ms < lo || r.ms >= hi) continue;
         if (!r.course_key) continue;
-        if (!coursesThisEd.has(r.course_key)) coursesThisEd.set(r.course_key, r.course_name || r.course_key);
+        if (!coursesThisEd.has(r.course_key)) {
+          coursesThisEd.set(r.course_key, prettyCourseName(r.course_name || r.course_key) || r.course_key);
+        }
       }
     }
 
@@ -277,7 +340,8 @@ function computeByCourseCors(editions, byDg) {
         bag.set(courseKey, row);
       }
       row.years.add(ed.year);
-      if (courseName && courseName.length > String(row.name || "").length) row.name = courseName;
+      const pretty = prettyCourseName(courseName) || courseName;
+      if (pretty && pretty.length >= String(row.name || "").length) row.name = pretty;
 
       for (const s of SKILLS) {
         const xs = [];
@@ -318,7 +382,7 @@ function computeByCourseCors(editions, byDg) {
     }
     if (!any) continue;
     rows.push({
-      course: row.name || row.key,
+      course: prettyCourseName(row.name || row.key) || row.name || row.key,
       course_key: row.key,
       nYears: row.years.size,
       avg,
@@ -418,9 +482,9 @@ function computeWeekCors(editions, byDg) {
 
 function resolveTarget() {
   const proj =
-    readJson(join(WEB, "projections-pga.json")) ||
-    readJson(join(WEB, "projections.json")) ||
-    {};
+    TOUR_ARG === "euro"
+      ? readJson(join(WEB, "projections-euro.json")) || readJson(join(WEB, "projections.json")) || {}
+      : readJson(join(WEB, "projections-pga.json")) || readJson(join(WEB, "projections.json")) || {};
   const eventName = String(proj.event_name || proj.meta?.event_name || "").trim();
   const venue = String(proj.course_used || proj.meta?.course_used || "").trim();
   const start =
@@ -431,15 +495,14 @@ function resolveTarget() {
 
 function main() {
   const t0 = Date.now();
-  if (!existsSync(HISTORY)) throw new Error(`Missing ${HISTORY}`);
-  const history = JSON.parse(readFileSync(HISTORY, "utf8"));
+  const history = existsSync(HISTORY) ? JSON.parse(readFileSync(HISTORY, "utf8")) : { byDgId: {} };
   const target = resolveTarget();
   if (!target.eventName && !target.courseKeys.length) {
     throw new Error("No event/venue on projections — cannot build lead-in correlation");
   }
 
   console.log(
-    `[lead-in] target="${target.eventName || "—"}" venue="${target.venue || "—"}" weeks=${WEEKS} minYear=${MIN_YEAR}`,
+    `[lead-in] tour=${TOUR_ARG} target="${target.eventName || "—"}" venue="${target.venue || "—"}" weeks=${WEEKS} minYear=${MIN_YEAR}`,
   );
   const byDg = loadPlayerRounds(history);
   const editions = findEditions(byDg, target.eventName, target.courseKeys);
@@ -453,6 +516,7 @@ function main() {
 
   const out = {
     generated_at: new Date().toISOString(),
+    tour: TOUR_ARG,
     target: {
       event_name: target.eventName,
       venue: target.venue,

@@ -1,0 +1,88 @@
+# Daily DP World Tour live publish at 2:00 PM US Eastern.
+# Companion to nightly-push-live-pga.yml (9:00 PM ET PGA).
+
+name: Afternoon push:live DP World
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 14 * * *"
+      timezone: "America/New_York"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: afternoon-push-live-dp
+  cancel-in-progress: false
+
+jobs:
+  push-live-dp:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Require DATAGOLF_API_KEY
+        shell: pwsh
+        run: |
+          if ([string]::IsNullOrWhiteSpace('${{ secrets.DATAGOLF_API_KEY }}')) {
+            Write-Error 'Missing repo secret DATAGOLF_API_KEY (Settings → Secrets and variables → Actions).'
+          }
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: alpha-caddie-web/package-lock.json
+
+      - name: Install dependencies
+        working-directory: alpha-caddie-web
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        working-directory: alpha-caddie-web
+        run: npx playwright install --with-deps chromium
+
+      - name: Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: npm run push:live:dp
+        working-directory: alpha-caddie-web
+        env:
+          GOLF_MODEL_DIR: ${{ github.workspace }}
+          DATAGOLF_API_KEY: ${{ secrets.DATAGOLF_API_KEY }}
+          DK_LEAGUE_URL: ${{ secrets.DK_LEAGUE_URL }}
+          DK_SITE_SEGMENT: ${{ secrets.DK_SITE_SEGMENT }}
+          DK_LEAGUE_ID: ${{ secrets.DK_LEAGUE_ID }}
+          DK_HEADLESS: "1"
+          FD_HEADLESS: "1"
+          CZR_HEADLESS: "1"
+          GOLF_SKIP_PROPS_CSV: "1"
+          GOLF_REFRESH_LIVE_SKIP_POST_CSV_MERGE: "0"
+          GOLF_REFRESH_LIVE_SKIP_HISTORY_SHARDS: "0"
+          GOLF_SKIP_ROUND_PROJECTION_VS_ACTUAL: "0"
+          GOLF_REQUIRE_TRACKER_REFRESH: "1"
+          GOLF_SKIP_MATCHUP_ODDS_UPDATE: "0"
+          GOLF_REQUIRE_LIVE_PUBLISH_INVARIANTS: "0"
+          GOLF_REQUIRE_WEATHER: "1"
+          GOLF_ALLOW_MISSING_WEATHER_COORDS: "0"
+          GOLF_LIVE_WEEK_SOFT: "1"
+          GOLF_REBUILD_PRIOR_BACKTEST_PROJECTIONS: "0"
+          GOLF_SKIP_DK_OU: "0"
+          GOLF_SKIP_PP_OU: "0"
+          GOLF_SKIP_SL_OU: "0"
+          GOLF_SKIP_UD_OU: "0"
+          GOLF_SKIP_FD_OU: "0"
+          GOLF_SKIP_KL_OU: "0"
+          GOLF_SKIP_CZR_OU: "0"
+          GOLF_SKIP_BETSPERTS: "0"
+          GOLF_BETSPERTS_FORCE: "1"
+          GOLF_LIVE_PROJECTION_TOURS: "euro"
+        run: npm run push:live:dp

@@ -1,13 +1,15 @@
-# Optional LOCAL backup: register Windows Task Scheduler for npm run push:live at 9:00 PM Eastern.
-# This only runs when the PC is on (or asleep with wake timers). For "PC off", use the
-# GitHub Action `.github/workflows/nightly-push-live.yml` instead.
+# Register Windows Task Scheduler jobs for tour-split live publishes.
+# Default: PGA at 9:00 PM local + DP World at 2:00 PM local.
 #
-# Run once:
 #   powershell -ExecutionPolicy Bypass -File scripts/register-push-live-task.ps1
+#   powershell -ExecutionPolicy Bypass -File scripts/register-push-live-task.ps1 -Tour pga -TimeLocal 21:00
+#   powershell -ExecutionPolicy Bypass -File scripts/register-push-live-task.ps1 -Tour dp -TimeLocal 14:00
 
 param(
-  [string] $TaskName = "AlphaCaddie-PushLive-9pmET",
-  [string] $TimeLocal = "21:00"
+  [ValidateSet("both", "pga", "dp", "euro")]
+  [string] $Tour = "both",
+  [string] $TaskName = "",
+  [string] $TimeLocal = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -23,41 +25,74 @@ if (-not (Test-Path $wrapper)) {
 
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 
-$action = New-ScheduledTaskAction `
-  -Execute "powershell.exe" `
-  -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$wrapper`"" `
-  -WorkingDirectory $webRoot
+function Register-OneTourTask {
+  param(
+    [Parameter(Mandatory = $true)][string] $Name,
+    [Parameter(Mandatory = $true)][string] $At,
+    [Parameter(Mandatory = $true)][string] $TourArg,
+    [Parameter(Mandatory = $true)][string] $Description
+  )
 
-# Daily at 9:00 PM on this machine's local clock (set Windows timezone to Eastern).
-$trigger = New-ScheduledTaskTrigger -Daily -At $TimeLocal
+  $action = New-ScheduledTaskAction `
+    -Execute "powershell.exe" `
+    -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$wrapper`" -Tour $TourArg" `
+    -WorkingDirectory $webRoot
 
-$settings = New-ScheduledTaskSettingsSet `
-  -AllowStartIfOnBatteries `
-  -DontStopIfGoingOnBatteries `
-  -StartWhenAvailable `
-  -WakeToRun `
-  -MultipleInstances IgnoreNew `
-  -ExecutionTimeLimit (New-TimeSpan -Hours 3)
+  $trigger = New-ScheduledTaskTrigger -Daily -At $At
 
-# Interactive + Limited: no admin elevation required; runs when you are logged on.
-$principal = New-ScheduledTaskPrincipal `
-  -UserId $env:USERNAME `
-  -LogonType Interactive `
-  -RunLevel Limited
+  $settings = New-ScheduledTaskSettingsSet `
+    -AllowStartIfOnBatteries `
+    -DontStopIfGoingOnBatteries `
+    -StartWhenAvailable `
+    -WakeToRun `
+    -MultipleInstances IgnoreNew `
+    -ExecutionTimeLimit (New-TimeSpan -Hours 3)
 
-Register-ScheduledTask `
-  -TaskName $TaskName `
-  -Action $action `
-  -Trigger $trigger `
-  -Settings $settings `
-  -Principal $principal `
-  -Description "Alpha Caddie: npm run push:live at 9pm local (DK/PP/SL/UD/FD/KL/CZR/Onyx/Courtside round props + Betsperts player/course DB), commit + push. Log: alpha-caddie-web/logs/push-live-scheduled.log" `
-  -Force | Out-Null
+  $principal = New-ScheduledTaskPrincipal `
+    -UserId $env:USERNAME `
+    -LogonType Interactive `
+    -RunLevel Limited
 
-Write-Host "Registered scheduled task '$TaskName' daily at $TimeLocal local time."
+  Register-ScheduledTask `
+    -TaskName $Name `
+    -Action $action `
+    -Trigger $trigger `
+    -Settings $settings `
+    -Principal $principal `
+    -Description $Description `
+    -Force | Out-Null
+
+  Write-Host "Registered scheduled task '$Name' daily at $At local ($TourArg)."
+}
+
+$tourKey = "$Tour".Trim().ToLower()
+if ($tourKey -eq "both") {
+  # Replace legacy combined 9pm task with PGA-only; add DP World 2pm.
+  try {
+    Unregister-ScheduledTask -TaskName "AlphaCaddie-PushLive-9pmET" -Confirm:$false -ErrorAction SilentlyContinue
+  } catch {}
+  Register-OneTourTask `
+    -Name "AlphaCaddie-PushLive-PGA-9pm" `
+    -At $(if ($TimeLocal) { $TimeLocal } else { "21:00" }) `
+    -TourArg "pga" `
+    -Description "Alpha Caddie: npm run push:live:pga at 9pm local. Log: alpha-caddie-web/logs/push-live-pga-scheduled.log"
+  Register-OneTourTask `
+    -Name "AlphaCaddie-PushLive-DP-2pm" `
+    -At "14:00" `
+    -TourArg "dp" `
+    -Description "Alpha Caddie: npm run push:live:dp at 2pm local (DP World, incl. concurrent euro slot B when available). Log: alpha-caddie-web/logs/push-live-dp-scheduled.log"
+} elseif ($tourKey -in @("dp", "euro")) {
+  $name = if ($TaskName) { $TaskName } else { "AlphaCaddie-PushLive-DP-2pm" }
+  $at = if ($TimeLocal) { $TimeLocal } else { "14:00" }
+  Register-OneTourTask -Name $name -At $at -TourArg "dp" -Description "Alpha Caddie: npm run push:live:dp daily. Log: alpha-caddie-web/logs/push-live-dp-scheduled.log"
+} else {
+  $name = if ($TaskName) { $TaskName } else { "AlphaCaddie-PushLive-PGA-9pm" }
+  $at = if ($TimeLocal) { $TimeLocal } else { "21:00" }
+  Register-OneTourTask -Name $name -At $at -TourArg "pga" -Description "Alpha Caddie: npm run push:live:pga daily. Log: alpha-caddie-web/logs/push-live-pga-scheduled.log"
+}
+
 Write-Host "Wrapper: $wrapper"
-Write-Host "Log: $(Join-Path $logDir 'push-live-scheduled.log')"
-Write-Host ""
+Write-Host "Logs: $logDir"
 Write-Host "WakeToRun works from sleep/hibernate, not if the PC is fully powered off."
-Write-Host "For PC-off nights, keep GitHub Actions workflow 'Nightly push:live' enabled with secret DATAGOLF_API_KEY."
-Write-Host "Remove: Unregister-ScheduledTask -TaskName '$TaskName' -Confirm:`$false"
+Write-Host "Remove: Unregister-ScheduledTask -TaskName 'AlphaCaddie-PushLive-PGA-9pm' -Confirm:`$false"
+Write-Host "Remove: Unregister-ScheduledTask -TaskName 'AlphaCaddie-PushLive-DP-2pm' -Confirm:`$false"

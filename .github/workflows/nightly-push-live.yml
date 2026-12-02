@@ -1,14 +1,7 @@
-# Nightly live-week publish (same as `npm run push:live`).
-# Runs in GitHub Actions so it still runs when your PC is off.
-# Refreshes both trackers:
-#   - O/U projection-tracker (DK / PrizePicks / Sleeper / Underdog / FanDuel / Caesars / Kalshi)
-#   - matchup-tracker (round matchups + 3-balls)
-# and force-refreshes the Betsperts player/course DB into data/betsperts/,
-# then pushes; "Projection Tracker Pages" rebuilds GitHub Pages from the new CSVs.
+# Nightly PGA Tour live publish (npm run push:live:pga).
+# DP World runs separately at 2:00 PM ET via afternoon-push-live-dp.yml.
 #
 # Schedule: every day at 9:00 PM US Eastern (America/New_York), year-round.
-# Use timezone-aware cron (GitHub.com) — the old UTC dual-cron + hour gate always skipped
-# because Actions delays pushed the job past 21:00 ET.
 #
 # One-time setup (repo → Settings → Secrets and variables → Actions):
 #   DATAGOLF_API_KEY          (required)
@@ -16,9 +9,9 @@
 #   DK_SITE_SEGMENT           (optional)
 #   DK_LEAGUE_ID              (optional)
 #
-# Manual run: Actions → "Nightly push:live" → Run workflow
+# Manual run: Actions → "Nightly push:live PGA" → Run workflow
 
-name: Nightly push:live
+name: Nightly push:live PGA
 
 on:
   workflow_dispatch:
@@ -30,11 +23,11 @@ permissions:
   contents: write
 
 concurrency:
-  group: nightly-push-live
+  group: nightly-push-live-pga
   cancel-in-progress: false
 
 jobs:
-  push-live:
+  push-live-pga:
     runs-on: windows-latest
     timeout-minutes: 120
     steps:
@@ -70,7 +63,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: npm run push:live (multi-book O/U + matchup trackers)
+      - name: npm run push:live:pga (multi-book O/U + matchup trackers)
         working-directory: alpha-caddie-web
         env:
           GOLF_MODEL_DIR: ${{ github.workspace }}
@@ -114,4 +107,5 @@ jobs:
           # Betsperts player + course DB → data/betsperts (soft inside refresh:live)
           GOLF_SKIP_BETSPERTS: "0"
           GOLF_BETSPERTS_FORCE: "1"
-        run: npm run push:live
+          GOLF_LIVE_PROJECTION_TOURS: "pga"
+        run: npm run push:live:pga

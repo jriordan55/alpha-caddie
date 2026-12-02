@@ -39,6 +39,30 @@ export function liveInPlayFilename(tour) {
   return t === "pga" ? "live-in-play-pga.json" : `live-in-play-${t}.json`;
 }
 
+/** Concurrent DP World slots (DataGolf exposes one euro field feed + a separate in-play event). */
+export const EURO_EVENT_SLOTS = Object.freeze(["a", "b"]);
+
+export function normalizeEuroEventSlot(slot) {
+  const s = String(slot || "a").trim().toLowerCase();
+  return s === "b" || s === "2" || s === "secondary" ? "b" : "a";
+}
+
+export function euroProjectionsFilename(slot = "a") {
+  return normalizeEuroEventSlot(slot) === "b" ? "projections-euro-b.json" : "projections-euro.json";
+}
+
+export function euroLiveInPlayFilename(slot = "a") {
+  return normalizeEuroEventSlot(slot) === "b" ? "live-in-play-euro-b.json" : "live-in-play-euro.json";
+}
+
+export function euroWeekPrecomputeFilename(slot = "a") {
+  return normalizeEuroEventSlot(slot) === "b" ? "app_week_precompute-euro-b.json" : "app_week_precompute-euro.json";
+}
+
+export function euroCourseKeyStatsFilename(slot = "a") {
+  return normalizeEuroEventSlot(slot) === "b" ? "course_key_stats-euro-b.json" : "course_key_stats-euro.json";
+}
+
 /** Legacy single-file names (PGA alias for backward compatibility). */
 export const LEGACY_PROJECTIONS_FILE = "projections.json";
 export const LEGACY_LIVE_IN_PLAY_FILE = "live-in-play.json";

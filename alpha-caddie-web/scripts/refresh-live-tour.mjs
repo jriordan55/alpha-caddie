@@ -21,8 +21,11 @@ const REPO_ROOT = path.resolve(WEB_ROOT, "..");
 
 const tour = normalizeTourCode(process.env.GOLF_DATAGOLF_TOUR || process.env.GOLF_TOUR || "pga");
 const pathEnv = { ...process.env, GOLF_DATAGOLF_TOUR: tour, GOLF_TOUR: tour };
-delete pathEnv.GOLF_PROJECTIONS_FILE;
-delete pathEnv.GOLF_LIVE_IN_PLAY_FILE;
+// Keep explicit overrides (concurrent DP World slot B → projections-euro-b.json).
+const forceProj = String(process.env.GOLF_PROJECTIONS_FILE || "").trim();
+const forceLive = String(process.env.GOLF_LIVE_IN_PLAY_FILE || "").trim();
+if (!forceProj) delete pathEnv.GOLF_PROJECTIONS_FILE;
+if (!forceLive) delete pathEnv.GOLF_LIVE_IN_PLAY_FILE;
 const paths = resolveProjectionPaths(WEB_ROOT, pathEnv);
 
 function envTruthy(name, defaultVal) {

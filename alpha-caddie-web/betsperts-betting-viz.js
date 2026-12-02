@@ -76,17 +76,20 @@
 
   function fillEmpty(el, msg) {
     if (!el) return;
-    el.innerHTML = `<p class="bbv-empty">${msg || "Betsperts data not loaded for this venue."}</p>`;
+    el.innerHTML = `<p class="bbv-empty">${msg || "Course data not loaded for this venue."}</p>`;
   }
 
-  /** 1. Hole scoring map */
+  /** 1. Hole scoring map — Betsperts hole_stats only; blank when missing (no placeholder copy). */
   function renderHoleMap(host, rec) {
     if (!host) return;
+    const section = host.closest(".bbv-section");
     const holes = Array.isArray(rec?.hole_stats) ? rec.hole_stats : [];
     if (!holes.length) {
-      fillEmpty(host, "No hole stats for this course yet.");
+      host.replaceChildren();
+      if (section) section.hidden = true;
       return;
     }
+    if (section) section.hidden = false;
     const maxAbs = Math.max(0.15, ...holes.map((h) => Math.abs(num(h.avg_plus_minus, 0))));
     host.innerHTML = `<div class="bbv-hole-grid" role="list">${holes
       .map((h) => {
@@ -180,7 +183,7 @@
         </li>`;
       })
       .join("")}</ol>
-      <p class="bbv-caption">Betsperts correlated courses — compare historical scoring / BoB / accuracy when venue sample is thin.</p>`;
+      <p class="bbv-caption">Correlated courses — compare historical scoring / BoB / accuracy when venue sample is thin.</p>`;
   }
 
   /** 4. Condition fit radar (canvas) */
@@ -212,7 +215,7 @@
     if (axes.length < 3) {
       ctx.fillStyle = getComputedStyle(document.body).getPropertyValue("--muted") || "#888";
       ctx.font = "13px Inter, sans-serif";
-      ctx.fillText("Need Betsperts player splits for this golfer.", 24, h / 2);
+      ctx.fillText("Need player condition splits for this golfer.", 24, h / 2);
       return;
     }
     const cx = w / 2;
@@ -305,7 +308,7 @@
       <thead><tr><th>Golfer</th>${cols.map((c) => `<th class="num">${c.label}</th>`).join("")}</tr></thead>
       <tbody>${body || `<tr><td colspan="4">No field players</td></tr>`}</tbody>
     </table></div>
-    <p class="bbv-caption">SG under venue-relevant Rabbit Hole splits (green surface / length / scoring). Hot = positive fit for matchups &amp; outs.</p>`;
+    <p class="bbv-caption">SG under venue-relevant condition splits (green surface / length / scoring). Hot = positive fit for matchups &amp; outs.</p>`;
   }
 
   /** 6. Green surface sparkline */

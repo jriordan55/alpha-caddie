@@ -19,8 +19,8 @@
     onload="this.media='all'"
   />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" /></noscript>
-  <link rel="stylesheet" href="styles.css?v=48" />
-  <link rel="stylesheet" href="betsperts-betting-viz.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=67" />
+  <link rel="stylesheet" href="betsperts-betting-viz.css?v=3" />
   <link rel="preconnect" href="https://pga-tour-res.cloudinary.com" crossorigin />
 </head>
 <body>
@@ -49,6 +49,7 @@
         <button type="button" class="ou-toggle-btn active" data-proj-tour="pga" role="tab" aria-selected="true">PGA</button>
         <button type="button" class="ou-toggle-btn" data-proj-tour="euro" role="tab" aria-selected="false">DP World</button>
       </div>
+      <div class="app-euro-event-toggle ou-view-toggle-wrap" id="euro-event-toggle" role="tablist" aria-label="DP World event" hidden></div>
     </div>
   </header>
 
@@ -124,6 +125,10 @@
                 <button type="button" class="ou-toggle-btn active" data-proj-tour="pga" role="tab" aria-selected="true">PGA</button>
                 <button type="button" class="ou-toggle-btn" data-proj-tour="euro" role="tab" aria-selected="false">DP World</button>
               </div>
+            </div>
+            <div class="ou-view-toggle-wrap ou-euro-event-toggle-wrap" id="ou-euro-event-toggle" aria-label="DP World event" hidden>
+              <span class="ou-view-label">Event</span>
+              <div class="ou-view-toggle" role="tablist" id="ou-euro-event-toggle-btns"></div>
             </div>
             <span class="toolbar-label muted ou-pricing-badge" id="ou-pricing-badge" title="Edges use Prop Pricing Model (distribution P vs posted break-even)">Prop pricing</span>
             <label class="toolbar-label ou-filter-field ou-golfer-inline">Golfer
@@ -227,27 +232,86 @@
           <div id="ou-weather-wave-summary" class="weather-auto-note text-muted" role="status" aria-live="polite"></div>
         </div>
       </div>
+
+      <article class="pal-card" id="price-any-line" aria-labelledby="pal-title">
+        <header class="pal-head">
+          <p class="pal-kicker">Price any line</p>
+          <h3 class="pal-title" id="pal-title">Check a line from your book</h3>
+          <p class="pal-lede">
+            Pick the player, round and line you see in your app. Enter both prices to compare against the book;
+            one price is enough for expected value.
+          </p>
+        </header>
+        <div class="pal-grid">
+          <div class="pal-controls">
+            <label class="pal-field">Player
+              <select id="pal-player" aria-label="Player for price any line"></select>
+            </label>
+            <div class="pal-field">
+              <span class="pal-field-lab">Round</span>
+              <div class="pal-seg" id="pal-round" role="group" aria-label="Round">
+                <button type="button" class="pal-seg-btn" data-pal-round="1">R1</button>
+                <button type="button" class="pal-seg-btn" data-pal-round="2">R2</button>
+                <button type="button" class="pal-seg-btn" data-pal-round="3">R3</button>
+                <button type="button" class="pal-seg-btn" data-pal-round="4">R4</button>
+              </div>
+            </div>
+            <div class="pal-field">
+              <span class="pal-field-lab">Stat</span>
+              <div class="pal-seg" id="pal-stat" role="group" aria-label="Stat">
+                <button type="button" class="pal-seg-btn" data-pal-stat="Fairways hit">Fairways</button>
+                <button type="button" class="pal-seg-btn is-on" data-pal-stat="GIR">Greens</button>
+              </div>
+            </div>
+            <div class="pal-line-row">
+              <label class="pal-field">Line
+                <input id="pal-line" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="12.5" />
+              </label>
+              <label class="pal-field">Over
+                <input id="pal-odds-over" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="-110" />
+              </label>
+              <label class="pal-field">Under
+                <input id="pal-odds-under" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="-110" />
+              </label>
+            </div>
+          </div>
+          <div class="pal-result" id="pal-result" aria-live="polite">
+            <div class="pal-result-top">
+              <div class="pal-player-meta">
+                <div id="pal-avatar" class="pal-avatar"></div>
+                <div>
+                  <div class="pal-player-name" id="pal-player-name">—</div>
+                  <div class="pal-player-sub" id="pal-player-sub">—</div>
+                </div>
+              </div>
+              <div class="pal-proj-block">
+                <div class="pal-proj-num" id="pal-proj-num">—</div>
+                <div class="pal-proj-cap" id="pal-proj-cap">PROJ</div>
+              </div>
+            </div>
+            <canvas id="pal-chart" width="640" height="180" aria-label="Outcome probability distribution"></canvas>
+            <div class="pal-metrics">
+              <div class="pal-metric">
+                <div class="pal-metric-lab">Model Over</div>
+                <div class="pal-metric-val" id="pal-model-over">—</div>
+                <div class="pal-metric-sub" id="pal-model-fair">—</div>
+              </div>
+              <div class="pal-metric">
+                <div class="pal-metric-lab">Book Over</div>
+                <div class="pal-metric-val" id="pal-book-over">—</div>
+                <div class="pal-metric-sub" id="pal-book-sub">margin removed</div>
+              </div>
+              <div class="pal-metric pal-metric--best" id="pal-best">
+                <div class="pal-metric-lab" id="pal-best-lab">Best</div>
+                <div class="pal-metric-val" id="pal-best-val">—</div>
+                <div class="pal-metric-sub" id="pal-best-sub">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
       <p id="ou-dk-status-note" class="ou-dk-status-note muted" hidden role="status" aria-live="polite"></p>
-      <div class="leaderboard-card bbv-card bbv-card-ou" id="bbv-ou-block">
-        <div class="bbv-card-head">
-          <div>
-            <h3 class="bbv-title">Course market leans</h3>
-            <p class="bbv-sub">From Betsperts course metrics · model vs book</p>
-          </div>
-        </div>
-        <div id="bbv-lean-chips-ev" class="bbv-section"></div>
-        <div class="bbv-fit-grid">
-          <div class="bbv-section">
-            <h4 class="bbv-section-title">Model vs book waterfall</h4>
-            <div id="bbv-waterfall"></div>
-          </div>
-          <div class="bbv-section">
-            <h4 class="bbv-section-title">Mismatch finder</h4>
-            <canvas id="bbv-mismatch" width="480" height="300" aria-label="Book vs model mismatch scatter"></canvas>
-            <p class="bbv-caption">Color = green-surface fit. Far above y=x → model likes Under vs book.</p>
-          </div>
-        </div>
-      </div>
       <div class="ou-table-scroll-shell" id="ou-table-scroll-shell">
         <button type="button" class="ou-table-scroll-btn ou-table-scroll-btn-left" id="ou-table-scroll-left" aria-label="Scroll table left" hidden>‹</button>
         <button type="button" class="ou-table-scroll-btn ou-table-scroll-btn-right" id="ou-table-scroll-right" aria-label="Scroll table right" hidden>›</button>
@@ -267,6 +331,26 @@
         <div class="ou-chart-wrap">
           <canvas id="ou-chart-canvas" width="800" height="240" aria-label="P(under) by line"></canvas>
           <div id="ou-chart-tooltip" class="ou-chart-tooltip" hidden></div>
+        </div>
+      </div>
+      <div class="leaderboard-card bbv-card bbv-card-ou" id="bbv-ou-block">
+        <div class="bbv-card-head">
+          <div>
+            <h3 class="bbv-title">Course market leans</h3>
+            <p class="bbv-sub">Course metrics · model vs book</p>
+          </div>
+        </div>
+        <div id="bbv-lean-chips-ev" class="bbv-section"></div>
+        <div class="bbv-fit-grid">
+          <div class="bbv-section">
+            <h4 class="bbv-section-title">Model vs book waterfall</h4>
+            <div id="bbv-waterfall"></div>
+          </div>
+          <div class="bbv-section">
+            <h4 class="bbv-section-title">Mismatch finder</h4>
+            <canvas id="bbv-mismatch" width="480" height="300" aria-label="Book vs model mismatch scatter"></canvas>
+            <p class="bbv-caption">Color = green-surface fit. Far above y=x → model likes Under vs book.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -353,13 +437,13 @@
           </div>
           <div id="props-trends-book-lines" class="props-trends-book-lines" aria-label="Book lines"></div>
           <div id="props-trends-kpis" class="props-trends-kpis" aria-label="Summary averages"></div>
-          <div id="props-rh-kpis" class="props-rh-kpis" aria-label="Rabbit Hole summary" hidden></div>
+          <div id="props-rh-kpis" class="props-rh-kpis" aria-label="Form summary" hidden></div>
         </div>
         <button type="button" class="ev-help-btn tab-help-btn props-tab-help-btn" data-tab-help="props" aria-label="Help: Historical Trends tab">?</button>
       </div>
-      <div class="props-course-cats" id="props-course-cats" aria-label="Rabbit Hole course categories" hidden>
+      <div class="props-course-cats" id="props-course-cats" aria-label="Course categories" hidden>
         <div class="props-course-cats-head">
-          <span class="props-course-cats-eyebrow">Rabbit Hole · course categories</span>
+          <span class="props-course-cats-eyebrow">Course categories</span>
           <span class="props-course-cats-venue" id="props-course-cats-venue"></span>
         </div>
         <div class="props-course-cats-chips" id="props-course-cats-chips"></div>
@@ -367,7 +451,7 @@
       <div class="props-trends-body">
         <div class="props-trends-main-row">
         <div class="props-trends-chart-wrap">
-          <p class="props-rh-source-pill" id="props-rh-source-pill" hidden>Rabbit Hole</p>
+          <p class="props-rh-source-pill" id="props-rh-source-pill" hidden>Course form</p>
           <canvas id="props-trend-canvas" width="800" height="220" aria-label="Historical round bar chart"></canvas>
           <div id="props-chart-tooltip" class="props-chart-tooltip" hidden></div>
           <p class="props-chart-line-legend" id="props-chart-line-legend" hidden><span class="props-chart-line-legend-chip" aria-hidden="true"></span> Line</p>
@@ -384,14 +468,14 @@
           </div>
         </div>
         <aside class="props-trends-sidebar" aria-label="Historical trend filters">
-          <div class="toolbar weather-toolbar weather-toolbar-compact props-rh-filters-panel" aria-label="Rabbit Hole filters">
-            <span class="weather-toolbar-title">Rabbit Hole filters</span>
-            <p class="props-rh-filters-note">Rabbit Hole · this week’s field only · last 3 seasons</p>
+          <div class="toolbar weather-toolbar weather-toolbar-compact props-rh-filters-panel" aria-label="Form filters">
+            <span class="weather-toolbar-title">Form filters</span>
+            <p class="props-rh-filters-note">This week’s field · last 3 seasons</p>
             <label class="toolbar-label">Timeframe
-              <select id="props-rh-timeframe" title="Rabbit Hole rolling rounds / season"></select>
+              <select id="props-rh-timeframe" title="Rolling rounds / season"></select>
             </label>
             <div id="props-rh-filter-dims" class="props-rh-filter-dims"></div>
-            <button type="button" class="props-rh-filters-reset" id="props-rh-filters-reset">Clear RH filters</button>
+            <button type="button" class="props-rh-filters-reset" id="props-rh-filters-reset">Clear filters</button>
           </div>
           <div class="toolbar weather-toolbar weather-toolbar-compact" aria-label="Historical trend filters">
             <span class="weather-toolbar-title">Weather / round (history chart)</span>
@@ -576,227 +660,137 @@
     </section>
 
     <!-- Course = info + fit + breakdown -->
-    <section id="panel-course" class="panel course-key-stats-panel course-breakdown-panel" role="tabpanel" hidden>
-      <div class="cks-shell">
-        <article class="cks-tool" aria-label="Course Key Stats">
-          <header class="cks-tool-head">
-            <h2 class="cks-tool-title">Course</h2>
-            <p class="cks-venue" id="cks-venue-line"></p>
-          </header>
-          <div class="cks-body">
-            <div class="cks-wins-head">
-              <span class="cks-wins-label">What wins here</span>
-              <span class="cks-wins-legend" aria-hidden="true">
-                <span class="cks-wins-legend-item"><i class="cks-swatch cks-swatch--venue"></i>Venue</span>
-                <span class="cks-wins-legend-item"><i class="cks-swatch cks-swatch--tour"></i>Tour avg</span>
-              </span>
-            </div>
-            <div class="cks-bars" id="cks-bars" role="list"></div>
-            <p class="cks-empty text-muted" id="cks-empty" hidden></p>
-            <div class="cks-best" id="cks-best">
-              <span class="cks-best-lab">Best in field</span>
-              <div class="cks-best-player" id="cks-best-player"></div>
-              <span class="cks-best-fit" id="cks-best-fit"></span>
-            </div>
-            <button type="button" class="cks-open-link" id="cks-open-field">Open course key stats →</button>
+    <section id="panel-course" class="panel course-fit-tool-panel" role="tabpanel" hidden>
+      <article class="cft-shell" aria-label="Course Fit">
+        <header class="cft-hero">
+          <div class="cft-hero-copy">
+            <h2 class="cft-hero-title">How courses play, and who travels between them</h2>
+            <p class="cft-hero-meta" id="cft-hero-meta">Course DNA · similar venues · field fit</p>
           </div>
+          <label class="cft-course-pick">
+            <span>Course</span>
+            <select id="cft-course-select" aria-label="Course for fit tool"></select>
+          </label>
+        </header>
 
-          <section class="cks-field-block" id="cks-field-block" hidden>
-            <div class="cks-field-head">
-              <h3 class="cks-field-title">Field rankings · tour-relative fit</h3>
-            </div>
-            <div class="cks-table-wrap">
-              <table class="cks-field-table" id="cks-field-table">
-                <thead>
-                  <tr id="cks-field-thead-row">
-                    <th scope="col">#</th>
-                    <th scope="col">Golfer</th>
-                    <th scope="col" class="num">Fit</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              </table>
-            </div>
-          </section>
-        </article>
+        <section class="cft-section" id="cft-dna-section" aria-labelledby="cft-dna-kicker">
+          <p class="cft-kicker" id="cft-dna-kicker">1 Course DNA</p>
+          <h3 class="cft-section-title" id="cft-dna-title">What separates the field here</h3>
+          <p class="cft-section-sub" id="cft-dna-sub">Shares of how much each skill explains scoring spread vs tour average.</p>
+          <div class="cft-traits" id="cft-traits"></div>
+          <div class="cft-dna-bars" id="cft-dna-bars" role="list"></div>
+          <div class="cft-stat-grid" id="cft-stat-grid"></div>
+        </section>
 
-        <article class="cb-tool" aria-label="Course Breakdown" style="margin-top:18px">
-          <header class="cb-tool-head">
-            <div>
-              <h2 class="cb-tool-title" id="course-info-name"></h2>
-              <p class="cb-tool-sub" id="course-info-loc"></p>
-              <p class="cb-tool-meta" id="course-info-par"></p>
-            </div>
-            <div class="cb-fact-chips" id="cb-fact-chips"></div>
-          </header>
-
-          <div class="cb-body">
-            <div class="cb-grid-2">
-              <section class="cb-panel" aria-labelledby="cb-need-title">
-                <h3 class="cb-panel-title" id="cb-need-title">What you need to do well</h3>
-                <p class="cb-panel-sub">Venue demand vs tour average</p>
-                <div class="cb-compare-legend" aria-hidden="true">
-                  <span class="cb-compare-legend-item"><i class="cb-swatch cb-swatch--venue"></i>Venue</span>
-                  <span class="cb-compare-legend-item"><i class="cb-swatch cb-swatch--tour"></i>Tour avg</span>
-                </div>
-                <div class="cb-bars cb-bars--compare" id="cb-need-bars" role="list"></div>
-                <p class="cb-empty" id="cb-need-empty" hidden></p>
-              </section>
-              <section class="cb-panel" aria-labelledby="cb-problems-title">
-                <h3 class="cb-panel-title" id="cb-problems-title">What can cause problems</h3>
-                <p class="cb-panel-sub">Venue pressure vs tour average</p>
-                <div class="cb-compare-legend" aria-hidden="true">
-                  <span class="cb-compare-legend-item"><i class="cb-swatch cb-swatch--warn"></i>Venue</span>
-                  <span class="cb-compare-legend-item"><i class="cb-swatch cb-swatch--tour"></i>Tour avg</span>
-                </div>
-                <div class="cb-bars cb-bars--compare" id="cb-problems-bars" role="list"></div>
-                <p class="cb-empty" id="cb-problems-empty" hidden></p>
-              </section>
-            </div>
-
-            <section class="cb-panel" aria-labelledby="cb-corr-title">
-              <h3 class="cb-panel-title" id="cb-corr-title">Skills that correlate with success here</h3>
-              <p class="cb-panel-sub">Venue finish correlation vs tour-average venue (last 3 events)</p>
-              <div class="cb-table-wrap">
-                <table class="cb-table" id="cb-correlate-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Metric</th>
-                      <th scope="col" class="num">Venue</th>
-                      <th scope="col" class="num">Tour</th>
-                      <th scope="col" class="num">Lift</th>
-                      <th scope="col">Best in field</th>
-                    </tr>
-                  </thead>
-                  <tbody></tbody>
-                </table>
-              </div>
-              <p class="cb-empty" id="cb-corr-empty" hidden></p>
-            </section>
-
-            <section class="cb-panel" aria-labelledby="cb-app-title">
-              <h3 class="cb-panel-title" id="cb-app-title">Approach distance leaders (YTD)</h3>
-              <div class="cb-table-wrap">
-                <table class="cb-table" id="cb-approach-leaders-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Window</th>
-                      <th scope="col">#1</th>
-                      <th scope="col">#2</th>
-                      <th scope="col">#3</th>
-                    </tr>
-                  </thead>
-                  <tbody></tbody>
-                </table>
-              </div>
-              <p class="cb-empty" id="cb-approach-leaders-empty" hidden>No approach-skill sample for this field yet.</p>
-            </section>
-
-            <section class="cb-panel" aria-labelledby="cb-fit-title">
-              <h3 class="cb-panel-title" id="cb-fit-title">Who fits vs who struggles</h3>
-              <div class="cb-fit-grid">
-                <div>
-                  <h4 class="cb-fit-label">Best among top field</h4>
-                  <div class="cb-table-wrap">
-                    <table class="cb-table" id="cb-fits-table">
-                      <thead>
-                        <tr>
-                          <th scope="col">Golfer</th>
-                          <th scope="col" class="num">Fit</th>
-                          <th scope="col">Skill</th>
-                        </tr>
-                      </thead>
-                      <tbody></tbody>
-                    </table>
-                  </div>
-                </div>
-                <div>
-                  <h4 class="cb-fit-label">Top field — weakest on key skills</h4>
-                  <div class="cb-table-wrap">
-                    <table class="cb-table" id="cb-struggles-table">
-                      <thead>
-                        <tr>
-                          <th scope="col">Golfer</th>
-                          <th scope="col" class="num">Fit</th>
-                          <th scope="col">Skill</th>
-                        </tr>
-                      </thead>
-                      <tbody></tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <div class="cb-grid-2">
-              <section class="cb-panel cb-panel--viz">
-                <h3 class="cb-panel-title">Strokes gained distribution</h3>
-                <div class="course-breakdown-viz-grid">
-                  <div class="course-breakdown-chart-col">
-                    <canvas id="course-sg-donut" width="360" height="360" aria-label="Strokes gained distribution donut chart"></canvas>
-                    <div class="course-breakdown-legend" id="course-sg-legend"></div>
-                  </div>
-                  <div class="course-breakdown-impact-col">
-                    <div class="course-breakdown-impact-course" id="course-sg-impact-course"></div>
-                    <div class="course-breakdown-impact-list" id="course-sg-impact-list"></div>
-                  </div>
-                </div>
-              </section>
-              <section class="cb-panel cb-panel--viz">
-                <h3 class="cb-panel-title">Approach shot mix</h3>
-                <p class="cb-panel-sub" id="course-approach-mix-sub">Venue demand from the course model</p>
-                <div class="course-breakdown-viz-grid">
-                  <div class="course-breakdown-chart-col">
-                    <canvas id="course-approach-donut" width="360" height="360" aria-label="Approach shot distribution donut chart"></canvas>
-                    <div class="course-breakdown-legend" id="course-approach-legend"></div>
-                  </div>
-                  <div class="course-breakdown-impact-col">
-                    <div class="course-breakdown-impact-course" id="course-approach-impact-course"></div>
-                    <div class="course-breakdown-impact-list" id="course-approach-impact-list"></div>
-                    <p class="course-breakdown-empty text-muted" id="course-approach-empty" hidden></p>
-                  </div>
-                </div>
-              </section>
-            </div>
-
-            <section class="cb-panel" id="bbv-breakdown-block">
-              <div class="bbv-card-head">
-                <div>
-                  <h3 class="cb-panel-title">Betting course board</h3>
-                  <p class="cb-panel-sub">Rabbit Hole hole map · course vs Tour · correlated · <span id="bbv-course-label">—</span></p>
-                </div>
-                <label class="bbv-player-label">Golfer
-                  <select id="bbv-player" aria-label="Golfer for betting visuals"></select>
-                </label>
-              </div>
-              <div class="bbv-section">
-                <h4 class="bbv-section-title">Hole scoring map</h4>
-                <div id="bbv-hole-map"></div>
-              </div>
-              <div class="bbv-section">
-                <h4 class="bbv-section-title">Course vs Tour</h4>
-                <div id="bbv-gauges"></div>
-              </div>
-              <div class="bbv-section">
-                <h4 class="bbv-section-title">Correlated courses</h4>
-                <div id="bbv-correlated"></div>
-              </div>
-              <div class="bbv-section">
-                <h4 class="bbv-section-title">Market leans</h4>
-                <div id="bbv-lean-chips"></div>
-              </div>
-            </section>
+        <section class="cft-section" id="cft-alike-section" aria-labelledby="cft-alike-kicker">
+          <p class="cft-kicker" id="cft-alike-kicker">2 Courses that play alike</p>
+          <h3 class="cft-section-title" id="cft-alike-title">Closest matches</h3>
+          <p class="cft-section-sub">Style match from DNA finish-predictiveness · same-player residual gain when available.</p>
+          <div class="cb-table-wrap">
+            <table class="cb-table cft-table" id="cft-alike-table">
+              <thead>
+                <tr>
+                  <th>Course</th>
+                  <th class="num">Similarity</th>
+                  <th class="num">Style match</th>
+                  <th class="num">Same players gain?</th>
+                  <th class="num">Overlap n</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
           </div>
-        </article>
+          <p class="desk-empty" id="cft-alike-empty" hidden>No similar courses scored yet.</p>
+        </section>
 
-        <!-- Kept for legacy JS writers; hidden in new layout -->
-        <div id="course-info-stats" hidden></div>
-        <div id="course-boxplot-grid" hidden></div>
-        <div id="course-skill-grid" hidden></div>
-        <div id="course-boxplot-tooltip" hidden></div>
-        <div id="course-breakdown-insights-card" hidden>
-          <div id="course-breakdown-insights-body"></div>
-        </div>
+        <section class="cft-section" id="cft-cross-section" aria-labelledby="cft-cross-kicker">
+          <p class="cft-kicker" id="cft-cross-kicker">3 Crossover lab</p>
+          <div class="cft-cross-head">
+            <h3 class="cft-section-title" id="cft-cross-title">Compare courses</h3>
+            <label class="cft-course-pick cft-course-pick--compact">
+              <span>Compare with</span>
+              <select id="cft-compare-select" aria-label="Compare course"></select>
+            </label>
+          </div>
+          <p class="cft-section-sub" id="cft-cross-sub">Side-by-side DNA and scoring profile. Bars scaled across the course table.</p>
+          <div class="cft-compare-meta" id="cft-compare-meta"></div>
+          <div class="cft-compare-bars" id="cft-compare-bars"></div>
+          <div class="cft-cross-kpis" id="cft-cross-kpis"></div>
+        </section>
+
+        <section class="cft-section" id="cft-field-section" aria-labelledby="cft-field-kicker">
+          <p class="cft-kicker" id="cft-field-kicker">4 This week’s field</p>
+          <h3 class="cft-section-title" id="cft-field-title">Who fits</h3>
+          <p class="cft-section-sub" id="cft-field-sub">
+            Extra strokes per round from skill match to this course, on top of overall level.
+          </p>
+          <div class="cft-field-tools">
+            <label class="cft-search-lab">Search
+              <input type="search" id="cft-field-search" placeholder="Search player" autocomplete="off" spellcheck="false" />
+            </label>
+          </div>
+          <div class="cb-table-wrap">
+            <table class="cb-table cft-table" id="cft-field-table">
+              <thead>
+                <tr>
+                  <th class="num">#</th>
+                  <th>Player</th>
+                  <th class="num">Course fit (str/rd)</th>
+                  <th>Why</th>
+                  <th class="num">Form (1 yr)</th>
+                  <th>Here before</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="desk-empty" id="cft-field-empty" hidden>Load projections for this field to score course fit.</p>
+        </section>
+      </article>
+
+      <!-- Legacy hooks kept hidden so older writers do not throw -->
+      <div hidden aria-hidden="true">
+        <div id="cks-bars"></div>
+        <div id="cks-empty"></div>
+        <div id="cks-venue-line"></div>
+        <div id="cks-traits"></div>
+        <div id="cks-ranks"></div>
+        <div id="cks-rank-predictiveness"></div>
+        <div id="cks-rank-history"></div>
+        <div id="cks-correlated"></div>
+        <div id="cks-correlated-list"></div>
+        <div id="cks-best-player"></div>
+        <div id="cks-best-fit"></div>
+        <div id="cks-field-block"></div>
+        <table id="cks-field-table"><thead><tr id="cks-field-thead-row"></tr></thead><tbody></tbody></table>
+        <button type="button" id="cks-open-field"></button>
+        <div id="course-info-name"></div>
+        <div id="course-info-loc"></div>
+        <div id="course-info-par"></div>
+        <div id="cb-fact-chips"></div>
+        <table id="cb-correlate-table"><tbody></tbody></table>
+        <div id="cb-corr-empty"></div>
+        <canvas id="course-sg-donut" width="1" height="1"></canvas>
+        <div id="course-sg-legend"></div>
+        <div id="course-sg-impact-course"></div>
+        <div id="course-sg-impact-list"></div>
+        <canvas id="course-approach-donut" width="1" height="1"></canvas>
+        <div id="course-approach-legend"></div>
+        <div id="course-approach-impact-course"></div>
+        <div id="course-approach-impact-list"></div>
+        <div id="course-approach-empty"></div>
+        <div id="bbv-breakdown-block"></div>
+        <div id="bbv-course-label"></div>
+        <select id="bbv-player"></select>
+        <div id="bbv-hole-map"></div>
+        <div id="bbv-gauges"></div>
+        <div id="bbv-correlated"></div>
+        <div id="bbv-lean-chips"></div>
+        <div id="course-info-stats"></div>
+        <div id="course-boxplot-grid"></div>
+        <div id="course-skill-grid"></div>
+        <div id="course-boxplot-tooltip"></div>
+        <div id="course-breakdown-insights-card"><div id="course-breakdown-insights-body"></div></div>
       </div>
     </section>
 
@@ -917,18 +911,248 @@
       </article>
     </section>
 
-    <!-- Research: counting + weather/surface/wave -->
+    <!-- Research: form / conditions / leaderboard trends / counting -->
     <section id="panel-research" class="panel desk-tool-panel" role="tabpanel" hidden>
       <article class="desk-tool">
         <header class="desk-tool-head">
           <div>
             <h2 class="desk-tool-title">Research</h2>
-            <p class="desk-tool-sub" id="research-active-label">Toggle metrics and filters — table updates live</p>
+            <p class="desk-tool-sub" id="research-active-label">Form · conditions &amp; draw · leaderboard trends · counting</p>
           </div>
         </header>
         <div class="desk-tool-body">
           <div class="research-venue-strip" id="research-venue-strip"></div>
 
+          <nav class="research-subnav" id="research-subnav" aria-label="Research views">
+            <button type="button" class="research-subnav-btn is-on" data-research-view="players">Player trends</button>
+            <button type="button" class="research-subnav-btn" data-research-view="form">Form tracker</button>
+            <button type="button" class="research-subnav-btn" data-research-view="conditions">Conditions &amp; draw</button>
+            <button type="button" class="research-subnav-btn" data-research-view="trends">Leaderboard trends</button>
+            <button type="button" class="research-subnav-btn" data-research-view="counting">Counting &amp; impact</button>
+          </nav>
+
+          <!-- Player trends (rolling / YTD / course) -->
+          <div class="research-view" id="research-view-players">
+            <section class="cb-panel pt-panel">
+              <header class="pt-head">
+                <div>
+                  <h3 class="cb-panel-title" id="pt-title">Player trends</h3>
+                  <p class="cb-panel-sub" id="pt-venue-line">Rolling hit rates · this field</p>
+                </div>
+                <div class="pt-course-avgs" id="pt-course-avgs" aria-label="Course averages"></div>
+              </header>
+
+              <div class="pt-metric-tabs" id="pt-metric-tabs" role="tablist" aria-label="Trend market">
+                <button type="button" class="pt-metric-tab is-on" data-pt-metric="total">Round score</button>
+                <button type="button" class="pt-metric-tab" data-pt-metric="fairways">Fairways hit</button>
+                <button type="button" class="pt-metric-tab" data-pt-metric="gir">Greens in regulation</button>
+                <button type="button" class="pt-metric-tab" data-pt-metric="birdies">Birdies or better</button>
+              </div>
+
+              <div class="pt-filters">
+                <div class="pt-filter-row">
+                  <span class="pt-filter-lab">Side</span>
+                  <div class="pal-seg" id="pt-side" role="group" aria-label="Over or under">
+                    <button type="button" class="pal-seg-btn" data-pt-side="over">Over</button>
+                    <button type="button" class="pal-seg-btn is-on" data-pt-side="under">Under</button>
+                  </div>
+                </div>
+                <div class="pt-filter-row">
+                  <span class="pt-filter-lab">Hit rate</span>
+                  <div class="pal-seg" id="pt-window" role="group" aria-label="Rolling window">
+                    <button type="button" class="pal-seg-btn" data-pt-window="5">L5</button>
+                    <button type="button" class="pal-seg-btn" data-pt-window="10">L10</button>
+                    <button type="button" class="pal-seg-btn is-on" data-pt-window="20">L20</button>
+                    <button type="button" class="pal-seg-btn" data-pt-window="40">L40</button>
+                    <button type="button" class="pal-seg-btn" data-pt-window="ytd">YTD</button>
+                    <button type="button" class="pal-seg-btn" data-pt-window="course">Course</button>
+                  </div>
+                </div>
+                <div class="pt-filter-row">
+                  <span class="pt-filter-lab">Rounds</span>
+                  <div class="pal-seg" id="pt-scope" role="group" aria-label="Round scope">
+                    <button type="button" class="pal-seg-btn is-on" data-pt-scope="all">As played</button>
+                    <button type="button" class="pal-seg-btn" data-pt-scope="course">This course</button>
+                  </div>
+                </div>
+                <div class="pt-filter-row pt-filter-row--tools">
+                  <label class="pt-search-lab">Search
+                    <input type="search" id="pt-search" placeholder="Search player" autocomplete="off" spellcheck="false" />
+                  </label>
+                  <label class="pt-search-lab">Sort
+                    <select id="pt-sort">
+                      <option value="hit" selected>Hit rate</option>
+                      <option value="name">Name</option>
+                      <option value="proj">Projection</option>
+                      <option value="avg">Window avg</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <p class="desk-empty" id="pt-status" hidden></p>
+              <div class="pt-cards" id="pt-cards"></div>
+              <p class="desk-empty" id="pt-empty" hidden>No chartable rounds for this filter yet.</p>
+            </section>
+          </div>
+
+          <!-- Form tracker -->
+          <div class="research-view" id="research-view-form" hidden>
+            <section class="cb-panel">
+              <h3 class="cb-panel-title">Who’s playing well right now</h3>
+              <p class="cb-panel-sub" id="research-form-lede">
+                Field form from your model windows. Further right = better form; higher = recent rounds beating the earlier stretch.
+              </p>
+              <div class="research-form-toolbar">
+                <div class="pal-seg" id="research-form-window" role="group" aria-label="Form lookback">
+                  <button type="button" class="pal-seg-btn" data-form-window="12">L12</button>
+                  <button type="button" class="pal-seg-btn is-on" data-form-window="24">L24</button>
+                  <button type="button" class="pal-seg-btn" data-form-window="50">L50</button>
+                </div>
+                <label class="research-form-toggle">
+                  <input type="checkbox" id="research-form-draw-adj" />
+                  Adjust for this week’s draw
+                </label>
+              </div>
+              <div class="research-form-layout">
+                <div class="research-form-chart-col">
+                  <div class="research-form-chart-frame">
+                    <canvas id="research-form-scatter" width="960" height="420" aria-label="Form vs momentum scatter"></canvas>
+                  </div>
+                  <p class="desk-empty" id="research-form-chart-note"></p>
+                </div>
+                <aside class="research-form-side" aria-label="Form trends">
+                  <div class="research-form-side-block">
+                    <h4 class="bbv-section-title">Trending up</h4>
+                    <div class="cb-table-wrap">
+                      <table class="cb-table" id="research-form-up-table">
+                        <thead><tr><th>Golfer</th><th class="num">Form</th><th class="num">Trend</th></tr></thead>
+                        <tbody></tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div class="research-form-side-block">
+                    <h4 class="bbv-section-title">Trending down</h4>
+                    <div class="cb-table-wrap">
+                      <table class="cb-table" id="research-form-down-table">
+                        <thead><tr><th>Golfer</th><th class="num">Form</th><th class="num">Trend</th></tr></thead>
+                        <tbody></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+              <h4 class="bbv-section-title">Contenders board</h4>
+              <div class="cb-table-wrap">
+                <table class="cb-table" id="research-form-board-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Golfer</th>
+                      <th class="num">Form</th>
+                      <th class="num">Trend</th>
+                      <th class="num">OTT</th>
+                      <th class="num">APP</th>
+                      <th class="num">ARG</th>
+                      <th class="num">PUTT</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <p class="desk-empty" id="research-form-empty" hidden>Load form windows / projections for this field.</p>
+            </section>
+          </div>
+
+          <!-- Conditions & draw -->
+          <div class="research-view" id="research-view-conditions" hidden>
+            <section class="cb-panel">
+              <h3 class="cb-panel-title">Conditions &amp; the draw</h3>
+              <p class="cb-panel-sub" id="research-cond-lede">
+                Forecast difficulty by tee wave from your weather model — who gets the easier start.
+              </p>
+              <div class="research-cond-kpis" id="research-cond-kpis"></div>
+              <div class="research-cond-waves" id="research-cond-waves"></div>
+              <div class="cb-grid-2">
+                <div>
+                  <h4 class="bbv-section-title">Good draw</h4>
+                  <p class="desk-empty">Expected strokes gained vs field from tee-time weather only.</p>
+                  <div class="cb-table-wrap">
+                    <table class="cb-table" id="research-draw-good-table">
+                      <thead><tr><th>Golfer</th><th>Tee</th><th class="num">Draw SG</th><th class="num">Form</th></tr></thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </div>
+                <div>
+                  <h4 class="bbv-section-title">Tough draw</h4>
+                  <p class="desk-empty">Harder forecast window relative to the field.</p>
+                  <div class="cb-table-wrap">
+                    <table class="cb-table" id="research-draw-bad-table">
+                      <thead><tr><th>Golfer</th><th>Tee</th><th class="num">Draw SG</th><th class="num">Form</th></tr></thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <p class="desk-empty" id="research-cond-empty" hidden>Need tee times + forecast weather for draw edges.</p>
+            </section>
+          </div>
+
+          <!-- Leaderboard trends -->
+          <div class="research-view" id="research-view-trends" hidden>
+            <section class="cb-panel">
+              <h3 class="cb-panel-title">Leaderboard trends</h3>
+              <p class="cb-panel-sub" id="research-trends-lede">
+                Which skills lined up with better finishes at this venue — then who in this field ranks on those skills.
+              </p>
+              <div class="research-form-toolbar">
+                <div class="pal-seg" id="research-trends-finish" role="group" aria-label="Finish focus">
+                  <button type="button" class="pal-seg-btn is-on" data-trends-finish="all">Finish</button>
+                  <button type="button" class="pal-seg-btn" data-trends-finish="top10">Top 10 lean</button>
+                  <button type="button" class="pal-seg-btn" data-trends-finish="win">Win lean</button>
+                </div>
+                <div class="pal-seg" id="research-trends-window" role="group" aria-label="Stat window">
+                  <button type="button" class="pal-seg-btn" data-trends-window="12">L12</button>
+                  <button type="button" class="pal-seg-btn is-on" data-trends-window="24">L24</button>
+                  <button type="button" class="pal-seg-btn" data-trends-window="50">L50</button>
+                </div>
+              </div>
+              <h4 class="bbv-section-title" id="research-trends-skills-title">What separated finishes here</h4>
+              <div class="cb-table-wrap">
+                <table class="cb-table" id="research-trends-skills-table">
+                  <thead>
+                    <tr>
+                      <th>Skill</th>
+                      <th class="num">Venue r</th>
+                      <th class="num">SG Lift</th>
+                      <th>Field leaders</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <h4 class="bbv-section-title">Field ranked on top skill</h4>
+              <div class="cb-table-wrap">
+                <table class="cb-table" id="research-trends-field-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Golfer</th>
+                      <th class="num">Skill</th>
+                      <th class="num">Form</th>
+                      <th class="num">Model μ SG</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <p class="desk-empty" id="research-trends-empty" hidden>Open course key stats / week precompute for venue finish correlations.</p>
+            </section>
+          </div>
+
+          <!-- Counting & impact (existing) -->
+          <div class="research-view" id="research-view-counting" hidden>
           <div class="research-filters" id="research-filters">
             <div class="research-filter-row research-filter-row--metrics">
               <span class="research-filter-lab">Columns</span>
@@ -998,7 +1222,7 @@
                 <tbody></tbody>
               </table>
             </div>
-            <p class="desk-empty" id="research-counting-empty" hidden>No rates for this filter combo yet — rebuild week precompute with a Betsperts session.</p>
+            <p class="desk-empty" id="research-counting-empty" hidden>No rates for this filter combo yet — rebuild week precompute.</p>
           </section>
 
           <section class="cb-panel research-impact-panel">
@@ -1022,6 +1246,7 @@
             </div>
             <p class="desk-empty" id="research-boost-empty" hidden>No posted lines for this field yet — load projections with book props.</p>
           </section>
+          </div>
         </div>
       </article>
     </section>
@@ -1230,17 +1455,17 @@
       </article>
     </section>
 
-    <!-- RH screener -->
+    <!-- Condition screener -->
     <section id="panel-rh-screener" class="panel desk-tool-panel" role="tabpanel" hidden>
       <article class="desk-tool">
         <header class="desk-tool-head">
           <div>
-            <h2 class="desk-tool-title">RH screener</h2>
+            <h2 class="desk-tool-title">Condition screener</h2>
             <p class="desk-tool-sub" id="rh-screener-venue">Venue condition splits vs this field</p>
           </div>
           <div class="desk-tool-filters">
             <label class="desk-filter">Split
-              <select id="rh-screener-split" aria-label="RH split type">
+              <select id="rh-screener-split" aria-label="Condition split type">
                 <option value="green">Greens grass</option>
                 <option value="length">Course length</option>
                 <option value="condition">Scoring condition</option>
@@ -1250,7 +1475,7 @@
         </header>
         <div class="desk-tool-body">
           <div class="cb-fact-chips" id="rh-screener-chips"></div>
-          <p class="desk-empty" id="rh-screener-empty" hidden>Load Rabbit Hole viz to rank the field.</p>
+          <p class="desk-empty" id="rh-screener-empty" hidden>Load course form data to rank the field.</p>
           <div class="cb-table-wrap">
             <table class="cb-table" id="rh-screener-table">
               <thead>
@@ -1274,11 +1499,11 @@
         <header class="desk-tool-head">
           <div>
             <h2 class="desk-tool-title">Field form</h2>
-            <p class="desk-tool-sub">Rabbit Hole average windows for the current field</p>
+            <p class="desk-tool-sub">Average form windows for the current field</p>
           </div>
         </header>
         <div class="desk-tool-body">
-          <p class="desk-empty" id="field-form-empty" hidden>No RH player rows for this field yet.</p>
+          <p class="desk-empty" id="field-form-empty" hidden>No form rows for this field yet.</p>
           <div class="cb-table-wrap">
             <table class="cb-table" id="field-form-table">
               <thead>
@@ -1336,6 +1561,14 @@
     <section id="panel-ev" class="panel" role="tabpanel" hidden>
       <div class="ev-panel-head">
         <h2 class="ev-devig-sr-only">Odds Screen</h2>
+        <div class="ev-odds-format-wrap" role="group" aria-label="Odds display format">
+          <span class="ev-odds-format-lab">Odds</span>
+          <div class="ou-view-toggle ev-odds-format-toggle" role="tablist" aria-label="Odds format">
+            <button type="button" class="ou-toggle-btn active" data-ev-odds-format="american" role="tab" aria-selected="true">American</button>
+            <button type="button" class="ou-toggle-btn" data-ev-odds-format="decimal" role="tab" aria-selected="false">Decimal</button>
+            <button type="button" class="ou-toggle-btn" data-ev-odds-format="probability" role="tab" aria-selected="false">Probability</button>
+          </div>
+        </div>
         <button
           type="button"
           class="ev-help-btn"
@@ -1405,9 +1638,10 @@
               <th class="ev-col-golfer">Golfer</th>
               <th class="num">Kelly</th>
               <th>Best price</th>
+              <th class="num" title="AlphaCaddie model price from current projections">My price</th>
               <th class="num" title="Fair American odds from other books after devig plus DataGolf">Fair odds</th>
               <th class="num" title="Combined fair win probability">Fair %</th>
-              <th class="num" title="DataGolf fair American odds">DataGolf</th>
+              <th class="num ev-col-datagolf" id="ev-th-datagolf" title="DataGolf fair American odds">DataGolf</th>
               <th class="num" title="Average devigged fair odds from sportsbooks other than the best-price book">Market avg</th>
               <th class="num" title="Number of independent sources used in fair price">Sources</th>
               <th>Market</th>
@@ -1424,9 +1658,17 @@
     <section id="panel-matchups" class="panel" role="tabpanel" hidden>
       <div class="ev-panel-head">
         <h2 class="ev-devig-sr-only">Round Matchups</h2>
+        <div class="ev-odds-format-wrap" role="group" aria-label="Odds display format">
+          <span class="ev-odds-format-lab">Odds</span>
+          <div class="ou-view-toggle ev-odds-format-toggle" role="tablist" aria-label="Odds format">
+            <button type="button" class="ou-toggle-btn active" data-ev-odds-format="american" role="tab" aria-selected="true">American</button>
+            <button type="button" class="ou-toggle-btn" data-ev-odds-format="decimal" role="tab" aria-selected="false">Decimal</button>
+            <button type="button" class="ou-toggle-btn" data-ev-odds-format="probability" role="tab" aria-selected="false">Probability</button>
+          </div>
+        </div>
         <button type="button" class="ev-help-btn tab-help-btn" data-tab-help="matchups" aria-label="Help: Round Matchups tab">?</button>
       </div>
-      <p class="text-muted">Prices are decimal odds from the loaded matchups board. The <strong>Model</strong> column follows the active tournament round on Round projections so it stays aligned with the rest of the sheet.</p>
+      <p class="text-muted"><strong>Model</strong> and <strong>Best Book</strong> follow the Odds format toggle (shared with the Odds Screen). Model uses the active tournament round on Round projections.</p>
       <p class="text-muted" id="matchups-source-note" hidden></p>
       <div class="toolbar outrights-toolbar">
         <label class="toolbar-label">Market
@@ -1569,7 +1811,7 @@
         <button type="button" class="ev-devig-close-x" id="ev-help-close-x" aria-label="Close help">×</button>
       </header>
       <p class="ev-help-intro text-muted">
-        Compare the best available sportsbook price with a leave-one-out fair price built from the other books after vig removal and DataGolf. Alpha Caddie's model is not used for EV on this screen.
+        Compare the best available sportsbook price with a leave-one-out fair price built from the other books after vig removal and DataGolf. <strong>My price</strong> is AlphaCaddie’s current model; EV still uses the market/DataGolf fair, not the model.
       </p>
 
       <section class="ev-help-section" aria-labelledby="ev-help-toolbar-h">
@@ -1579,6 +1821,8 @@
           <dd>Limit the table to one player.</dd>
           <dt>Market</dt>
           <dd>Show only one product type (for example round matchups, tournament matchups, win, top 10).</dd>
+          <dt>Odds format</dt>
+          <dd>Top-right control: show Best / My / Fair / DataGolf / Market prices as <strong>American</strong> (default), <strong>Decimal</strong>, or <strong>Probability</strong>.</dd>
           <dt>Best books</dt>
           <dd>Pick one sportsbook to keep only rows where the best price for that bet is there, or <strong>All books</strong> to show every book.</dd>
           <dt>Max odds</dt>
@@ -1600,13 +1844,15 @@
           <dt>Kelly</dt>
           <dd>Suggested quarter Kelly stake in dollars from the bankroll above, using the boosted best price.</dd>
           <dt>Best book</dt>
-          <dd>Where that best price lives; American odds (boosted when a boost is on).</dd>
+          <dd>Best actionable sportsbook price only (never DataGolf). American odds (boosted when a boost is on).</dd>
+          <dt>My price</dt>
+          <dd>AlphaCaddie model price from the loaded projections (shown in the Odds format you pick).</dd>
           <dt>Golfer</dt>
           <dd>Who the bet is on.</dd>
           <dt>Fair odds / Fair %</dt>
           <dd>Combined fair price from devigged prices at books other than the best-price book, plus DataGolf.</dd>
           <dt>DataGolf</dt>
-          <dd>DataGolf's fair price, shown separately and included as one independent fair source.</dd>
+          <dd>DataGolf fair for reference / fair blend only — not treated as a sportsbook or best price.</dd>
           <dt>Market avg</dt>
           <dd>Average fair price after each eligible competing sportsbook is devigged.</dd>
           <dt>Sources</dt>
@@ -1776,7 +2022,7 @@
       </section>
       <section class="ev-help-section" aria-labelledby="tab-help-matchups-pricing-h">
         <h4 class="ev-devig-section-title" id="tab-help-matchups-pricing-h">Pricing</h4>
-        <p class="text-muted ev-help-devig-lede">The Pricing row mirrors the rest of the app: pick a mode when the read should lean on form, this course, or a skill pillar.</p>
+        <p class="text-muted ev-help-devig-lede">Use the top-right <strong>Odds</strong> toggle for American, Decimal, or Probability on Model and Best Book (same preference as the Odds Screen). The Pricing row mirrors the rest of the app: pick a mode when the read should lean on form, this course, or a skill pillar.</p>
       </section>
       <footer class="ev-help-actions">
         <button type="button" class="ev-devig-btn-apply tab-help-dismiss">Close</button>
@@ -1871,7 +2117,7 @@
     </div>
   </dialog>
 
-  <script src="betsperts-betting-viz.js?v=2" defer></script>
-  <script src="app.js?v=408" defer></script>
+  <script src="betsperts-betting-viz.js?v=4" defer></script>
+  <script src="app.js?v=445" defer></script>
 </body>
 </html>

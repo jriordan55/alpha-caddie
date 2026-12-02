@@ -1,0 +1,45 @@
+{
+  "tour": "euro",
+  "updated_at": "2026-12-02T17:42:53.753Z",
+  "primary_slot": "a",
+  "events": [
+    {
+      "id": "e2027102",
+      "slot": "a",
+      "name": "Nedbank Golf Challenge in honour of Gary Player",
+      "short_name": "Nedbank Golf Challenge",
+      "course": "Gary Player Country Club",
+      "event_id": "2027102",
+      "start_date": "2026-12-03",
+      "source": "field-updates",
+      "available": true,
+      "reason": null,
+      "projections_file": "projections-euro.json",
+      "live_in_play_file": "live-in-play-euro.json",
+      "week_precompute_file": "data/app_week_precompute-euro.json",
+      "course_key_stats_file": "data/course_key_stats-euro.json",
+      "players": 264,
+      "display_round": 1
+    },
+    {
+      "id": "bmw-australian-pga-championship",
+      "slot": "b",
+      "name": "BMW Australian PGA Championship",
+      "short_name": "BMW Australian PGA Champ.",
+      "course": "Royal Queensland Golf Club",
+      "event_id": null,
+      "start_date": null,
+      "source": "in-play",
+      "available": true,
+      "reason": "Live R4 via preds/in-play (distinct from field-updates)",
+      "projections_file": "projections-euro-b.json",
+      "live_in_play_file": "live-in-play-euro-b.json",
+      "week_precompute_file": "data/app_week_precompute-euro-b.json",
+      "course_key_stats_file": "data/course_key_stats-euro-b.json",
+      "players": 624,
+      "display_round": 4
+    }
+  ],
+  "pending": [],
+  "notes": "Filter between events[]. Slot a = field-updates euro. Slot b = distinct in-play euro event when present, else first same-week schedule event once a feed exists."
+}

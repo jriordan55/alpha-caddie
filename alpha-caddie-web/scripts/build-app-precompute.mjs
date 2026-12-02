@@ -2,10 +2,11 @@
  * Bake the week’s static app payload so the browser paints from cache, not live work.
  *
  * Writes:
- *   data/app_week_precompute.json  — prefetch manifest + inlined tab payloads
- *   data/course_key_stats.json     — via build-course-key-stats.mjs
+ *   data/app_week_precompute.json | app_week_precompute-euro.json
+ *   data/course_key_stats.json | course_key_stats-euro.json — via build-course-key-stats.mjs
  *
  *   node scripts/build-app-precompute.mjs
+ *   node scripts/build-app-precompute.mjs --tour=euro
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -16,6 +17,28 @@ import { normCourseNameKey } from "./course-name-key.mjs";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const WEB = join(__dirname, "..");
 const ROOT = join(WEB, "..");
+const TOUR_ARG = (() => {
+  const raw = process.argv.find((a) => String(a).startsWith("--tour="));
+  const v = String(raw || "").split("=")[1] || "";
+  return v.trim().toLowerCase() === "euro" ? "euro" : "pga";
+})();
+const EURO_SLOT = (() => {
+  const raw = process.argv.find((a) => String(a).startsWith("--slot="));
+  const v = String(raw || "").split("=")[1] || "a";
+  return v.trim().toLowerCase() === "b" ? "b" : "a";
+})();
+const PRECOMPUTE_OUT_NAME =
+  TOUR_ARG === "euro"
+    ? EURO_SLOT === "b"
+      ? "app_week_precompute-euro-b.json"
+      : "app_week_precompute-euro.json"
+    : "app_week_precompute.json";
+const CKS_OUT_NAME =
+  TOUR_ARG === "euro"
+    ? EURO_SLOT === "b"
+      ? "course_key_stats-euro-b.json"
+      : "course_key_stats-euro.json"
+    : "course_key_stats.json";
 
 function num(v, d = NaN) {
   const n = Number(v);
@@ -388,7 +411,7 @@ function attachTourBaselines(metrics, tourBaselines = null) {
 function bakeCorrelate(cksMetrics, field, vizByDg, ouPlayers, approachByDg = null, tourBaselines = null) {
   const out = [];
   const metrics = attachTourBaselines(
-    (cksMetrics || []).filter((m) => !/^(sg_t2g|sg_total)$/i.test(String(m.key || ""))).slice(0, 8),
+    (cksMetrics || []).filter((m) => !/^(sg_t2g|sg_total)$/i.test(String(m.key || ""))).slice(0, 3),
     tourBaselines,
   );
   for (const m of metrics) {
@@ -789,6 +812,7 @@ function bakeDashboard(field, facts, vizByDg, opts = {}) {
     if (!Number.isFinite(l12)) continue;
     form.push({
       name: displayName(p.player_name),
+      dgId: id,
       l12,
       delta: Number.isFinite(base) ? l12 - base : l12,
       ott: num(p.sg_ott, NaN),
@@ -826,6 +850,7 @@ function bakeDashboard(field, facts, vizByDg, opts = {}) {
       if (!Number.isFinite(sg)) continue;
       typeRows.push({
         name: displayName(p.player_name),
+        dgId: id,
         label: hit?.surface || green,
         sg,
         n: Math.round(num(hit?.n, 0)),
@@ -1383,7 +1408,12 @@ async function bakeResearch(field, facts, vizByDg, ouPlayers, proj) {
 async function main() {
   const t0 = Date.now();
 
-  const cks = spawnSync(process.execPath, [join(__dirname, "build-course-key-stats.mjs")], {
+  const cksArgs = [join(__dirname, "build-course-key-stats.mjs")];
+  if (TOUR_ARG === "euro") {
+    cksArgs.push("--tour=euro");
+    if (EURO_SLOT === "b") cksArgs.push("--slot=b");
+  }
+  const cks = spawnSync(process.execPath, cksArgs, {
     cwd: WEB,
     stdio: "inherit",
   });
@@ -1392,10 +1422,13 @@ async function main() {
   }
 
   const proj =
-    readJson(join(WEB, "projections-pga.json")) ||
-    readJson(join(WEB, "projections.json")) ||
-    {};
-  const cksPayload = readJson(join(WEB, "data", "course_key_stats.json")) || {};
+    TOUR_ARG === "euro"
+      ? readJson(join(WEB, EURO_SLOT === "b" ? "projections-euro-b.json" : "projections-euro.json")) ||
+        readJson(join(WEB, "projections-euro.json")) ||
+        readJson(join(WEB, "projections.json")) ||
+        {}
+      : readJson(join(WEB, "projections-pga.json")) || readJson(join(WEB, "projections.json")) || {};
+  const cksPayload = readJson(join(WEB, "data", CKS_OUT_NAME)) || {};
   const approach =
     readJson(join(WEB, "approach_skill_ytd.json")) ||
     readJson(join(WEB, "approach_skill_l12.json")) ||
@@ -1454,8 +1487,8 @@ async function main() {
 
   // Small, paint-ready sidecars only — never field-*.json (17MB+) on boot.
   const prefetch = [
-    "data/app_week_precompute.json",
-    "data/course_key_stats.json",
+    `data/${PRECOMPUTE_OUT_NAME}`,
+    `data/${CKS_OUT_NAME}`,
     "data/betsperts_rh_ou_stats.json",
     "data/player_headshots.json",
     "data/parlay_correlations.json",
@@ -1483,8 +1516,10 @@ async function main() {
 
   const fitLists = bakeFitLists(cksCurrent?.fits || []);
   const research = await bakeResearch(field, facts, vizByDg, ouPlayers, proj);
-  // Prefer freshly built lead-in JSON when present (npm run build:lead-in).
-  const leadIn = readJson(join(WEB, "data", "lead_in_correlation.json"));
+  // Prefer freshly built lead-in JSON when present (npm run build:lead-in [--tour=euro]).
+  const leadIn = readJson(
+    join(WEB, "data", TOUR_ARG === "euro" ? "lead_in_correlation-euro.json" : "lead_in_correlation.json"),
+  );
   const leadTop = leadIn?.topSkill
     ? { key: leadIn.topSkill.key, label: `Lead-in ${leadIn.topSkill.label}`, r: leadIn.topSkill.cum }
     : null;
@@ -1507,6 +1542,7 @@ async function main() {
   });
   const payload = {
     generatedAt: new Date().toISOString(),
+    tour: TOUR_ARG,
     eventName,
     venue,
     venueKey,
@@ -1547,8 +1583,8 @@ async function main() {
     research,
   };
 
-  const outWeb = join(WEB, "data", "app_week_precompute.json");
-  const outRoot = join(ROOT, "data", "app_week_precompute.json");
+  const outWeb = join(WEB, "data", PRECOMPUTE_OUT_NAME);
+  const outRoot = join(ROOT, "data", PRECOMPUTE_OUT_NAME);
   writeJson(outWeb, payload);
   try {
     writeJson(outRoot, payload);
@@ -1558,11 +1594,11 @@ async function main() {
 
   const sizeMb = (Buffer.byteLength(JSON.stringify(payload)) / 1e6).toFixed(2);
   console.log(
-    `[app-precompute] ${eventName || "—"} @ ${venue || "—"} ` +
+    `[app-precompute] tour=${TOUR_ARG} ${eventName || "—"} @ ${venue || "—"} ` +
       `prefetch=${payload.prefetch.length} cks=${payload.courseKeyStats?.metrics?.length || 0} ` +
       `hole=${payload.desk.holeBoard.rows.length} stacks=${payload.desk.roundStacks.length} ` +
       `rh=${payload.desk.rhScreener.bySplit.green.length} form=${payload.desk.fieldForm.length} ` +
-      `${sizeMb}MB in ${Date.now() - t0}ms → data/app_week_precompute.json`,
+      `${sizeMb}MB in ${Date.now() - t0}ms → data/${PRECOMPUTE_OUT_NAME}`,
   );
 }
 
