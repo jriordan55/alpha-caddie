@@ -1,6 +1,6 @@
 {
   "tour": "euro",
-  "updated_at": "2026-12-02T17:42:53.753Z",
+  "updated_at": "2026-12-03T20:17:48.333Z",
   "primary_slot": "a",
   "events": [
     {
@@ -19,25 +19,25 @@
       "week_precompute_file": "data/app_week_precompute-euro.json",
       "course_key_stats_file": "data/course_key_stats-euro.json",
       "players": 264,
-      "display_round": 1
+      "display_round": 2
     },
     {
-      "id": "bmw-australian-pga-championship",
+      "id": "e2026101",
       "slot": "b",
-      "name": "BMW Australian PGA Championship",
-      "short_name": "BMW Australian PGA Champ.",
-      "course": "Royal Queensland Golf Club",
-      "event_id": null,
-      "start_date": null,
-      "source": "in-play",
+      "name": "Crown Australian Open",
+      "short_name": "Crown Australian Open",
+      "course": "Gary Player Country Club",
+      "event_id": "2026101",
+      "start_date": "2025-12-04",
+      "source": "schedule",
       "available": true,
-      "reason": "Live R4 via preds/in-play (distinct from field-updates)",
+      "reason": null,
       "projections_file": "projections-euro-b.json",
       "live_in_play_file": "live-in-play-euro-b.json",
       "week_precompute_file": "data/app_week_precompute-euro-b.json",
       "course_key_stats_file": "data/course_key_stats-euro-b.json",
-      "players": 624,
-      "display_round": 4
+      "players": 264,
+      "display_round": 2
     }
   ],
   "pending": [],
