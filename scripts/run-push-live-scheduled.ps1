@@ -46,7 +46,9 @@ $nodeCandidates = @(
   (Join-Path $env:ProgramFiles "nodejs\node.exe")
 ) | Where-Object { $_ -and (Test-Path -LiteralPath $_) }
 if ($nodeCandidates) {
-  $nodeDir = Split-Path -Parent $nodeCandidates[0]
+  # Where-Object returns a bare string when one path matches; indexing that
+  # string yields "C" and drops node from PATH for the scheduled publish.
+  $nodeDir = Split-Path -Parent @($nodeCandidates)[0]
   $env:Path = "$nodeDir;" + $env:Path
   Write-Log "node: $($nodeCandidates[0])"
 } else {
