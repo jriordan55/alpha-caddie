@@ -1,15 +1,1401 @@
 {
-  "data": [],
+  "data": [
+    {
+      "R1": 66,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "USA",
+      "course": "GP",
+      "current_pos": "T1",
+      "current_score": -6,
+      "dg_id": 23604,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Clark, Wyndham",
+      "round": 1,
+      "thru": 18,
+      "today": -6,
+      "top_10": 0.700575,
+      "top_20": 0.862375,
+      "top_5": 0.529825,
+      "win": 0.188557306443108
+    },
+    {
+      "R1": 67,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "USA",
+      "course": "GP",
+      "current_pos": "T3",
+      "current_score": -5,
+      "dg_id": 8825,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Harman, Brian",
+      "round": 1,
+      "thru": 18,
+      "today": -5,
+      "top_10": 0.580575,
+      "top_20": 0.79095,
+      "top_5": 0.39,
+      "win": 0.0964463616695369
+    },
+    {
+      "R1": 68,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ITA",
+      "course": "GP",
+      "current_pos": "5",
+      "current_score": -4,
+      "dg_id": 14987,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Laporta, Francesco",
+      "round": 1,
+      "thru": 18,
+      "today": -4,
+      "top_10": 0.4838,
+      "top_20": 0.712,
+      "top_5": 0.3013,
+      "win": 0.0624829744074111
+    },
+    {
+      "R1": 66,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "USA",
+      "course": "GP",
+      "current_pos": "T1",
+      "current_score": -6,
+      "dg_id": 32550,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Bryant, Davis",
+      "round": 1,
+      "thru": 18,
+      "today": -6,
+      "top_10": 0.46615,
+      "top_20": 0.696975,
+      "top_5": 0.28415,
+      "win": 0.0572444873463643
+    },
+    {
+      "R1": 67,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "JPN",
+      "course": "GP",
+      "current_pos": "T3",
+      "current_score": -5,
+      "dg_id": 20448,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Katsuragawa, Yuto",
+      "round": 1,
+      "thru": 18,
+      "today": -5,
+      "top_10": 0.397075,
+      "top_20": 0.63485,
+      "top_5": 0.231575,
+      "win": 0.0421806640941077
+    },
+    {
+      "R1": 69,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "RSA",
+      "course": "GP",
+      "current_pos": "T6",
+      "current_score": -3,
+      "dg_id": 19421,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Du Plessis, Hennie",
+      "round": 1,
+      "thru": 18,
+      "today": -3,
+      "top_10": 0.393525,
+      "top_20": 0.62815,
+      "top_5": 0.227,
+      "win": 0.0419035616935945
+    },
+    {
+      "R1": 70,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "NOR",
+      "course": "GP",
+      "current_pos": "T14",
+      "current_score": -2,
+      "dg_id": 21407,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Reitan, Kristoffer",
+      "round": 1,
+      "thru": 18,
+      "today": -2,
+      "top_10": 0.395275,
+      "top_20": 0.628125,
+      "top_5": 0.2264,
+      "win": 0.0410949868371583
+    },
+    {
+      "R1": 69,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ESP",
+      "course": "GP",
+      "current_pos": "T6",
+      "current_score": -3,
+      "dg_id": 28984,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Puig, David",
+      "round": 1,
+      "thru": 18,
+      "today": -3,
+      "top_10": 0.3955,
+      "top_20": 0.6352,
+      "top_5": 0.2247,
+      "win": 0.0398730581868085
+    },
+    {
+      "R1": 69,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "SCO",
+      "course": "GP",
+      "current_pos": "T6",
+      "current_score": -3,
+      "dg_id": 21646,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Ferguson, Ewen",
+      "round": 1,
+      "thru": 18,
+      "today": -3,
+      "top_10": 0.391275,
+      "top_20": 0.6377,
+      "top_5": 0.222,
+      "win": 0.0395722079058238
+    },
+    {
+      "R1": 70,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "USA",
+      "course": "GP",
+      "current_pos": "T14",
+      "current_score": -2,
+      "dg_id": 24968,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Griffin, Ben",
+      "round": 1,
+      "thru": 18,
+      "today": -2,
+      "top_10": 0.38965,
+      "top_20": 0.635275,
+      "top_5": 0.218775,
+      "win": 0.0361941350150848
+    },
+    {
+      "R1": 69,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "FIN",
+      "course": "GP",
+      "current_pos": "T6",
+      "current_score": -3,
+      "dg_id": 20085,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Lindell, Oliver",
+      "round": 1,
+      "thru": 18,
+      "today": -3,
+      "top_10": 0.363375,
+      "top_20": 0.60315,
+      "top_5": 0.20055,
+      "win": 0.0336550312664244
+    },
+    {
+      "R1": 71,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ENG",
+      "course": "GP",
+      "current_pos": "T20",
+      "current_score": -1,
+      "dg_id": 18586,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Smith, Jordan",
+      "round": 1,
+      "thru": 18,
+      "today": -1,
+      "top_10": 0.359375,
+      "top_20": 0.5963,
+      "top_5": 0.195225,
+      "win": 0.0321308650705262
+    },
+    {
+      "R1": 69,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "NED",
+      "course": "GP",
+      "current_pos": "T6",
+      "current_score": -3,
+      "dg_id": 10158,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Luiten, Joost",
+      "round": 1,
+      "thru": 18,
+      "today": -3,
+      "top_10": 0.30505,
+      "top_20": 0.544525,
+      "top_5": 0.1586,
+      "win": 0.0238651013218814
+    },
+    {
+      "R1": 69,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "SWE",
+      "course": "GP",
+      "current_pos": "T6",
+      "current_score": -3,
+      "dg_id": 14780,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Lagergren, Joakim",
+      "round": 1,
+      "thru": 18,
+      "today": -3,
+      "top_10": 0.254825,
+      "top_20": 0.474,
+      "top_5": 0.128225,
+      "win": 0.0182881445781383
+    },
+    {
+      "R1": 72,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "USA",
+      "course": "GP",
+      "current_pos": "T38",
+      "current_score": 0,
+      "dg_id": 19841,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "DeChambeau, Bryson",
+      "round": 1,
+      "thru": 18,
+      "today": 0,
+      "top_10": 0.235175,
+      "top_20": 0.4506,
+      "top_5": 0.11835,
+      "win": 0.0177167101967947
+    },
+    {
+      "R1": 71,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ENG",
+      "course": "GP",
+      "current_pos": "T20",
+      "current_score": -1,
+      "dg_id": 22465,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Penge, Marco",
+      "round": 1,
+      "thru": 18,
+      "today": -1,
+      "top_10": 0.225425,
+      "top_20": 0.43725,
+      "top_5": 0.10985,
+      "win": 0.0148608135672941
+    },
+    {
+      "R1": 71,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "RSA",
+      "course": "GP",
+      "current_pos": "T20",
+      "current_score": -1,
+      "dg_id": 11952,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Grace, Branden",
+      "round": 1,
+      "thru": 18,
+      "today": -1,
+      "top_10": 0.23975,
+      "top_20": 0.470475,
+      "top_5": 0.1155,
+      "win": 0.0137572475955748
+    },
+    {
+      "R1": 71,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "DEN",
+      "course": "GP",
+      "current_pos": "T20",
+      "current_score": -1,
+      "dg_id": 25611,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Olesen, Jacob Skov",
+      "round": 1,
+      "thru": 18,
+      "today": -1,
+      "top_10": 0.221075,
+      "top_20": 0.445525,
+      "top_5": 0.10275,
+      "win": 0.0136510483999361
+    },
+    {
+      "R1": 71,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ESP",
+      "course": "GP",
+      "current_pos": "T20",
+      "current_score": -1,
+      "dg_id": 30445,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Ayora, Angel",
+      "round": 1,
+      "thru": 18,
+      "today": -1,
+      "top_10": 0.2091,
+      "top_20": 0.418375,
+      "top_5": 0.0976,
+      "win": 0.0122245933671282
+    },
+    {
+      "R1": 71,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ENG",
+      "course": "GP",
+      "current_pos": "T20",
+      "current_score": -1,
+      "dg_id": 6093,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Rose, Justin",
+      "round": 1,
+      "thru": 18,
+      "today": -1,
+      "top_10": 0.205325,
+      "top_20": 0.415625,
+      "top_5": 0.096675,
+      "win": 0.0119319734047516
+    },
+    {
+      "R1": 69,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "CHN",
+      "course": "GP",
+      "current_pos": "T6",
+      "current_score": -3,
+      "dg_id": 26193,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Ding, Wenyi",
+      "round": 1,
+      "thru": 18,
+      "today": -3,
+      "top_10": 0.186825,
+      "top_20": 0.3935,
+      "top_5": 0.0857,
+      "win": 0.0101526569561553
+    },
+    {
+      "R1": 69,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ESP",
+      "course": "GP",
+      "current_pos": "T6",
+      "current_score": -3,
+      "dg_id": 26008,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Elvira, Manuel",
+      "round": 1,
+      "thru": 18,
+      "today": -3,
+      "top_10": 0.19615,
+      "top_20": 0.405875,
+      "top_5": 0.0904,
+      "win": 0.0099412487241029
+    },
+    {
+      "R1": 70,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "DEN",
+      "course": "GP",
+      "current_pos": "T14",
+      "current_score": -2,
+      "dg_id": 15676,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Norgaard, Niklas",
+      "round": 1,
+      "thru": 18,
+      "today": -2,
+      "top_10": 0.1943,
+      "top_20": 0.4037,
+      "top_5": 0.089475,
+      "win": 0.0097900683953663
+    },
+    {
+      "R1": 71,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ENG",
+      "course": "GP",
+      "current_pos": "T20",
+      "current_score": -1,
+      "dg_id": 29971,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Bradbury, Dan",
+      "round": 1,
+      "thru": 18,
+      "today": -1,
+      "top_10": 0.17715,
+      "top_20": 0.37855,
+      "top_5": 0.078625,
+      "win": 0.0092797363244857
+    },
+    {
+      "R1": 72,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "RSA",
+      "course": "GP",
+      "current_pos": "T38",
+      "current_score": 0,
+      "dg_id": 14424,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Burmester, Dean",
+      "round": 1,
+      "thru": 18,
+      "today": 0,
+      "top_10": 0.17185,
+      "top_20": 0.368,
+      "top_5": 0.0779,
+      "win": 0.0086483202312582
+    },
+    {
+      "R1": 71,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "FRA",
+      "course": "GP",
+      "current_pos": "T20",
+      "current_score": -1,
+      "dg_id": 23733,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "LaCroix, Frederic",
+      "round": 1,
+      "thru": 18,
+      "today": -1,
+      "top_10": 0.167625,
+      "top_20": 0.36575,
+      "top_5": 0.072475,
+      "win": 0.0081809462978088
+    },
+    {
+      "R1": 71,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "SCO",
+      "course": "GP",
+      "current_pos": "T20",
+      "current_score": -1,
+      "dg_id": 25131,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Hill, Calum",
+      "round": 1,
+      "thru": 18,
+      "today": -1,
+      "top_10": 0.166,
+      "top_20": 0.3604,
+      "top_5": 0.07605,
+      "win": 0.0076724202087435
+    },
+    {
+      "R1": 70,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "RSA",
+      "course": "GP",
+      "current_pos": "T14",
+      "current_score": -2,
+      "dg_id": 7677,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Norris, Shaun",
+      "round": 1,
+      "thru": 18,
+      "today": -2,
+      "top_10": 0.150325,
+      "top_20": 0.3326,
+      "top_5": 0.066,
+      "win": 0.0075449530702891
+    },
+    {
+      "R1": 70,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "UAE",
+      "course": "GP",
+      "current_pos": "T14",
+      "current_score": -2,
+      "dg_id": 14975,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Otaegui, Adrian",
+      "round": 1,
+      "thru": 18,
+      "today": -2,
+      "top_10": 0.160425,
+      "top_20": 0.359075,
+      "top_5": 0.0691,
+      "win": 0.0068468387964528
+    },
+    {
+      "R1": 71,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ESP",
+      "course": "GP",
+      "current_pos": "T20",
+      "current_score": -1,
+      "dg_id": 24127,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Hidalgo, Angel",
+      "round": 1,
+      "thru": 18,
+      "today": -1,
+      "top_10": 0.156675,
+      "top_20": 0.34835,
+      "top_5": 0.067075,
+      "win": 0.0063624729242158
+    },
+    {
+      "R1": 73,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "RSA",
+      "course": "GP",
+      "current_pos": "T45",
+      "current_score": 1,
+      "dg_id": 26991,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Schaper, Jayden",
+      "round": 1,
+      "thru": 18,
+      "today": 1,
+      "top_10": 0.15605,
+      "top_20": 0.35435,
+      "top_5": 0.06485,
+      "win": 0.0062858081460389
+    },
+    {
+      "R1": 73,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "RSA",
+      "course": "GP",
+      "current_pos": "T45",
+      "current_score": 1,
+      "dg_id": 18103,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Bezuidenhout, Christiaan",
+      "round": 1,
+      "thru": 18,
+      "today": 1,
+      "top_10": 0.165225,
+      "top_20": 0.380575,
+      "top_5": 0.067425,
+      "win": 0.0061344078731544
+    },
+    {
+      "R1": 71,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ENG",
+      "course": "GP",
+      "current_pos": "T20",
+      "current_score": -1,
+      "dg_id": 17813,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Armitage, Marcus",
+      "round": 1,
+      "thru": 18,
+      "today": -1,
+      "top_10": 0.15085,
+      "top_20": 0.341675,
+      "top_5": 0.0627,
+      "win": 0.0058363179217874
+    },
+    {
+      "R1": 71,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "SWE",
+      "course": "GP",
+      "current_pos": "T20",
+      "current_score": -1,
+      "dg_id": 20084,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Lindberg, Mikael",
+      "round": 1,
+      "thru": 18,
+      "today": -1,
+      "top_10": 0.1336,
+      "top_20": 0.30215,
+      "top_5": 0.057075,
+      "win": 0.0057675969180326
+    },
+    {
+      "R1": 71,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ENG",
+      "course": "GP",
+      "current_pos": "T20",
+      "current_score": -1,
+      "dg_id": 13764,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Parry, John",
+      "round": 1,
+      "thru": 18,
+      "today": -1,
+      "top_10": 0.152725,
+      "top_20": 0.351275,
+      "top_5": 0.063,
+      "win": 0.0055244639394129
+    },
+    {
+      "R1": 71,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ESP",
+      "course": "GP",
+      "current_pos": "T20",
+      "current_score": -1,
+      "dg_id": 22259,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Del Rey, Alejandro",
+      "round": 1,
+      "thru": 18,
+      "today": -1,
+      "top_10": 0.117175,
+      "top_20": 0.28255,
+      "top_5": 0.04655,
+      "win": 0.004703954485452
+    },
+    {
+      "R1": 72,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ENG",
+      "course": "GP",
+      "current_pos": "T38",
+      "current_score": 0,
+      "dg_id": 15326,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Sullivan, Andy",
+      "round": 1,
+      "thru": 18,
+      "today": 0,
+      "top_10": 0.120475,
+      "top_20": 0.291,
+      "top_5": 0.047575,
+      "win": 0.0046949786852916
+    },
+    {
+      "R1": 73,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "RSA",
+      "course": "GP",
+      "current_pos": "T45",
+      "current_score": 1,
+      "dg_id": 26947,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Jarvis, Casey",
+      "round": 1,
+      "thru": 18,
+      "today": 1,
+      "top_10": 0.117925,
+      "top_20": 0.28875,
+      "top_5": 0.047675,
+      "win": 0.0044415459787261
+    },
+    {
+      "R1": 72,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "FRA",
+      "course": "GP",
+      "current_pos": "T38",
+      "current_score": 0,
+      "dg_id": 18770,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Rozner, Antoine",
+      "round": 1,
+      "thru": 18,
+      "today": 0,
+      "top_10": 0.119975,
+      "top_20": 0.29315,
+      "top_5": 0.048475,
+      "win": 0.0042054440634462
+    },
+    {
+      "R1": 71,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "USA",
+      "course": "GP",
+      "current_pos": "T20",
+      "current_score": -1,
+      "dg_id": 16283,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Rodgers, Patrick",
+      "round": 1,
+      "thru": 18,
+      "today": -1,
+      "top_10": 0.10415,
+      "top_20": 0.266575,
+      "top_5": 0.042875,
+      "win": 0.0039358603234887
+    },
+    {
+      "R1": 73,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "AUT",
+      "course": "GP",
+      "current_pos": "T45",
+      "current_score": 1,
+      "dg_id": 9531,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Wiesberger, Bernd",
+      "round": 1,
+      "thru": 18,
+      "today": 1,
+      "top_10": 0.104075,
+      "top_20": 0.269175,
+      "top_5": 0.03895,
+      "win": 0.00326044654541
+    },
+    {
+      "R1": 70,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "RSA",
+      "course": "GP",
+      "current_pos": "T14",
+      "current_score": -2,
+      "dg_id": 25890,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Premlall, Yurav",
+      "round": 1,
+      "thru": 18,
+      "today": -2,
+      "top_10": 0.082475,
+      "top_20": 0.2181,
+      "top_5": 0.0305,
+      "win": 0.0024160334338964
+    },
+    {
+      "R1": 71,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "SCO",
+      "course": "GP",
+      "current_pos": "T20",
+      "current_score": -1,
+      "dg_id": 11397,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Jamieson, Scott",
+      "round": 1,
+      "thru": 18,
+      "today": -1,
+      "top_10": 0.077675,
+      "top_20": 0.206775,
+      "top_5": 0.0284,
+      "win": 0.0022995294715861
+    },
+    {
+      "R1": 73,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ENG",
+      "course": "GP",
+      "current_pos": "T45",
+      "current_score": 1,
+      "dg_id": 16497,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Dean, Joe",
+      "round": 1,
+      "thru": 18,
+      "today": 1,
+      "top_10": 0.0811,
+      "top_20": 0.21725,
+      "top_5": 0.0292,
+      "win": 0.0022877101570382
+    },
+    {
+      "R1": 71,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "USA",
+      "course": "GP",
+      "current_pos": "T20",
+      "current_score": -1,
+      "dg_id": 23892,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Gumberg, Jordan",
+      "round": 1,
+      "thru": 18,
+      "today": -1,
+      "top_10": 0.0603,
+      "top_20": 0.170275,
+      "top_5": 0.02185,
+      "win": 0.0018986480849408
+    },
+    {
+      "R1": 71,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ITA",
+      "course": "GP",
+      "current_pos": "T20",
+      "current_score": -1,
+      "dg_id": 20844,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Mazzoli, Stefano",
+      "round": 1,
+      "thru": 18,
+      "today": -1,
+      "top_10": 0.066025,
+      "top_20": 0.187375,
+      "top_5": 0.023575,
+      "win": 0.0018272503306689
+    },
+    {
+      "R1": 72,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "RSA",
+      "course": "GP",
+      "current_pos": "T38",
+      "current_score": 0,
+      "dg_id": 7049,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Sterne, Richard",
+      "round": 1,
+      "thru": 18,
+      "today": 0,
+      "top_10": 0.061025,
+      "top_20": 0.1757,
+      "top_5": 0.0219,
+      "win": 0.0018259216514932
+    },
+    {
+      "R1": 73,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "FRA",
+      "course": "GP",
+      "current_pos": "T45",
+      "current_score": 1,
+      "dg_id": 10201,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Guerrier, Julien",
+      "round": 1,
+      "thru": 18,
+      "today": 1,
+      "top_10": 0.061325,
+      "top_20": 0.178125,
+      "top_5": 0.020525,
+      "win": 0.0015746748362179
+    },
+    {
+      "R1": 72,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ESP",
+      "course": "GP",
+      "current_pos": "T38",
+      "current_score": 0,
+      "dg_id": 14016,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Campillo, Jorge",
+      "round": 1,
+      "thru": 18,
+      "today": 0,
+      "top_10": 0.0645,
+      "top_20": 0.18615,
+      "top_5": 0.022475,
+      "win": 0.0015584485363118
+    },
+    {
+      "R1": 73,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ENG",
+      "course": "GP",
+      "current_pos": "T45",
+      "current_score": 1,
+      "dg_id": 12426,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Waring, Paul",
+      "round": 1,
+      "thru": 18,
+      "today": 1,
+      "top_10": 0.04585,
+      "top_20": 0.144025,
+      "top_5": 0.0164,
+      "win": 0.0012829724765512
+    },
+    {
+      "R1": 74,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ENG",
+      "course": "GP",
+      "current_pos": "T53",
+      "current_score": 2,
+      "dg_id": 25601,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Jordan, Matthew",
+      "round": 1,
+      "thru": 18,
+      "today": 2,
+      "top_10": 0.060275,
+      "top_20": 0.173325,
+      "top_5": 0.020825,
+      "win": 0.0012321347923728
+    },
+    {
+      "R1": 75,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "FRA",
+      "course": "GP",
+      "current_pos": "T57",
+      "current_score": 3,
+      "dg_id": 20730,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Perez, Victor",
+      "round": 1,
+      "thru": 18,
+      "today": 3,
+      "top_10": 0.051275,
+      "top_20": 0.1557,
+      "top_5": 0.015875,
+      "win": 0.0009980377582865
+    },
+    {
+      "R1": 74,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ITA",
+      "course": "GP",
+      "current_pos": "T53",
+      "current_score": 2,
+      "dg_id": 26506,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "De Leo, Gregorio",
+      "round": 1,
+      "thru": 18,
+      "today": 2,
+      "top_10": 0.037425,
+      "top_20": 0.121525,
+      "top_5": 0.011225,
+      "win": 0.0006689325764509
+    },
+    {
+      "R1": 72,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "SCO",
+      "course": "GP",
+      "current_pos": "T38",
+      "current_score": 0,
+      "dg_id": 16475,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Forrest, Grant",
+      "round": 1,
+      "thru": 18,
+      "today": 0,
+      "top_10": 0.037575,
+      "top_20": 0.1186,
+      "top_5": 0.0118,
+      "win": 0.0006636435546489
+    },
+    {
+      "R1": 73,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "FRA",
+      "course": "GP",
+      "current_pos": "T45",
+      "current_score": 1,
+      "dg_id": 14792,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Saddier, Adrien",
+      "round": 1,
+      "thru": 18,
+      "today": 1,
+      "top_10": 0.029875,
+      "top_20": 0.1059,
+      "top_5": 0.01005,
+      "win": 0.0004556146742183
+    },
+    {
+      "R1": 77,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ENG",
+      "course": "GP",
+      "current_pos": "66",
+      "current_score": 5,
+      "dg_id": 20706,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Wallace, Matt",
+      "round": 1,
+      "thru": 18,
+      "today": 5,
+      "top_10": 0.022075,
+      "top_20": 0.0851,
+      "top_5": 0.00565,
+      "win": 0.0004476134738134
+    },
+    {
+      "R1": 74,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "RSA",
+      "course": "GP",
+      "current_pos": "T53",
+      "current_score": 2,
+      "dg_id": 18105,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Lawrence, Thriston",
+      "round": 1,
+      "thru": 18,
+      "today": 2,
+      "top_10": 0.026,
+      "top_20": 0.09265,
+      "top_5": 0.00835,
+      "win": 0.0003417679599437
+    },
+    {
+      "R1": 75,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "RSA",
+      "course": "GP",
+      "current_pos": "T57",
+      "current_score": 3,
+      "dg_id": 7672,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Oosthuizen, Louis",
+      "round": 1,
+      "thru": 18,
+      "today": 3,
+      "top_10": 0.0245,
+      "top_20": 0.092075,
+      "top_5": 0.00685,
+      "win": 0.0002839081557909
+    },
+    {
+      "R1": 75,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "GER",
+      "course": "GP",
+      "current_pos": "T57",
+      "current_score": 3,
+      "dg_id": 27588,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Schott, Freddy",
+      "round": 1,
+      "thru": 18,
+      "today": 3,
+      "top_10": 0.025675,
+      "top_20": 0.083475,
+      "top_5": 0.0078,
+      "win": 0.0002716627552038
+    },
+    {
+      "R1": 76,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ENG",
+      "course": "GP",
+      "current_pos": "T62",
+      "current_score": 4,
+      "dg_id": 18027,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Kimsey, Nathan",
+      "round": 1,
+      "thru": 18,
+      "today": 4,
+      "top_10": 0.018075,
+      "top_20": 0.070475,
+      "top_5": 0.005375,
+      "win": 0.0001990979671742
+    },
+    {
+      "R1": 74,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "USA",
+      "course": "GP",
+      "current_pos": "T53",
+      "current_score": 2,
+      "dg_id": 7334,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Watson, Bubba",
+      "round": 1,
+      "thru": 18,
+      "today": 2,
+      "top_10": 0.01715,
+      "top_20": 0.0693,
+      "top_5": 0.00465,
+      "win": 0.0001917551194039
+    },
+    {
+      "R1": 76,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "ESP",
+      "course": "GP",
+      "current_pos": "T62",
+      "current_score": 4,
+      "dg_id": 12988,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Elvira Mijares, Ignacio",
+      "round": 1,
+      "thru": 18,
+      "today": 4,
+      "top_10": 0.0163,
+      "top_20": 0.06295,
+      "top_5": 0.00445,
+      "win": 0.0001739674035439
+    },
+    {
+      "R1": 76,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "FRA",
+      "course": "GP",
+      "current_pos": "T62",
+      "current_score": 4,
+      "dg_id": 27811,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Couvra, Martin",
+      "round": 1,
+      "thru": 18,
+      "today": 4,
+      "top_10": 0.016,
+      "top_20": 0.064875,
+      "top_5": 0.004275,
+      "win": 0.0001607928521098
+    },
+    {
+      "R1": 75,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "DEN",
+      "course": "GP",
+      "current_pos": "T57",
+      "current_score": 3,
+      "dg_id": 15680,
+      "end_hole": 9,
+      "make_cut": 1,
+      "player_name": "Winther, Jeff",
+      "round": 1,
+      "thru": 18,
+      "today": 3,
+      "top_10": 0.0127,
+      "top_20": 0.057275,
+      "top_5": 0.002975,
+      "win": 0.000075
+    },
+    {
+      "R1": 75,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "RSA",
+      "course": "GP",
+      "current_pos": "T57",
+      "current_score": 3,
+      "dg_id": 27900,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Potgieter, Aldrich",
+      "round": 1,
+      "thru": 18,
+      "today": 3,
+      "top_10": 0.010275,
+      "top_20": 0.04225,
+      "top_5": 0.002725,
+      "win": 0.0000231228017657159
+    },
+    {
+      "R1": 76,
+      "R2": null,
+      "R3": null,
+      "R4": null,
+      "country": "RSA",
+      "course": "GP",
+      "current_pos": "T62",
+      "current_score": 4,
+      "dg_id": 15993,
+      "end_hole": 18,
+      "make_cut": 1,
+      "player_name": "Hollick, Michael",
+      "round": 1,
+      "thru": 18,
+      "today": 4,
+      "top_10": 0.00305,
+      "top_20": 0.015975,
+      "top_5": 0.000625,
+      "win": 0
+    }
+  ],
   "info": {
+    "current_round": 2,
+    "dead_heat_rules": "no",
     "event_name": "Nedbank Golf Challenge in honour of Gary Player",
-    "current_round": 1,
-    "last_update": "2026-12-02T17:29:02.580Z",
-    "pre_event": true,
-    "note": "Awaiting preds/in-play for Nedbank Golf Challenge in honour of Gary Player (DataGolf still serving \"BMW Australian PGA Championship\")"
+    "last_update": "2026-12-03 5:04 PM"
   },
   "field_updates": {
     "course_name": "Gary Player CC",
-    "current_round": 1,
+    "current_round": 2,
     "date_end": "2026-12-06",
     "date_start": "2026-12-03",
     "event_id": 2027102,
@@ -23,7 +1409,7 @@
         "owgr_rank": 190,
         "player_name": "Armitage, Marcus",
         "player_num": 36452,
-        "pre_tourn_pageviews": 106,
+        "pre_tourn_pageviews": 131,
         "teetimes": [
           {
             "course_code": "",
@@ -33,6 +1419,15 @@
             "start_hole": 10,
             "teetime": "2026-12-03 11:01",
             "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 08:11",
+            "wave": "early"
           }
         ],
         "tour_rank": null
@@ -45,7 +1440,7 @@
         "owgr_rank": 112,
         "player_name": "Ayora, Angel",
         "player_num": 101547,
-        "pre_tourn_pageviews": 346,
+        "pre_tourn_pageviews": 407,
         "teetimes": [
           {
             "course_code": "",
@@ -54,6 +1449,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 09:55",
+            "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 08:33",
             "wave": "early"
           }
         ],
@@ -67,7 +1471,7 @@
         "owgr_rank": 108,
         "player_name": "Bezuidenhout, Christiaan",
         "player_num": 39790,
-        "pre_tourn_pageviews": 425,
+        "pre_tourn_pageviews": 505,
         "teetimes": [
           {
             "course_code": "",
@@ -76,6 +1480,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 10:39",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 09:06",
             "wave": "late"
           }
         ],
@@ -89,7 +1502,7 @@
         "owgr_rank": 188,
         "player_name": "Bradbury, Dan",
         "player_num": 101155,
-        "pre_tourn_pageviews": 315,
+        "pre_tourn_pageviews": 370,
         "teetimes": [
           {
             "course_code": "",
@@ -98,6 +1511,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 10:06",
+            "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 08:33",
             "wave": "early"
           }
         ],
@@ -111,7 +1533,7 @@
         "owgr_rank": 192,
         "player_name": "Bryant, Davis",
         "player_num": 106152,
-        "pre_tourn_pageviews": 107,
+        "pre_tourn_pageviews": 136,
         "teetimes": [
           {
             "course_code": "",
@@ -120,6 +1542,15 @@
             "round_num": 1,
             "start_hole": 10,
             "teetime": "2026-12-03 10:28",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 10:01",
             "wave": "late"
           }
         ],
@@ -133,7 +1564,7 @@
         "owgr_rank": 221,
         "player_name": "Burmester, Dean",
         "player_num": 37979,
-        "pre_tourn_pageviews": 349,
+        "pre_tourn_pageviews": 413,
         "teetimes": [
           {
             "course_code": "",
@@ -143,6 +1574,15 @@
             "start_hole": 1,
             "teetime": "2026-12-03 10:50",
             "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 08:33",
+            "wave": "early"
           }
         ],
         "tour_rank": null
@@ -155,7 +1595,7 @@
         "owgr_rank": 223,
         "player_name": "Campillo, Jorge",
         "player_num": 36867,
-        "pre_tourn_pageviews": 120,
+        "pre_tourn_pageviews": 147,
         "teetimes": [
           {
             "course_code": "",
@@ -164,6 +1604,15 @@
             "round_num": 1,
             "start_hole": 10,
             "teetime": "2026-12-03 09:22",
+            "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 08:22",
             "wave": "early"
           }
         ],
@@ -177,7 +1626,7 @@
         "owgr_rank": 5,
         "player_name": "Clark, Wyndham",
         "player_num": 100007,
-        "pre_tourn_pageviews": 436,
+        "pre_tourn_pageviews": 522,
         "teetimes": [
           {
             "course_code": "",
@@ -186,6 +1635,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 11:01",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 10:01",
             "wave": "late"
           }
         ],
@@ -199,7 +1657,7 @@
         "owgr_rank": 166,
         "player_name": "Couvra, Martin",
         "player_num": 101251,
-        "pre_tourn_pageviews": 142,
+        "pre_tourn_pageviews": 166,
         "teetimes": [
           {
             "course_code": "",
@@ -208,6 +1666,15 @@
             "round_num": 1,
             "start_hole": 10,
             "teetime": "2026-12-03 10:39",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 10:01",
             "wave": "late"
           }
         ],
@@ -221,7 +1688,7 @@
         "owgr_rank": 200,
         "player_name": "De Leo, Gregorio",
         "player_num": 100023,
-        "pre_tourn_pageviews": 120,
+        "pre_tourn_pageviews": 156,
         "teetimes": [
           {
             "course_code": "",
@@ -230,6 +1697,15 @@
             "round_num": 1,
             "start_hole": 10,
             "teetime": "2026-12-03 10:17",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 09:17",
             "wave": "late"
           }
         ],
@@ -243,7 +1719,7 @@
         "owgr_rank": 40,
         "player_name": "DeChambeau, Bryson",
         "player_num": 40617,
-        "pre_tourn_pageviews": 730,
+        "pre_tourn_pageviews": 851,
         "teetimes": [
           {
             "course_code": "",
@@ -253,6 +1729,15 @@
             "start_hole": 1,
             "teetime": "2026-12-03 11:12",
             "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 08:44",
+            "wave": "early"
           }
         ],
         "tour_rank": null
@@ -265,7 +1750,7 @@
         "owgr_rank": 126,
         "player_name": "Dean, Joe",
         "player_num": 39035,
-        "pre_tourn_pageviews": 154,
+        "pre_tourn_pageviews": 217,
         "teetimes": [
           {
             "course_code": "",
@@ -274,6 +1759,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 09:22",
+            "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 08:44",
             "wave": "early"
           }
         ],
@@ -287,7 +1781,7 @@
         "owgr_rank": 233,
         "player_name": "Del Rey, Alejandro",
         "player_num": 41268,
-        "pre_tourn_pageviews": 148,
+        "pre_tourn_pageviews": 179,
         "teetimes": [
           {
             "course_code": "",
@@ -296,6 +1790,15 @@
             "round_num": 1,
             "start_hole": 10,
             "teetime": "2026-12-03 09:33",
+            "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 08:55",
             "wave": "early"
           }
         ],
@@ -309,7 +1812,7 @@
         "owgr_rank": 298,
         "player_name": "Ding, Wenyi",
         "player_num": 101583,
-        "pre_tourn_pageviews": 162,
+        "pre_tourn_pageviews": 194,
         "teetimes": [
           {
             "course_code": "",
@@ -319,6 +1822,15 @@
             "start_hole": 1,
             "teetime": "2026-12-03 09:33",
             "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 09:39",
+            "wave": "late"
           }
         ],
         "tour_rank": "T33"
@@ -331,7 +1843,7 @@
         "owgr_rank": 117,
         "player_name": "Du Plessis, Hennie",
         "player_num": 40475,
-        "pre_tourn_pageviews": 316,
+        "pre_tourn_pageviews": 369,
         "teetimes": [
           {
             "course_code": "",
@@ -341,6 +1853,15 @@
             "start_hole": 10,
             "teetime": "2026-12-03 09:33",
             "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 09:39",
+            "wave": "late"
           }
         ],
         "tour_rank": null
@@ -353,7 +1874,7 @@
         "owgr_rank": 120,
         "player_name": "Elvira Mijares, Ignacio",
         "player_num": 36078,
-        "pre_tourn_pageviews": 145,
+        "pre_tourn_pageviews": 191,
         "teetimes": [
           {
             "course_code": "",
@@ -362,6 +1883,15 @@
             "round_num": 1,
             "start_hole": 10,
             "teetime": "2026-12-03 10:39",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 10:01",
             "wave": "late"
           }
         ],
@@ -375,7 +1905,7 @@
         "owgr_rank": 180,
         "player_name": "Elvira, Manuel",
         "player_num": 43327,
-        "pre_tourn_pageviews": 112,
+        "pre_tourn_pageviews": 140,
         "teetimes": [
           {
             "course_code": "",
@@ -385,6 +1915,15 @@
             "start_hole": 10,
             "teetime": "2026-12-03 10:06",
             "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 09:28",
+            "wave": "late"
           }
         ],
         "tour_rank": null
@@ -397,7 +1936,7 @@
         "owgr_rank": 179,
         "player_name": "Ferguson, Ewen",
         "player_num": 40946,
-        "pre_tourn_pageviews": 175,
+        "pre_tourn_pageviews": 225,
         "teetimes": [
           {
             "course_code": "",
@@ -407,6 +1946,15 @@
             "start_hole": 10,
             "teetime": "2026-12-03 09:33",
             "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 09:39",
+            "wave": "late"
           }
         ],
         "tour_rank": null
@@ -419,7 +1967,7 @@
         "owgr_rank": 145,
         "player_name": "Forrest, Grant",
         "player_num": 38956,
-        "pre_tourn_pageviews": 105,
+        "pre_tourn_pageviews": 135,
         "teetimes": [
           {
             "course_code": "",
@@ -429,6 +1977,15 @@
             "start_hole": 10,
             "teetime": "2026-12-03 11:01",
             "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 08:44",
+            "wave": "early"
           }
         ],
         "tour_rank": null
@@ -441,7 +1998,7 @@
         "owgr_rank": 280,
         "player_name": "Grace, Branden",
         "player_num": 35068,
-        "pre_tourn_pageviews": 249,
+        "pre_tourn_pageviews": 295,
         "teetimes": [
           {
             "course_code": "",
@@ -450,6 +2007,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 09:55",
+            "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 08:44",
             "wave": "early"
           }
         ],
@@ -463,7 +2029,7 @@
         "owgr_rank": 26,
         "player_name": "Griffin, Ben",
         "player_num": 101699,
-        "pre_tourn_pageviews": 367,
+        "pre_tourn_pageviews": 426,
         "teetimes": [
           {
             "course_code": "",
@@ -472,6 +2038,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 10:50",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 09:06",
             "wave": "late"
           }
         ],
@@ -485,7 +2060,7 @@
         "owgr_rank": 255,
         "player_name": "Guerrier, Julien",
         "player_num": 33674,
-        "pre_tourn_pageviews": 177,
+        "pre_tourn_pageviews": 217,
         "teetimes": [
           {
             "course_code": "",
@@ -494,6 +2069,15 @@
             "round_num": 1,
             "start_hole": 10,
             "teetime": "2026-12-03 10:50",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 09:06",
             "wave": "late"
           }
         ],
@@ -507,7 +2091,7 @@
         "owgr_rank": 447,
         "player_name": "Gumberg, Jordan",
         "player_num": 42832,
-        "pre_tourn_pageviews": 109,
+        "pre_tourn_pageviews": 132,
         "teetimes": [
           {
             "course_code": "",
@@ -516,6 +2100,15 @@
             "round_num": 1,
             "start_hole": 10,
             "teetime": "2026-12-03 09:55",
+            "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 08:44",
             "wave": "early"
           }
         ],
@@ -529,7 +2122,7 @@
         "owgr_rank": 75,
         "player_name": "Harman, Brian",
         "player_num": 38780,
-        "pre_tourn_pageviews": 325,
+        "pre_tourn_pageviews": 379,
         "teetimes": [
           {
             "course_code": "",
@@ -538,6 +2131,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 10:17",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 10:01",
             "wave": "late"
           }
         ],
@@ -551,7 +2153,7 @@
         "owgr_rank": 152,
         "player_name": "Hidalgo, Angel",
         "player_num": 42508,
-        "pre_tourn_pageviews": 141,
+        "pre_tourn_pageviews": 163,
         "teetimes": [
           {
             "course_code": "",
@@ -561,6 +2163,15 @@
             "start_hole": 10,
             "teetime": "2026-12-03 10:50",
             "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 08:11",
+            "wave": "early"
           }
         ],
         "tour_rank": null
@@ -573,7 +2184,7 @@
         "owgr_rank": 170,
         "player_name": "Hill, Calum",
         "player_num": 42648,
-        "pre_tourn_pageviews": 117,
+        "pre_tourn_pageviews": 145,
         "teetimes": [
           {
             "course_code": "",
@@ -583,6 +2194,15 @@
             "start_hole": 10,
             "teetime": "2026-12-03 10:39",
             "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 08:22",
+            "wave": "early"
           }
         ],
         "tour_rank": null
@@ -595,7 +2215,7 @@
         "owgr_rank": 191,
         "player_name": "Hollick, Michael",
         "player_num": 38575,
-        "pre_tourn_pageviews": 123,
+        "pre_tourn_pageviews": 154,
         "teetimes": [
           {
             "course_code": "",
@@ -605,6 +2225,15 @@
             "start_hole": 1,
             "teetime": "2026-12-03 09:33",
             "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 09:50",
+            "wave": "late"
           }
         ],
         "tour_rank": null
@@ -617,7 +2246,7 @@
         "owgr_rank": 264,
         "player_name": "Jamieson, Scott",
         "player_num": 34771,
-        "pre_tourn_pageviews": 139,
+        "pre_tourn_pageviews": 176,
         "teetimes": [
           {
             "course_code": "",
@@ -626,6 +2255,15 @@
             "round_num": 1,
             "start_hole": 10,
             "teetime": "2026-12-03 09:44",
+            "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 08:44",
             "wave": "early"
           }
         ],
@@ -639,7 +2277,7 @@
         "owgr_rank": 59,
         "player_name": "Jarvis, Casey",
         "player_num": 43957,
-        "pre_tourn_pageviews": 310,
+        "pre_tourn_pageviews": 365,
         "teetimes": [
           {
             "course_code": "",
@@ -648,6 +2286,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 11:12",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 09:17",
             "wave": "late"
           }
         ],
@@ -661,7 +2308,7 @@
         "owgr_rank": 198,
         "player_name": "Jordan, Matthew",
         "player_num": 42599,
-        "pre_tourn_pageviews": 171,
+        "pre_tourn_pageviews": 215,
         "teetimes": [
           {
             "course_code": "",
@@ -670,6 +2317,15 @@
             "round_num": 1,
             "start_hole": 10,
             "teetime": "2026-12-03 10:17",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 09:28",
             "wave": "late"
           }
         ],
@@ -683,7 +2339,7 @@
         "owgr_rank": 162,
         "player_name": "Katsuragawa, Yuto",
         "player_num": 100976,
-        "pre_tourn_pageviews": 122,
+        "pre_tourn_pageviews": 148,
         "teetimes": [
           {
             "course_code": "",
@@ -692,6 +2348,15 @@
             "round_num": 1,
             "start_hole": 10,
             "teetime": "2026-12-03 11:12",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 09:50",
             "wave": "late"
           }
         ],
@@ -705,7 +2370,7 @@
         "owgr_rank": 277,
         "player_name": "Kimsey, Nathan",
         "player_num": 39609,
-        "pre_tourn_pageviews": 120,
+        "pre_tourn_pageviews": 143,
         "teetimes": [
           {
             "course_code": "",
@@ -714,6 +2379,15 @@
             "round_num": 1,
             "start_hole": 10,
             "teetime": "2026-12-03 10:28",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 09:50",
             "wave": "late"
           }
         ],
@@ -727,7 +2401,7 @@
         "owgr_rank": 211,
         "player_name": "LaCroix, Frederic",
         "player_num": 41858,
-        "pre_tourn_pageviews": 133,
+        "pre_tourn_pageviews": 161,
         "teetimes": [
           {
             "course_code": "",
@@ -736,6 +2410,15 @@
             "round_num": 1,
             "start_hole": 10,
             "teetime": "2026-12-03 09:22",
+            "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 08:55",
             "wave": "early"
           }
         ],
@@ -749,7 +2432,7 @@
         "owgr_rank": 155,
         "player_name": "Lagergren, Joakim",
         "player_num": 37579,
-        "pre_tourn_pageviews": 119,
+        "pre_tourn_pageviews": 151,
         "teetimes": [
           {
             "course_code": "",
@@ -759,6 +2442,15 @@
             "start_hole": 10,
             "teetime": "2026-12-03 09:22",
             "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 09:50",
+            "wave": "late"
           }
         ],
         "tour_rank": null
@@ -771,7 +2463,7 @@
         "owgr_rank": 167,
         "player_name": "Laporta, Francesco",
         "player_num": 37804,
-        "pre_tourn_pageviews": 255,
+        "pre_tourn_pageviews": 314,
         "teetimes": [
           {
             "course_code": "",
@@ -781,6 +2473,15 @@
             "start_hole": 1,
             "teetime": "2026-12-03 09:33",
             "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 09:50",
+            "wave": "late"
           }
         ],
         "tour_rank": null
@@ -793,7 +2494,7 @@
         "owgr_rank": 115,
         "player_name": "Lawrence, Thriston",
         "player_num": 39791,
-        "pre_tourn_pageviews": 234,
+        "pre_tourn_pageviews": 284,
         "teetimes": [
           {
             "course_code": "",
@@ -802,6 +2503,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 10:39",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 09:28",
             "wave": "late"
           }
         ],
@@ -815,7 +2525,7 @@
         "owgr_rank": 148,
         "player_name": "Lindberg, Mikael",
         "player_num": 41330,
-        "pre_tourn_pageviews": 174,
+        "pre_tourn_pageviews": 203,
         "teetimes": [
           {
             "course_code": "",
@@ -825,6 +2535,15 @@
             "start_hole": 10,
             "teetime": "2026-12-03 11:01",
             "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 08:11",
+            "wave": "early"
           }
         ],
         "tour_rank": null
@@ -837,7 +2556,7 @@
         "owgr_rank": 94,
         "player_name": "Lindell, Oliver",
         "player_num": 40874,
-        "pre_tourn_pageviews": 215,
+        "pre_tourn_pageviews": 257,
         "teetimes": [
           {
             "course_code": "",
@@ -847,6 +2566,15 @@
             "start_hole": 1,
             "teetime": "2026-12-03 09:55",
             "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 09:28",
+            "wave": "late"
           }
         ],
         "tour_rank": null
@@ -859,7 +2587,7 @@
         "owgr_rank": 174,
         "player_name": "Luiten, Joost",
         "player_num": 34085,
-        "pre_tourn_pageviews": 159,
+        "pre_tourn_pageviews": 200,
         "teetimes": [
           {
             "course_code": "",
@@ -869,6 +2597,15 @@
             "start_hole": 10,
             "teetime": "2026-12-03 10:06",
             "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 09:28",
+            "wave": "late"
           }
         ],
         "tour_rank": null
@@ -881,7 +2618,7 @@
         "owgr_rank": 229,
         "player_name": "Mazzoli, Stefano",
         "player_num": 40892,
-        "pre_tourn_pageviews": 109,
+        "pre_tourn_pageviews": 138,
         "teetimes": [
           {
             "course_code": "",
@@ -891,6 +2628,15 @@
             "start_hole": 10,
             "teetime": "2026-12-03 11:12",
             "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 08:11",
+            "wave": "early"
           }
         ],
         "tour_rank": null
@@ -903,7 +2649,7 @@
         "owgr_rank": 165,
         "player_name": "Norgaard, Niklas",
         "player_num": 38379,
-        "pre_tourn_pageviews": 179,
+        "pre_tourn_pageviews": 225,
         "teetimes": [
           {
             "course_code": "",
@@ -912,6 +2658,15 @@
             "round_num": 1,
             "start_hole": 10,
             "teetime": "2026-12-03 10:17",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 09:06",
             "wave": "late"
           }
         ],
@@ -925,7 +2680,7 @@
         "owgr_rank": 134,
         "player_name": "Norris, Shaun",
         "player_num": 32013,
-        "pre_tourn_pageviews": 238,
+        "pre_tourn_pageviews": 276,
         "teetimes": [
           {
             "course_code": "",
@@ -935,6 +2690,15 @@
             "start_hole": 1,
             "teetime": "2026-12-03 09:44",
             "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 09:17",
+            "wave": "late"
           }
         ],
         "tour_rank": null
@@ -947,7 +2711,7 @@
         "owgr_rank": 86,
         "player_name": "Olesen, Jacob Skov",
         "player_num": 105456,
-        "pre_tourn_pageviews": 203,
+        "pre_tourn_pageviews": 243,
         "teetimes": [
           {
             "course_code": "",
@@ -957,6 +2721,15 @@
             "start_hole": 1,
             "teetime": "2026-12-03 10:28",
             "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 08:22",
+            "wave": "early"
           }
         ],
         "tour_rank": null
@@ -969,7 +2742,7 @@
         "owgr_rank": 553,
         "player_name": "Oosthuizen, Louis",
         "player_num": 32015,
-        "pre_tourn_pageviews": 269,
+        "pre_tourn_pageviews": 324,
         "teetimes": [
           {
             "course_code": "",
@@ -978,6 +2751,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 10:17",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 09:39",
             "wave": "late"
           }
         ],
@@ -991,7 +2773,7 @@
         "owgr_rank": 244,
         "player_name": "Otaegui, Adrian",
         "player_num": 37793,
-        "pre_tourn_pageviews": 107,
+        "pre_tourn_pageviews": 132,
         "teetimes": [
           {
             "course_code": "",
@@ -1000,6 +2782,15 @@
             "round_num": 1,
             "start_hole": 10,
             "teetime": "2026-12-03 10:50",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 09:06",
             "wave": "late"
           }
         ],
@@ -1013,7 +2804,7 @@
         "owgr_rank": 118,
         "player_name": "Parry, John",
         "player_num": 34932,
-        "pre_tourn_pageviews": 202,
+        "pre_tourn_pageviews": 235,
         "teetimes": [
           {
             "course_code": "",
@@ -1023,6 +2814,15 @@
             "start_hole": 10,
             "teetime": "2026-12-03 11:12",
             "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 08:22",
+            "wave": "early"
           }
         ],
         "tour_rank": null
@@ -1035,7 +2835,7 @@
         "owgr_rank": 39,
         "player_name": "Penge, Marco",
         "player_num": 42054,
-        "pre_tourn_pageviews": 387,
+        "pre_tourn_pageviews": 463,
         "teetimes": [
           {
             "course_code": "",
@@ -1045,6 +2845,15 @@
             "start_hole": 1,
             "teetime": "2026-12-03 10:50",
             "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 08:11",
+            "wave": "early"
           }
         ],
         "tour_rank": null
@@ -1057,7 +2866,7 @@
         "owgr_rank": 113,
         "player_name": "Perez, Victor",
         "player_num": 40856,
-        "pre_tourn_pageviews": 284,
+        "pre_tourn_pageviews": 333,
         "teetimes": [
           {
             "course_code": "",
@@ -1067,6 +2876,15 @@
             "start_hole": 1,
             "teetime": "2026-12-03 09:44",
             "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 09:39",
+            "wave": "late"
           }
         ],
         "tour_rank": null
@@ -1079,7 +2897,7 @@
         "owgr_rank": 132,
         "player_name": "Potgieter, Aldrich",
         "player_num": 100975,
-        "pre_tourn_pageviews": 265,
+        "pre_tourn_pageviews": 310,
         "teetimes": [
           {
             "course_code": "",
@@ -1088,6 +2906,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 10:39",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 09:50",
             "wave": "late"
           }
         ],
@@ -1101,7 +2928,7 @@
         "owgr_rank": 306,
         "player_name": "Premlall, Yurav",
         "player_num": 43173,
-        "pre_tourn_pageviews": 130,
+        "pre_tourn_pageviews": 166,
         "teetimes": [
           {
             "course_code": "",
@@ -1111,6 +2938,15 @@
             "start_hole": 1,
             "teetime": "2026-12-03 09:22",
             "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 09:17",
+            "wave": "late"
           }
         ],
         "tour_rank": null
@@ -1123,7 +2959,7 @@
         "owgr_rank": 77,
         "player_name": "Puig, David",
         "player_num": 100554,
-        "pre_tourn_pageviews": 390,
+        "pre_tourn_pageviews": 462,
         "teetimes": [
           {
             "course_code": "",
@@ -1132,6 +2968,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 10:28",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 09:17",
             "wave": "late"
           }
         ],
@@ -1145,7 +2990,7 @@
         "owgr_rank": 31,
         "player_name": "Reitan, Kristoffer",
         "player_num": 41686,
-        "pre_tourn_pageviews": 578,
+        "pre_tourn_pageviews": 673,
         "teetimes": [
           {
             "course_code": "",
@@ -1155,6 +3000,15 @@
             "start_hole": 1,
             "teetime": "2026-12-03 11:12",
             "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 08:55",
+            "wave": "early"
           }
         ],
         "tour_rank": null
@@ -1167,7 +3021,7 @@
         "owgr_rank": 139,
         "player_name": "Rodgers, Patrick",
         "player_num": 41214,
-        "pre_tourn_pageviews": 171,
+        "pre_tourn_pageviews": 200,
         "teetimes": [
           {
             "course_code": "",
@@ -1176,6 +3030,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 10:06",
+            "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 08:33",
             "wave": "early"
           }
         ],
@@ -1189,7 +3052,7 @@
         "owgr_rank": 19,
         "player_name": "Rose, Justin",
         "player_num": 1941,
-        "pre_tourn_pageviews": 458,
+        "pre_tourn_pageviews": 536,
         "teetimes": [
           {
             "course_code": "",
@@ -1199,6 +3062,15 @@
             "start_hole": 1,
             "teetime": "2026-12-03 11:01",
             "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 08:11",
+            "wave": "early"
           }
         ],
         "tour_rank": null
@@ -1211,7 +3083,7 @@
         "owgr_rank": 243,
         "player_name": "Rozner, Antoine",
         "player_num": 40120,
-        "pre_tourn_pageviews": 140,
+        "pre_tourn_pageviews": 176,
         "teetimes": [
           {
             "course_code": "",
@@ -1220,6 +3092,15 @@
             "round_num": 1,
             "start_hole": 10,
             "teetime": "2026-12-03 10:06",
+            "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 08:33",
             "wave": "early"
           }
         ],
@@ -1233,7 +3114,7 @@
         "owgr_rank": 186,
         "player_name": "Saddier, Adrien",
         "player_num": 37606,
-        "pre_tourn_pageviews": 114,
+        "pre_tourn_pageviews": 142,
         "teetimes": [
           {
             "course_code": "",
@@ -1243,6 +3124,15 @@
             "start_hole": 10,
             "teetime": "2026-12-03 10:28",
             "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 08:55",
+            "wave": "early"
           }
         ],
         "tour_rank": null
@@ -1255,7 +3145,7 @@
         "owgr_rank": 98,
         "player_name": "Schaper, Jayden",
         "player_num": 43682,
-        "pre_tourn_pageviews": 430,
+        "pre_tourn_pageviews": 496,
         "teetimes": [
           {
             "course_code": "",
@@ -1264,6 +3154,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 11:01",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 09:06",
             "wave": "late"
           }
         ],
@@ -1277,7 +3176,7 @@
         "owgr_rank": 215,
         "player_name": "Schott, Freddy",
         "player_num": 43801,
-        "pre_tourn_pageviews": 217,
+        "pre_tourn_pageviews": 267,
         "teetimes": [
           {
             "course_code": "",
@@ -1287,6 +3186,15 @@
             "start_hole": 10,
             "teetime": "2026-12-03 09:44",
             "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 09:28",
+            "wave": "late"
           }
         ],
         "tour_rank": null
@@ -1299,7 +3207,7 @@
         "owgr_rank": 61,
         "player_name": "Smith, Jordan",
         "player_num": 38857,
-        "pre_tourn_pageviews": 536,
+        "pre_tourn_pageviews": 627,
         "teetimes": [
           {
             "course_code": "",
@@ -1308,6 +3216,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 10:06",
+            "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-04 08:22",
             "wave": "early"
           }
         ],
@@ -1321,7 +3238,7 @@
         "owgr_rank": 212,
         "player_name": "Sterne, Richard",
         "player_num": 30715,
-        "pre_tourn_pageviews": 146,
+        "pre_tourn_pageviews": 209,
         "teetimes": [
           {
             "course_code": "",
@@ -1330,6 +3247,15 @@
             "round_num": 1,
             "start_hole": 10,
             "teetime": "2026-12-03 09:44",
+            "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 08:33",
             "wave": "early"
           }
         ],
@@ -1343,7 +3269,7 @@
         "owgr_rank": 121,
         "player_name": "Sullivan, Andy",
         "player_num": 38119,
-        "pre_tourn_pageviews": 185,
+        "pre_tourn_pageviews": 224,
         "teetimes": [
           {
             "course_code": "",
@@ -1352,6 +3278,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 09:22",
+            "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 08:22",
             "wave": "early"
           }
         ],
@@ -1365,7 +3300,7 @@
         "owgr_rank": 60,
         "player_name": "Wallace, Matt",
         "player_num": 39617,
-        "pre_tourn_pageviews": 276,
+        "pre_tourn_pageviews": 330,
         "teetimes": [
           {
             "course_code": "",
@@ -1374,6 +3309,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 10:28",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 10:01",
             "wave": "late"
           }
         ],
@@ -1387,7 +3331,7 @@
         "owgr_rank": 413,
         "player_name": "Waring, Paul",
         "player_num": 34264,
-        "pre_tourn_pageviews": 93,
+        "pre_tourn_pageviews": 115,
         "teetimes": [
           {
             "course_code": "",
@@ -1396,6 +3340,15 @@
             "round_num": 1,
             "start_hole": 10,
             "teetime": "2026-12-03 09:55",
+            "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 08:55",
             "wave": "early"
           }
         ],
@@ -1409,7 +3362,7 @@
         "owgr_rank": 454,
         "player_name": "Watson, Bubba",
         "player_num": 33393,
-        "pre_tourn_pageviews": 266,
+        "pre_tourn_pageviews": 324,
         "teetimes": [
           {
             "course_code": "",
@@ -1418,6 +3371,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 10:17",
+            "wave": "late"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 09:17",
             "wave": "late"
           }
         ],
@@ -1431,7 +3393,7 @@
         "owgr_rank": 129,
         "player_name": "Wiesberger, Bernd",
         "player_num": 33676,
-        "pre_tourn_pageviews": 244,
+        "pre_tourn_pageviews": 286,
         "teetimes": [
           {
             "course_code": "",
@@ -1440,6 +3402,15 @@
             "round_num": 1,
             "start_hole": 1,
             "teetime": "2026-12-03 09:44",
+            "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 08:55",
             "wave": "early"
           }
         ],
@@ -1453,7 +3424,7 @@
         "owgr_rank": 154,
         "player_name": "Winther, Jeff",
         "player_num": 38296,
-        "pre_tourn_pageviews": 118,
+        "pre_tourn_pageviews": 147,
         "teetimes": [
           {
             "course_code": "",
@@ -1463,20 +3434,3392 @@
             "start_hole": 10,
             "teetime": "2026-12-03 09:55",
             "wave": "early"
+          },
+          {
+            "course_code": "",
+            "course_name": "Gary Player CC",
+            "course_num": 4873,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-04 09:39",
+            "wave": "late"
           }
         ],
         "tour_rank": null
       }
     ],
-    "last_updated": "2026-12-02 17:21:21 UTC",
+    "last_updated": "2026-12-03 20:10:35 UTC",
     "multi_course": "no",
     "tour": "euro",
     "tz_offset": 7200
   },
-  "live_tournament_stats": null,
-  "live_tournament_stats_by_round": {},
-  "live_round_actuals_by_dg": {},
-  "live_hole_stats": null,
-  "live_stats_pre_event": true,
-  "field_updates_refreshed_at": "2026-12-02T17:29:02.580Z"
+  "live_tournament_stats": {
+    "course_name": "Albany",
+    "event_name": "Hero World Challenge",
+    "last_updated": "2026-12-03 20:08:28 UTC",
+    "live_stats": [
+      {
+        "accuracy": 0.81818,
+        "course": null,
+        "dg_id": 19483,
+        "distance": 309.6,
+        "gir": 0.73333,
+        "player_name": "Burns, Sam",
+        "position": "1",
+        "prox_fw": 37.4589,
+        "round": -6,
+        "scrambling": 0.71429,
+        "sg_app": 1.43,
+        "sg_arg": -0.58,
+        "sg_ott": 1.13,
+        "sg_putt": 2.34,
+        "sg_t2g": 1.98,
+        "sg_total": 4.33,
+        "thru": 15,
+        "total": -6
+      },
+      {
+        "accuracy": 0.69231,
+        "course": null,
+        "dg_id": 29197,
+        "distance": 313.2,
+        "gir": 0.66667,
+        "player_name": "Brennan, Michael",
+        "position": "T2",
+        "prox_fw": 26.0004,
+        "round": -4,
+        "scrambling": 0.66667,
+        "sg_app": 1.35,
+        "sg_arg": -0.06,
+        "sg_ott": -1.19,
+        "sg_putt": 2.48,
+        "sg_t2g": 0.1,
+        "sg_total": 2.58,
+        "thru": 18,
+        "total": -4
+      },
+      {
+        "accuracy": 0.88889,
+        "course": null,
+        "dg_id": 18417,
+        "distance": 293.3,
+        "gir": 0.69231,
+        "player_name": "Scheffler, Scottie",
+        "position": "T2",
+        "prox_fw": 30.2049,
+        "round": -4,
+        "scrambling": 0.71429,
+        "sg_app": 1.19,
+        "sg_arg": 0.43,
+        "sg_ott": 0.22,
+        "sg_putt": 1.49,
+        "sg_t2g": 1.83,
+        "sg_total": 3.33,
+        "thru": 13,
+        "total": -4
+      },
+      {
+        "accuracy": 0.75,
+        "course": null,
+        "dg_id": 13562,
+        "distance": 279.4,
+        "gir": 0.63636,
+        "player_name": "Matsuyama, Hideki",
+        "position": "T2",
+        "prox_fw": 17.4375,
+        "round": -4,
+        "scrambling": 0.8,
+        "sg_app": 2.32,
+        "sg_arg": 1.47,
+        "sg_ott": -0.87,
+        "sg_putt": 0.23,
+        "sg_t2g": 2.92,
+        "sg_total": 3.15,
+        "thru": 11,
+        "total": -4
+      },
+      {
+        "accuracy": 0.9,
+        "course": null,
+        "dg_id": 12965,
+        "distance": 284,
+        "gir": 0.57143,
+        "player_name": "Fowler, Rickie",
+        "position": "T5",
+        "prox_fw": 25.1692,
+        "round": -3,
+        "scrambling": 0.85714,
+        "sg_app": 0.83,
+        "sg_arg": -0.47,
+        "sg_ott": 0.23,
+        "sg_putt": 1.74,
+        "sg_t2g": 0.59,
+        "sg_total": 2.33,
+        "thru": 14,
+        "total": -3
+      },
+      {
+        "accuracy": 0.875,
+        "course": null,
+        "dg_id": 19895,
+        "distance": 309,
+        "gir": 0.66667,
+        "player_name": "Schauffele, Xander",
+        "position": "T5",
+        "prox_fw": 31.5782,
+        "round": -3,
+        "scrambling": 0.55556,
+        "sg_app": 1.04,
+        "sg_arg": 0.77,
+        "sg_ott": 0.8,
+        "sg_putt": -0.36,
+        "sg_t2g": 2.62,
+        "sg_total": 2.26,
+        "thru": 12,
+        "total": -3
+      },
+      {
+        "accuracy": 0.92308,
+        "course": null,
+        "dg_id": 14609,
+        "distance": 291.5,
+        "gir": 0.66667,
+        "player_name": "Kim, Si Woo",
+        "position": "T7",
+        "prox_fw": 35.5036,
+        "round": -2,
+        "scrambling": 0.63636,
+        "sg_app": 1.91,
+        "sg_arg": -1.41,
+        "sg_ott": 0.51,
+        "sg_putt": -0.44,
+        "sg_t2g": 1.02,
+        "sg_total": 0.58,
+        "thru": 18,
+        "total": -2
+      },
+      {
+        "accuracy": 0.9,
+        "course": null,
+        "dg_id": 13872,
+        "distance": 295.3,
+        "gir": 0.71429,
+        "player_name": "Bradley, Keegan",
+        "position": "T7",
+        "prox_fw": 40.6888,
+        "round": -2,
+        "scrambling": 0.66667,
+        "sg_app": -1.21,
+        "sg_arg": 1.48,
+        "sg_ott": 0.79,
+        "sg_putt": 0.26,
+        "sg_t2g": 1.07,
+        "sg_total": 1.33,
+        "thru": 14,
+        "total": -2
+      },
+      {
+        "accuracy": 0.875,
+        "course": null,
+        "dg_id": 17646,
+        "distance": 287.9,
+        "gir": 0.75,
+        "player_name": "Fitzpatrick, Matt",
+        "position": "T7",
+        "prox_fw": 26.5495,
+        "round": -2,
+        "scrambling": 1,
+        "sg_app": 1.03,
+        "sg_arg": 0.12,
+        "sg_ott": 0.14,
+        "sg_putt": -0.02,
+        "sg_t2g": 1.29,
+        "sg_total": 1.26,
+        "thru": 12,
+        "total": -2
+      },
+      {
+        "accuracy": 0.84615,
+        "course": null,
+        "dg_id": 29767,
+        "distance": 306.7,
+        "gir": 0.5,
+        "player_name": "Gerard, Ryan",
+        "position": "T10",
+        "prox_fw": 31.9084,
+        "round": -1,
+        "scrambling": 0.66667,
+        "sg_app": -0.82,
+        "sg_arg": 0.12,
+        "sg_ott": 0.55,
+        "sg_putt": -0.27,
+        "sg_t2g": -0.15,
+        "sg_total": -0.42,
+        "thru": 18,
+        "total": -1
+      },
+      {
+        "accuracy": 0.75,
+        "course": null,
+        "dg_id": 17511,
+        "distance": 288,
+        "gir": 0.52941,
+        "player_name": "Straka, Sepp",
+        "position": "T10",
+        "prox_fw": 39.6373,
+        "round": -1,
+        "scrambling": 0.7,
+        "sg_app": -0.27,
+        "sg_arg": 1.42,
+        "sg_ott": -0.82,
+        "sg_putt": -0.75,
+        "sg_t2g": 0.32,
+        "sg_total": -0.42,
+        "thru": 17,
+        "total": -1
+      },
+      {
+        "accuracy": 0.75,
+        "course": null,
+        "dg_id": 23323,
+        "distance": 303.9,
+        "gir": 0.58824,
+        "player_name": "MacIntyre, Robert",
+        "position": "T10",
+        "prox_fw": 38.9975,
+        "round": -1,
+        "scrambling": 0.58333,
+        "sg_app": -1.41,
+        "sg_arg": -1.26,
+        "sg_ott": 0.95,
+        "sg_putt": 1.31,
+        "sg_t2g": -1.73,
+        "sg_total": -0.42,
+        "thru": 17,
+        "total": -1
+      },
+      {
+        "accuracy": 1,
+        "course": null,
+        "dg_id": 17536,
+        "distance": 295.5,
+        "gir": 0.8125,
+        "player_name": "Spaun, J.J.",
+        "position": "T10",
+        "prox_fw": 29.3959,
+        "round": -1,
+        "scrambling": 0.42857,
+        "sg_app": 1.91,
+        "sg_arg": -0.86,
+        "sg_ott": 1.25,
+        "sg_putt": -2.72,
+        "sg_t2g": 2.3,
+        "sg_total": -0.42,
+        "thru": 16,
+        "total": -1
+      },
+      {
+        "accuracy": 0.81818,
+        "course": null,
+        "dg_id": 27774,
+        "distance": 308.2,
+        "gir": 0.6,
+        "player_name": "Gotterup, Chris",
+        "position": "T14",
+        "prox_fw": 43.3915,
+        "round": 0,
+        "scrambling": 0.7,
+        "sg_app": -1.65,
+        "sg_arg": 0.23,
+        "sg_ott": 0.1,
+        "sg_putt": -0.35,
+        "sg_t2g": -1.32,
+        "sg_total": -1.67,
+        "thru": 15,
+        "total": 0
+      },
+      {
+        "accuracy": 0.75,
+        "course": null,
+        "dg_id": 26651,
+        "distance": 313.9,
+        "gir": 0.54545,
+        "player_name": "Young, Cameron",
+        "position": "T14",
+        "prox_fw": 42.8203,
+        "round": 0,
+        "scrambling": 0.625,
+        "sg_app": -0.55,
+        "sg_arg": 0.1,
+        "sg_ott": 0.55,
+        "sg_putt": -0.95,
+        "sg_t2g": 0.1,
+        "sg_total": -0.85,
+        "thru": 11,
+        "total": 0
+      },
+      {
+        "accuracy": 0.8,
+        "course": null,
+        "dg_id": 14139,
+        "distance": 302.9,
+        "gir": 0.42857,
+        "player_name": "Thomas, Justin",
+        "position": "16",
+        "prox_fw": 42.0198,
+        "round": 1,
+        "scrambling": 0.58333,
+        "sg_app": -2.62,
+        "sg_arg": 1.06,
+        "sg_ott": -0.51,
+        "sg_putt": 0.41,
+        "sg_t2g": -2.08,
+        "sg_total": -1.67,
+        "thru": 14,
+        "total": 1
+      },
+      {
+        "accuracy": 0.76923,
+        "course": null,
+        "dg_id": 26096,
+        "distance": 291.8,
+        "gir": 0.77778,
+        "player_name": "Bhatia, Akshay",
+        "position": "T17",
+        "prox_fw": 19.9246,
+        "round": 2,
+        "scrambling": 0.375,
+        "sg_app": -0.66,
+        "sg_arg": -1.1,
+        "sg_ott": -2.19,
+        "sg_putt": 0.53,
+        "sg_t2g": -3.95,
+        "sg_total": -3.42,
+        "thru": 18,
+        "total": 2
+      },
+      {
+        "accuracy": 0.75,
+        "course": null,
+        "dg_id": 29433,
+        "distance": 289.9,
+        "gir": 0.5625,
+        "player_name": "Bridgeman, Jacob",
+        "position": "T17",
+        "prox_fw": 40.8484,
+        "round": 2,
+        "scrambling": 0.54545,
+        "sg_app": -1.41,
+        "sg_arg": 0.69,
+        "sg_ott": -1.9,
+        "sg_putt": -0.81,
+        "sg_t2g": -2.62,
+        "sg_total": -3.42,
+        "thru": 16,
+        "total": 2
+      },
+      {
+        "accuracy": 1,
+        "course": null,
+        "dg_id": 24766,
+        "distance": 286.5,
+        "gir": 0.58333,
+        "player_name": "Kim, Tom",
+        "position": "T17",
+        "prox_fw": 26.649,
+        "round": 2,
+        "scrambling": 0.33333,
+        "sg_app": -0.62,
+        "sg_arg": -1.02,
+        "sg_ott": 0.37,
+        "sg_putt": -1.46,
+        "sg_t2g": -1.28,
+        "sg_total": -2.74,
+        "thru": 12,
+        "total": 2
+      },
+      {
+        "accuracy": 0.7,
+        "course": null,
+        "dg_id": 5321,
+        "distance": 299.3,
+        "gir": 0.42857,
+        "player_name": "Woods, Tiger",
+        "position": "20",
+        "prox_fw": 33.4762,
+        "round": 5,
+        "scrambling": 0.44444,
+        "sg_app": -1.77,
+        "sg_arg": -1.13,
+        "sg_ott": -0.11,
+        "sg_putt": -2.66,
+        "sg_t2g": -3.01,
+        "sg_total": -5.67,
+        "thru": 14,
+        "total": 5
+      }
+    ],
+    "stat_display": "values",
+    "stat_round": "event_avg"
+  },
+  "live_tournament_stats_by_round": {
+    "1": {
+      "course_name": "Albany",
+      "event_name": "Hero World Challenge",
+      "last_updated": "2026-12-03 20:08:28 UTC",
+      "live_stats": [
+        {
+          "accuracy": 0.81818,
+          "course": "AB",
+          "dg_id": 19483,
+          "distance": 309.6,
+          "gir": 0.73333,
+          "player_name": "Burns, Sam",
+          "position": "1",
+          "prox_fw": 37.4589,
+          "round": -6,
+          "scrambling": 0.71429,
+          "sg_app": 1.43,
+          "sg_arg": -0.58,
+          "sg_ott": 1.13,
+          "sg_putt": 2.34,
+          "sg_t2g": 1.98,
+          "sg_total": 4.33,
+          "thru": 15,
+          "total": -6
+        },
+        {
+          "accuracy": 0.69231,
+          "course": "AB",
+          "dg_id": 29197,
+          "distance": 313.2,
+          "gir": 0.66667,
+          "player_name": "Brennan, Michael",
+          "position": "T2",
+          "prox_fw": 26.0004,
+          "round": -4,
+          "scrambling": 0.66667,
+          "sg_app": 1.35,
+          "sg_arg": -0.06,
+          "sg_ott": -1.19,
+          "sg_putt": 2.48,
+          "sg_t2g": 0.1,
+          "sg_total": 2.58,
+          "thru": 18,
+          "total": -4
+        },
+        {
+          "accuracy": 0.88889,
+          "course": "AB",
+          "dg_id": 18417,
+          "distance": 293.3,
+          "gir": 0.69231,
+          "player_name": "Scheffler, Scottie",
+          "position": "T2",
+          "prox_fw": 30.2049,
+          "round": -4,
+          "scrambling": 0.71429,
+          "sg_app": 1.19,
+          "sg_arg": 0.43,
+          "sg_ott": 0.22,
+          "sg_putt": 1.49,
+          "sg_t2g": 1.83,
+          "sg_total": 3.33,
+          "thru": 13,
+          "total": -4
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 13562,
+          "distance": 279.4,
+          "gir": 0.63636,
+          "player_name": "Matsuyama, Hideki",
+          "position": "T2",
+          "prox_fw": 17.4375,
+          "round": -4,
+          "scrambling": 0.8,
+          "sg_app": 2.32,
+          "sg_arg": 1.47,
+          "sg_ott": -0.87,
+          "sg_putt": 0.23,
+          "sg_t2g": 2.92,
+          "sg_total": 3.15,
+          "thru": 11,
+          "total": -4
+        },
+        {
+          "accuracy": 0.9,
+          "course": "AB",
+          "dg_id": 12965,
+          "distance": 284,
+          "gir": 0.57143,
+          "player_name": "Fowler, Rickie",
+          "position": "T5",
+          "prox_fw": 25.1692,
+          "round": -3,
+          "scrambling": 0.85714,
+          "sg_app": 0.83,
+          "sg_arg": -0.47,
+          "sg_ott": 0.23,
+          "sg_putt": 1.74,
+          "sg_t2g": 0.59,
+          "sg_total": 2.33,
+          "thru": 14,
+          "total": -3
+        },
+        {
+          "accuracy": 0.875,
+          "course": "AB",
+          "dg_id": 19895,
+          "distance": 309,
+          "gir": 0.66667,
+          "player_name": "Schauffele, Xander",
+          "position": "T5",
+          "prox_fw": 31.5782,
+          "round": -3,
+          "scrambling": 0.55556,
+          "sg_app": 1.04,
+          "sg_arg": 0.77,
+          "sg_ott": 0.8,
+          "sg_putt": -0.36,
+          "sg_t2g": 2.62,
+          "sg_total": 2.26,
+          "thru": 12,
+          "total": -3
+        },
+        {
+          "accuracy": 0.92308,
+          "course": "AB",
+          "dg_id": 14609,
+          "distance": 291.5,
+          "gir": 0.66667,
+          "player_name": "Kim, Si Woo",
+          "position": "T7",
+          "prox_fw": 35.5036,
+          "round": -2,
+          "scrambling": 0.63636,
+          "sg_app": 1.91,
+          "sg_arg": -1.41,
+          "sg_ott": 0.51,
+          "sg_putt": -0.44,
+          "sg_t2g": 1.02,
+          "sg_total": 0.58,
+          "thru": 18,
+          "total": -2
+        },
+        {
+          "accuracy": 0.9,
+          "course": "AB",
+          "dg_id": 13872,
+          "distance": 295.3,
+          "gir": 0.71429,
+          "player_name": "Bradley, Keegan",
+          "position": "T7",
+          "prox_fw": 40.6888,
+          "round": -2,
+          "scrambling": 0.66667,
+          "sg_app": -1.21,
+          "sg_arg": 1.48,
+          "sg_ott": 0.79,
+          "sg_putt": 0.26,
+          "sg_t2g": 1.07,
+          "sg_total": 1.33,
+          "thru": 14,
+          "total": -2
+        },
+        {
+          "accuracy": 0.875,
+          "course": "AB",
+          "dg_id": 17646,
+          "distance": 287.9,
+          "gir": 0.75,
+          "player_name": "Fitzpatrick, Matt",
+          "position": "T7",
+          "prox_fw": 26.5495,
+          "round": -2,
+          "scrambling": 1,
+          "sg_app": 1.03,
+          "sg_arg": 0.12,
+          "sg_ott": 0.14,
+          "sg_putt": -0.02,
+          "sg_t2g": 1.29,
+          "sg_total": 1.26,
+          "thru": 12,
+          "total": -2
+        },
+        {
+          "accuracy": 0.84615,
+          "course": "AB",
+          "dg_id": 29767,
+          "distance": 306.7,
+          "gir": 0.5,
+          "player_name": "Gerard, Ryan",
+          "position": "T10",
+          "prox_fw": 31.9084,
+          "round": -1,
+          "scrambling": 0.66667,
+          "sg_app": -0.82,
+          "sg_arg": 0.12,
+          "sg_ott": 0.55,
+          "sg_putt": -0.27,
+          "sg_t2g": -0.15,
+          "sg_total": -0.42,
+          "thru": 18,
+          "total": -1
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 17511,
+          "distance": 288,
+          "gir": 0.52941,
+          "player_name": "Straka, Sepp",
+          "position": "T10",
+          "prox_fw": 39.6373,
+          "round": -1,
+          "scrambling": 0.7,
+          "sg_app": -0.27,
+          "sg_arg": 1.42,
+          "sg_ott": -0.82,
+          "sg_putt": -0.75,
+          "sg_t2g": 0.32,
+          "sg_total": -0.42,
+          "thru": 17,
+          "total": -1
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 23323,
+          "distance": 303.9,
+          "gir": 0.58824,
+          "player_name": "MacIntyre, Robert",
+          "position": "T10",
+          "prox_fw": 38.9975,
+          "round": -1,
+          "scrambling": 0.58333,
+          "sg_app": -1.41,
+          "sg_arg": -1.26,
+          "sg_ott": 0.95,
+          "sg_putt": 1.31,
+          "sg_t2g": -1.73,
+          "sg_total": -0.42,
+          "thru": 17,
+          "total": -1
+        },
+        {
+          "accuracy": 1,
+          "course": "AB",
+          "dg_id": 17536,
+          "distance": 295.5,
+          "gir": 0.8125,
+          "player_name": "Spaun, J.J.",
+          "position": "T10",
+          "prox_fw": 29.3959,
+          "round": -1,
+          "scrambling": 0.42857,
+          "sg_app": 1.91,
+          "sg_arg": -0.86,
+          "sg_ott": 1.25,
+          "sg_putt": -2.72,
+          "sg_t2g": 2.3,
+          "sg_total": -0.42,
+          "thru": 16,
+          "total": -1
+        },
+        {
+          "accuracy": 0.81818,
+          "course": "AB",
+          "dg_id": 27774,
+          "distance": 308.2,
+          "gir": 0.6,
+          "player_name": "Gotterup, Chris",
+          "position": "T14",
+          "prox_fw": 43.3915,
+          "round": 0,
+          "scrambling": 0.7,
+          "sg_app": -1.65,
+          "sg_arg": 0.23,
+          "sg_ott": 0.1,
+          "sg_putt": -0.35,
+          "sg_t2g": -1.32,
+          "sg_total": -1.67,
+          "thru": 15,
+          "total": 0
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 26651,
+          "distance": 313.9,
+          "gir": 0.54545,
+          "player_name": "Young, Cameron",
+          "position": "T14",
+          "prox_fw": 42.8203,
+          "round": 0,
+          "scrambling": 0.625,
+          "sg_app": -0.55,
+          "sg_arg": 0.1,
+          "sg_ott": 0.55,
+          "sg_putt": -0.95,
+          "sg_t2g": 0.1,
+          "sg_total": -0.85,
+          "thru": 11,
+          "total": 0
+        },
+        {
+          "accuracy": 0.8,
+          "course": "AB",
+          "dg_id": 14139,
+          "distance": 302.9,
+          "gir": 0.42857,
+          "player_name": "Thomas, Justin",
+          "position": "16",
+          "prox_fw": 42.0198,
+          "round": 1,
+          "scrambling": 0.58333,
+          "sg_app": -2.62,
+          "sg_arg": 1.06,
+          "sg_ott": -0.51,
+          "sg_putt": 0.41,
+          "sg_t2g": -2.08,
+          "sg_total": -1.67,
+          "thru": 14,
+          "total": 1
+        },
+        {
+          "accuracy": 0.76923,
+          "course": "AB",
+          "dg_id": 26096,
+          "distance": 291.8,
+          "gir": 0.77778,
+          "player_name": "Bhatia, Akshay",
+          "position": "T17",
+          "prox_fw": 19.9246,
+          "round": 2,
+          "scrambling": 0.375,
+          "sg_app": -0.66,
+          "sg_arg": -1.1,
+          "sg_ott": -2.19,
+          "sg_putt": 0.53,
+          "sg_t2g": -3.95,
+          "sg_total": -3.42,
+          "thru": 18,
+          "total": 2
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 29433,
+          "distance": 289.9,
+          "gir": 0.5625,
+          "player_name": "Bridgeman, Jacob",
+          "position": "T17",
+          "prox_fw": 40.8484,
+          "round": 2,
+          "scrambling": 0.54545,
+          "sg_app": -1.41,
+          "sg_arg": 0.69,
+          "sg_ott": -1.9,
+          "sg_putt": -0.81,
+          "sg_t2g": -2.62,
+          "sg_total": -3.42,
+          "thru": 16,
+          "total": 2
+        },
+        {
+          "accuracy": 1,
+          "course": "AB",
+          "dg_id": 24766,
+          "distance": 286.5,
+          "gir": 0.58333,
+          "player_name": "Kim, Tom",
+          "position": "T17",
+          "prox_fw": 26.649,
+          "round": 2,
+          "scrambling": 0.33333,
+          "sg_app": -0.62,
+          "sg_arg": -1.02,
+          "sg_ott": 0.37,
+          "sg_putt": -1.46,
+          "sg_t2g": -1.28,
+          "sg_total": -2.74,
+          "thru": 12,
+          "total": 2
+        },
+        {
+          "accuracy": 0.7,
+          "course": "AB",
+          "dg_id": 5321,
+          "distance": 299.3,
+          "gir": 0.42857,
+          "player_name": "Woods, Tiger",
+          "position": "20",
+          "prox_fw": 33.4762,
+          "round": 5,
+          "scrambling": 0.44444,
+          "sg_app": -1.77,
+          "sg_arg": -1.13,
+          "sg_ott": -0.11,
+          "sg_putt": -2.66,
+          "sg_t2g": -3.01,
+          "sg_total": -5.67,
+          "thru": 14,
+          "total": 5
+        }
+      ],
+      "stat_display": "values",
+      "stat_round": "1"
+    },
+    "2": {
+      "course_name": "Albany",
+      "event_name": "Hero World Challenge",
+      "last_updated": "2026-12-03 20:08:28 UTC",
+      "live_stats": [
+        {
+          "accuracy": 0.81818,
+          "course": "AB",
+          "dg_id": 19483,
+          "distance": 309.6,
+          "gir": 0.73333,
+          "player_name": "Burns, Sam",
+          "position": "1",
+          "prox_fw": 37.4589,
+          "round": -6,
+          "scrambling": 0.71429,
+          "sg_app": 1.43,
+          "sg_arg": -0.58,
+          "sg_ott": 1.13,
+          "sg_putt": 2.34,
+          "sg_t2g": 1.98,
+          "sg_total": 4.33,
+          "thru": 15,
+          "total": -6
+        },
+        {
+          "accuracy": 0.69231,
+          "course": "AB",
+          "dg_id": 29197,
+          "distance": 313.2,
+          "gir": 0.66667,
+          "player_name": "Brennan, Michael",
+          "position": "T2",
+          "prox_fw": 26.0004,
+          "round": -4,
+          "scrambling": 0.66667,
+          "sg_app": 1.35,
+          "sg_arg": -0.06,
+          "sg_ott": -1.19,
+          "sg_putt": 2.48,
+          "sg_t2g": 0.1,
+          "sg_total": 2.58,
+          "thru": 18,
+          "total": -4
+        },
+        {
+          "accuracy": 0.88889,
+          "course": "AB",
+          "dg_id": 18417,
+          "distance": 293.3,
+          "gir": 0.69231,
+          "player_name": "Scheffler, Scottie",
+          "position": "T2",
+          "prox_fw": 30.2049,
+          "round": -4,
+          "scrambling": 0.71429,
+          "sg_app": 1.19,
+          "sg_arg": 0.43,
+          "sg_ott": 0.22,
+          "sg_putt": 1.49,
+          "sg_t2g": 1.83,
+          "sg_total": 3.33,
+          "thru": 13,
+          "total": -4
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 13562,
+          "distance": 279.4,
+          "gir": 0.63636,
+          "player_name": "Matsuyama, Hideki",
+          "position": "T2",
+          "prox_fw": 17.4375,
+          "round": -4,
+          "scrambling": 0.8,
+          "sg_app": 2.32,
+          "sg_arg": 1.47,
+          "sg_ott": -0.87,
+          "sg_putt": 0.23,
+          "sg_t2g": 2.92,
+          "sg_total": 3.15,
+          "thru": 11,
+          "total": -4
+        },
+        {
+          "accuracy": 0.9,
+          "course": "AB",
+          "dg_id": 12965,
+          "distance": 284,
+          "gir": 0.57143,
+          "player_name": "Fowler, Rickie",
+          "position": "T5",
+          "prox_fw": 25.1692,
+          "round": -3,
+          "scrambling": 0.85714,
+          "sg_app": 0.83,
+          "sg_arg": -0.47,
+          "sg_ott": 0.23,
+          "sg_putt": 1.74,
+          "sg_t2g": 0.59,
+          "sg_total": 2.33,
+          "thru": 14,
+          "total": -3
+        },
+        {
+          "accuracy": 0.875,
+          "course": "AB",
+          "dg_id": 19895,
+          "distance": 309,
+          "gir": 0.66667,
+          "player_name": "Schauffele, Xander",
+          "position": "T5",
+          "prox_fw": 31.5782,
+          "round": -3,
+          "scrambling": 0.55556,
+          "sg_app": 1.04,
+          "sg_arg": 0.77,
+          "sg_ott": 0.8,
+          "sg_putt": -0.36,
+          "sg_t2g": 2.62,
+          "sg_total": 2.26,
+          "thru": 12,
+          "total": -3
+        },
+        {
+          "accuracy": 0.92308,
+          "course": "AB",
+          "dg_id": 14609,
+          "distance": 291.5,
+          "gir": 0.66667,
+          "player_name": "Kim, Si Woo",
+          "position": "T7",
+          "prox_fw": 35.5036,
+          "round": -2,
+          "scrambling": 0.63636,
+          "sg_app": 1.91,
+          "sg_arg": -1.41,
+          "sg_ott": 0.51,
+          "sg_putt": -0.44,
+          "sg_t2g": 1.02,
+          "sg_total": 0.58,
+          "thru": 18,
+          "total": -2
+        },
+        {
+          "accuracy": 0.9,
+          "course": "AB",
+          "dg_id": 13872,
+          "distance": 295.3,
+          "gir": 0.71429,
+          "player_name": "Bradley, Keegan",
+          "position": "T7",
+          "prox_fw": 40.6888,
+          "round": -2,
+          "scrambling": 0.66667,
+          "sg_app": -1.21,
+          "sg_arg": 1.48,
+          "sg_ott": 0.79,
+          "sg_putt": 0.26,
+          "sg_t2g": 1.07,
+          "sg_total": 1.33,
+          "thru": 14,
+          "total": -2
+        },
+        {
+          "accuracy": 0.875,
+          "course": "AB",
+          "dg_id": 17646,
+          "distance": 287.9,
+          "gir": 0.75,
+          "player_name": "Fitzpatrick, Matt",
+          "position": "T7",
+          "prox_fw": 26.5495,
+          "round": -2,
+          "scrambling": 1,
+          "sg_app": 1.03,
+          "sg_arg": 0.12,
+          "sg_ott": 0.14,
+          "sg_putt": -0.02,
+          "sg_t2g": 1.29,
+          "sg_total": 1.26,
+          "thru": 12,
+          "total": -2
+        },
+        {
+          "accuracy": 0.84615,
+          "course": "AB",
+          "dg_id": 29767,
+          "distance": 306.7,
+          "gir": 0.5,
+          "player_name": "Gerard, Ryan",
+          "position": "T10",
+          "prox_fw": 31.9084,
+          "round": -1,
+          "scrambling": 0.66667,
+          "sg_app": -0.82,
+          "sg_arg": 0.12,
+          "sg_ott": 0.55,
+          "sg_putt": -0.27,
+          "sg_t2g": -0.15,
+          "sg_total": -0.42,
+          "thru": 18,
+          "total": -1
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 17511,
+          "distance": 288,
+          "gir": 0.52941,
+          "player_name": "Straka, Sepp",
+          "position": "T10",
+          "prox_fw": 39.6373,
+          "round": -1,
+          "scrambling": 0.7,
+          "sg_app": -0.27,
+          "sg_arg": 1.42,
+          "sg_ott": -0.82,
+          "sg_putt": -0.75,
+          "sg_t2g": 0.32,
+          "sg_total": -0.42,
+          "thru": 17,
+          "total": -1
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 23323,
+          "distance": 303.9,
+          "gir": 0.58824,
+          "player_name": "MacIntyre, Robert",
+          "position": "T10",
+          "prox_fw": 38.9975,
+          "round": -1,
+          "scrambling": 0.58333,
+          "sg_app": -1.41,
+          "sg_arg": -1.26,
+          "sg_ott": 0.95,
+          "sg_putt": 1.31,
+          "sg_t2g": -1.73,
+          "sg_total": -0.42,
+          "thru": 17,
+          "total": -1
+        },
+        {
+          "accuracy": 1,
+          "course": "AB",
+          "dg_id": 17536,
+          "distance": 295.5,
+          "gir": 0.8125,
+          "player_name": "Spaun, J.J.",
+          "position": "T10",
+          "prox_fw": 29.3959,
+          "round": -1,
+          "scrambling": 0.42857,
+          "sg_app": 1.91,
+          "sg_arg": -0.86,
+          "sg_ott": 1.25,
+          "sg_putt": -2.72,
+          "sg_t2g": 2.3,
+          "sg_total": -0.42,
+          "thru": 16,
+          "total": -1
+        },
+        {
+          "accuracy": 0.81818,
+          "course": "AB",
+          "dg_id": 27774,
+          "distance": 308.2,
+          "gir": 0.6,
+          "player_name": "Gotterup, Chris",
+          "position": "T14",
+          "prox_fw": 43.3915,
+          "round": 0,
+          "scrambling": 0.7,
+          "sg_app": -1.65,
+          "sg_arg": 0.23,
+          "sg_ott": 0.1,
+          "sg_putt": -0.35,
+          "sg_t2g": -1.32,
+          "sg_total": -1.67,
+          "thru": 15,
+          "total": 0
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 26651,
+          "distance": 313.9,
+          "gir": 0.54545,
+          "player_name": "Young, Cameron",
+          "position": "T14",
+          "prox_fw": 42.8203,
+          "round": 0,
+          "scrambling": 0.625,
+          "sg_app": -0.55,
+          "sg_arg": 0.1,
+          "sg_ott": 0.55,
+          "sg_putt": -0.95,
+          "sg_t2g": 0.1,
+          "sg_total": -0.85,
+          "thru": 11,
+          "total": 0
+        },
+        {
+          "accuracy": 0.8,
+          "course": "AB",
+          "dg_id": 14139,
+          "distance": 302.9,
+          "gir": 0.42857,
+          "player_name": "Thomas, Justin",
+          "position": "16",
+          "prox_fw": 42.0198,
+          "round": 1,
+          "scrambling": 0.58333,
+          "sg_app": -2.62,
+          "sg_arg": 1.06,
+          "sg_ott": -0.51,
+          "sg_putt": 0.41,
+          "sg_t2g": -2.08,
+          "sg_total": -1.67,
+          "thru": 14,
+          "total": 1
+        },
+        {
+          "accuracy": 0.76923,
+          "course": "AB",
+          "dg_id": 26096,
+          "distance": 291.8,
+          "gir": 0.77778,
+          "player_name": "Bhatia, Akshay",
+          "position": "T17",
+          "prox_fw": 19.9246,
+          "round": 2,
+          "scrambling": 0.375,
+          "sg_app": -0.66,
+          "sg_arg": -1.1,
+          "sg_ott": -2.19,
+          "sg_putt": 0.53,
+          "sg_t2g": -3.95,
+          "sg_total": -3.42,
+          "thru": 18,
+          "total": 2
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 29433,
+          "distance": 289.9,
+          "gir": 0.5625,
+          "player_name": "Bridgeman, Jacob",
+          "position": "T17",
+          "prox_fw": 40.8484,
+          "round": 2,
+          "scrambling": 0.54545,
+          "sg_app": -1.41,
+          "sg_arg": 0.69,
+          "sg_ott": -1.9,
+          "sg_putt": -0.81,
+          "sg_t2g": -2.62,
+          "sg_total": -3.42,
+          "thru": 16,
+          "total": 2
+        },
+        {
+          "accuracy": 1,
+          "course": "AB",
+          "dg_id": 24766,
+          "distance": 286.5,
+          "gir": 0.58333,
+          "player_name": "Kim, Tom",
+          "position": "T17",
+          "prox_fw": 26.649,
+          "round": 2,
+          "scrambling": 0.33333,
+          "sg_app": -0.62,
+          "sg_arg": -1.02,
+          "sg_ott": 0.37,
+          "sg_putt": -1.46,
+          "sg_t2g": -1.28,
+          "sg_total": -2.74,
+          "thru": 12,
+          "total": 2
+        },
+        {
+          "accuracy": 0.7,
+          "course": "AB",
+          "dg_id": 5321,
+          "distance": 299.3,
+          "gir": 0.42857,
+          "player_name": "Woods, Tiger",
+          "position": "20",
+          "prox_fw": 33.4762,
+          "round": 5,
+          "scrambling": 0.44444,
+          "sg_app": -1.77,
+          "sg_arg": -1.13,
+          "sg_ott": -0.11,
+          "sg_putt": -2.66,
+          "sg_t2g": -3.01,
+          "sg_total": -5.67,
+          "thru": 14,
+          "total": 5
+        }
+      ],
+      "stat_display": "values",
+      "stat_round": "1"
+    },
+    "3": {
+      "course_name": "Albany",
+      "event_name": "Hero World Challenge",
+      "last_updated": "2026-12-03 20:08:28 UTC",
+      "live_stats": [
+        {
+          "accuracy": 0.81818,
+          "course": "AB",
+          "dg_id": 19483,
+          "distance": 309.6,
+          "gir": 0.73333,
+          "player_name": "Burns, Sam",
+          "position": "1",
+          "prox_fw": 37.4589,
+          "round": -6,
+          "scrambling": 0.71429,
+          "sg_app": 1.43,
+          "sg_arg": -0.58,
+          "sg_ott": 1.13,
+          "sg_putt": 2.34,
+          "sg_t2g": 1.98,
+          "sg_total": 4.33,
+          "thru": 15,
+          "total": -6
+        },
+        {
+          "accuracy": 0.69231,
+          "course": "AB",
+          "dg_id": 29197,
+          "distance": 313.2,
+          "gir": 0.66667,
+          "player_name": "Brennan, Michael",
+          "position": "T2",
+          "prox_fw": 26.0004,
+          "round": -4,
+          "scrambling": 0.66667,
+          "sg_app": 1.35,
+          "sg_arg": -0.06,
+          "sg_ott": -1.19,
+          "sg_putt": 2.48,
+          "sg_t2g": 0.1,
+          "sg_total": 2.58,
+          "thru": 18,
+          "total": -4
+        },
+        {
+          "accuracy": 0.88889,
+          "course": "AB",
+          "dg_id": 18417,
+          "distance": 293.3,
+          "gir": 0.69231,
+          "player_name": "Scheffler, Scottie",
+          "position": "T2",
+          "prox_fw": 30.2049,
+          "round": -4,
+          "scrambling": 0.71429,
+          "sg_app": 1.19,
+          "sg_arg": 0.43,
+          "sg_ott": 0.22,
+          "sg_putt": 1.49,
+          "sg_t2g": 1.83,
+          "sg_total": 3.33,
+          "thru": 13,
+          "total": -4
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 13562,
+          "distance": 279.4,
+          "gir": 0.63636,
+          "player_name": "Matsuyama, Hideki",
+          "position": "T2",
+          "prox_fw": 17.4375,
+          "round": -4,
+          "scrambling": 0.8,
+          "sg_app": 2.32,
+          "sg_arg": 1.47,
+          "sg_ott": -0.87,
+          "sg_putt": 0.23,
+          "sg_t2g": 2.92,
+          "sg_total": 3.15,
+          "thru": 11,
+          "total": -4
+        },
+        {
+          "accuracy": 0.9,
+          "course": "AB",
+          "dg_id": 12965,
+          "distance": 284,
+          "gir": 0.57143,
+          "player_name": "Fowler, Rickie",
+          "position": "T5",
+          "prox_fw": 25.1692,
+          "round": -3,
+          "scrambling": 0.85714,
+          "sg_app": 0.83,
+          "sg_arg": -0.47,
+          "sg_ott": 0.23,
+          "sg_putt": 1.74,
+          "sg_t2g": 0.59,
+          "sg_total": 2.33,
+          "thru": 14,
+          "total": -3
+        },
+        {
+          "accuracy": 0.875,
+          "course": "AB",
+          "dg_id": 19895,
+          "distance": 309,
+          "gir": 0.66667,
+          "player_name": "Schauffele, Xander",
+          "position": "T5",
+          "prox_fw": 31.5782,
+          "round": -3,
+          "scrambling": 0.55556,
+          "sg_app": 1.04,
+          "sg_arg": 0.77,
+          "sg_ott": 0.8,
+          "sg_putt": -0.36,
+          "sg_t2g": 2.62,
+          "sg_total": 2.26,
+          "thru": 12,
+          "total": -3
+        },
+        {
+          "accuracy": 0.92308,
+          "course": "AB",
+          "dg_id": 14609,
+          "distance": 291.5,
+          "gir": 0.66667,
+          "player_name": "Kim, Si Woo",
+          "position": "T7",
+          "prox_fw": 35.5036,
+          "round": -2,
+          "scrambling": 0.63636,
+          "sg_app": 1.91,
+          "sg_arg": -1.41,
+          "sg_ott": 0.51,
+          "sg_putt": -0.44,
+          "sg_t2g": 1.02,
+          "sg_total": 0.58,
+          "thru": 18,
+          "total": -2
+        },
+        {
+          "accuracy": 0.9,
+          "course": "AB",
+          "dg_id": 13872,
+          "distance": 295.3,
+          "gir": 0.71429,
+          "player_name": "Bradley, Keegan",
+          "position": "T7",
+          "prox_fw": 40.6888,
+          "round": -2,
+          "scrambling": 0.66667,
+          "sg_app": -1.21,
+          "sg_arg": 1.48,
+          "sg_ott": 0.79,
+          "sg_putt": 0.26,
+          "sg_t2g": 1.07,
+          "sg_total": 1.33,
+          "thru": 14,
+          "total": -2
+        },
+        {
+          "accuracy": 0.875,
+          "course": "AB",
+          "dg_id": 17646,
+          "distance": 287.9,
+          "gir": 0.75,
+          "player_name": "Fitzpatrick, Matt",
+          "position": "T7",
+          "prox_fw": 26.5495,
+          "round": -2,
+          "scrambling": 1,
+          "sg_app": 1.03,
+          "sg_arg": 0.12,
+          "sg_ott": 0.14,
+          "sg_putt": -0.02,
+          "sg_t2g": 1.29,
+          "sg_total": 1.26,
+          "thru": 12,
+          "total": -2
+        },
+        {
+          "accuracy": 0.84615,
+          "course": "AB",
+          "dg_id": 29767,
+          "distance": 306.7,
+          "gir": 0.5,
+          "player_name": "Gerard, Ryan",
+          "position": "T10",
+          "prox_fw": 31.9084,
+          "round": -1,
+          "scrambling": 0.66667,
+          "sg_app": -0.82,
+          "sg_arg": 0.12,
+          "sg_ott": 0.55,
+          "sg_putt": -0.27,
+          "sg_t2g": -0.15,
+          "sg_total": -0.42,
+          "thru": 18,
+          "total": -1
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 17511,
+          "distance": 288,
+          "gir": 0.52941,
+          "player_name": "Straka, Sepp",
+          "position": "T10",
+          "prox_fw": 39.6373,
+          "round": -1,
+          "scrambling": 0.7,
+          "sg_app": -0.27,
+          "sg_arg": 1.42,
+          "sg_ott": -0.82,
+          "sg_putt": -0.75,
+          "sg_t2g": 0.32,
+          "sg_total": -0.42,
+          "thru": 17,
+          "total": -1
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 23323,
+          "distance": 303.9,
+          "gir": 0.58824,
+          "player_name": "MacIntyre, Robert",
+          "position": "T10",
+          "prox_fw": 38.9975,
+          "round": -1,
+          "scrambling": 0.58333,
+          "sg_app": -1.41,
+          "sg_arg": -1.26,
+          "sg_ott": 0.95,
+          "sg_putt": 1.31,
+          "sg_t2g": -1.73,
+          "sg_total": -0.42,
+          "thru": 17,
+          "total": -1
+        },
+        {
+          "accuracy": 1,
+          "course": "AB",
+          "dg_id": 17536,
+          "distance": 295.5,
+          "gir": 0.8125,
+          "player_name": "Spaun, J.J.",
+          "position": "T10",
+          "prox_fw": 29.3959,
+          "round": -1,
+          "scrambling": 0.42857,
+          "sg_app": 1.91,
+          "sg_arg": -0.86,
+          "sg_ott": 1.25,
+          "sg_putt": -2.72,
+          "sg_t2g": 2.3,
+          "sg_total": -0.42,
+          "thru": 16,
+          "total": -1
+        },
+        {
+          "accuracy": 0.81818,
+          "course": "AB",
+          "dg_id": 27774,
+          "distance": 308.2,
+          "gir": 0.6,
+          "player_name": "Gotterup, Chris",
+          "position": "T14",
+          "prox_fw": 43.3915,
+          "round": 0,
+          "scrambling": 0.7,
+          "sg_app": -1.65,
+          "sg_arg": 0.23,
+          "sg_ott": 0.1,
+          "sg_putt": -0.35,
+          "sg_t2g": -1.32,
+          "sg_total": -1.67,
+          "thru": 15,
+          "total": 0
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 26651,
+          "distance": 313.9,
+          "gir": 0.54545,
+          "player_name": "Young, Cameron",
+          "position": "T14",
+          "prox_fw": 42.8203,
+          "round": 0,
+          "scrambling": 0.625,
+          "sg_app": -0.55,
+          "sg_arg": 0.1,
+          "sg_ott": 0.55,
+          "sg_putt": -0.95,
+          "sg_t2g": 0.1,
+          "sg_total": -0.85,
+          "thru": 11,
+          "total": 0
+        },
+        {
+          "accuracy": 0.8,
+          "course": "AB",
+          "dg_id": 14139,
+          "distance": 302.9,
+          "gir": 0.42857,
+          "player_name": "Thomas, Justin",
+          "position": "16",
+          "prox_fw": 42.0198,
+          "round": 1,
+          "scrambling": 0.58333,
+          "sg_app": -2.62,
+          "sg_arg": 1.06,
+          "sg_ott": -0.51,
+          "sg_putt": 0.41,
+          "sg_t2g": -2.08,
+          "sg_total": -1.67,
+          "thru": 14,
+          "total": 1
+        },
+        {
+          "accuracy": 0.76923,
+          "course": "AB",
+          "dg_id": 26096,
+          "distance": 291.8,
+          "gir": 0.77778,
+          "player_name": "Bhatia, Akshay",
+          "position": "T17",
+          "prox_fw": 19.9246,
+          "round": 2,
+          "scrambling": 0.375,
+          "sg_app": -0.66,
+          "sg_arg": -1.1,
+          "sg_ott": -2.19,
+          "sg_putt": 0.53,
+          "sg_t2g": -3.95,
+          "sg_total": -3.42,
+          "thru": 18,
+          "total": 2
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 29433,
+          "distance": 289.9,
+          "gir": 0.5625,
+          "player_name": "Bridgeman, Jacob",
+          "position": "T17",
+          "prox_fw": 40.8484,
+          "round": 2,
+          "scrambling": 0.54545,
+          "sg_app": -1.41,
+          "sg_arg": 0.69,
+          "sg_ott": -1.9,
+          "sg_putt": -0.81,
+          "sg_t2g": -2.62,
+          "sg_total": -3.42,
+          "thru": 16,
+          "total": 2
+        },
+        {
+          "accuracy": 1,
+          "course": "AB",
+          "dg_id": 24766,
+          "distance": 286.5,
+          "gir": 0.58333,
+          "player_name": "Kim, Tom",
+          "position": "T17",
+          "prox_fw": 26.649,
+          "round": 2,
+          "scrambling": 0.33333,
+          "sg_app": -0.62,
+          "sg_arg": -1.02,
+          "sg_ott": 0.37,
+          "sg_putt": -1.46,
+          "sg_t2g": -1.28,
+          "sg_total": -2.74,
+          "thru": 12,
+          "total": 2
+        },
+        {
+          "accuracy": 0.7,
+          "course": "AB",
+          "dg_id": 5321,
+          "distance": 299.3,
+          "gir": 0.42857,
+          "player_name": "Woods, Tiger",
+          "position": "20",
+          "prox_fw": 33.4762,
+          "round": 5,
+          "scrambling": 0.44444,
+          "sg_app": -1.77,
+          "sg_arg": -1.13,
+          "sg_ott": -0.11,
+          "sg_putt": -2.66,
+          "sg_t2g": -3.01,
+          "sg_total": -5.67,
+          "thru": 14,
+          "total": 5
+        }
+      ],
+      "stat_display": "values",
+      "stat_round": "1"
+    },
+    "4": {
+      "course_name": "Albany",
+      "event_name": "Hero World Challenge",
+      "last_updated": "2026-12-03 20:08:28 UTC",
+      "live_stats": [
+        {
+          "accuracy": 0.81818,
+          "course": "AB",
+          "dg_id": 19483,
+          "distance": 309.6,
+          "gir": 0.73333,
+          "player_name": "Burns, Sam",
+          "position": "1",
+          "prox_fw": 37.4589,
+          "round": -6,
+          "scrambling": 0.71429,
+          "sg_app": 1.43,
+          "sg_arg": -0.58,
+          "sg_ott": 1.13,
+          "sg_putt": 2.34,
+          "sg_t2g": 1.98,
+          "sg_total": 4.33,
+          "thru": 15,
+          "total": -6
+        },
+        {
+          "accuracy": 0.69231,
+          "course": "AB",
+          "dg_id": 29197,
+          "distance": 313.2,
+          "gir": 0.66667,
+          "player_name": "Brennan, Michael",
+          "position": "T2",
+          "prox_fw": 26.0004,
+          "round": -4,
+          "scrambling": 0.66667,
+          "sg_app": 1.35,
+          "sg_arg": -0.06,
+          "sg_ott": -1.19,
+          "sg_putt": 2.48,
+          "sg_t2g": 0.1,
+          "sg_total": 2.58,
+          "thru": 18,
+          "total": -4
+        },
+        {
+          "accuracy": 0.88889,
+          "course": "AB",
+          "dg_id": 18417,
+          "distance": 293.3,
+          "gir": 0.69231,
+          "player_name": "Scheffler, Scottie",
+          "position": "T2",
+          "prox_fw": 30.2049,
+          "round": -4,
+          "scrambling": 0.71429,
+          "sg_app": 1.19,
+          "sg_arg": 0.43,
+          "sg_ott": 0.22,
+          "sg_putt": 1.49,
+          "sg_t2g": 1.83,
+          "sg_total": 3.33,
+          "thru": 13,
+          "total": -4
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 13562,
+          "distance": 279.4,
+          "gir": 0.63636,
+          "player_name": "Matsuyama, Hideki",
+          "position": "T2",
+          "prox_fw": 17.4375,
+          "round": -4,
+          "scrambling": 0.8,
+          "sg_app": 2.32,
+          "sg_arg": 1.47,
+          "sg_ott": -0.87,
+          "sg_putt": 0.23,
+          "sg_t2g": 2.92,
+          "sg_total": 3.15,
+          "thru": 11,
+          "total": -4
+        },
+        {
+          "accuracy": 0.9,
+          "course": "AB",
+          "dg_id": 12965,
+          "distance": 284,
+          "gir": 0.57143,
+          "player_name": "Fowler, Rickie",
+          "position": "T5",
+          "prox_fw": 25.1692,
+          "round": -3,
+          "scrambling": 0.85714,
+          "sg_app": 0.83,
+          "sg_arg": -0.47,
+          "sg_ott": 0.23,
+          "sg_putt": 1.74,
+          "sg_t2g": 0.59,
+          "sg_total": 2.33,
+          "thru": 14,
+          "total": -3
+        },
+        {
+          "accuracy": 0.875,
+          "course": "AB",
+          "dg_id": 19895,
+          "distance": 309,
+          "gir": 0.66667,
+          "player_name": "Schauffele, Xander",
+          "position": "T5",
+          "prox_fw": 31.5782,
+          "round": -3,
+          "scrambling": 0.55556,
+          "sg_app": 1.04,
+          "sg_arg": 0.77,
+          "sg_ott": 0.8,
+          "sg_putt": -0.36,
+          "sg_t2g": 2.62,
+          "sg_total": 2.26,
+          "thru": 12,
+          "total": -3
+        },
+        {
+          "accuracy": 0.92308,
+          "course": "AB",
+          "dg_id": 14609,
+          "distance": 291.5,
+          "gir": 0.66667,
+          "player_name": "Kim, Si Woo",
+          "position": "T7",
+          "prox_fw": 35.5036,
+          "round": -2,
+          "scrambling": 0.63636,
+          "sg_app": 1.91,
+          "sg_arg": -1.41,
+          "sg_ott": 0.51,
+          "sg_putt": -0.44,
+          "sg_t2g": 1.02,
+          "sg_total": 0.58,
+          "thru": 18,
+          "total": -2
+        },
+        {
+          "accuracy": 0.9,
+          "course": "AB",
+          "dg_id": 13872,
+          "distance": 295.3,
+          "gir": 0.71429,
+          "player_name": "Bradley, Keegan",
+          "position": "T7",
+          "prox_fw": 40.6888,
+          "round": -2,
+          "scrambling": 0.66667,
+          "sg_app": -1.21,
+          "sg_arg": 1.48,
+          "sg_ott": 0.79,
+          "sg_putt": 0.26,
+          "sg_t2g": 1.07,
+          "sg_total": 1.33,
+          "thru": 14,
+          "total": -2
+        },
+        {
+          "accuracy": 0.875,
+          "course": "AB",
+          "dg_id": 17646,
+          "distance": 287.9,
+          "gir": 0.75,
+          "player_name": "Fitzpatrick, Matt",
+          "position": "T7",
+          "prox_fw": 26.5495,
+          "round": -2,
+          "scrambling": 1,
+          "sg_app": 1.03,
+          "sg_arg": 0.12,
+          "sg_ott": 0.14,
+          "sg_putt": -0.02,
+          "sg_t2g": 1.29,
+          "sg_total": 1.26,
+          "thru": 12,
+          "total": -2
+        },
+        {
+          "accuracy": 0.84615,
+          "course": "AB",
+          "dg_id": 29767,
+          "distance": 306.7,
+          "gir": 0.5,
+          "player_name": "Gerard, Ryan",
+          "position": "T10",
+          "prox_fw": 31.9084,
+          "round": -1,
+          "scrambling": 0.66667,
+          "sg_app": -0.82,
+          "sg_arg": 0.12,
+          "sg_ott": 0.55,
+          "sg_putt": -0.27,
+          "sg_t2g": -0.15,
+          "sg_total": -0.42,
+          "thru": 18,
+          "total": -1
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 17511,
+          "distance": 288,
+          "gir": 0.52941,
+          "player_name": "Straka, Sepp",
+          "position": "T10",
+          "prox_fw": 39.6373,
+          "round": -1,
+          "scrambling": 0.7,
+          "sg_app": -0.27,
+          "sg_arg": 1.42,
+          "sg_ott": -0.82,
+          "sg_putt": -0.75,
+          "sg_t2g": 0.32,
+          "sg_total": -0.42,
+          "thru": 17,
+          "total": -1
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 23323,
+          "distance": 303.9,
+          "gir": 0.58824,
+          "player_name": "MacIntyre, Robert",
+          "position": "T10",
+          "prox_fw": 38.9975,
+          "round": -1,
+          "scrambling": 0.58333,
+          "sg_app": -1.41,
+          "sg_arg": -1.26,
+          "sg_ott": 0.95,
+          "sg_putt": 1.31,
+          "sg_t2g": -1.73,
+          "sg_total": -0.42,
+          "thru": 17,
+          "total": -1
+        },
+        {
+          "accuracy": 1,
+          "course": "AB",
+          "dg_id": 17536,
+          "distance": 295.5,
+          "gir": 0.8125,
+          "player_name": "Spaun, J.J.",
+          "position": "T10",
+          "prox_fw": 29.3959,
+          "round": -1,
+          "scrambling": 0.42857,
+          "sg_app": 1.91,
+          "sg_arg": -0.86,
+          "sg_ott": 1.25,
+          "sg_putt": -2.72,
+          "sg_t2g": 2.3,
+          "sg_total": -0.42,
+          "thru": 16,
+          "total": -1
+        },
+        {
+          "accuracy": 0.81818,
+          "course": "AB",
+          "dg_id": 27774,
+          "distance": 308.2,
+          "gir": 0.6,
+          "player_name": "Gotterup, Chris",
+          "position": "T14",
+          "prox_fw": 43.3915,
+          "round": 0,
+          "scrambling": 0.7,
+          "sg_app": -1.65,
+          "sg_arg": 0.23,
+          "sg_ott": 0.1,
+          "sg_putt": -0.35,
+          "sg_t2g": -1.32,
+          "sg_total": -1.67,
+          "thru": 15,
+          "total": 0
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 26651,
+          "distance": 313.9,
+          "gir": 0.54545,
+          "player_name": "Young, Cameron",
+          "position": "T14",
+          "prox_fw": 42.8203,
+          "round": 0,
+          "scrambling": 0.625,
+          "sg_app": -0.55,
+          "sg_arg": 0.1,
+          "sg_ott": 0.55,
+          "sg_putt": -0.95,
+          "sg_t2g": 0.1,
+          "sg_total": -0.85,
+          "thru": 11,
+          "total": 0
+        },
+        {
+          "accuracy": 0.8,
+          "course": "AB",
+          "dg_id": 14139,
+          "distance": 302.9,
+          "gir": 0.42857,
+          "player_name": "Thomas, Justin",
+          "position": "16",
+          "prox_fw": 42.0198,
+          "round": 1,
+          "scrambling": 0.58333,
+          "sg_app": -2.62,
+          "sg_arg": 1.06,
+          "sg_ott": -0.51,
+          "sg_putt": 0.41,
+          "sg_t2g": -2.08,
+          "sg_total": -1.67,
+          "thru": 14,
+          "total": 1
+        },
+        {
+          "accuracy": 0.76923,
+          "course": "AB",
+          "dg_id": 26096,
+          "distance": 291.8,
+          "gir": 0.77778,
+          "player_name": "Bhatia, Akshay",
+          "position": "T17",
+          "prox_fw": 19.9246,
+          "round": 2,
+          "scrambling": 0.375,
+          "sg_app": -0.66,
+          "sg_arg": -1.1,
+          "sg_ott": -2.19,
+          "sg_putt": 0.53,
+          "sg_t2g": -3.95,
+          "sg_total": -3.42,
+          "thru": 18,
+          "total": 2
+        },
+        {
+          "accuracy": 0.75,
+          "course": "AB",
+          "dg_id": 29433,
+          "distance": 289.9,
+          "gir": 0.5625,
+          "player_name": "Bridgeman, Jacob",
+          "position": "T17",
+          "prox_fw": 40.8484,
+          "round": 2,
+          "scrambling": 0.54545,
+          "sg_app": -1.41,
+          "sg_arg": 0.69,
+          "sg_ott": -1.9,
+          "sg_putt": -0.81,
+          "sg_t2g": -2.62,
+          "sg_total": -3.42,
+          "thru": 16,
+          "total": 2
+        },
+        {
+          "accuracy": 1,
+          "course": "AB",
+          "dg_id": 24766,
+          "distance": 286.5,
+          "gir": 0.58333,
+          "player_name": "Kim, Tom",
+          "position": "T17",
+          "prox_fw": 26.649,
+          "round": 2,
+          "scrambling": 0.33333,
+          "sg_app": -0.62,
+          "sg_arg": -1.02,
+          "sg_ott": 0.37,
+          "sg_putt": -1.46,
+          "sg_t2g": -1.28,
+          "sg_total": -2.74,
+          "thru": 12,
+          "total": 2
+        },
+        {
+          "accuracy": 0.7,
+          "course": "AB",
+          "dg_id": 5321,
+          "distance": 299.3,
+          "gir": 0.42857,
+          "player_name": "Woods, Tiger",
+          "position": "20",
+          "prox_fw": 33.4762,
+          "round": 5,
+          "scrambling": 0.44444,
+          "sg_app": -1.77,
+          "sg_arg": -1.13,
+          "sg_ott": -0.11,
+          "sg_putt": -2.66,
+          "sg_t2g": -3.01,
+          "sg_total": -5.67,
+          "thru": 14,
+          "total": 5
+        }
+      ],
+      "stat_display": "values",
+      "stat_round": "1"
+    }
+  },
+  "live_round_actuals_by_dg": {
+    "6093": {
+      "1": {
+        "round_score": 71,
+        "source": "in_play_gross",
+        "today": -1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "7049": {
+      "1": {
+        "round_score": 72,
+        "source": "in_play_gross",
+        "today": 0,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "7334": {
+      "1": {
+        "round_score": 74,
+        "source": "in_play_gross",
+        "today": 2,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "7672": {
+      "1": {
+        "round_score": 75,
+        "source": "in_play_gross",
+        "today": 3,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "7677": {
+      "1": {
+        "round_score": 70,
+        "source": "in_play_gross",
+        "today": -2,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "8825": {
+      "1": {
+        "round_score": 67,
+        "source": "in_play_gross",
+        "today": -5,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "9531": {
+      "1": {
+        "round_score": 73,
+        "source": "in_play_gross",
+        "today": 1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "10158": {
+      "1": {
+        "round_score": 69,
+        "source": "in_play_gross",
+        "today": -3,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "10201": {
+      "1": {
+        "round_score": 73,
+        "source": "in_play_gross",
+        "today": 1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "11397": {
+      "1": {
+        "round_score": 71,
+        "source": "in_play_gross",
+        "today": -1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "11952": {
+      "1": {
+        "round_score": 71,
+        "source": "in_play_gross",
+        "today": -1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "12426": {
+      "1": {
+        "round_score": 73,
+        "source": "in_play_gross",
+        "today": 1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "12988": {
+      "1": {
+        "round_score": 76,
+        "source": "in_play_gross",
+        "today": 4,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "13764": {
+      "1": {
+        "round_score": 71,
+        "source": "in_play_gross",
+        "today": -1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "14016": {
+      "1": {
+        "round_score": 72,
+        "source": "in_play_gross",
+        "today": 0,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "14424": {
+      "1": {
+        "round_score": 72,
+        "source": "in_play_gross",
+        "today": 0,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "14780": {
+      "1": {
+        "round_score": 69,
+        "source": "in_play_gross",
+        "today": -3,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "14792": {
+      "1": {
+        "round_score": 73,
+        "source": "in_play_gross",
+        "today": 1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "14975": {
+      "1": {
+        "round_score": 70,
+        "source": "in_play_gross",
+        "today": -2,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "14987": {
+      "1": {
+        "round_score": 68,
+        "source": "in_play_gross",
+        "today": -4,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "15326": {
+      "1": {
+        "round_score": 72,
+        "source": "in_play_gross",
+        "today": 0,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "15676": {
+      "1": {
+        "round_score": 70,
+        "source": "in_play_gross",
+        "today": -2,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "15680": {
+      "1": {
+        "round_score": 75,
+        "source": "in_play_gross",
+        "today": 3,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "15993": {
+      "1": {
+        "round_score": 76,
+        "source": "in_play_gross",
+        "today": 4,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "16283": {
+      "1": {
+        "round_score": 71,
+        "source": "in_play_gross",
+        "today": -1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "16475": {
+      "1": {
+        "round_score": 72,
+        "source": "in_play_gross",
+        "today": 0,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "16497": {
+      "1": {
+        "round_score": 73,
+        "source": "in_play_gross",
+        "today": 1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "17813": {
+      "1": {
+        "round_score": 71,
+        "source": "in_play_gross",
+        "today": -1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "18027": {
+      "1": {
+        "round_score": 76,
+        "source": "in_play_gross",
+        "today": 4,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "18103": {
+      "1": {
+        "round_score": 73,
+        "source": "in_play_gross",
+        "today": 1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "18105": {
+      "1": {
+        "round_score": 74,
+        "source": "in_play_gross",
+        "today": 2,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "18586": {
+      "1": {
+        "round_score": 71,
+        "source": "in_play_gross",
+        "today": -1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "18770": {
+      "1": {
+        "round_score": 72,
+        "source": "in_play_gross",
+        "today": 0,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "19421": {
+      "1": {
+        "round_score": 69,
+        "source": "in_play_gross",
+        "today": -3,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "19841": {
+      "1": {
+        "round_score": 72,
+        "source": "in_play_gross",
+        "today": 0,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "20084": {
+      "1": {
+        "round_score": 71,
+        "source": "in_play_gross",
+        "today": -1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "20085": {
+      "1": {
+        "round_score": 69,
+        "source": "in_play_gross",
+        "today": -3,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "20448": {
+      "1": {
+        "round_score": 67,
+        "source": "in_play_gross",
+        "today": -5,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "20706": {
+      "1": {
+        "round_score": 77,
+        "source": "in_play_gross",
+        "today": 5,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "20730": {
+      "1": {
+        "round_score": 75,
+        "source": "in_play_gross",
+        "today": 3,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "20844": {
+      "1": {
+        "round_score": 71,
+        "source": "in_play_gross",
+        "today": -1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "21407": {
+      "1": {
+        "round_score": 70,
+        "source": "in_play_gross",
+        "today": -2,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "21646": {
+      "1": {
+        "round_score": 69,
+        "source": "in_play_gross",
+        "today": -3,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "22259": {
+      "1": {
+        "round_score": 71,
+        "source": "in_play_gross",
+        "today": -1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "22465": {
+      "1": {
+        "round_score": 71,
+        "source": "in_play_gross",
+        "today": -1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "23604": {
+      "1": {
+        "round_score": 66,
+        "source": "in_play_gross",
+        "today": -6,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "23733": {
+      "1": {
+        "round_score": 71,
+        "source": "in_play_gross",
+        "today": -1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "23892": {
+      "1": {
+        "round_score": 71,
+        "source": "in_play_gross",
+        "today": -1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "24127": {
+      "1": {
+        "round_score": 71,
+        "source": "in_play_gross",
+        "today": -1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "24968": {
+      "1": {
+        "round_score": 70,
+        "source": "in_play_gross",
+        "today": -2,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "25131": {
+      "1": {
+        "round_score": 71,
+        "source": "in_play_gross",
+        "today": -1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "25601": {
+      "1": {
+        "round_score": 74,
+        "source": "in_play_gross",
+        "today": 2,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "25611": {
+      "1": {
+        "round_score": 71,
+        "source": "in_play_gross",
+        "today": -1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "25890": {
+      "1": {
+        "round_score": 70,
+        "source": "in_play_gross",
+        "today": -2,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "26008": {
+      "1": {
+        "round_score": 69,
+        "source": "in_play_gross",
+        "today": -3,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "26193": {
+      "1": {
+        "round_score": 69,
+        "source": "in_play_gross",
+        "today": -3,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "26506": {
+      "1": {
+        "round_score": 74,
+        "source": "in_play_gross",
+        "today": 2,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "26947": {
+      "1": {
+        "round_score": 73,
+        "source": "in_play_gross",
+        "today": 1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "26991": {
+      "1": {
+        "round_score": 73,
+        "source": "in_play_gross",
+        "today": 1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "27588": {
+      "1": {
+        "round_score": 75,
+        "source": "in_play_gross",
+        "today": 3,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "27811": {
+      "1": {
+        "round_score": 76,
+        "source": "in_play_gross",
+        "today": 4,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "27900": {
+      "1": {
+        "round_score": 75,
+        "source": "in_play_gross",
+        "today": 3,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "28984": {
+      "1": {
+        "round_score": 69,
+        "source": "in_play_gross",
+        "today": -3,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "29971": {
+      "1": {
+        "round_score": 71,
+        "source": "in_play_gross",
+        "today": -1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "30445": {
+      "1": {
+        "round_score": 71,
+        "source": "in_play_gross",
+        "today": -1,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    },
+    "32550": {
+      "1": {
+        "round_score": 66,
+        "source": "in_play_gross",
+        "today": -6,
+        "thru": 18,
+        "birdies": null,
+        "pars": null,
+        "bogeys": null
+      }
+    }
+  },
+  "live_hole_stats": {
+    "courses": [
+      {
+        "course_code": "GP",
+        "course_key": "gary player cc",
+        "rounds": [
+          {
+            "holes": [
+              {
+                "afternoon_wave": {
+                  "avg_score": 4.194,
+                  "birdies": 4,
+                  "bogeys": 9,
+                  "doubles_or_worse": 1,
+                  "eagles_or_better": 0,
+                  "pars": 22,
+                  "players_thru": 36
+                },
+                "hole": 1,
+                "morning_wave": {
+                  "avg_score": 4.167,
+                  "birdies": 4,
+                  "bogeys": 7,
+                  "doubles_or_worse": 1,
+                  "eagles_or_better": 0,
+                  "pars": 18,
+                  "players_thru": 30
+                },
+                "par": 4,
+                "total": {
+                  "avg_score": 4.182,
+                  "birdies": 8,
+                  "bogeys": 16,
+                  "doubles_or_worse": 2,
+                  "eagles_or_better": 0,
+                  "pars": 40,
+                  "players_thru": 66
+                },
+                "yardage": 531
+              },
+              {
+                "afternoon_wave": {
+                  "avg_score": 4.472,
+                  "birdies": 20,
+                  "bogeys": 3,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 1,
+                  "pars": 12,
+                  "players_thru": 36
+                },
+                "hole": 2,
+                "morning_wave": {
+                  "avg_score": 4.467,
+                  "birdies": 15,
+                  "bogeys": 1,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 1,
+                  "pars": 13,
+                  "players_thru": 30
+                },
+                "par": 5,
+                "total": {
+                  "avg_score": 4.47,
+                  "birdies": 35,
+                  "bogeys": 4,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 2,
+                  "pars": 25,
+                  "players_thru": 66
+                },
+                "yardage": 566
+              },
+              {
+                "afternoon_wave": {
+                  "avg_score": 4.333,
+                  "birdies": 0,
+                  "bogeys": 4,
+                  "doubles_or_worse": 4,
+                  "eagles_or_better": 0,
+                  "pars": 28,
+                  "players_thru": 36
+                },
+                "hole": 3,
+                "morning_wave": {
+                  "avg_score": 4.033,
+                  "birdies": 6,
+                  "bogeys": 3,
+                  "doubles_or_worse": 2,
+                  "eagles_or_better": 0,
+                  "pars": 19,
+                  "players_thru": 30
+                },
+                "par": 4,
+                "total": {
+                  "avg_score": 4.197,
+                  "birdies": 6,
+                  "bogeys": 7,
+                  "doubles_or_worse": 6,
+                  "eagles_or_better": 0,
+                  "pars": 47,
+                  "players_thru": 66
+                },
+                "yardage": 492
+              },
+              {
+                "afternoon_wave": {
+                  "avg_score": 3.056,
+                  "birdies": 8,
+                  "bogeys": 8,
+                  "doubles_or_worse": 1,
+                  "eagles_or_better": 0,
+                  "pars": 19,
+                  "players_thru": 36
+                },
+                "hole": 4,
+                "morning_wave": {
+                  "avg_score": 3.233,
+                  "birdies": 3,
+                  "bogeys": 5,
+                  "doubles_or_worse": 2,
+                  "eagles_or_better": 0,
+                  "pars": 20,
+                  "players_thru": 30
+                },
+                "par": 3,
+                "total": {
+                  "avg_score": 3.136,
+                  "birdies": 11,
+                  "bogeys": 13,
+                  "doubles_or_worse": 3,
+                  "eagles_or_better": 0,
+                  "pars": 39,
+                  "players_thru": 66
+                },
+                "yardage": 214
+              },
+              {
+                "afternoon_wave": {
+                  "avg_score": 4,
+                  "birdies": 5,
+                  "bogeys": 5,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 26,
+                  "players_thru": 36
+                },
+                "hole": 5,
+                "morning_wave": {
+                  "avg_score": 4,
+                  "birdies": 6,
+                  "bogeys": 6,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 18,
+                  "players_thru": 30
+                },
+                "par": 4,
+                "total": {
+                  "avg_score": 4,
+                  "birdies": 11,
+                  "bogeys": 11,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 44,
+                  "players_thru": 66
+                },
+                "yardage": 487
+              },
+              {
+                "afternoon_wave": {
+                  "avg_score": 4.056,
+                  "birdies": 4,
+                  "bogeys": 4,
+                  "doubles_or_worse": 1,
+                  "eagles_or_better": 0,
+                  "pars": 27,
+                  "players_thru": 36
+                },
+                "hole": 6,
+                "morning_wave": {
+                  "avg_score": 4.067,
+                  "birdies": 3,
+                  "bogeys": 5,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 22,
+                  "players_thru": 30
+                },
+                "par": 4,
+                "total": {
+                  "avg_score": 4.061,
+                  "birdies": 7,
+                  "bogeys": 9,
+                  "doubles_or_worse": 1,
+                  "eagles_or_better": 0,
+                  "pars": 49,
+                  "players_thru": 66
+                },
+                "yardage": 470
+              },
+              {
+                "afternoon_wave": {
+                  "avg_score": 3.139,
+                  "birdies": 3,
+                  "bogeys": 6,
+                  "doubles_or_worse": 1,
+                  "eagles_or_better": 0,
+                  "pars": 26,
+                  "players_thru": 36
+                },
+                "hole": 7,
+                "morning_wave": {
+                  "avg_score": 3.2,
+                  "birdies": 2,
+                  "bogeys": 8,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 20,
+                  "players_thru": 30
+                },
+                "par": 3,
+                "total": {
+                  "avg_score": 3.167,
+                  "birdies": 5,
+                  "bogeys": 14,
+                  "doubles_or_worse": 1,
+                  "eagles_or_better": 0,
+                  "pars": 46,
+                  "players_thru": 66
+                },
+                "yardage": 253
+              },
+              {
+                "afternoon_wave": {
+                  "avg_score": 4.056,
+                  "birdies": 6,
+                  "bogeys": 8,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 22,
+                  "players_thru": 36
+                },
+                "hole": 8,
+                "morning_wave": {
+                  "avg_score": 4.133,
+                  "birdies": 2,
+                  "bogeys": 6,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 22,
+                  "players_thru": 30
+                },
+                "par": 4,
+                "total": {
+                  "avg_score": 4.091,
+                  "birdies": 8,
+                  "bogeys": 14,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 44,
+                  "players_thru": 66
+                },
+                "yardage": 543
+              },
+              {
+                "afternoon_wave": {
+                  "avg_score": 4.806,
+                  "birdies": 13,
+                  "bogeys": 3,
+                  "doubles_or_worse": 3,
+                  "eagles_or_better": 2,
+                  "pars": 15,
+                  "players_thru": 36
+                },
+                "hole": 9,
+                "morning_wave": {
+                  "avg_score": 4.667,
+                  "birdies": 12,
+                  "bogeys": 2,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 16,
+                  "players_thru": 30
+                },
+                "par": 5,
+                "total": {
+                  "avg_score": 4.742,
+                  "birdies": 25,
+                  "bogeys": 5,
+                  "doubles_or_worse": 3,
+                  "eagles_or_better": 2,
+                  "pars": 31,
+                  "players_thru": 66
+                },
+                "yardage": 582
+              },
+              {
+                "afternoon_wave": {
+                  "avg_score": 4.306,
+                  "birdies": 28,
+                  "bogeys": 3,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 5,
+                  "players_thru": 36
+                },
+                "hole": 10,
+                "morning_wave": {
+                  "avg_score": 4.367,
+                  "birdies": 19,
+                  "bogeys": 0,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 11,
+                  "players_thru": 30
+                },
+                "par": 5,
+                "total": {
+                  "avg_score": 4.333,
+                  "birdies": 47,
+                  "bogeys": 3,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 16,
+                  "players_thru": 66
+                },
+                "yardage": 586
+              },
+              {
+                "afternoon_wave": {
+                  "avg_score": 3.972,
+                  "birdies": 8,
+                  "bogeys": 5,
+                  "doubles_or_worse": 1,
+                  "eagles_or_better": 0,
+                  "pars": 22,
+                  "players_thru": 36
+                },
+                "hole": 11,
+                "morning_wave": {
+                  "avg_score": 4.067,
+                  "birdies": 3,
+                  "bogeys": 5,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 22,
+                  "players_thru": 30
+                },
+                "par": 4,
+                "total": {
+                  "avg_score": 4.015,
+                  "birdies": 11,
+                  "bogeys": 10,
+                  "doubles_or_worse": 1,
+                  "eagles_or_better": 0,
+                  "pars": 44,
+                  "players_thru": 66
+                },
+                "yardage": 470
+              },
+              {
+                "afternoon_wave": {
+                  "avg_score": 3.056,
+                  "birdies": 4,
+                  "bogeys": 4,
+                  "doubles_or_worse": 1,
+                  "eagles_or_better": 0,
+                  "pars": 27,
+                  "players_thru": 36
+                },
+                "hole": 12,
+                "morning_wave": {
+                  "avg_score": 2.967,
+                  "birdies": 3,
+                  "bogeys": 2,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 25,
+                  "players_thru": 30
+                },
+                "par": 3,
+                "total": {
+                  "avg_score": 3.015,
+                  "birdies": 7,
+                  "bogeys": 6,
+                  "doubles_or_worse": 1,
+                  "eagles_or_better": 0,
+                  "pars": 52,
+                  "players_thru": 66
+                },
+                "yardage": 219
+              },
+              {
+                "afternoon_wave": {
+                  "avg_score": 4.139,
+                  "birdies": 2,
+                  "bogeys": 7,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 27,
+                  "players_thru": 36
+                },
+                "hole": 13,
+                "morning_wave": {
+                  "avg_score": 4.033,
+                  "birdies": 4,
+                  "bogeys": 5,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 21,
+                  "players_thru": 30
+                },
+                "par": 4,
+                "total": {
+                  "avg_score": 4.091,
+                  "birdies": 6,
+                  "bogeys": 12,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 48,
+                  "players_thru": 66
+                },
+                "yardage": 428
+              },
+              {
+                "afternoon_wave": {
+                  "avg_score": 5.028,
+                  "birdies": 6,
+                  "bogeys": 3,
+                  "doubles_or_worse": 2,
+                  "eagles_or_better": 0,
+                  "pars": 25,
+                  "players_thru": 36
+                },
+                "hole": 14,
+                "morning_wave": {
+                  "avg_score": 4.533,
+                  "birdies": 16,
+                  "bogeys": 2,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 12,
+                  "players_thru": 30
+                },
+                "par": 5,
+                "total": {
+                  "avg_score": 4.803,
+                  "birdies": 22,
+                  "bogeys": 5,
+                  "doubles_or_worse": 2,
+                  "eagles_or_better": 0,
+                  "pars": 37,
+                  "players_thru": 66
+                },
+                "yardage": 642
+              },
+              {
+                "afternoon_wave": {
+                  "avg_score": 3.972,
+                  "birdies": 7,
+                  "bogeys": 3,
+                  "doubles_or_worse": 1,
+                  "eagles_or_better": 0,
+                  "pars": 25,
+                  "players_thru": 36
+                },
+                "hole": 15,
+                "morning_wave": {
+                  "avg_score": 4.033,
+                  "birdies": 7,
+                  "bogeys": 2,
+                  "doubles_or_worse": 3,
+                  "eagles_or_better": 0,
+                  "pars": 18,
+                  "players_thru": 30
+                },
+                "par": 4,
+                "total": {
+                  "avg_score": 4,
+                  "birdies": 14,
+                  "bogeys": 5,
+                  "doubles_or_worse": 4,
+                  "eagles_or_better": 0,
+                  "pars": 43,
+                  "players_thru": 66
+                },
+                "yardage": 510
+              },
+              {
+                "afternoon_wave": {
+                  "avg_score": 3.167,
+                  "birdies": 3,
+                  "bogeys": 7,
+                  "doubles_or_worse": 1,
+                  "eagles_or_better": 0,
+                  "pars": 25,
+                  "players_thru": 36
+                },
+                "hole": 16,
+                "morning_wave": {
+                  "avg_score": 3,
+                  "birdies": 5,
+                  "bogeys": 5,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 20,
+                  "players_thru": 30
+                },
+                "par": 3,
+                "total": {
+                  "avg_score": 3.091,
+                  "birdies": 8,
+                  "bogeys": 12,
+                  "doubles_or_worse": 1,
+                  "eagles_or_better": 0,
+                  "pars": 45,
+                  "players_thru": 66
+                },
+                "yardage": 208
+              },
+              {
+                "afternoon_wave": {
+                  "avg_score": 3.889,
+                  "birdies": 9,
+                  "bogeys": 5,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 22,
+                  "players_thru": 36
+                },
+                "hole": 17,
+                "morning_wave": {
+                  "avg_score": 4.067,
+                  "birdies": 4,
+                  "bogeys": 4,
+                  "doubles_or_worse": 1,
+                  "eagles_or_better": 0,
+                  "pars": 21,
+                  "players_thru": 30
+                },
+                "par": 4,
+                "total": {
+                  "avg_score": 3.97,
+                  "birdies": 13,
+                  "bogeys": 9,
+                  "doubles_or_worse": 1,
+                  "eagles_or_better": 0,
+                  "pars": 43,
+                  "players_thru": 66
+                },
+                "yardage": 469
+              },
+              {
+                "afternoon_wave": {
+                  "avg_score": 4.194,
+                  "birdies": 7,
+                  "bogeys": 14,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 15,
+                  "players_thru": 36
+                },
+                "hole": 18,
+                "morning_wave": {
+                  "avg_score": 4.233,
+                  "birdies": 3,
+                  "bogeys": 10,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 17,
+                  "players_thru": 30
+                },
+                "par": 4,
+                "total": {
+                  "avg_score": 4.212,
+                  "birdies": 10,
+                  "bogeys": 24,
+                  "doubles_or_worse": 0,
+                  "eagles_or_better": 0,
+                  "pars": 32,
+                  "players_thru": 66
+                },
+                "yardage": 528
+              }
+            ],
+            "round_num": 1
+          }
+        ]
+      }
+    ],
+    "current_round": 1,
+    "event_name": "Nedbank Golf Challenge in honour of Gary Player",
+    "last_update": "2026-12-03 5:04 PM"
+  }
 }
