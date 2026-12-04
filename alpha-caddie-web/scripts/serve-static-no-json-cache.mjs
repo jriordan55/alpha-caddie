@@ -280,9 +280,30 @@ const server = http.createServer((req, res) => {
         base === "player_headshots.json" ||
         base === "betsperts_rh_ou_stats.json" ||
         base === "betsperts_rh_filters.json" ||
+        base === "course-table.json" ||
+        base === "euro-events.json" ||
+        base === "app_week_precompute.json" ||
+        base === "app_week_precompute-euro.json" ||
+        base === "app_week_precompute-euro-b.json" ||
+        base === "course_key_stats.json" ||
+        base === "course_key_stats-euro.json" ||
+        base === "course_key_stats-euro-b.json" ||
+        base === "player_trends_slim.json" ||
+        base === "player_trends_slim-euro.json" ||
+        base === "player_trends_slim-euro-b.json" ||
+        /^field-\d{4}\.json$/.test(base) ||
         /^ou-season-avgs-\d{4}\.json$/.test(base);
+      // Tour flips re-hit projections-*.json constantly — allow a short browser cache.
+      // Silent client polls still bust with ?t= so live odds stay fresh.
+      const shortCacheProjections =
+        base === "projections.json" ||
+        base === "projections-pga.json" ||
+        base === "projections-euro.json" ||
+        base === "projections-euro-b.json";
       if (cacheableSidecar) {
         res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=86400");
+      } else if (shortCacheProjections) {
+        res.setHeader("Cache-Control", "public, max-age=45, stale-while-revalidate=120");
       } else {
         res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0");
         res.setHeader("Pragma", "no-cache");

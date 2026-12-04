@@ -870,8 +870,8 @@ function bakeDashboard(field, facts, vizByDg, opts = {}) {
   const keyStat = bakeKeyStatMovers(opts.topMetric, opts.snapshots, field);
 
   return {
-    hot: byDelta.slice(0, 10),
-    cold: [...byDelta].reverse().slice(0, 10),
+    hot: byDelta.filter((r) => r.delta > 0.005).slice(0, 10),
+    cold: [...byDelta].reverse().filter((r) => r.delta < -0.005).slice(0, 10),
     sgCategories,
     courseTypeLabel: green || (f?.course_types || []).slice(0, 2).join(" · ") || "",
     courseType: typeRows.slice(0, 15),

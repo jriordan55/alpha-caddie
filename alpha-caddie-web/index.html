@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" class="cks-theme" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -19,7 +19,7 @@
     onload="this.media='all'"
   />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" /></noscript>
-  <link rel="stylesheet" href="styles.css?v=67" />
+  <link rel="stylesheet" href="styles.css?v=81" />
   <link rel="stylesheet" href="betsperts-betting-viz.css?v=3" />
   <link rel="preconnect" href="https://pga-tour-res.cloudinary.com" crossorigin />
 </head>
@@ -42,7 +42,7 @@
         </span>
         <div class="nav-brand-text">
           <span class="nav-title">AlphaCaddie</span>
-          <span class="nav-subtitle">Course · projections · odds · matchups · holes · dashboard · research</span>
+          <span class="nav-subtitle">Course · projections · odds · comparison · live stats · dashboard · research</span>
         </div>
       </button>
       <div class="app-tour-toggle ou-view-toggle-wrap" role="tablist" aria-label="League">
@@ -58,8 +58,8 @@
       <button type="button" class="tab" data-tab="course" role="tab" aria-selected="false">Course</button>
       <button type="button" class="tab" data-tab="ou" role="tab" aria-selected="false">Projections</button>
       <button type="button" class="tab" data-tab="ev" role="tab" aria-selected="false">Odds</button>
-      <button type="button" class="tab" data-tab="matchups" role="tab" aria-selected="false">Matchups</button>
-      <button type="button" class="tab" data-tab="hole-board" role="tab" aria-selected="false">Holes</button>
+      <button type="button" class="tab" data-tab="matchups" role="tab" aria-selected="false">Player Comparison</button>
+      <button type="button" class="tab" data-tab="hole-board" role="tab" aria-selected="false">Live Stats</button>
       <button type="button" class="tab" data-tab="dashboard" role="tab" aria-selected="false">Dashboard</button>
       <button type="button" class="tab" data-tab="research" role="tab" aria-selected="false">Research</button>
     </nav>
@@ -90,12 +90,12 @@
             <span class="home-tool-desc">+EV prices across books</span>
           </button>
           <button type="button" class="home-tool" data-go-tab="matchups">
-            <span class="home-tool-name">Matchups</span>
-            <span class="home-tool-desc">Round and tournament H2H board</span>
+            <span class="home-tool-name">Player Comparison</span>
+            <span class="home-tool-desc">Upcoming round, price, fit, and form</span>
           </button>
           <button type="button" class="home-tool" data-go-tab="hole-board">
-            <span class="home-tool-name">Holes</span>
-            <span class="home-tool-desc">Hole-by-hole score projections</span>
+            <span class="home-tool-name">Live Stats</span>
+            <span class="home-tool-desc">Score, strokes gained, and hole scoring</span>
           </button>
           <button type="button" class="home-tool" data-go-tab="dashboard">
             <span class="home-tool-name">Dashboard</span>
@@ -685,7 +685,7 @@
         <section class="cft-section" id="cft-alike-section" aria-labelledby="cft-alike-kicker">
           <p class="cft-kicker" id="cft-alike-kicker">2 Courses that play alike</p>
           <h3 class="cft-section-title" id="cft-alike-title">Closest matches</h3>
-          <p class="cft-section-sub">Style match from DNA finish-predictiveness · same-player residual gain when available.</p>
+          <p class="cft-section-sub" id="cft-alike-sub">Closest courses on this tour only. Similarity is the scoring profile. Style match is driving, accuracy, and approach proximity.</p>
           <div class="cb-table-wrap">
             <table class="cb-table cft-table" id="cft-alike-table">
               <thead>
@@ -712,7 +712,7 @@
               <select id="cft-compare-select" aria-label="Compare course"></select>
             </label>
           </div>
-          <p class="cft-section-sub" id="cft-cross-sub">Side-by-side DNA and scoring profile. Bars scaled across the course table.</p>
+          <p class="cft-section-sub" id="cft-cross-sub">Side by side with another course on this tour. PGA and DP World are never mixed.</p>
           <div class="cft-compare-meta" id="cft-compare-meta"></div>
           <div class="cft-compare-bars" id="cft-compare-bars"></div>
           <div class="cft-cross-kpis" id="cft-cross-kpis"></div>
@@ -1067,35 +1067,21 @@
           <!-- Conditions & draw -->
           <div class="research-view" id="research-view-conditions" hidden>
             <section class="cb-panel">
-              <h3 class="cb-panel-title">Conditions &amp; the draw</h3>
+              <h3 class="cb-panel-title" id="research-cond-title">Conditions &amp; the draw</h3>
+              <p class="cb-panel-sub" id="research-cond-meta"></p>
+              <h4 class="research-cond-headline" id="research-cond-headline"></h4>
               <p class="cb-panel-sub" id="research-cond-lede">
-                Forecast difficulty by tee wave from your weather model — who gets the easier start.
+                Forecast difficulty by tee wave for the first two rounds — who gets the easier rotation.
               </p>
-              <div class="research-cond-kpis" id="research-cond-kpis"></div>
-              <div class="research-cond-waves" id="research-cond-waves"></div>
-              <div class="cb-grid-2">
-                <div>
-                  <h4 class="bbv-section-title">Good draw</h4>
-                  <p class="desk-empty">Expected strokes gained vs field from tee-time weather only.</p>
-                  <div class="cb-table-wrap">
-                    <table class="cb-table" id="research-draw-good-table">
-                      <thead><tr><th>Golfer</th><th>Tee</th><th class="num">Draw SG</th><th class="num">Form</th></tr></thead>
-                      <tbody></tbody>
-                    </table>
-                  </div>
-                </div>
-                <div>
-                  <h4 class="bbv-section-title">Tough draw</h4>
-                  <p class="desk-empty">Harder forecast window relative to the field.</p>
-                  <div class="cb-table-wrap">
-                    <table class="cb-table" id="research-draw-bad-table">
-                      <thead><tr><th>Golfer</th><th>Tee</th><th class="num">Draw SG</th><th class="num">Form</th></tr></thead>
-                      <tbody></tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-              <p class="desk-empty" id="research-cond-empty" hidden>Need tee times + forecast weather for draw edges.</p>
+              <div class="research-cond-grid" id="research-cond-grid"></div>
+              <div class="research-cond-legend" id="research-cond-legend"></div>
+              <h4 class="bbv-section-title" id="research-cond-who">Who has the good draw</h4>
+              <p class="desk-empty" id="research-cond-draw-sub">
+                Expected strokes gained or lost against the field over the first two rounds, from the draw only.
+              </p>
+              <div class="research-cond-sides" id="research-cond-sides"></div>
+              <p class="desk-empty" id="research-cond-empty" hidden>Need tee times and a venue forecast to score the draw.</p>
+              <p class="research-cond-note" id="research-cond-note"></p>
             </section>
           </div>
 
@@ -1385,42 +1371,26 @@
       <p class="note live-stats-footnote" id="live-stats-count" aria-live="polite"></p>
     </section>
 
-    <!-- Hole board -->
+    <!-- Live stats (replaces hole projections board) -->
     <section id="panel-hole-board" class="panel desk-tool-panel" role="tabpanel" hidden>
       <article class="desk-tool">
         <header class="desk-tool-head">
           <div>
-            <h2 class="desk-tool-title">Hole projections</h2>
-            <p class="desk-tool-sub">Holes 1–18 · model BoB / Par / Bogey+ · DraftKings prices when posted</p>
+            <h2 class="desk-tool-title">Live Stats</h2>
+            <p class="desk-tool-sub">Round scorecard, strokes gained, and field hole scoring</p>
           </div>
           <div class="desk-tool-filters">
-            <label class="desk-filter">Round
-              <select id="hole-board-round" aria-label="Hole board round"></select>
+            <label class="desk-filter">Player
+              <select id="live-stats-player" aria-label="Live stats player"></select>
             </label>
-            <label class="desk-filter">Hole
-              <select id="hole-board-hole" aria-label="Hole board hole">
-                <option value="">All</option>
-              </select>
+            <label class="desk-filter">Round
+              <select id="live-stats-round" aria-label="Live stats round"></select>
             </label>
           </div>
         </header>
         <div class="desk-tool-body">
-          <p class="desk-empty" id="hole-board-empty" hidden>No hole-score props loaded for this week.</p>
-          <div class="cb-table-wrap">
-            <table class="cb-table" id="hole-board-table">
-              <thead>
-                <tr>
-                  <th scope="col">Golfer</th>
-                  <th scope="col" class="num">Hole</th>
-                  <th scope="col" class="num">R</th>
-                  <th scope="col" class="num">BoB</th>
-                  <th scope="col" class="num">Par</th>
-                  <th scope="col" class="num">Bogey+</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
+          <p class="desk-empty" id="live-stats-empty" hidden>Live stats are not loaded for this event.</p>
+          <div id="live-stats-root"></div>
         </div>
       </article>
     </section>
@@ -1654,36 +1624,77 @@
     </section>
 
 
-    <!-- Round Matchups: data from projections.json → matchups (npm run fetch:dg) -->
-    <section id="panel-matchups" class="panel" role="tabpanel" hidden>
-      <div class="ev-panel-head">
-        <h2 class="ev-devig-sr-only">Round Matchups</h2>
-        <div class="ev-odds-format-wrap" role="group" aria-label="Odds display format">
-          <span class="ev-odds-format-lab">Odds</span>
-          <div class="ou-view-toggle ev-odds-format-toggle" role="tablist" aria-label="Odds format">
-            <button type="button" class="ou-toggle-btn active" data-ev-odds-format="american" role="tab" aria-selected="true">American</button>
-            <button type="button" class="ou-toggle-btn" data-ev-odds-format="decimal" role="tab" aria-selected="false">Decimal</button>
-            <button type="button" class="ou-toggle-btn" data-ev-odds-format="probability" role="tab" aria-selected="false">Probability</button>
-          </div>
+    <section id="panel-matchups" class="panel pc-panel" role="tabpanel" hidden>
+      <h2 class="pc-title">Player Comparison</h2>
+      <div class="pc-layout">
+        <aside class="pc-side">
+          <section class="pc-card">
+            <label class="pc-field">
+              <span class="pc-card-lab">Market</span>
+              <select id="pc-market" class="pc-select" aria-label="Matchup market">
+                <option value="round_matchups" selected>Round matchup</option>
+                <option value="tournament_matchups">Tournament matchup</option>
+                <option value="3_balls">3 balls</option>
+              </select>
+            </label>
+            <div class="pc-round" id="pc-round-label">Round</div>
+            <p class="pc-hint" id="pc-round-hint">Price and EV are this round's matchup.</p>
+          </section>
+          <section class="pc-card pc-player-card" data-pc-slot="a">
+            <div class="pc-player-top">
+              <span class="pc-card-lab">Player 1</span>
+              <label class="pc-show"><input type="checkbox" id="pc-show-a" checked /> Show</label>
+            </div>
+            <div class="pc-player-row">
+              <span id="pc-avatar-a"></span>
+              <select id="pc-player-a" class="pc-select" aria-label="Player 1"></select>
+            </div>
+          </section>
+          <section class="pc-card pc-player-card" data-pc-slot="b">
+            <div class="pc-player-top">
+              <span class="pc-card-lab">Player 2</span>
+              <label class="pc-show"><input type="checkbox" id="pc-show-b" checked /> Show</label>
+            </div>
+            <div class="pc-player-row">
+              <span id="pc-avatar-b"></span>
+              <select id="pc-player-b" class="pc-select" aria-label="Player 2"></select>
+            </div>
+          </section>
+          <section class="pc-card pc-player-card" data-pc-slot="c" id="pc-player-card-c" hidden>
+            <div class="pc-player-top">
+              <span class="pc-card-lab">Player 3</span>
+              <label class="pc-show"><input type="checkbox" id="pc-show-c" checked /> Show</label>
+            </div>
+            <div class="pc-player-row">
+              <span id="pc-avatar-c"></span>
+              <select id="pc-player-c" class="pc-select" aria-label="Player 3"></select>
+            </div>
+          </section>
+        </aside>
+        <div class="pc-main">
+          <section class="pc-card pc-radar-card">
+            <div class="pc-legend" id="pc-legend"></div>
+            <canvas id="pc-radar" aria-label="Current form comparison"></canvas>
+            <p class="pc-hint pc-radar-note">Current form, last 12 rounds, as a field percentile. 100 is the best in this field.</p>
+          </section>
+          <section class="pc-card pc-table-card">
+            <h3 class="pc-table-title">Detailed comparison</h3>
+            <div class="pc-table-wrap">
+              <table class="pc-table" id="pc-table">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th id="pc-col-a">Player 1</th>
+                    <th id="pc-col-b">Player 2</th>
+                    <th id="pc-col-c" hidden>Player 3</th>
+                    <th>Advantage</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
         </div>
-        <button type="button" class="ev-help-btn tab-help-btn" data-tab-help="matchups" aria-label="Help: Round Matchups tab">?</button>
-      </div>
-      <p class="text-muted"><strong>Model</strong> and <strong>Best Book</strong> follow the Odds format toggle (shared with the Odds Screen). Model uses the active tournament round on Round projections.</p>
-      <p class="text-muted" id="matchups-source-note" hidden></p>
-      <div class="toolbar outrights-toolbar">
-        <label class="toolbar-label">Market
-          <select id="matchups-market">
-            <option value="tournament_matchups">Tournament Matchups</option>
-            <option value="round_matchups" selected>Round Matchups</option>
-            <option value="3_balls">3 Balls</option>
-          </select>
-        </label>
-      </div>
-      <div class="table-wrap leaderboard-card outrights-table-wrap">
-        <table class="data-table data-table-outrights" id="table-matchups">
-          <thead><tr><th>Matchup</th><th>Player</th><th class="num">Model</th><th class="num">EV</th><th class="num">Best Book</th></tr></thead>
-          <tbody></tbody>
-        </table>
       </div>
     </section>
 
@@ -2117,7 +2128,7 @@
     </div>
   </dialog>
 
-  <script src="betsperts-betting-viz.js?v=4" defer></script>
-  <script src="app.js?v=445" defer></script>
+  <script src="betsperts-betting-viz.js?v=6" defer></script>
+  <script src="app.js?v=490" defer></script>
 </body>
 </html>

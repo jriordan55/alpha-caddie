@@ -1,8 +1,8 @@
 {
-  "started": "2026-12-04T03:36:17.851Z",
+  "started": "2026-12-04T19:21:03.140Z",
   "api": "https://api.betspertsgolf.com",
-  "session": false,
-  "withAuth": false,
+  "session": true,
+  "withAuth": true,
   "tournaments": 109,
   "courses": 120,
   "courseOk": 120,
@@ -25,7 +25,7 @@
     "expertRankings": 200
   },
   "rhMatrix": null,
-  "finished": "2026-12-04T03:44:16.918Z",
+  "finished": "2026-12-04T19:29:41.722Z",
   "playerFiles": 3627,
   "courseFiles": 120
 }

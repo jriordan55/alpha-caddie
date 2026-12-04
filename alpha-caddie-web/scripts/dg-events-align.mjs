@@ -17,6 +17,22 @@ export function fieldWeekKey(eventName, courseName) {
   return `${foldComparableTitle(eventName)}|||${foldComparableTitle(courseName)}`;
 }
 
+/**
+ * Venue labels disagree across feeds ("Albany Golf Club" vs "Albany GC").
+ * Fold the common suffixes so week matching does not treat them as a new event.
+ */
+export function foldCourseAlias(s) {
+  return foldComparableTitle(s)
+    .replace(/\bgolf\s+and\s+country\s+club\b/g, "gcc")
+    .replace(/\bg\s*&\s*cc\b/g, "gcc")
+    .replace(/\bcountry\s+club\b/g, "cc")
+    .replace(/\bgolf\s+club\b/g, "gc")
+    .replace(/\bgolf\s+course\b/g, "gc")
+    .replace(/\bgolf\s+links\b/g, "gl")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 /** Allow minor wording differences between feeds (substring on event/course). */
 export function fieldWeekKeysRoughMatch(projKey, fuKey) {
   if (!projKey || !fuKey) return false;
@@ -25,12 +41,9 @@ export function fieldWeekKeysRoughMatch(projKey, fuKey) {
   const [eb, cb] = fuKey.split("|||");
   if (!ea || !eb) return false;
   const evOk = ea === eb || ea.includes(eb) || eb.includes(ea);
-  const coOk =
-    !ca ||
-    !cb ||
-    ca === cb ||
-    ca.includes(cb) ||
-    cb.includes(ca);
+  const caA = foldCourseAlias(ca);
+  const cbA = foldCourseAlias(cb);
+  const coOk = !ca || !cb || caA === cbA || caA.includes(cbA) || cbA.includes(caA);
   return evOk && coOk;
 }
 
@@ -53,8 +66,8 @@ export function titleTokenOverlapRatio(a, b) {
 
 /** Both courses known and clearly unrelated (TPC vs Pebble). */
 export function coursesClearlyDistinct(projCourse, fuCourse) {
-  const x = foldComparableTitle(projCourse);
-  const y = foldComparableTitle(fuCourse);
+  const x = foldCourseAlias(projCourse);
+  const y = foldCourseAlias(fuCourse);
   if (!x || !y) return false;
   if (x === y) return false;
   if (x.includes(y) || y.includes(x)) return false;

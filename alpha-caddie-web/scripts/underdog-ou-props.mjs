@@ -6,7 +6,7 @@
  * Env:
  *   GOLF_SKIP_UD_OU=1 — skip
  *   UD_SPORT_ID — default PGA
- *   UD_API_BASE — default https://api.underdogfantasy.com/beta/v5
+ *   UD_API_BASE — default https://api.underdogfantasy.com/v1
  *   UD_TARGET_ROUND — override round filter
  */
 import { existsSync, readFileSync } from "fs";
@@ -28,8 +28,12 @@ import {
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const UD_SPORT_ID = String(process.env.UD_SPORT_ID || "PGA").trim() || "PGA";
 const UD_API_BASE = String(
-  process.env.UD_API_BASE || "https://api.underdogfantasy.com/beta/v5",
+  process.env.UD_API_BASE || "https://api.underdogfantasy.com/v1",
 ).replace(/\/$/, "");
+const UD_API_FALLBACKS = [
+  "https://api.underdogfantasy.com/v1",
+  "https://api.underdogfantasy.com/beta/v5",
+];
 
 const FETCH_HEADERS = {
   Accept: "application/json",
@@ -130,34 +134,54 @@ export function propsFromUnderdogBody(body, payload = {}, targetRound = NaN) {
   return preferPropsForTargetRound(dedupePropsOnePerPlayerMarket(out), targetRound);
 }
 
-async function fetchUnderdogBody(sportId) {
-  const url = `${UD_API_BASE}/over_under_lines?sport_id=${encodeURIComponent(sportId)}`;
+function underdogBases() {
+  return [...new Set([UD_API_BASE, ...UD_API_FALLBACKS])];
+}
+
+async function fetchUnderdogUrl(url) {
   const res = await fetch(url, { headers: FETCH_HEADERS });
   const text = await res.text();
   let body;
   try {
     body = JSON.parse(text);
   } catch {
-    return { body: null, error: `non-JSON (${text.slice(0, 120)})`, url };
+    return { body: null, error: `non-JSON (${text.slice(0, 120)})`, status: res.status, url };
   }
+  const upgrade =
+    res.status === 426 ||
+    body?.error?.api_code === "upgrade_required" ||
+    body?.error?.http_status_code === 426;
+  if (upgrade) return { body: null, error: "HTTP 426", status: 426, url };
   if (!res.ok) {
-    return { body: null, error: body?.error || `HTTP ${res.status}`, url };
+    const detail =
+      (typeof body?.error === "string" && body.error) ||
+      body?.error?.detail ||
+      `HTTP ${res.status}`;
+    return { body: null, error: detail, status: res.status, url };
   }
-  // Fallback: unfiltered catalog if sport-scoped is empty (some weeks PGA is nested differently).
-  if (!(body?.over_under_lines || []).length && sportId) {
-    const allUrl = `${UD_API_BASE}/over_under_lines`;
-    const allRes = await fetch(allUrl, { headers: FETCH_HEADERS });
-    const allText = await allRes.text();
-    try {
-      const allBody = JSON.parse(allText);
-      if (allRes.ok && (allBody?.over_under_lines || []).length) {
-        return { body: allBody, error: null, url: allUrl };
-      }
-    } catch {
-      /* keep sport-scoped empty */
+  return { body, error: null, status: res.status, url };
+}
+
+async function fetchUnderdogBody(sportId) {
+  let lastErr = "empty Underdog response";
+  for (const base of underdogBases()) {
+    const url = `${base}/over_under_lines?sport_id=${encodeURIComponent(sportId)}`;
+    const hit = await fetchUnderdogUrl(url);
+    if (!hit.body) {
+      lastErr = hit.error || lastErr;
+      continue;
     }
+    // Fallback: unfiltered catalog if sport-scoped is empty (some weeks PGA is nested differently).
+    if (!(hit.body?.over_under_lines || []).length && sportId) {
+      const allUrl = `${base}/over_under_lines`;
+      const allHit = await fetchUnderdogUrl(allUrl);
+      if (allHit.body && (allHit.body?.over_under_lines || []).length) {
+        return { body: allHit.body, error: null, url: allUrl };
+      }
+    }
+    return { body: hit.body, error: null, url };
   }
-  return { body, error: null, url };
+  return { body: null, error: lastErr, url: "" };
 }
 
 /**
@@ -178,6 +202,7 @@ export async function fetchUnderdogOuProps(opts = {}) {
   );
 
   const hit = await fetchUnderdogBody(sportId);
+  if (hit.url) console.log(`[underdog-ou] fetched ${hit.url}`);
   if (!hit.body) {
     console.warn("[underdog-ou]", hit.error || "empty");
     return { props: [], error: hit.error || "empty Underdog response" };

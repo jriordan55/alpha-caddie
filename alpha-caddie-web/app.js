@@ -366,6 +366,17 @@ let DATA = {
   outrights: {},
   matchups: {},
 };
+/** Betting viz (betsperts-betting-viz.js) reads the live payload, including later reassignment. */
+try {
+  Object.defineProperty(window, "DATA", {
+    configurable: true,
+    get() {
+      return DATA;
+    },
+  });
+} catch {
+  /* ignore */
+}
 
 /** Active league for every tab. PGA and DP World events stay in separate files; a player's history shards include both. */
 const OU_TOUR_STORAGE_KEY = "alphaCaddie.ouTour";
@@ -2164,8 +2175,10 @@ function resolvePgaPlayerIdForHeadshot({ dg_id, player_name } = {}) {
 }
 
 function pgaTourHeadshotUrl(pgaId, size = 72) {
-  const id = Math.round(num(pgaId, NaN));
-  if (!Number.isFinite(id) || id <= 0) return "";
+  const n = Math.round(num(pgaId, NaN));
+  if (!Number.isFinite(n) || n <= 0) return "";
+  // PGA headshot ids are 5 digits. 8793 is the stub; 08793 is Tiger.
+  const id = String(n).padStart(5, "0");
   const s = Math.max(32, Math.min(160, Math.round(size) || 72));
   // Theme-neutral plate so toggling light/dark never reloads every headshot (circle bg is CSS).
   return `https://pga-tour-res.cloudinary.com/image/upload/c_thumb,g_face,z_0.7,q_auto,f_auto,w_${s},h_${s},b_rgb:14181C,d_stub:default_avatar_dark.webp/headshots_${id}`;
@@ -2257,6 +2270,70 @@ function hydrateVisiblePlayerAvatars() {
   });
 }
 
+function playerDgIdForLabel(label) {
+  const loose = String(label || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+  if (!loose) return NaN;
+  for (const p of Array.isArray(DATA?.players) ? DATA.players : []) {
+    const a = displayGolferName(p.player_name)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+    const b = String(p.player_name || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+    if (a === loose || b === loose) return Math.round(num(p.dg_id, NaN));
+  }
+  return NaN;
+}
+
+function fillPlayerGolferCell(td, { dg_id, player_name, size = 28 } = {}) {
+  const wrap = document.createElement("span");
+  wrap.className = "player-golfer-cell";
+  wrap.appendChild(
+    createPlayerAvatarEl({
+      dg_id,
+      player_name,
+      size,
+    }),
+  );
+  const meta = document.createElement("span");
+  meta.className = "player-golfer-meta";
+  const nameEl = document.createElement("span");
+  nameEl.className = "player-golfer-name";
+  nameEl.textContent = displayGolferName(player_name) || "—";
+  meta.appendChild(nameEl);
+  wrap.appendChild(meta);
+  td.replaceChildren(wrap);
+}
+
+/** Same green / red / neutral chips as Live Stats. `mode` "sg" uses stroke thresholds; "ev" uses percent-edge thresholds. */
+function paintValueChip(td, value, text, mode = "sg") {
+  if (!Number.isFinite(value)) {
+    td.textContent = text || "—";
+    return;
+  }
+  const cls =
+    mode === "ev"
+      ? !Number.isFinite(value) || Math.abs(value) < 0.005
+        ? "ls-heat-zero"
+        : value >= 0.08
+          ? "ls-heat-pos2"
+          : value > 0
+            ? "ls-heat-pos"
+            : value <= -0.08
+              ? "ls-heat-neg2"
+              : "ls-heat-neg"
+      : lsSgHeat(value);
+  const chip = document.createElement("span");
+  chip.className = `ls-chip ${cls}`;
+  chip.textContent = text;
+  td.replaceChildren(chip);
+}
+
 function playerAvatarHtml({ dg_id, player_name, size = 36 } = {}) {
   const url = playerHeadshotUrl({ dg_id, player_name, size: Math.round(size * 2) });
   const initials = escapeHtml(playerInitialsFromName(player_name));
@@ -2300,6 +2377,74 @@ function americanFromDecimal(d) {
   if (!Number.isFinite(d) || d <= 1) return NaN;
   if (d >= 2) return Math.round((d - 1) * 100);
   return Math.round(-100 / (d - 1));
+}
+
+/** Shared Odds Screen / Round Matchups display: american | decimal | probability */
+const EV_ODDS_FORMAT_KEY = "alphaCaddie.evOddsFormat";
+let evOddsDisplayFormat = (() => {
+  try {
+    const v = String(localStorage.getItem(EV_ODDS_FORMAT_KEY) || "american").trim().toLowerCase();
+    if (v === "decimal" || v === "probability" || v === "prob") return v === "prob" ? "probability" : v;
+  } catch (_) {}
+  return "american";
+})();
+
+function getEvOddsDisplayFormat() {
+  return evOddsDisplayFormat === "decimal" || evOddsDisplayFormat === "probability"
+    ? evOddsDisplayFormat
+    : "american";
+}
+
+function setEvOddsDisplayFormat(fmt) {
+  const next =
+    fmt === "decimal" || fmt === "probability" ? fmt : fmt === "prob" ? "probability" : "american";
+  evOddsDisplayFormat = next;
+  try {
+    localStorage.setItem(EV_ODDS_FORMAT_KEY, next);
+  } catch (_) {}
+  document.querySelectorAll("[data-ev-odds-format]").forEach((btn) => {
+    const on = String(btn.getAttribute("data-ev-odds-format") || "") === next;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-selected", on ? "true" : "false");
+  });
+}
+
+/** Format a decimal price (>1) or a win probability (0–1) for the shared Odds toggle. */
+function formatOddsByDisplayFormat(opts = {}) {
+  const fmt = getEvOddsDisplayFormat();
+  const dec = num(opts.dec, NaN);
+  let p = num(opts.prob, NaN);
+  if (!Number.isFinite(p) && Number.isFinite(dec) && dec > 1) p = 1 / dec;
+  if (fmt === "probability") {
+    if (!Number.isFinite(p) || p <= 0 || p >= 1) return "—";
+    return `${(p * 100).toFixed(1)}%`;
+  }
+  if (fmt === "decimal") {
+    if (Number.isFinite(dec) && dec > 1) return dec.toFixed(2);
+    if (Number.isFinite(p) && p > 0 && p < 1) return (1 / p).toFixed(2);
+    return "—";
+  }
+  const am = Number.isFinite(dec) && dec > 1 ? americanFromDecimal(dec) : americanFromImpliedProb(p);
+  return Number.isFinite(am) ? formatAmerican(am) : "—";
+}
+
+function wireEvOddsFormatToggleOnce() {
+  if (wireEvOddsFormatToggleOnce._done) return;
+  wireEvOddsFormatToggleOnce._done = true;
+  setEvOddsDisplayFormat(getEvOddsDisplayFormat());
+  document.querySelectorAll("[data-ev-odds-format]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const f = String(btn.getAttribute("data-ev-odds-format") || "american");
+      setEvOddsDisplayFormat(f);
+      // Always rebuild both — shared format state; cheap when the other tab is idle.
+      try {
+        buildMatchupsTable();
+      } catch (_) {}
+      try {
+        buildEvTable();
+      } catch (_) {}
+    });
+  });
 }
 
 function decimalFromAmerican(a) {
@@ -4661,7 +4806,11 @@ function applyPayload(raw) {
       const list = pack.match_list;
       fixed[k] = {
         ...pack,
-        match_list: Array.isArray(list) ? mergeDuplicateMatchupRows(list) : [],
+        match_list: Array.isArray(list)
+          ? mergeDuplicateMatchupRows(list)
+          : typeof list === "string"
+            ? list
+            : [],
       };
     }
     matchups = fixed;
@@ -6022,9 +6171,9 @@ function ouModelMarketKey(market) {
   const raw = String(market || "").trim();
   if (OU_STAT_MAP[raw]) return raw;
   const sl = raw.toLowerCase().replace(/\s+/g, " ");
-  if (sl === "total score" || sl === "round score") return "Total score";
-  if (sl === "birdies") return "Birdies";
-  if (sl === "pars") return "Pars";
+  if (sl === "total score" || sl === "round score" || sl === "total strokes") return "Total score";
+  if (sl === "birdies" || sl.includes("birdie")) return "Birdies";
+  if (sl === "pars" || /\bpars?\b/.test(sl)) return "Pars";
   if (sl === "bogeys" || sl.includes("bogey")) return "Bogeys";
   if (sl === "gir" || sl.includes("green")) return "GIR";
   if (sl.includes("fairway")) return "Fairways hit";
@@ -6110,6 +6259,8 @@ const COURSE_COORDINATES_BY_NAME = {
   "sea island golf club seaside course": { lat: 31.133, lon: -81.3727 },
   "sea island golf club plantation": { lat: 31.168, lon: -81.37 },
   "sea island golf club plantation course": { lat: 31.168, lon: -81.37 },
+  "albany golf club": { lat: 25.0008, lon: -77.5194, tz: "America/Nassau" },
+  "albany": { lat: 25.0008, lon: -77.5194, tz: "America/Nassau" },
 };
 
 function normCourseKeyForForecast(name) {
@@ -6158,10 +6309,39 @@ function courseCoordinatesFromMeta() {
 }
 
 function forecastTimezoneFromMeta() {
+  const coords = courseCoordinatesFromMeta();
+  if (coords?.tz) return coords.tz;
   const lab = String(DATA?.meta?.display_round_label || "");
   const m = lab.match(/America\/[A-Za-z_/]+/);
   if (m) return m[0];
   return "America/New_York";
+}
+
+async function ensureOpenMeteoHourly() {
+  if (typeof fetch !== "function") return null;
+  const coords = courseCoordinatesFromMeta();
+  if (!coords || !DATA?.players?.length) return null;
+  const tz = forecastTimezoneFromMeta();
+  const cacheKey = `${coords.lat}|${coords.lon}|${tz}|${DATA?.meta?.datagolf_field_date_start || ""}|wdir`;
+  const now = Date.now();
+  if (
+    OPEN_METEO_FORECAST_CACHE.key === cacheKey &&
+    OPEN_METEO_FORECAST_CACHE.hourly?.time?.length &&
+    now - OPEN_METEO_FORECAST_CACHE.atMs < OPEN_METEO_TTL_MS
+  ) {
+    return OPEN_METEO_FORECAST_CACHE.hourly;
+  }
+  try {
+    const res = await fetch(openMeteoForecastUrl(coords.lat, coords.lon, tz));
+    if (!res.ok) return OPEN_METEO_FORECAST_CACHE.hourly || null;
+    const j = await res.json();
+    const hourly = j?.hourly || null;
+    OPEN_METEO_FORECAST_CACHE = { key: cacheKey, atMs: now, hourly };
+    if (hourly?.time?.length) finalizeForecastWaveSummary(hourly);
+    return hourly;
+  } catch {
+    return OPEN_METEO_FORECAST_CACHE.hourly || null;
+  }
 }
 
 function openMeteoForecastUrl(lat, lon, timezone) {
@@ -6170,7 +6350,7 @@ function openMeteoForecastUrl(lat, lon, timezone) {
   u.searchParams.set("longitude", String(lon));
   u.searchParams.set(
     "hourly",
-    "temperature_2m,relativehumidity_2m,precipitation_probability,precipitation,windspeed_10m,windgusts_10m,weathercode",
+    "temperature_2m,relativehumidity_2m,precipitation_probability,precipitation,windspeed_10m,windgusts_10m,winddirection_10m,weathercode",
   );
   u.searchParams.set("windspeed_unit", "mph");
   u.searchParams.set("temperature_unit", "fahrenheit");
@@ -6769,7 +6949,7 @@ async function refreshForecastWeatherFromOpenMeteo() {
     finalizeForecastWaveSummary(null);
     return Boolean(hadSlots);
   }
-  const cacheKey = `${coords.lat}|${coords.lon}|${tz}|${DATA.meta.datagolf_field_date_start || ""}`;
+  const cacheKey = `${coords.lat}|${coords.lon}|${tz}|${DATA.meta.datagolf_field_date_start || ""}|wdir`;
   const now = Date.now();
   let hourly = OPEN_METEO_FORECAST_CACHE.hourly;
   if (
@@ -6862,7 +7042,7 @@ function refreshPricingAffectedViews() {
   }
   if (tab === "ou") return void scheduleBuildOuTable(true);
   if (tab === "ev") return void buildEvTable();
-  if (tab === "matchups") return void buildMatchupsTable();
+  if (tab === "matchups") return void buildPlayerComparison();
   if (tab === "matchup-analysis") return void buildMatchupAnalysisTool();
   if (tab === "outrights") return void buildOutrightsTable();
   if (tab === "props") {
@@ -8353,9 +8533,9 @@ function enforceHalfLine(v) {
 
 /** R export / CSV uses "Total Score"; O/U UI uses "Total score". */
 function ouPropsCanonicalMarket(market) {
-  const m = String(market || "");
-  if (m === "Total score") return "Total Score";
-  return m;
+  const key = ouModelMarketKey(market) || String(market || "");
+  if (key === "Total score") return "Total Score";
+  return key;
 }
 
 function ouPropPlayerKeyRaw(name) {
@@ -9151,7 +9331,7 @@ function ouPropsRowsForMarketPlayer(market, playerRow, opts = {}) {
 }
 
 function chooseOuPropLineForProjection(market, playerRow, mu, opts = {}) {
-  const rows = ouPropsRowsForMarketPlayer(market, playerRow, { ...opts, dkOnly: true });
+  const rows = ouPropsRowsForMarketPlayer(market, playerRow, { dkOnly: true, ...opts });
   if (!rows.length) return null;
   let best = rows[0];
   let bestDist = Number.POSITIVE_INFINITY;
@@ -9274,9 +9454,7 @@ function paintOuProjDeltaTd(td, delta) {
     td.textContent = "";
     return;
   }
-  td.textContent = formatEdgePct(delta);
-  if (delta > 0) td.classList.add("pos");
-  else if (delta < 0) td.classList.add("neg");
+  paintValueChip(td, delta, formatEdgePct(delta), "ev");
 }
 
 const OU_PROJ_KELLY_PREFS_KEY = "alphaCaddie_ou_proj_kelly_v1";
@@ -11107,22 +11285,17 @@ function buildOuProjectionBookRowNodes(r, projColCount) {
   const edgeTd = document.createElement("td");
   edgeTd.className = "ou-cell ou-proj-long-td num ou-proj-td-edge";
   if (Number.isFinite(bookEdge)) {
-    edgeTd.textContent = formatEdgePct(bookEdge);
+    paintValueChip(edgeTd, bookEdge, formatEdgePct(bookEdge), "ev");
     if (Number.isFinite(bookRoi)) {
       edgeTd.title = `Edge ${formatEdgePct(bookEdge)} · Exp ROI ${(bookRoi * 100).toFixed(1)}%`;
     }
-    if (bookEdge > 0) edgeTd.classList.add("pos");
-    else if (bookEdge < 0) edgeTd.classList.add("neg");
   } else edgeTd.textContent = "";
   tr.appendChild(edgeTd);
 
   const roiTd = document.createElement("td");
   roiTd.className = "ou-cell ou-proj-long-td num ou-proj-td-roi";
-  if (Number.isFinite(bookRoi)) {
-    roiTd.textContent = `${(bookRoi * 100).toFixed(1)}%`;
-    if (bookRoi > 0) roiTd.classList.add("pos");
-    else if (bookRoi < 0) roiTd.classList.add("neg");
-  } else roiTd.textContent = "";
+  if (Number.isFinite(bookRoi)) paintValueChip(roiTd, bookRoi, `${(bookRoi * 100).toFixed(1)}%`, "ev");
+  else roiTd.textContent = "";
   tr.appendChild(roiTd);
 
   const fairTd = document.createElement("td");
@@ -11562,6 +11735,13 @@ const EV_ALLOWED_SPORTSBOOKS = new Set([
   "betmgm",
   "betonline",
   "betcris",
+  "caesars",
+  "kalshi",
+  "onyx",
+  "courtside",
+  "underdog",
+  "prizepicks",
+  "sleeper",
 ]);
 
 /** Books often present on DataGolf outright feeds but omitted from tight EV list — needed for finish ladder / Course Fit when only e.g. PointsBet posts top 20. */
@@ -11584,10 +11764,20 @@ function outrightLadderSportsbookAllowed(bookRaw) {
 }
 
 function normalizeEvSportsbookKey(bookRaw) {
-  const k = String(bookRaw || "").trim().toLowerCase();
+  let k = String(bookRaw || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_-]+/g, "");
   if (!k) return "";
   if (k === "betonlineag" || k === "betonlineas") return "betonline";
+  if (k === "dg" || k === "dgmodel" || k === "datagolfmodel") return "datagolf";
   return k;
+}
+
+/** DataGolf / model prices are fair refs — never actionable “Best Book”. */
+function isNonActionableMatchupBook(bookRaw) {
+  const k = normalizeEvSportsbookKey(bookRaw);
+  return !k || k === "datagolf" || k === "dgmodel" || k === "model";
 }
 
 function evSportsbookAllowed(bookRaw, opts = {}) {
@@ -11685,28 +11875,23 @@ function bookMarkChipHtml(bookKey, shortLabel) {
   return `<span class="book-logo-mark-chip" style="background:${colors.bg};color:${colors.fg}">${label}</span>`;
 }
 
-/** Real logo img + letter-chip fallback (onerror hides img, shows chip). */
+/** Local `logos/<domain>.png` when the book has a domain; letter chip stays up until the file loads. */
 function bookMarkHtml(bookKey, shortLabel, domain) {
   const chip = bookMarkChipHtml(bookKey, shortLabel);
-  const urls = bookLogoCandidateUrls(domain);
-  if (!urls.length) return chip;
+  const slug = bookLogoSlugFromDomain(domain);
+  if (!slug) return chip;
   const safeAlt = String(shortLabel || bookKey || "book")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-  const src = urls[0]
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;");
-  const rest = urls
-    .slice(1)
-    .map((u) => u.replace(/&/g, "&amp;").replace(/"/g, "&quot;"))
-    .join("|");
+  const src = `logos/${slug}.png`;
   return (
     `<span class="book-logo-mark-wrap">` +
-    `<img class="book-logo-mark-img" src="${src}" data-fallbacks="${rest}" alt="${safeAlt}" width="28" height="28" loading="lazy" decoding="async" ` +
+    `<img class="book-logo-mark-img" src="${src}" alt="${safeAlt}" width="28" height="28" decoding="async" ` +
+    `onload="this.classList.add('is-loaded')" ` +
     `onerror="window.__bookLogoImgErr&&window.__bookLogoImgErr(this)"/>` +
-    `<span class="book-logo-mark-chip-fallback" hidden>${chip}</span>` +
+    `<span class="book-logo-mark-chip-fallback">${chip}</span>` +
     `</span>`
   );
 }
@@ -11714,17 +11899,8 @@ function bookMarkHtml(bookKey, shortLabel, domain) {
 if (typeof window !== "undefined" && !window.__bookLogoImgErr) {
   window.__bookLogoImgErr = function bookLogoImgErr(img) {
     if (!img || img.dataset.logoFailed === "1") return;
-    const raw = String(img.getAttribute("data-fallbacks") || "");
-    const next = raw.split("|").map((s) => s.trim()).filter(Boolean);
-    if (next.length) {
-      img.setAttribute("data-fallbacks", next.slice(1).join("|"));
-      img.src = next[0];
-      return;
-    }
     img.dataset.logoFailed = "1";
-    img.style.display = "none";
-    const fb = img.nextElementSibling;
-    if (fb) fb.hidden = false;
+    img.remove();
   };
 }
 
@@ -13010,10 +13186,18 @@ function buildEvTable() {
     const kellyStr = Number.isFinite(kelly$) ? `$${kelly$.toFixed(2)}` : "";
 
     const ev = r._ev;
-    const evTd = mkTd(Number.isFinite(ev) ? `${(ev * 100).toFixed(1)}%` : "", "num");
-    if (Number.isFinite(ev)) evTd.classList.add(ev >= 0 ? "ev-pos" : "ev-neg");
+    const evTd = document.createElement("td");
+    evTd.className = "num";
+    paintValueChip(evTd, ev, Number.isFinite(ev) ? `${(ev * 100).toFixed(1)}%` : "", "ev");
     tr.appendChild(evTd);
-    tr.appendChild(mkTd(evCell(r.golfer), "ev-col-golfer"));
+    const golferTd = document.createElement("td");
+    golferTd.className = "ev-col-golfer";
+    fillPlayerGolferCell(golferTd, {
+      dg_id: playerDgIdForLabel(r.golfer),
+      player_name: r.golfer,
+      size: 28,
+    });
+    tr.appendChild(golferTd);
     tr.appendChild(mkTd(evCell(kellyStr), "num"));
     const bb = document.createElement("td");
     bb.className = "num best-book-td";
@@ -13037,6 +13221,7 @@ function buildEvTable() {
     evFrag.appendChild(tr);
   }
   tbody.appendChild(evFrag);
+  void ensurePlayerHeadshotsLoaded().then(() => hydrateVisiblePlayerAvatars());
   if (window.AlphaCaddieBettingViz?.render) {
     void window.AlphaCaddieBettingViz.render();
   }
@@ -13111,7 +13296,7 @@ function bestBookDecimalForSide(oddsObj, side /* 'p1'|'p2'|'p3' */, opts = {}) {
   let bestD = NaN;
   let bestB = "";
   for (const bk of Object.keys(oddsObj)) {
-    if (normalizeEvSportsbookKey(bk) === "datagolf" && !opts.allowDatagolf) continue;
+    if (!opts.allowDatagolf && isNonActionableMatchupBook(bk)) continue;
     const pack = oddsObj[bk];
     if (!pack || typeof pack !== "object") continue;
     let d = NaN;
@@ -13125,7 +13310,7 @@ function bestBookDecimalForSide(oddsObj, side /* 'p1'|'p2'|'p3' */, opts = {}) {
     if (!Number.isFinite(d) || d <= 1) continue;
     if (!Number.isFinite(bestD) || d > bestD) {
       bestD = d;
-      bestB = bk;
+      bestB = normalizeEvSportsbookKey(bk) || bk;
     }
   }
   return { book: bestB, dec: bestD };
@@ -13371,7 +13556,11 @@ function renderMatchupAnalysisBookCardsGrid(host, cards, selectedKey, onSelectCa
 
       const name = document.createElement("div");
       name.className = "matchup-book-card-name";
-      name.textContent = displayGolferName(String(pl.name || ""));
+      fillPlayerGolferCell(name, {
+        dg_id: playerDgIdForLabel(pl.name),
+        player_name: pl.name,
+        size: 28,
+      });
 
       const odds = document.createElement("div");
       odds.className = "matchup-book-card-odds";
@@ -13402,6 +13591,7 @@ function renderMatchupAnalysisBookCardsGrid(host, cards, selectedKey, onSelectCa
   }
 
   host.appendChild(grid);
+  void ensurePlayerHeadshotsLoaded().then(() => hydrateVisiblePlayerAvatars());
 }
 
 function renderMatchupAnalysisSgBreakdown(entry, fieldSamplesByMetric) {
@@ -13427,11 +13617,19 @@ function renderMatchupAnalysisSgBreakdown(entry, fieldSamplesByMetric) {
   const fullA = displayGolferName(String(entry.left.name || "")) || "Player A";
   const fullB = displayGolferName(String(entry.right.name || "")) || "Player B";
   if (titleA) {
-    titleA.textContent = narrowSgHead ? matchupAnalysisShortPlayerHead(entry.left.name) : fullA;
+    fillPlayerGolferCell(titleA, {
+      dg_id: entry.left?.row?.dg_id,
+      player_name: narrowSgHead ? matchupAnalysisShortPlayerHead(entry.left.name) : fullA,
+      size: 32,
+    });
     titleA.title = fullA;
   }
   if (titleB) {
-    titleB.textContent = narrowSgHead ? matchupAnalysisShortPlayerHead(entry.right.name) : fullB;
+    fillPlayerGolferCell(titleB, {
+      dg_id: entry.right?.row?.dg_id,
+      player_name: narrowSgHead ? matchupAnalysisShortPlayerHead(entry.right.name) : fullB,
+      size: 32,
+    });
     titleB.title = fullB;
   }
   const metrics = [
@@ -13480,7 +13678,7 @@ function renderMatchupAnalysisSgBreakdown(entry, fieldSamplesByMetric) {
     wrap.className = "matchup-analysis-bar-wrap";
     const val = document.createElement("span");
     if (kind === "sg") {
-      val.className = `matchup-analysis-bar-val${v >= 0 ? " pos" : " neg"}`;
+      val.className = `ls-chip ${lsSgHeat(v)}`;
       val.textContent = `${v >= 0 ? "+" : ""}${v.toFixed(2)}`;
     } else {
       val.className = `matchup-analysis-bar-val neutral ${kind}`;
@@ -21169,7 +21367,7 @@ function cksPaintTab({
       );
       const nm = document.createElement("span");
       nm.className = "cks-best-name";
-      nm.textContent = best.name;
+      nm.textContent = displayGolferName(best.name);
       bestPlayerEl.appendChild(nm);
     } else {
       bestPlayerEl.textContent = "";
@@ -21213,7 +21411,7 @@ function cksPaintTab({
       tdG.className = "cks-field-golfer";
       tdG.appendChild(createPlayerAvatarEl({ dg_id: f.dgId, player_name: f.name, size: 28 }));
       const nm = document.createElement("span");
-      nm.textContent = f.name;
+      nm.textContent = displayGolferName(f.name);
       tdG.appendChild(nm);
       const tdF = document.createElement("td");
       tdF.className = "num cks-field-fit";
@@ -21247,6 +21445,8 @@ function cksPaintTab({
 
 const COURSE_FIT_TOOL = {
   wired: false,
+  /** Last event venue this tool followed. A new event (tour or DP slot) resets the course picker. */
+  eventKey: "",
   venueKey: "",
   compareKey: "",
   search: "",
@@ -21292,6 +21492,120 @@ function cftNormalizeDnaShares(rawByShort) {
   return out;
 }
 
+function cftActiveTour() {
+  return ouProjectionsTour === "euro" ? "euro" : "pga";
+}
+
+function cftTourLabel(tour = cftActiveTour()) {
+  return tour === "euro" ? "DP World" : "PGA Tour";
+}
+
+let COURSE_TOUR_PROFILES = null;
+let courseTourProfilesPromise = null;
+
+async function ensureCourseTourProfilesLoaded() {
+  if (COURSE_TOUR_PROFILES) return COURSE_TOUR_PROFILES;
+  if (courseTourProfilesPromise) return courseTourProfilesPromise;
+  courseTourProfilesPromise = (async () => {
+    try {
+      const res = await fetch(cacheBustFetchUrl("data/course-tour-profiles.json"), { cache: "no-store" });
+      COURSE_TOUR_PROFILES = res.ok ? await res.json() : null;
+    } catch {
+      COURSE_TOUR_PROFILES = null;
+    }
+    return COURSE_TOUR_PROFILES;
+  })().finally(() => {
+    courseTourProfilesPromise = null;
+  });
+  return courseTourProfilesPromise;
+}
+
+function cftCanonicalCourseKey(ck) {
+  let s = String(ck || "").toLowerCase().replace(/\s+/g, " ").trim();
+  // "plantation course plantation" is the same side recorded twice.
+  s = s.replace(/\b(plantation|seaside|ocean|links)\s+course\s+\1\b/g, "$1");
+  return s.replace(/\s+/g, " ").trim();
+}
+
+function cftCleanCourseLabel(name) {
+  const s = String(name || "")
+    .replace(/\b(Plantation|Seaside|Ocean|Links)\s+Course\s+\1\b/gi, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+  return s.replace(/\b(And|At|Of|For|The)\b/g, (w, _cap, i) => (i === 0 ? w : w.toLowerCase()));
+}
+
+function cftLooseCourseKey(ck) {
+  return cftCanonicalCourseKey(ck)
+    .replace(/\b(golf|course|club|and|the|at|of)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Side token on a normalized key, only when it marks a course at a larger venue. */
+function cftSideOfKey(ck) {
+  const s = cftCanonicalCourseKey(ck);
+  const compass = s.match(/\b(north|south|east|west) course$/);
+  if (compass) return `${compass[1]} course`;
+  if (/\b(golf club|country club|resort)\s+(plantation|seaside|ocean)$/.test(s)) {
+    return s.match(/\b(plantation|seaside|ocean)$/)?.[1] || "";
+  }
+  return "";
+}
+
+function cftRowMatchesSide(row, side) {
+  if (!side) return true;
+  const name = String(row?.course_name || "").toLowerCase();
+  if (!name) return true;
+  const tagged = name.match(/\b(plantation|seaside|ocean|north|south|east|west)\b/);
+  if (!tagged) return true;
+  const word = tagged[1];
+  return side === word || side.startsWith(word);
+}
+
+/** History files often use a shorter or longer form of the same venue. */
+function cftHistoryKeysForCourse(courseKey) {
+  const canon = cftCanonicalCourseKey(courseKey);
+  const loose = cftLooseCourseKey(canon);
+  const keys = new Set(cftSiblingCourseKeys(courseKey));
+  const manifest = propsCoursesManifestCache?.courses || [];
+  for (const c of manifest) {
+    const mk = String(c.course_key || "").trim();
+    if (!mk) continue;
+    if (cftCanonicalCourseKey(mk) === canon || cftLooseCourseKey(mk) === loose) keys.add(mk);
+  }
+  if (![...keys].some((k) => manifest.some((c) => String(c.course_key || "").trim() === k))) {
+    const side = cftSideOfKey(canon);
+    const parent = side ? canon.slice(0, canon.length - side.length).trim() : "";
+    if (parent && manifest.some((c) => String(c.course_key || "").trim() === parent)) keys.add(parent);
+  }
+  return [...keys];
+}
+
+function cftProfileCourse(key) {
+  const courses = COURSE_TOUR_PROFILES?.courses;
+  if (!courses || !key) return null;
+  if (courses[key]) return courses[key];
+  const canon = cftCanonicalCourseKey(key);
+  if (courses[canon]) return courses[canon];
+  const nk = normCourseNameKey(key);
+  return courses[nk] || courses[cftCanonicalCourseKey(nk)] || null;
+}
+
+function cftProfileSlice(key, tour = cftActiveTour()) {
+  return cftProfileCourse(key)?.byTour?.[tour] || null;
+}
+
+function cftTourBlock(tour = cftActiveTour()) {
+  return COURSE_TOUR_PROFILES?.tours?.[tour] || null;
+}
+
+/** Same-tour skill baseline from rounds on this tour only. */
+function cftSameTourDnaR(short) {
+  return num(cftTourBlock()?.dnaR?.[short], NaN);
+}
+
+/** Baked venue-correlation file. Used only to complete a missing skill bar, not as the comparison tick. */
 function cftTourBaselineR(key) {
   const byKey =
     COURSE_KEY_STATS_CACHE?.tourBaselines?.byKey ||
@@ -21303,8 +21617,9 @@ function cftTourBaselineR(key) {
 function cftTourDnaShares() {
   const raw = {};
   for (const k of CFT_SG_DNA_KEYS) {
-    const r = cftTourBaselineR(k.key);
-    raw[k.short] = Number.isFinite(r) ? Math.max(0, r) : 0.25;
+    const r = cftSameTourDnaR(k.short);
+    if (!Number.isFinite(r)) return null;
+    raw[k.short] = Math.max(0, r);
   }
   return cftNormalizeDnaShares(raw);
 }
@@ -21318,8 +21633,10 @@ function cftDnaSharesFromMetrics(metrics) {
     const venueR = num(m?.r, NaN);
     if (Number.isFinite(venueR)) raw[k.short] = Math.max(0, venueR);
     else {
-      const tourR = cftTourBaselineR(k.key);
-      raw[k.short] = Number.isFinite(tourR) ? Math.max(0, tourR) : 0;
+      const tourR = cftSameTourDnaR(k.short);
+      const bakedR = cftTourBaselineR(k.key);
+      const fill = Number.isFinite(tourR) ? tourR : bakedR;
+      raw[k.short] = Number.isFinite(fill) ? Math.max(0, fill) : 0;
     }
   }
   return cftNormalizeDnaShares(raw);
@@ -21349,14 +21666,17 @@ function cftMergeFullSgMetrics(bakedMetrics, computedMetrics) {
   // Always ensure four SG DNA keys exist (fill from tour baseline if venue r unknown).
   for (const k of CFT_SG_DNA_KEYS) {
     if (by.has(k.key) && Number.isFinite(num(by.get(k.key).r, NaN))) continue;
-    const tourR = cftTourBaselineR(k.key);
+    const tourR = cftSameTourDnaR(k.short);
+    const bakedR = cftTourBaselineR(k.key);
+    const fill = Number.isFinite(tourR) ? tourR : bakedR;
+    if (!Number.isFinite(fill)) continue;
     by.set(k.key, {
       key: k.key,
       label: k.label,
-      r: Number.isFinite(tourR) ? tourR : 0.25,
+      r: fill,
       tourR: Number.isFinite(tourR) ? tourR : null,
       lift: 0,
-      source: "tour-baseline-fill",
+      source: Number.isFinite(tourR) ? "same-tour-baseline" : "skill-fill",
     });
   }
   return cksAttachTourBaselines([...by.values()]);
@@ -21441,9 +21761,49 @@ function cftFmtStrokes(v) {
   return s;
 }
 
+function cftExactCourseRow(venueKey) {
+  const p = COURSE_TABLE_PAYLOAD;
+  if (!p?.byNormKey || !venueKey) return null;
+  return p.byNormKey[venueKey] || null;
+}
+
+function cftCourseDisplayName(ck) {
+  const canon = cftCanonicalCourseKey(ck);
+  const rec = cftProfileCourse(canon) || cftProfileCourse(ck);
+  return cftCleanCourseLabel(rec?.name || courseFitPrettyCourseKey(canon || ck));
+}
+
+/** One row per venue on this tour. A doubled side name keeps the larger sample. */
+function cftCoursesOnTour(tour = cftActiveTour()) {
+  const courses = COURSE_TOUR_PROFILES?.courses || {};
+  const best = new Map();
+  for (const [k, rec] of Object.entries(courses)) {
+    const n = num(rec?.byTour?.[tour]?.nRounds, 0);
+    if (n < 24) continue;
+    const canon = cftCanonicalCourseKey(k);
+    const canonN = num(courses[canon]?.byTour?.[tour]?.nRounds, 0);
+    const ck = canonN >= 24 ? canon : k;
+    const ckN = ck === canon ? canonN : n;
+    const prev = best.get(canon);
+    if (!prev || ckN > prev.n) best.set(canon, { ck, n: ckN });
+  }
+  return [...best.values()];
+}
+
+/** Courses that have rounds on the active tour only. */
 function cftCourseOptions() {
-  const keys = Object.keys(COURSE_TABLE_PAYLOAD?.byNormKey || {}).sort((a, b) => a.localeCompare(b));
+  const tour = cftActiveTour();
+  const courses = COURSE_TOUR_PROFILES?.courses || null;
   const eventVk = propsEventVenueCourseKey() || normCourseNameKey(String(DATA?.meta?.course_used || "").trim());
+  if (courses) {
+    const keys = cftCoursesOnTour(tour).map((row) => row.ck);
+    keys.sort((a, b) => cftCourseDisplayName(a).localeCompare(cftCourseDisplayName(b)));
+    const eventCanon = eventVk ? cftCanonicalCourseKey(eventVk) : "";
+    if (eventVk && !keys.includes(eventVk) && !keys.includes(eventCanon)) keys.unshift(eventVk);
+    return keys;
+  }
+  if (tour !== "pga") return eventVk ? [eventVk] : [];
+  const keys = Object.keys(COURSE_TABLE_PAYLOAD?.byNormKey || {}).sort((a, b) => a.localeCompare(b));
   if (eventVk && !keys.includes(eventVk)) keys.unshift(eventVk);
   return keys;
 }
@@ -21457,7 +21817,7 @@ function cftFillCourseSelect(sel, selected, opts = {}) {
     if (opts.exclude && ck === opts.exclude) continue;
     const o = document.createElement("option");
     o.value = ck;
-    o.textContent = courseFitPrettyCourseKey(ck);
+    o.textContent = cftCourseDisplayName(ck);
     sel.appendChild(o);
   }
   if (prev && [...sel.options].some((o) => o.value === prev)) sel.value = prev;
@@ -21483,19 +21843,26 @@ function cftTraitChips(venueKey, ctRow, baked) {
 }
 
 function cftDnaHeadline(shares, tour) {
+  const tourLabel = cftTourLabel();
   const rows = CFT_SG_DNA_KEYS.map((k) => ({
     key: k.short,
     label: k.label,
     share: shares[k.short],
-    tour: tour[k.short],
+    tour: tour ? tour[k.short] : NaN,
   }));
+  if (!tour) {
+    rows.sort((a, b) => (b.share || 0) - (a.share || 0));
+    const top = rows[0];
+    if (!top || !Number.isFinite(top.share)) return "What separates the field here";
+    return `${top.label} carries the largest share of who finishes well here`;
+  }
   rows.sort((a, b) => cftPctPts(b.share, b.tour) - cftPctPts(a.share, a.tour));
   const top = rows[0];
   if (!top || !Number.isFinite(top.share)) return "What separates the field here";
   const pts = cftPctPts(top.share, top.tour);
-  if (pts >= 3) return `${top.label} separates the field here more than most courses`;
-  if (pts <= -3) return `${top.label} matters less here than on a typical tour stop`;
-  return `${top.label} still carries the largest share of the scoring spread`;
+  if (pts >= 3) return `${top.label} separates the field here more than on most ${tourLabel} courses`;
+  if (pts <= -3) return `${top.label} matters less here than on a typical ${tourLabel} course`;
+  return `${top.label} decides finishes here about as much as on a typical ${tourLabel} course`;
 }
 
 function cftPaintDna(venueKey, ctRow, baked, dnaMetrics, scoreMeta = {}) {
@@ -21506,13 +21873,16 @@ function cftPaintDna(venueKey, ctRow, baked, dnaMetrics, scoreMeta = {}) {
   const grid = document.getElementById("cft-stat-grid");
   const shares = cftDnaSharesFromMetrics(dnaMetrics);
   const tour = cftTourDnaShares();
-  const courseName = courseFitPrettyCourseKey(venueKey) || "This course";
+  const tourLabel = cftTourLabel();
+  const courseName = cftCourseDisplayName(venueKey) || "This course";
+  const slice = cftProfileSlice(venueKey);
   if (title) title.textContent = cftDnaHeadline(shares, tour);
   if (sub) {
-    const nRounds = Math.round(num(baked?.nRounds ?? scoreMeta.nRounds, NaN));
-    sub.textContent = Number.isFinite(nRounds) && nRounds > 0
-      ? `What separates the leaderboard at ${courseName}, next to the tour average (${nRounds.toLocaleString()} rounds). Tour tick = tour-average finish-predictiveness share.`
-      : `Finish-predictiveness shares at ${courseName} vs tour average (CKS venue r).`;
+    const nRounds = Math.round(num(slice?.nRounds ?? baked?.nRounds ?? scoreMeta.nRounds, NaN));
+    const roundBit = Number.isFinite(nRounds) && nRounds > 0 ? ` (${nRounds.toLocaleString()} rounds here)` : "";
+    sub.textContent = tour
+      ? `Each bar is that skill’s share of who finishes well at ${courseName}${roundBit}. The white tick is the average ${tourLabel} course, using ${tourLabel} rounds only. The +/− is percentage points versus that average. Cards below compare this course with other ${tourLabel} courses only.`
+      : `Each bar is that skill’s share of who finishes well at ${courseName}${roundBit}. A bar at 0% means that skill does not add its own signal here. ${tourLabel} rounds don’t include strokes-gained, so these bars are not compared with PGA courses. The cards use other ${tourLabel} courses only.`;
   }
   if (traits) {
     traits.replaceChildren();
@@ -21527,7 +21897,7 @@ function cftPaintDna(venueKey, ctRow, baked, dnaMetrics, scoreMeta = {}) {
     bars.replaceChildren();
     for (const k of CFT_SG_DNA_KEYS) {
       const share = shares[k.short];
-      const tShare = tour[k.short];
+      const tShare = tour ? tour[k.short] : NaN;
       const row = document.createElement("div");
       row.className = "cft-dna-row";
       row.setAttribute("role", "listitem");
@@ -21544,7 +21914,7 @@ function cftPaintDna(venueKey, ctRow, baked, dnaMetrics, scoreMeta = {}) {
         const mark = document.createElement("span");
         mark.className = "cft-dna-tour";
         mark.style.left = `${Math.max(0, Math.min(100, Math.round(tShare * 100)))}%`;
-        mark.title = `Tour avg ${cftFmtPctShare(tShare)}`;
+        mark.title = `${cftTourLabel()} average ${cftFmtPctShare(tShare)}`;
         track.appendChild(mark);
       }
       const val = document.createElement("span");
@@ -21559,27 +21929,36 @@ function cftPaintDna(venueKey, ctRow, baked, dnaMetrics, scoreMeta = {}) {
   }
   if (grid) {
     grid.replaceChildren();
-    const means = COURSE_TABLE_PAYLOAD?.means || {};
-    const fact = betspertsCourseFactForNormKey(venueKey);
-    const ms = fact?.metric_summary || {};
-    const fmtNum = (v, d = 2) => (Number.isFinite(v) ? v.toFixed(d) : "—");
+    const tourBlock = cftTourBlock();
+    const prox = cftApproachProximity(venueKey);
+    const fmtNum = (v) => (Number.isFinite(v) ? (v >= 0 ? `+${v.toFixed(2)}` : v.toFixed(2)) : "—");
     const fmtPct = (v) => (Number.isFinite(v) ? `${Math.round(v)}%` : "—");
     const fmtYds = (v) => (Number.isFinite(v) ? `${Math.round(v)} yds` : "—");
+    const fmtFt = (v) => (Number.isFinite(v) ? `${Math.round(v)} ft` : "—");
     const items = [
-      ["Scoring vs par", num(ctRow?.adj_score_to_par ?? ms.scoring_avg, NaN), num(means.adj_score_to_par ?? ms.tour_scoring_avg, NaN), (v) => fmtNum(v)],
-      ["Score spread", num(scoreMeta.scoreSd, NaN), num(scoreMeta.tourScoreSd, 3.08), (v) => (Number.isFinite(v) ? `${v.toFixed(2)} SD` : "—")],
-      ["Day-to-day swing", num(scoreMeta.daySwing, NaN), num(scoreMeta.tourDaySwing, 1.8), (v) => (Number.isFinite(v) ? `${v.toFixed(1)} str` : "—")],
-      ["Driving distance", num(ctRow?.adj_driving_distance ?? ms.driving_distance, NaN), num(means.adj_driving_distance ?? ms.tour_driving_distance, NaN), fmtYds],
-      ["Fairways hit", num(ctRow?.adj_driving_accuracy, NaN) * 100 || num(ms.driving_accuracy_pct, NaN), num(means.adj_driving_accuracy, NaN) * 100 || num(ms.tour_driving_accuracy_pct, NaN), fmtPct],
-      ["Greens hit", num(ctRow?.adj_gir, NaN) * 100 || num(ms.gir_pct, NaN), num(means.adj_gir, NaN) * 100 || num(ms.tour_gir_pct, NaN), fmtPct],
-      ["Approach FW prox.", num(scoreMeta.fwProx, NaN), num(scoreMeta.tourFwProx, NaN), (v) => (Number.isFinite(v) ? `${v.toFixed(0)} ft` : "—")],
-      ["Approach RGH prox.", num(scoreMeta.rghProx, NaN), num(scoreMeta.tourRghProx, NaN), (v) => (Number.isFinite(v) ? `${v.toFixed(0)} ft` : "—")],
+      ["Scoring vs par", num(slice?.scoreToPar, NaN), num(tourBlock?.scoreToPar, NaN), fmtNum, ""],
+      ["Score spread", num(slice?.scoreSd, NaN), num(tourBlock?.scoreSd, NaN), (v) => (Number.isFinite(v) ? `${v.toFixed(2)} SD` : "—"), ""],
+      ["Day-to-day swing", num(slice?.daySwing, NaN), num(tourBlock?.daySwing, NaN), (v) => (Number.isFinite(v) ? `${v.toFixed(1)} str` : "—"), ""],
+      ["Driving distance", num(slice?.driving, NaN), num(tourBlock?.driving, NaN), fmtYds, ""],
+      ["Fairways hit", num(slice?.fairwayPct, NaN), num(tourBlock?.fairwayPct, NaN), fmtPct, ""],
+      ["Greens hit", num(slice?.girPct, NaN), num(tourBlock?.girPct, NaN), fmtPct, ""],
+      ["Approach from fairway", prox.fw, prox.tourFw, fmtFt, "avg proximity"],
+      ["Approach from rough", prox.rgh, prox.tourRgh, fmtFt, "avg proximity"],
     ];
-    for (const [lab, v, t, fmt] of items) {
-      if (!Number.isFinite(v) && !Number.isFinite(t)) continue;
+    for (const [lab, v, t, fmt, kind] of items) {
+      const approach = kind === "avg proximity";
+      if (!approach && !Number.isFinite(v)) continue;
       const card = document.createElement("div");
       card.className = "cft-stat-card";
-      card.innerHTML = `<span class="cft-stat-lab">${lab}</span><strong>${fmt(v)}</strong><span class="cft-stat-tour">tour ${fmt(t)}</span>`;
+      let note = "";
+      if (approach) {
+        note = Number.isFinite(t)
+          ? `avg proximity · ${tourLabel} ${fmt(t)}`
+          : `avg proximity · not in ${tourLabel} rounds`;
+      } else if (Number.isFinite(t)) {
+        note = `${tourLabel} ${fmt(t)}`;
+      }
+      card.innerHTML = `<span class="cft-stat-lab">${lab}</span><strong>${fmt(v)}</strong>${note ? `<span class="cft-stat-tour">${note}</span>` : ""}`;
       grid.appendChild(card);
     }
   }
@@ -21594,12 +21973,178 @@ function cftCorNeighbor(venueKey, otherKey) {
   return rev.find((n) => normCourseNameKey(n.course) === venueKey) || null;
 }
 
+const CFT_STYLE_KEYS = ["driving", "fairwayPct", "girPct", "proxFw", "proxRgh"];
+
+function cftStyleMatchFromDeltas(a, b) {
+  const keys = CFT_STYLE_KEYS.filter((k) => Number.isFinite(a?.[k]) && Number.isFinite(b?.[k]));
+  if (keys.length < 2) return NaN;
+  let ss = 0;
+  for (const k of keys) ss += (a[k] - b[k]) ** 2;
+  return Math.round(100 / (1 + Math.sqrt(ss / keys.length)));
+}
+
 function cftStyleMatchPct(aShares, bShares) {
   const av = [aShares?.ott, aShares?.app, aShares?.arg, aShares?.putt];
   const bv = [bShares?.ott, bShares?.app, bShares?.arg, bShares?.putt];
   if (!av.every(Number.isFinite) || !bv.every(Number.isFinite)) return NaN;
   const d = Math.hypot(av[0] - bv[0], av[1] - bv[1], av[2] - bv[2], av[3] - bv[3]);
   return Math.round(100 / (1 + d * 4));
+}
+
+const CFT_PLAYER_MEANS_CACHE = new Map();
+
+function cftSiblingCourseKeys(courseKey) {
+  const canon = cftCanonicalCourseKey(courseKey);
+  const keys = new Set([courseKey, canon]);
+  const courses = COURSE_TOUR_PROFILES?.courses || {};
+  for (const k of Object.keys(courses)) {
+    if (cftCanonicalCourseKey(k) === canon) keys.add(k);
+  }
+  return [...keys].filter(Boolean);
+}
+
+function cftRowMatchesActiveTour(row) {
+  const raw = String(row?.tour || "").trim().toLowerCase();
+  if (!raw) return true;
+  const tour = cftActiveTour();
+  if (tour === "euro") return raw === "euro" || raw === "dp" || raw.includes("dp world");
+  return raw === "pga" || raw.includes("pga");
+}
+
+/** Player scoring residual at one course: mean round score minus the field, two rounds minimum. */
+async function cftPlayerCourseMeans(courseKey) {
+  const canon = cftCanonicalCourseKey(courseKey);
+  const cacheKey = `${cftActiveTour()}|${canon}`;
+  if (CFT_PLAYER_MEANS_CACHE.has(cacheKey)) return CFT_PLAYER_MEANS_CACHE.get(cacheKey);
+  const pending = (async () => {
+    await loadPropsCoursesManifest();
+    const canon = cftCanonicalCourseKey(courseKey);
+    const loose = cftLooseCourseKey(canon);
+    const side = cftSideOfKey(canon);
+    const rounds = new Map();
+    await Promise.all(
+      cftHistoryKeysForCourse(courseKey).map(async (key) => {
+        const parsed = await fetchPropsCourseHistoryShard(key);
+        const keyCanon = cftCanonicalCourseKey(key);
+        const parentFile = keyCanon !== canon && cftLooseCourseKey(key) !== loose;
+        for (const e of parsed?.entries || []) {
+          const row = e.row || {};
+          if (!cftRowMatchesActiveTour(row)) continue;
+          if (parentFile && !cftRowMatchesSide(row, side)) continue;
+          const score = num(row.round_score ?? row.score, NaN);
+          if (!Number.isFinite(score) || score < 55 || score > 100) continue;
+          const id = Math.round(num(e.dgId, NaN));
+          if (!Number.isFinite(id)) continue;
+          const dedupe = `${id}|${row.sortKey || ""}|${row.year || ""}|${row.round_num || ""}|${score}`;
+          if (!rounds.has(dedupe)) {
+            rounds.set(dedupe, {
+              id,
+              score,
+              fw: cftCountToPct(row.fairways, 14),
+              gir: cftCountToPct(row.gir, 18),
+            });
+          }
+        }
+      }),
+    );
+    const byPlayer = new Map();
+    for (const r of rounds.values()) {
+      const cur = byPlayer.get(r.id) || { sum: 0, n: 0 };
+      cur.sum += r.score;
+      cur.n += 1;
+      byPlayer.set(r.id, cur);
+    }
+    const means = new Map();
+    let field = 0;
+    for (const [id, cur] of byPlayer) {
+      if (cur.n < 2) continue;
+      const m = cur.sum / cur.n;
+      means.set(id, m);
+      field += m;
+    }
+    const fieldMean = means.size ? field / means.size : NaN;
+    const residuals = new Map();
+    if (Number.isFinite(fieldMean)) {
+      for (const [id, m] of means) residuals.set(id, m - fieldMean);
+    }
+    let fwSum = 0;
+    let fwN = 0;
+    let girSum = 0;
+    let girN = 0;
+    for (const r of rounds.values()) {
+      if (Number.isFinite(r.fw)) {
+        fwSum += r.fw;
+        fwN += 1;
+      }
+      if (Number.isFinite(r.gir)) {
+        girSum += r.gir;
+        girN += 1;
+      }
+    }
+    return {
+      residuals,
+      fairwayPct: fwN >= 30 ? fwSum / fwN : NaN,
+      girPct: girN >= 30 ? girSum / girN : NaN,
+    };
+  })();
+  CFT_PLAYER_MEANS_CACHE.set(cacheKey, pending);
+  try {
+    return await pending;
+  } catch {
+    CFT_PLAYER_MEANS_CACHE.delete(cacheKey);
+    return { residuals: new Map(), fairwayPct: NaN, girPct: NaN };
+  }
+}
+
+function cftCountToPct(value, holes) {
+  const v = num(value, NaN);
+  if (!Number.isFinite(v) || v < 0) return NaN;
+  if (v <= 1) return v * 100;
+  if (v <= holes) return (v / holes) * 100;
+  if (v <= 100) return v;
+  return NaN;
+}
+
+function cftShotStyleSlice(courseKey, history) {
+  const slice = cftProfileSlice(courseKey) || {};
+  const fw = num(slice.fairwayPct, NaN);
+  const gir = num(slice.girPct, NaN);
+  return {
+    driving: num(slice.driving, NaN),
+    fairwayPct: Number.isFinite(fw) ? fw : num(history?.fairwayPct, NaN),
+    girPct: Number.isFinite(gir) ? gir : num(history?.girPct, NaN),
+    proxFw: num(slice.proxFw, NaN),
+    proxRgh: num(slice.proxRgh, NaN),
+  };
+}
+
+function cftPlayerLink(a, b) {
+  const aResid = a?.residuals instanceof Map ? a.residuals : a;
+  const bResid = b?.residuals instanceof Map ? b.residuals : b;
+  let n = 0;
+  let sumA = 0;
+  let sumB = 0;
+  let sumAB = 0;
+  let sumA2 = 0;
+  let sumB2 = 0;
+  for (const [id, ra] of aResid || []) {
+    if (!bResid?.has(id)) continue;
+    const rb = bResid.get(id);
+    n += 1;
+    sumA += ra;
+    sumB += rb;
+    sumAB += ra * rb;
+    sumA2 += ra * ra;
+    sumB2 += rb * rb;
+  }
+  if (n < 8) return { cor: NaN, n: n > 0 ? n : NaN };
+  const meanA = sumA / n;
+  const meanB = sumB / n;
+  const sa = Math.sqrt(Math.max(0, sumA2 / n - meanA * meanA));
+  const sb = Math.sqrt(Math.max(0, sumB2 / n - meanB * meanB));
+  if (sa <= 0.05 || sb <= 0.05) return { cor: NaN, n };
+  const cor = (sumAB / n - meanA * meanB) / (sa * sb);
+  return { cor: Math.max(-1, Math.min(1, cor)), n };
 }
 
 function cftSamePlayersGainLabel(cor) {
@@ -21611,30 +22156,52 @@ function cftSamePlayersGainLabel(cor) {
 }
 
 function cftPaintAlike(venueKey, ctRow, venueShares) {
+  const alikeSub = document.getElementById("cft-alike-sub");
+  if (alikeSub) {
+    alikeSub.textContent = `Closest ${cftTourLabel()} courses only. Similarity is the scoring profile. Style match is driving, accuracy, and approach proximity. Same players gain uses golfers with at least two rounds at both courses.`;
+  }
   const tbody = document.querySelector("#cft-alike-table tbody");
   const empty = document.getElementById("cft-alike-empty");
   const title = document.getElementById("cft-alike-title");
   if (!tbody) return;
-  const similar = courseFitSimilarCoursesFromCourseTable(venueKey, ctRow);
-  // Re-rank primarily by DNA style match when we have venue DNA shares.
+  const tourBlock = cftTourBlock();
+  const mineSlice = cftProfileSlice(venueKey);
+  const venueCanon = cftCanonicalCourseKey(venueKey);
+  const profileRanked = [];
+  if (mineSlice && COURSE_TOUR_PROFILES?.courses) {
+    const mineDelta = cftProfileDelta(mineSlice, tourBlock);
+    for (const row of cftCoursesOnTour()) {
+      if (row.ck === venueKey || cftCanonicalCourseKey(row.ck) === venueCanon) continue;
+      const slice = cftProfileSlice(row.ck);
+      const otherDelta = cftProfileDelta(slice, tourBlock);
+      const dist = cftSharedProfileDist(mineDelta, otherDelta);
+      if (!Number.isFinite(dist)) continue;
+      profileRanked.push({
+        ck: row.ck,
+        dist,
+        sim: 1 / (1 + dist),
+        style: cftStyleMatchFromDeltas(mineDelta, otherDelta),
+      });
+    }
+    profileRanked.sort((a, b) => a.dist - b.dist);
+  }
+  const similar = profileRanked.length
+    ? profileRanked.slice(0, 12)
+    : cftActiveTour() === "pga"
+      ? courseFitSimilarCoursesFromCourseTable(venueKey, ctRow)
+      : [];
   const ranked = similar.map((s) => {
-    const other = resolveCourseTableRowForNormKey(s.ck);
+    const fromProfile = Number.isFinite(s.dist);
+    const other = fromProfile ? cftExactCourseRow(s.ck) : resolveCourseTableRowForNormKey(s.ck);
     const otherMetrics = COURSE_KEY_STATS_CACHE?.byCourseKey?.[s.ck]?.metrics || [];
-    const otherShares = otherMetrics.length
-      ? cftDnaSharesFromMetrics(otherMetrics)
-      : cftDnaShares(other);
-    const style = cftStyleMatchPct(venueShares, otherShares);
-    const neigh = cftCorNeighbor(venueKey, s.ck);
-    const styleSim = Number.isFinite(style) ? style / 100 : num(s.sim, 0);
-    const corBoost = Math.max(0, num(neigh?.cor, 0)) * 0.08;
-    return {
-      ...s,
-      other,
-      otherShares,
-      style,
-      neigh,
-      blend: styleSim * 0.85 + num(s.sim, 0) * 0.1 + corBoost,
-    };
+    const otherShares = otherMetrics.length ? cftDnaSharesFromMetrics(otherMetrics) : null;
+    const style = Number.isFinite(s.style)
+      ? s.style
+      : fromProfile
+        ? NaN
+        : cftStyleMatchPct(venueShares, otherShares || cftDnaShares(other));
+    const neigh = cftCorNeighbor(venueKey, s.ck) || cftCorNeighbor(venueCanon, cftCanonicalCourseKey(s.ck));
+    return { ...s, style, neigh, blend: num(s.sim, 0) };
   });
   ranked.sort((a, b) => b.blend - a.blend);
   tbody.replaceChildren();
@@ -21644,54 +22211,108 @@ function cftPaintAlike(venueKey, ctRow, venueShares) {
     return;
   }
   if (empty) empty.hidden = true;
-  if (title) title.textContent = `Closest match: ${courseFitPrettyCourseKey(ranked[0].ck)}`;
-  if (!COURSE_FIT_TOOL.compareKey || !ranked.some((s) => s.ck === COURSE_FIT_TOOL.compareKey)) {
-    COURSE_FIT_TOOL.compareKey = ranked[0].ck;
+  if (title) title.textContent = `Closest ${cftTourLabel()} match: ${cftCourseDisplayName(ranked[0].ck)}`;
+  const shown = ranked.slice(0, 10);
+  if (!shown.some((s) => s.ck === COURSE_FIT_TOOL.compareKey || cftCanonicalCourseKey(s.ck) === cftCanonicalCourseKey(COURSE_FIT_TOOL.compareKey))) {
+    COURSE_FIT_TOOL.compareKey = shown[0].ck;
   }
-  for (const s of ranked.slice(0, 10)) {
+  for (const s of shown) {
     const tr = document.createElement("tr");
     tr.className = "cft-alike-row";
     tr.dataset.ck = s.ck;
-    if (s.ck === COURSE_FIT_TOOL.compareKey) tr.classList.add("is-on");
+    if (s.ck === COURSE_FIT_TOOL.compareKey || cftCanonicalCourseKey(s.ck) === cftCanonicalCourseKey(COURSE_FIT_TOOL.compareKey)) {
+      tr.classList.add("is-on");
+    }
     const simScore = Math.round(clamp(s.blend, 0, 1) * 100);
+    const fallbackN = num(s.neigh?.n, NaN);
     tr.innerHTML = `
-      <td><button type="button" class="cft-linkish" data-cft-compare="${escapeHtml(s.ck)}">${escapeHtml(courseFitPrettyCourseKey(s.ck))}</button></td>
+      <td><button type="button" class="cft-linkish" data-cft-compare="${escapeHtml(s.ck)}">${escapeHtml(cftCourseDisplayName(s.ck))}</button></td>
       <td class="num">${simScore}</td>
       <td class="num">${Number.isFinite(s.style) ? `${s.style}%` : "—"}</td>
-      <td class="num">${cftSamePlayersGainLabel(num(s.neigh?.cor, NaN))}</td>
-      <td class="num">${Number.isFinite(num(s.neigh?.n, NaN)) ? Math.round(num(s.neigh.n, 0)) : "—"}</td>`;
+      <td class="num" data-cft-gain>${cftSamePlayersGainLabel(num(s.neigh?.cor, NaN))}</td>
+      <td class="num" data-cft-overlap>${Number.isFinite(fallbackN) ? Math.round(fallbackN) : "…"}</td>`;
     tbody.appendChild(tr);
   }
+  const gen = COURSE_FIT_TOOL.paintGen;
+  void cftFillAlikePlayerLinks(venueKey, shown, gen);
 }
 
-function cftCompareStatRows(aRow, bRow, aShares, bShares) {
-  const aS = aShares || cftDnaShares(aRow);
-  const bS = bShares || cftDnaShares(bRow);
-  return [
-    { lab: "Fairways hit", a: num(aRow?.adj_driving_accuracy, NaN) * 100, b: num(bRow?.adj_driving_accuracy, NaN) * 100, fmt: (v) => `${Math.round(v)}%` },
-    { lab: "Greens hit", a: num(aRow?.adj_gir, NaN) * 100, b: num(bRow?.adj_gir, NaN) * 100, fmt: (v) => `${Math.round(v)}%` },
-    { lab: "Driving distance", a: num(aRow?.adj_driving_distance, NaN), b: num(bRow?.adj_driving_distance, NaN), fmt: (v) => `${Math.round(v)} yds` },
-    { lab: "Scoring vs par", a: num(aRow?.adj_score_to_par, NaN), b: num(bRow?.adj_score_to_par, NaN), fmt: (v) => v.toFixed(2) },
-    { lab: "Putting decides", a: aS.putt * 100, b: bS.putt * 100, fmt: (v) => `${Math.round(v)}%` },
-    { lab: "Approach decides", a: aS.app * 100, b: bS.app * 100, fmt: (v) => `${Math.round(v)}%` },
-    { lab: "Off the tee decides", a: aS.ott * 100, b: bS.ott * 100, fmt: (v) => `${Math.round(v)}%` },
-    { lab: "Short game decides", a: aS.arg * 100, b: bS.arg * 100, fmt: (v) => `${Math.round(v)}%` },
+async function cftFillAlikePlayerLinks(venueKey, rows, gen) {
+  const mine = await cftPlayerCourseMeans(venueKey);
+  if (gen !== COURSE_FIT_TOOL.paintGen) return;
+  const packs = await Promise.all(rows.map((s) => cftPlayerCourseMeans(s.ck)));
+  if (gen !== COURSE_FIT_TOOL.paintGen) return;
+  const tourBlock = cftTourBlock();
+  const mineStyle = cftProfileDelta(cftShotStyleSlice(venueKey, mine), tourBlock);
+  const body = document.querySelector("#cft-alike-table tbody");
+  if (!body) return;
+  rows.forEach((s, i) => {
+    const pack = packs[i];
+    const link = cftPlayerLink(mine, pack);
+    const style = Number.isFinite(s.style)
+      ? s.style
+      : cftStyleMatchFromDeltas(mineStyle, cftProfileDelta(cftShotStyleSlice(s.ck, pack), tourBlock));
+    for (const tr of body.querySelectorAll("tr")) {
+      if (tr.dataset.ck !== s.ck) continue;
+      const styleCell = tr.children[2];
+      if (styleCell && !Number.isFinite(s.style) && Number.isFinite(style)) styleCell.textContent = `${style}%`;
+      const gain = tr.querySelector("[data-cft-gain]");
+      const overlap = tr.querySelector("[data-cft-overlap]");
+      if (gain) {
+        gain.textContent = cftSamePlayersGainLabel(link.cor);
+        gain.title = Number.isFinite(link.cor)
+          ? `Scoring correlation ${link.cor.toFixed(2)} among golfers with two rounds at both courses`
+          : "Not enough shared golfers to measure this";
+      }
+      if (overlap) {
+        overlap.textContent = Number.isFinite(link.n) ? String(Math.round(link.n)) : "—";
+        overlap.title = "Golfers with at least two rounds at both courses";
+      }
+    }
+  });
+}
+
+function cftCompareStatRows(aKey, bKey, aShares, bShares) {
+  const a = cftProfileSlice(aKey);
+  const b = cftProfileSlice(bKey);
+  const aS = aShares || null;
+  const bS = bShares || null;
+  const rows = [
+    { lab: "Scoring vs par", a: num(a?.scoreToPar, NaN), b: num(b?.scoreToPar, NaN), fmt: (v) => (v >= 0 ? `+${v.toFixed(2)}` : v.toFixed(2)) },
+    { lab: "Driving distance", a: num(a?.driving, NaN), b: num(b?.driving, NaN), fmt: (v) => `${Math.round(v)} yds` },
+    { lab: "Fairways hit", a: num(a?.fairwayPct, NaN), b: num(b?.fairwayPct, NaN), fmt: (v) => `${Math.round(v)}%` },
+    { lab: "Greens hit", a: num(a?.girPct, NaN), b: num(b?.girPct, NaN), fmt: (v) => `${Math.round(v)}%` },
+    { lab: "Approach from fairway", a: num(a?.proxFw, NaN), b: num(b?.proxFw, NaN), fmt: (v) => `${Math.round(v)} ft` },
+    { lab: "Approach from rough", a: num(a?.proxRgh, NaN), b: num(b?.proxRgh, NaN), fmt: (v) => `${Math.round(v)} ft` },
   ];
+  if (aS && bS) {
+    rows.push(
+      { lab: "Putting decides", a: aS.putt * 100, b: bS.putt * 100, fmt: (v) => `${Math.round(v)}%` },
+      { lab: "Approach decides", a: aS.app * 100, b: bS.app * 100, fmt: (v) => `${Math.round(v)}%` },
+      { lab: "Off the tee decides", a: aS.ott * 100, b: bS.ott * 100, fmt: (v) => `${Math.round(v)}%` },
+      { lab: "Short game decides", a: aS.arg * 100, b: bS.arg * 100, fmt: (v) => `${Math.round(v)}%` },
+    );
+  }
+  return rows;
 }
 
 function cftPaintCompare(venueKey, compareKey, venueShares) {
+  const crossSub = document.getElementById("cft-cross-sub");
+  if (crossSub) {
+    crossSub.textContent = `Side by side with another ${cftTourLabel()} course. PGA and DP World are never mixed.`;
+  }
   const title = document.getElementById("cft-cross-title");
   const meta = document.getElementById("cft-compare-meta");
   const host = document.getElementById("cft-compare-bars");
   const kpis = document.getElementById("cft-cross-kpis");
-  const aName = courseFitPrettyCourseKey(venueKey);
-  const bName = courseFitPrettyCourseKey(compareKey);
+  const aName = cftCourseDisplayName(venueKey);
+  const bName = cftCourseDisplayName(compareKey);
   if (title) title.textContent = `${aName} vs ${bName}`;
-  const aRow = resolveCourseTableRowForNormKey(venueKey);
-  const bRow = resolveCourseTableRowForNormKey(compareKey);
+  const aRow = cftExactCourseRow(venueKey);
+  const bRow = cftExactCourseRow(compareKey);
   const bMetrics = COURSE_KEY_STATS_CACHE?.byCourseKey?.[compareKey]?.metrics || [];
-  const bShares = bMetrics.length ? cftDnaSharesFromMetrics(bMetrics) : cftDnaShares(bRow);
-  const aShares = venueShares || cftDnaShares(aRow);
+  const bShares = bMetrics.length ? cftDnaSharesFromMetrics(bMetrics) : null;
+  const aShares = venueShares || null;
   if (meta) {
     const aChips = cftTraitChips(venueKey, aRow, null).join(" · ") || "—";
     const bChips = cftTraitChips(compareKey, bRow, null).join(" · ") || "—";
@@ -21701,34 +22322,37 @@ function cftPaintCompare(venueKey, compareKey, venueShares) {
     host.replaceChildren();
     const legend = document.createElement("div");
     legend.className = "cft-compare-legend";
-    legend.innerHTML = `<span class="cft-leg cft-leg--a">${escapeHtml(aName)}</span><span class="cft-leg cft-leg--b">${escapeHtml(bName)}</span><span class="cft-leg cft-leg--tour">tour average</span>`;
+    legend.innerHTML = `<span class="cft-leg cft-leg--a">${escapeHtml(aName)}</span><span class="cft-leg cft-leg--b">${escapeHtml(bName)}</span><span class="cft-leg cft-leg--tour">${escapeHtml(cftTourLabel())} average</span>`;
     host.appendChild(legend);
-    for (const row of cftCompareStatRows(aRow, bRow, aShares, bShares)) {
+    const tourBlock = cftTourBlock() || {};
+    const dnaTour = cftTourDnaShares();
+    for (const row of cftCompareStatRows(venueKey, compareKey, aShares, bShares)) {
       if (!Number.isFinite(row.a) && !Number.isFinite(row.b)) continue;
       const wrap = document.createElement("div");
       wrap.className = "cft-compare-row";
-      const lo = Math.min(row.a, row.b, 0);
-      const hi = Math.max(row.a, row.b, 1);
+      const finite = [row.a, row.b].filter(Number.isFinite);
+      const lo = Math.min(...finite, 0);
+      const hi = Math.max(...finite, 1);
       const span = Math.max(1e-6, hi - lo);
       const pct = (v) => `${Math.max(4, Math.min(100, ((v - lo) / span) * 100))}%`;
-      const means = COURSE_TABLE_PAYLOAD?.means || {};
       let tourV = NaN;
-      if (row.lab === "Fairways hit") tourV = num(means.adj_driving_accuracy, NaN) * 100;
-      else if (row.lab === "Greens hit") tourV = num(means.adj_gir, NaN) * 100;
-      else if (row.lab === "Driving distance") tourV = num(means.adj_driving_distance, NaN);
-      else if (row.lab === "Scoring vs par") tourV = num(means.adj_score_to_par, NaN);
-      else {
-        const tour = cftTourDnaShares();
-        if (row.lab.startsWith("Putting")) tourV = tour.putt * 100;
-        else if (row.lab.startsWith("Approach")) tourV = tour.app * 100;
-        else if (row.lab.startsWith("Off the tee")) tourV = tour.ott * 100;
-        else if (row.lab.startsWith("Short game")) tourV = tour.arg * 100;
+      if (row.lab === "Fairways hit") tourV = num(tourBlock.fairwayPct, NaN);
+      else if (row.lab === "Greens hit") tourV = num(tourBlock.girPct, NaN);
+      else if (row.lab === "Driving distance") tourV = num(tourBlock.driving, NaN);
+      else if (row.lab === "Scoring vs par") tourV = num(tourBlock.scoreToPar, NaN);
+      else if (row.lab === "Approach from fairway") tourV = num(tourBlock.proxFw, NaN);
+      else if (row.lab === "Approach from rough") tourV = num(tourBlock.proxRgh, NaN);
+      else if (dnaTour) {
+        if (row.lab.startsWith("Putting")) tourV = dnaTour.putt * 100;
+        else if (row.lab.startsWith("Approach decides")) tourV = dnaTour.app * 100;
+        else if (row.lab.startsWith("Off the tee")) tourV = dnaTour.ott * 100;
+        else if (row.lab.startsWith("Short game")) tourV = dnaTour.arg * 100;
       }
       wrap.innerHTML = `
         <div class="cft-compare-lab">${escapeHtml(row.lab)}</div>
         <div class="cft-compare-tracks">
-          <div class="cft-compare-track"><i class="cft-compare-fill cft-compare-fill--a" style="width:${pct(row.a)}"></i>${Number.isFinite(tourV) ? `<b class="cft-compare-tour" style="left:${pct(tourV)}"></b>` : ""}</div>
-          <div class="cft-compare-track"><i class="cft-compare-fill cft-compare-fill--b" style="width:${pct(row.b)}"></i>${Number.isFinite(tourV) ? `<b class="cft-compare-tour" style="left:${pct(tourV)}"></b>` : ""}</div>
+          <div class="cft-compare-track"><i class="cft-compare-fill cft-compare-fill--a" style="width:${Number.isFinite(row.a) ? pct(row.a) : "0%"}"></i>${Number.isFinite(tourV) ? `<b class="cft-compare-tour" style="left:${pct(tourV)}"></b>` : ""}</div>
+          <div class="cft-compare-track"><i class="cft-compare-fill cft-compare-fill--b" style="width:${Number.isFinite(row.b) ? pct(row.b) : "0%"}"></i>${Number.isFinite(tourV) ? `<b class="cft-compare-tour" style="left:${pct(tourV)}"></b>` : ""}</div>
         </div>
         <div class="cft-compare-vals"><span>${Number.isFinite(row.a) ? row.fmt(row.a) : "—"}</span><span>${Number.isFinite(row.b) ? row.fmt(row.b) : "—"}</span></div>`;
       host.appendChild(wrap);
@@ -21755,7 +22379,7 @@ function cftPaintCompare(venueKey, compareKey, venueShares) {
 /** SharpSide-like fit parts: DNA-weighted skills + accuracy/distance match. */
 function cftPlayerFitParts(player, ctRow, shares, absByKey) {
   const m = mergedPlayerRowForDrivingFields(player);
-  const means = COURSE_TABLE_PAYLOAD?.means || {};
+  const means = cftActiveTour() === "pga" ? COURSE_TABLE_PAYLOAD?.means || {} : {};
   const parts = [];
   const putt = num(absByKey?.sg_putt ?? m.sg_putt, NaN);
   if (Number.isFinite(putt)) parts.push({ lab: "Putting", v: putt * (shares?.putt || 0.25) * 0.9 });
@@ -21767,12 +22391,12 @@ function cftPlayerFitParts(player, ctRow, shares, absByKey) {
   if (Number.isFinite(ott)) parts.push({ lab: "OTT", v: ott * (shares?.ott || 0.25) * 0.55 });
 
   const acc = playerDrivingAccuracyFrac(m);
-  const courseAcc = num(ctRow?.adj_driving_accuracy, num(means.adj_driving_accuracy, 0.6));
+  const courseAcc = num(ctRow?.adj_driving_accuracy, num(means.adj_driving_accuracy, NaN));
   if (Number.isFinite(acc) && Number.isFinite(courseAcc)) {
     parts.push({ lab: "Accuracy", v: (acc - courseAcc) * (0.9 + (shares?.ott || 0.2)) });
   }
   const dist = playerDrivingDistanceYds(m);
-  const courseDist = num(ctRow?.adj_driving_distance, num(means.adj_driving_distance, 290));
+  const courseDist = num(ctRow?.adj_driving_distance, num(means.adj_driving_distance, NaN));
   if (Number.isFinite(dist) && Number.isFinite(courseDist)) {
     const delta = dist - courseDist;
     const accuracyCourse = courseAcc >= 0.64 || courseDist <= 286;
@@ -21794,6 +22418,43 @@ function cftPlayerFitParts(player, ctRow, shares, absByKey) {
     .map((p) => `${p.lab} ${cftFmtStrokes(p.v)}`)
     .join(" · ");
   return { strokes, why: why || "—" };
+}
+
+function cftCurrentEventYear() {
+  const start = String(DATA?.meta?.datagolf_field_date_start || DATA?.datagolf_field_date_start || "");
+  const y = Math.round(num(start.slice(0, 4), NaN));
+  return Number.isFinite(y) ? y : NaN;
+}
+
+/** Prior completed events at this venue, from the course round file. This week is left out. */
+function cftStartsByPlayer(bucket) {
+  const by = new Map();
+  const thisName = String(DATA?.meta?.event_name || DATA?.event_name || "").trim().toLowerCase().replace(/\s+/g, " ");
+  const thisYear = cftCurrentEventYear();
+  for (const e of bucket?.entries || []) {
+    const id = Math.round(num(e.dgId ?? e.dg_id ?? e.row?.dg_id, NaN));
+    if (!Number.isFinite(id)) continue;
+    const row = e.row || {};
+    const evName = String(row.event_name || "").trim().toLowerCase().replace(/\s+/g, " ");
+    const evYear = Math.round(num(row.year, NaN));
+    if (thisName && evName === thisName && Number.isFinite(thisYear) && evYear === thisYear) continue;
+    const evKey = `${row.event_id || evName}|${Number.isFinite(evYear) ? evYear : row.event_name || ""}`;
+    let rec = by.get(id);
+    if (!rec) {
+      rec = new Set();
+      by.set(id, rec);
+    }
+    rec.add(evKey);
+  }
+  const starts = new Map();
+  for (const [id, events] of by) starts.set(id, events.size);
+  return starts;
+}
+
+function cftHereBeforeLabel(starts) {
+  const n = Math.round(num(starts, 0));
+  if (n <= 0) return "debut";
+  return n === 1 ? "1 start" : `${n} starts`;
 }
 
 function cftPaintField(venueKey, ctRow, baked, shares) {
@@ -21831,18 +22492,19 @@ function cftPaintField(venueKey, ctRow, baked, shares) {
       continue;
     }
     const form = num(p.betsperts_sg_l12 ?? p.sg_total, NaN);
-    const hist = courseHistoryMuBonusAdaptive(historyRoundsChronoNewestFirst(id), venueName);
-    const starts = hist.venueRounds;
+    const fromCourse = COURSE_FIT_TOOL.venueStarts?.get(id);
+    let starts = Number.isFinite(fromCourse) ? fromCourse : NaN;
+    if (!Number.isFinite(starts)) {
+      const hist = courseHistoryMuBonusAdaptive(historyRoundsChronoNewestFirst(id), venueName);
+      starts = hist.venueRounds > 0 ? Math.max(1, Math.round(hist.venueRounds / 4)) : 0;
+    }
     rows.push({
       id,
       name,
       strokes,
       why: parts.why,
       form,
-      here:
-        starts > 0
-          ? `${Math.max(1, Math.round(starts / 4))} starts · ${cftFmtStrokes(hist.bonus)}`
-          : "debut",
+      here: cftHereBeforeLabel(starts),
       fitIdx: num(bakedFit?.fit, NaN),
     });
   }
@@ -21872,7 +22534,7 @@ function cftPaintField(venueKey, ctRow, baked, shares) {
     golfer.className = "cft-golfer-cell";
     golfer.appendChild(createPlayerAvatarEl({ dg_id: r.id, player_name: r.name, size: 28 }));
     const nm = document.createElement("span");
-    nm.textContent = r.name;
+    nm.textContent = displayGolferName(r.name);
     golfer.appendChild(nm);
     tr.innerHTML = `<td class="num">${i + 1}</td>`;
     tr.appendChild(golfer);
@@ -21926,35 +22588,77 @@ function wireCourseFitToolOnce() {
   document.getElementById("cft-field-search")?.addEventListener("input", (ev) => {
     COURSE_FIT_TOOL.search = String(ev.target?.value || "");
     const vk = COURSE_FIT_TOOL.venueKey || propsEventVenueCourseKey();
-    const ctRow = resolveCourseTableRowForNormKey(vk);
+    const ctRow = cftActiveTour() === "pga" ? cftExactCourseRow(vk) : null;
     const baked = cksResolvePrecomputed(String(DATA?.meta?.course_used || ""), COURSE_KEY_STATS_CACHE);
     cftPaintField(vk, ctRow, baked, COURSE_FIT_TOOL.shares);
   });
 }
 
-function cftProximityFromFacts(venueKey) {
-  const fact = betspertsCourseFactForNormKey(venueKey);
-  const rows = fact?.metrics?.Approach?.rows || fact?.metrics?.approach?.rows || [];
-  const pick = (label, col) => {
-    const hit = rows.find((r) => String(r?.[col] || r?.metric || r?.name || "").toLowerCase().includes(label));
-    if (!hit) return { course: NaN, tour: NaN };
-    return {
-      course: num(hit["5-Year Course AVG"] ?? hit.course_avg ?? hit.value, NaN),
-      tour: num(hit["PGA Tour AVG"] ?? hit.tour_avg, NaN),
-    };
+function cftProximityFeetFromFactRow(row) {
+  if (!row || typeof row !== "object") return { fw: NaN, rgh: NaN };
+  return {
+    fw: num(row["Fairway Proximity (ft)"], NaN),
+    rgh: num(row["Rough Proximity (ft)"], NaN),
   };
-  // Prefer explicit proximity rows when present.
-  let fw = { course: NaN, tour: NaN };
-  let rgh = { course: NaN, tour: NaN };
-  for (const r of rows) {
-    const name = String(r?.Stat || r?.stat || r?.metric || r?.name || "").toLowerCase();
-    const course = num(r["5-Year Course AVG"] ?? r.course_avg ?? r.value, NaN);
-    const tour = num(r["PGA Tour AVG"] ?? r.tour_avg, NaN);
-    if (name.includes("fairway") && name.includes("prox")) fw = { course, tour };
-    if (name.includes("rough") && name.includes("prox")) rgh = { course, tour };
+}
+
+/** Betsperts course files are PGA measurements. Do not use their PGA average on DP World. */
+function cftProximityFromFacts(venueKey) {
+  if (cftActiveTour() !== "pga") return { fw: NaN, rgh: NaN };
+  const fact = betspertsCourseFactForNormKey(venueKey);
+  const approach = fact?.metrics?.Approach || fact?.metrics?.approach || {};
+  const five = cftProximityFeetFromFactRow(approach.five_year);
+  if (Number.isFinite(five.fw) || Number.isFinite(five.rgh)) return five;
+  const rows = Array.isArray(approach.rows) ? approach.rows : [];
+  const avg = rows.find((r) => /5-year/i.test(String(r?.year || "")));
+  return cftProximityFeetFromFactRow(avg);
+}
+
+function cftApproachProximity(venueKey) {
+  const slice = cftProfileSlice(venueKey);
+  const tourBlock = cftTourBlock();
+  let fw = num(slice?.proxFw, NaN);
+  let rgh = num(slice?.proxRgh, NaN);
+  if (cftActiveTour() === "pga") {
+    const facts = cftProximityFromFacts(venueKey);
+    if (!Number.isFinite(fw)) fw = facts.fw;
+    if (!Number.isFinite(rgh)) rgh = facts.rgh;
   }
-  void pick;
-  return { fw, rgh };
+  return {
+    fw,
+    rgh,
+    tourFw: num(tourBlock?.proxFw, NaN),
+    tourRgh: num(tourBlock?.proxRgh, NaN),
+  };
+}
+
+function cftProfileDelta(slice, tourBlock) {
+  const scale = {
+    scoreToPar: 1.2,
+    scoreSd: 0.35,
+    daySwing: 0.35,
+    driving: 10,
+    fairwayPct: 6,
+    girPct: 5,
+    proxFw: 2.5,
+    proxRgh: 3.5,
+  };
+  const out = {};
+  for (const [k, s] of Object.entries(scale)) {
+    const v = num(slice?.[k], NaN);
+    if (!Number.isFinite(v)) continue;
+    const t = num(tourBlock?.[k], NaN);
+    out[k] = Number.isFinite(t) ? (v - t) / s : 0;
+  }
+  return out;
+}
+
+function cftSharedProfileDist(a, b) {
+  const keys = Object.keys(a || {}).filter((k) => Object.prototype.hasOwnProperty.call(b || {}, k));
+  if (keys.length < 2) return NaN;
+  let ss = 0;
+  for (const k of keys) ss += (a[k] - b[k]) ** 2;
+  return Math.sqrt(ss / keys.length);
 }
 
 async function buildCourseFitToolTab() {
@@ -21967,25 +22671,33 @@ async function buildCourseFitToolTab() {
     ensureCourseCorMatrixLoaded().catch(() => null),
     ensureBetspertsCourseFactsLoaded().catch(() => null),
     ensureAppWeekPrecomputeLoaded().catch(() => null),
+    ensureCourseTourProfilesLoaded().catch(() => null),
     ensurePlayerHeadshotsLoaded().catch(() => null),
   ]);
   if (gen !== COURSE_FIT_TOOL.paintGen) return;
 
   const eventVk = propsEventVenueCourseKey() || normCourseNameKey(String(DATA?.meta?.course_used || "").trim());
+  // Follow the loaded event. A manual course pick sticks until the event venue changes.
+  if (eventVk && COURSE_FIT_TOOL.eventKey !== eventVk) {
+    COURSE_FIT_TOOL.eventKey = eventVk;
+    COURSE_FIT_TOOL.venueKey = eventVk;
+    COURSE_FIT_TOOL.compareKey = "";
+  }
   if (!COURSE_FIT_TOOL.venueKey) COURSE_FIT_TOOL.venueKey = eventVk;
   cftFillCourseSelect(document.getElementById("cft-course-select"), COURSE_FIT_TOOL.venueKey);
   COURSE_FIT_TOOL.venueKey = String(document.getElementById("cft-course-select")?.value || eventVk);
   const venueKey = COURSE_FIT_TOOL.venueKey;
-  const ctRow = resolveCourseTableRowForNormKey(venueKey);
-  const venueRaw = String(DATA?.meta?.course_used || ctRow?.course || "").trim();
+  const ctRow = cftActiveTour() === "pga" ? cftExactCourseRow(venueKey) : null;
+  const venueRaw = String(DATA?.meta?.course_used || cftProfileCourse(venueKey)?.name || ctRow?.course || "").trim();
   const baked = cksResolvePrecomputed(venueRaw, COURSE_KEY_STATS_CACHE);
   const evName = formatEventNameForDisplay(DATA?.meta?.event_name || baked?.eventName || "") || "This week";
   if (meta) {
-    const nCourses = Object.keys(COURSE_TABLE_PAYLOAD?.byNormKey || {}).length;
+    const nCourses = cftCourseOptions().filter((k) => k !== venueKey || cftProfileSlice(k)).length;
     const nEvents = Math.round(num(baked?.nEvents ?? baked?.historyEvents, NaN));
+    const tourLabel = cftTourLabel();
     meta.textContent = Number.isFinite(nEvents)
-      ? `${nCourses || "—"} courses · ${nEvents} recent events at this venue · This week: ${evName}`
-      : `${nCourses || "—"} courses in table · This week: ${evName}`;
+      ? `${nCourses || "—"} ${tourLabel} courses · ${nEvents} recent events at this venue · This week: ${evName}`
+      : `${nCourses || "—"} ${tourLabel} courses · This week: ${evName}`;
   }
 
   // Full 4-skill DNA (CKS finish r) — may hydrate putt from course history.
@@ -22002,8 +22714,9 @@ async function buildCourseFitToolTab() {
     if (!Number.isFinite(scoreMeta.nRounds) && bucket?.entries?.length) {
       scoreMeta.nRounds = bucket.entries.length;
     }
+    COURSE_FIT_TOOL.venueStarts = cftStartsByPlayer(bucket);
   } catch (_) {
-    /* optional */
+    COURSE_FIT_TOOL.venueStarts = new Map();
   }
   const prox = cftProximityFromFacts(venueKey);
   scoreMeta.fwProx = prox.fw.course;
@@ -22408,21 +23121,21 @@ function buildCourseFitTab() {
       const tr = document.createElement("tr");
       const tdN = document.createElement("td");
       tdN.className = "course-fit-col-golfer";
-      tdN.textContent = row.nm;
+      fillPlayerGolferCell(tdN, { dg_id: row.dgId, player_name: row.nm, size: 28 });
       tr.appendChild(tdN);
       for (let j = 0; j < COURSE_FIT_RADAR_SPOKE_LABELS.length; j++) {
         const tdZ = document.createElement("td");
         const cell = formatCourseFitZCell(row.axisZ[j]);
-        tdZ.className = cell.cls;
-        tdZ.textContent = cell.text;
+        tdZ.className = "num";
+        paintValueChip(tdZ, row.axisZ[j], cell.text, "sg");
         tdZ.title = `${COURSE_FIT_RADAR_SPOKE_LABELS[j]} — skill vs field (green = above-average on this spoke)`;
         tr.appendChild(tdZ);
       }
       const tdA = document.createElement("td");
       const archCell = formatCourseFitZCell(row.archetypeZ);
-      tdA.className = archCell.cls;
+      tdA.className = "num";
       tdA.title = `Venue-weighted fit ${row.archetypeFit >= 0 ? "+" : ""}${row.archetypeFit.toFixed(2)} (Σ spoke z × venue demand; matches radar emphasis)`;
-      tdA.textContent = archCell.text;
+      paintValueChip(tdA, row.archetypeZ, archCell.text, "sg");
       tr.appendChild(tdA);
       for (const mk of marketKeys) {
         const tdO = document.createElement("td");
@@ -22435,6 +23148,7 @@ function buildCourseFitTab() {
     }
   }
   updateCourseFitTableSortIndicators();
+  void ensurePlayerHeadshotsLoaded().then(() => hydrateVisiblePlayerAvatars());
 
   const distPanel = document.getElementById("course-fit-subpanel-distributions");
   if (distPanel && !distPanel.hidden) {
@@ -22455,7 +23169,587 @@ function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
+/** @type {{ key: string, dir: number }} */
+let matchupsSort = { key: "ev", dir: -1 };
+let matchupsSortInited = false;
+
+function updateMatchupsSortIndicators() {
+  const table = document.getElementById("table-matchups");
+  if (!table) return;
+  table.querySelectorAll("thead th.sortable").forEach((th) => {
+    const key = th.dataset.sortKey;
+    const up = th.querySelector(".sort-up");
+    const dn = th.querySelector(".sort-down");
+    if (up) up.classList.toggle("active", key === matchupsSort.key && matchupsSort.dir > 0);
+    if (dn) dn.classList.toggle("active", key === matchupsSort.key && matchupsSort.dir < 0);
+  });
+}
+
+function initMatchupsTableSortOnce() {
+  if (matchupsSortInited) return;
+  const table = document.getElementById("table-matchups");
+  if (!table) return;
+  matchupsSortInited = true;
+  const thead = table.querySelector("thead");
+  if (thead && !thead.querySelector("th.sortable")) {
+    thead.innerHTML =
+      `<tr>` +
+      `<th class="sortable" data-sort-key="matchup">Matchup<span class="sort-ind"><span class="sort-up">▲</span><span class="sort-down">▼</span></span></th>` +
+      `<th class="sortable" data-sort-key="player">Player<span class="sort-ind"><span class="sort-up">▲</span><span class="sort-down">▼</span></span></th>` +
+      `<th class="num sortable" data-sort-key="model">Model<span class="sort-ind"><span class="sort-up">▲</span><span class="sort-down">▼</span></span></th>` +
+      `<th class="num sortable" data-sort-key="ev">EV<span class="sort-ind"><span class="sort-up">▲</span><span class="sort-down">▼</span></span></th>` +
+      `<th class="num sortable" data-sort-key="best">Best Book<span class="sort-ind"><span class="sort-up">▲</span><span class="sort-down">▼</span></span></th>` +
+      `</tr>`;
+  }
+  thead?.addEventListener("click", (ev) => {
+    const th = ev.target?.closest?.("th.sortable");
+    if (!th || !table.contains(th)) return;
+    const key = th.dataset.sortKey;
+    if (!key) return;
+    if (matchupsSort.key === key) matchupsSort.dir *= -1;
+    else {
+      matchupsSort.key = key;
+      matchupsSort.dir = key === "matchup" || key === "player" ? 1 : -1;
+    }
+    buildMatchupsTable();
+  });
+}
+
+function wireMatchupsMarketOnce() {
+  if (wireMatchupsMarketOnce._done) return;
+  const msel = document.getElementById("matchups-market");
+  if (!msel) return;
+  wireMatchupsMarketOnce._done = true;
+  msel.addEventListener("change", () => buildMatchupsTable());
+}
+
+const pcState = { sig: "", series: null };
+
+function pcFieldRows() {
+  const round = getOuRound();
+  const sorted = ouSortedPlayerRowsProjection(round);
+  const src = sorted?.length ? sorted : DATA?.players || [];
+  const seen = new Set();
+  const out = [];
+  for (const p of src) {
+    const id = Math.round(num(p?.dg_id, NaN));
+    if (!Number.isFinite(id) || id <= 0 || seen.has(id)) continue;
+    seen.add(id);
+    out.push(p);
+  }
+  out.sort((a, b) => displayGolferName(a.player_name).localeCompare(displayGolferName(b.player_name)));
+  return out;
+}
+
+function pcForm(row) {
+  const win = row?.betsperts_form_windows?.average || {};
+  const l12 = win["round-12"] || {};
+  const tot = num(l12.sg_tot ?? row?.betsperts_sg_l12 ?? row?.sg_total, NaN);
+  const base = num(win["round-50"]?.sg_tot ?? win.all?.sg_tot, NaN);
+  return {
+    tot,
+    delta: Number.isFinite(tot) && Number.isFinite(base) ? tot - base : NaN,
+    ott: num(l12.sg_ott ?? row?.sg_ott, NaN),
+    app: num(l12.sg_app ?? row?.sg_app, NaN),
+    arg: num(l12.sg_arg ?? row?.sg_arg, NaN),
+    putt: num(l12.sg_putt ?? row?.sg_putt, NaN),
+  };
+}
+
+function pcPct(value, all, higherBetter = true) {
+  const xs = (all || []).filter(Number.isFinite);
+  if (!Number.isFinite(value) || xs.length < 2) return 50;
+  let below = 0;
+  for (const v of xs) {
+    if (higherBetter ? v < value : v > value) below++;
+  }
+  return clamp((below / (xs.length - 1)) * 100, 3, 97);
+}
+
+function pcChartName(row) {
+  const raw = String(row?.player_name || "").trim();
+  if (raw.includes(",")) return raw.toUpperCase();
+  const disp = displayGolferName(raw);
+  const parts = disp.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return `${parts.slice(-1)[0]}, ${parts.slice(0, -1).join(" ")}`.toUpperCase();
+  return disp.toUpperCase();
+}
+
+function pcSigned(v, digits = 2) {
+  if (!Number.isFinite(v)) return "—";
+  return `${v > 0 ? "+" : ""}${v.toFixed(digits)}`;
+}
+
+function pcOutrightPack(row, marketKey) {
+  const id = Math.round(num(row?.dg_id, NaN));
+  const price = courseFitOutrightBestPriceOdds(marketKey, id);
+  let modelP = NaN;
+  try {
+    modelP = modelProbOutrightMarket(row, marketKey);
+  } catch {
+    modelP = NaN;
+  }
+  if (!Number.isFinite(modelP) || modelP <= 0) modelP = modelProbOutrightFromDgPlacement(row, marketKey);
+  const ev =
+    Number.isFinite(modelP) && Number.isFinite(price?.dec) && price.dec > 1 ? modelP * price.dec - 1 : NaN;
+  const implied = Number.isFinite(price?.dec) && price.dec > 1 ? 1 / price.dec : NaN;
+  return { am: price?.am, book: price?.book, dec: price?.dec, ev, implied };
+}
+
+function pcCourseFitMap(rows) {
+  const map = new Map();
+  try {
+    const venueName = String(DATA?.meta?.course_used || DATA?.course_used || "").trim();
+    const ctRow =
+      venueName && typeof resolveCourseTableRowForNormKey === "function"
+        ? resolveCourseTableRowForNormKey(normCourseNameKey(venueName))
+        : null;
+    const tour = courseFitTourCourseMean5();
+    const venue5 = (ctRow && courseFitVenue5Profile(ctRow)) || tour;
+    const built = courseFitArchetypeTableRows(rows, tour, venue5, ctRow);
+    for (const x of built || []) {
+      const id = Math.round(num(x?.r?.dg_id, NaN));
+      if (Number.isFinite(id)) map.set(id, num(x.archetypeZ, NaN));
+    }
+  } catch {
+    /* course profile missing */
+  }
+  return map;
+}
+
+function pcConditionShift(row) {
+  const weather = statWeatherMuAdjustment("Total score", row);
+  const course = combinedCourseDifficultyOUMuAdjustment("Total score", row);
+  const w = Number.isFinite(weather) ? weather : 0;
+  const c = Number.isFinite(course) ? course : 0;
+  return w + c;
+}
+
+function drawPcRadar(canvas, series) {
+  if (!canvas) return;
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth || 640;
+  const h = canvas.clientHeight || 380;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  const labels = ["SG: TOTAL", "SG: OFF THE TEE", "SG: APPROACH", "SG: AROUND GREEN", "SG: PUTTING"];
+  const n = labels.length;
+  const cx = w / 2;
+  const cy = h / 2 + 6;
+  const radius = Math.min(w, h) * 0.32;
+  const ang = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = "rgba(255,255,255,0.14)";
+  ctx.font = "11px IBM Plex Sans, system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  for (const ring of [0.2, 0.4, 0.6, 0.8, 1]) {
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const a = ang(i);
+      const x = cx + Math.cos(a) * radius * ring;
+      const y = cy + Math.sin(a) * radius * ring;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.stroke();
+  }
+  ctx.fillStyle = "#5c6570";
+  ctx.font = "10px IBM Plex Sans, system-ui, sans-serif";
+  for (const tick of [20, 40, 60, 80, 100]) {
+    ctx.fillText(String(tick), cx + 14, cy - radius * (tick / 100));
+  }
+  ctx.font = "11px IBM Plex Sans, system-ui, sans-serif";
+  ctx.fillStyle = "#8b9198";
+  for (let i = 0; i < n; i++) {
+    const a = ang(i);
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius);
+    ctx.stroke();
+    ctx.fillText(labels[i], cx + Math.cos(a) * (radius + 36), cy + Math.sin(a) * (radius + 26));
+  }
+  for (const s of series || []) {
+    if (!s.show) continue;
+    ctx.beginPath();
+    s.values.forEach((v, i) => {
+      const t = clamp(num(v, 50), 0, 100) / 100;
+      const a = ang(i);
+      const x = cx + Math.cos(a) * radius * t;
+      const y = cy + Math.sin(a) * radius * t;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = s.fill;
+    ctx.strokeStyle = s.stroke;
+    ctx.lineWidth = 2;
+    ctx.fill();
+    ctx.stroke();
+    s.values.forEach((v, i) => {
+      const t = clamp(num(v, 50), 0, 100) / 100;
+      const a = ang(i);
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * radius * t, cy + Math.sin(a) * radius * t, 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = s.stroke;
+      ctx.fill();
+    });
+  }
+}
+
+let pcLastSlot = "a";
+
+function pcMatchGroups(key) {
+  const pack = DATA?.matchups?.[key];
+  const raw = pack?.match_list;
+  if (!Array.isArray(raw)) return [];
+  const list = mergeDuplicateMatchupRows(raw);
+  const elim = dgIdsEliminatedFromEventPostCut();
+  const out = [];
+  for (const m of list) {
+    const ids = ["p1_dg_id", "p2_dg_id", "p3_dg_id"]
+      .map((k) => Math.round(num(m[k], NaN)))
+      .filter((id) => Number.isFinite(id) && id > 0);
+    if (key === "3_balls" ? ids.length < 3 : ids.length < 2) continue;
+    if (elim.size && ids.some((id) => elim.has(id))) continue;
+    out.push({ m, ids: key === "3_balls" ? ids.slice(0, 3) : ids.slice(0, 2) });
+  }
+  return out;
+}
+
+function pcQuoteForMatch(m, key) {
+  const ids = ["p1_dg_id", "p2_dg_id", "p3_dg_id"]
+    .map((k) => Math.round(num(m[k], NaN)))
+    .filter((id) => Number.isFinite(id) && id > 0);
+  const names = [m.p1_player_name, m.p2_player_name, m.p3_player_name];
+  const r = getModelRoundForEv();
+  const rows = ids.map((id, i) => projectionPlayerRowForModelByIdOrName(id, names[i], r));
+  const mus = rows.map((row, i) => effectiveMuSg(row, ids[i], key));
+  let probs;
+  if (key === "3_balls" && ids.length >= 3) {
+    probs = threeBallModelProbsLiveBlended(mus[0], mus[1], mus[2], rows[0], rows[1], rows[2]);
+  } else {
+    const p = matchupWinProbLiveBlended(mus[0], mus[1], key, rows[0], rows[1]);
+    probs = [p, 1 - p];
+  }
+  const sides = ["p1", "p2", "p3"];
+  const out = new Map();
+  ids.forEach((id, i) => {
+    const book = bestBookDecimalForSide(m.odds || {}, sides[i], { allowDatagolf: false });
+    const dec = book.dec;
+    const am = Number.isFinite(dec) && dec > 1 ? americanFromDecimal(dec) : NaN;
+    const modelPct = probs[i];
+    out.set(id, {
+      modelPct,
+      am,
+      book: book.book,
+      dec,
+      ev: Number.isFinite(modelPct) && Number.isFinite(dec) && dec > 1 ? modelPct * dec - 1 : NaN,
+      implied: Number.isFinite(dec) && dec > 1 ? 1 / dec : NaN,
+    });
+  });
+  return out;
+}
+
+function pcBestOf(vals, higher) {
+  const ok = (vals || []).filter((x) => Number.isFinite(x.v));
+  if (ok.length < 2) return { slot: "", diff: NaN };
+  ok.sort((a, b) => (higher ? b.v - a.v : a.v - b.v));
+  if (Math.abs(ok[0].v - ok[1].v) < 1e-9) return { slot: "", diff: 0 };
+  return { slot: ok[0].slot, diff: Math.abs(ok[0].v - ok[1].v) };
+}
+
+function wirePlayerComparisonOnce() {
+  if (wirePlayerComparisonOnce._done) return;
+  wirePlayerComparisonOnce._done = true;
+  for (const id of ["pc-market", "pc-player-a", "pc-player-b", "pc-player-c", "pc-show-a", "pc-show-b", "pc-show-c"]) {
+    document.getElementById(id)?.addEventListener("change", () => {
+      if (id === "pc-market") pcLastSlot = "market";
+      else if (id.startsWith("pc-player-")) pcLastSlot = id.slice(-1);
+      buildPlayerComparison();
+    });
+  }
+  window.addEventListener("resize", () => {
+    const panel = document.getElementById("panel-matchups");
+    if (!panel || panel.hidden || !pcState.series) return;
+    drawPcRadar(document.getElementById("pc-radar"), pcState.series);
+  });
+}
+
+function buildPlayerComparison() {
+  wirePlayerComparisonOnce();
+  const rows = pcFieldRows();
+  const round = getOuRound();
+  const event = String(DATA?.meta?.event_name || "").trim();
+  const key = document.getElementById("pc-market")?.value || "round_matchups";
+  const three = key === "3_balls";
+  const roundEl = document.getElementById("pc-round-label");
+  const hintEl = document.getElementById("pc-round-hint");
+  if (roundEl) {
+    roundEl.textContent =
+      key === "tournament_matchups"
+        ? event ? `Tournament · ${event}` : "Tournament matchup"
+        : event ? `Round ${round} · ${event}` : `Round ${round}`;
+  }
+  if (hintEl) {
+    hintEl.textContent =
+      key === "tournament_matchups"
+        ? "Price and EV are the tournament matchup, not this round."
+        : key === "3_balls"
+          ? "Price and EV are this round's 3-ball."
+          : "Price and EV are this round's matchup, not the tournament.";
+  }
+  const cardC = document.getElementById("pc-player-card-c");
+  const colC = document.getElementById("pc-col-c");
+  if (cardC) cardC.hidden = !three;
+  if (colC) colC.hidden = !three;
+  const selA = document.getElementById("pc-player-a");
+  const selB = document.getElementById("pc-player-b");
+  const selC = document.getElementById("pc-player-c");
+  if (!selA || !selB) return;
+  const groups = pcMatchGroups(key);
+  const boardIds = [...new Set(groups.flatMap((g) => g.ids))];
+  const boardRows = boardIds
+    .map((id) => rows.find((r) => Math.round(num(r.dg_id, NaN)) === id))
+    .filter(Boolean);
+  const sig = `${typeof ouProjectionsTour !== "undefined" ? ouProjectionsTour : ""}|${event}|${key}|${boardIds.join(",")}`;
+  if (selA.dataset.sig !== sig) {
+    const opts = boardRows
+      .map((r) => `<option value="${Math.round(num(r.dg_id, NaN))}">${escapeHtml(displayGolferName(r.player_name))}</option>`)
+      .join("");
+    selA.innerHTML = opts;
+    selB.innerHTML = opts;
+    if (selC) selC.innerHTML = opts;
+    selA.dataset.sig = sig;
+  }
+  const chosen = {
+    a: Math.round(num(selA.value, NaN)),
+    b: Math.round(num(selB.value, NaN)),
+    c: Math.round(num(selC?.value, NaN)),
+  };
+  const pin = pcLastSlot === "b" || pcLastSlot === "c" ? pcLastSlot : "a";
+  const pinId = Number.isFinite(chosen[pin]) ? chosen[pin] : NaN;
+  const exact = groups.find((g) => {
+    const need = three ? [chosen.a, chosen.b, chosen.c] : [chosen.a, chosen.b];
+    return need.every((id) => g.ids.includes(id));
+  });
+  const group =
+    exact ||
+    (Number.isFinite(pinId) && groups.find((g) => g.ids.includes(pinId) && g.ids.includes(chosen.a) && g.ids.includes(chosen.b))) ||
+    (Number.isFinite(pinId) && groups.find((g) => g.ids.includes(pinId))) ||
+    groups[0] ||
+    null;
+  if (group) {
+    const rest = group.ids.filter((id) => id !== (Number.isFinite(pinId) && group.ids.includes(pinId) ? pinId : group.ids[0]));
+    const pinned = group.ids.includes(pinId) ? pinId : group.ids[0];
+    const slotIds = { a: NaN, b: NaN, c: NaN };
+    slotIds[three ? pin : pin === "c" ? "a" : pin] = pinned;
+    const order = three ? ["a", "b", "c"] : ["a", "b"];
+    let ri = 0;
+    for (const s of order) {
+      if (!Number.isFinite(slotIds[s])) slotIds[s] = rest[ri++];
+    }
+    selA.value = String(slotIds.a);
+    selB.value = String(slotIds.b);
+    if (selC && three) selC.value = String(slotIds.c);
+  }
+  const rowOf = (id) => rows.find((r) => Math.round(num(r.dg_id, NaN)) === Math.round(num(id, NaN))) || null;
+  const rowA = rowOf(selA.value);
+  const rowB = rowOf(selB.value);
+  const rowC = three ? rowOf(selC?.value) : null;
+  const showA = document.getElementById("pc-show-a")?.checked !== false;
+  const showB = document.getElementById("pc-show-b")?.checked !== false;
+  const showC = document.getElementById("pc-show-c")?.checked !== false;
+  const paintHead = (host, row) => {
+    if (!host) return;
+    host.replaceChildren();
+    if (row) host.appendChild(createPlayerAvatarEl({ dg_id: row.dg_id, player_name: row.player_name, size: 36 }));
+  };
+  paintHead(document.getElementById("pc-avatar-a"), rowA);
+  paintHead(document.getElementById("pc-avatar-b"), rowB);
+  paintHead(document.getElementById("pc-avatar-c"), rowC);
+  const nameA = rowA ? displayGolferName(rowA.player_name) : "Player 1";
+  const nameB = rowB ? displayGolferName(rowB.player_name) : "Player 2";
+  const nameC = rowC ? displayGolferName(rowC.player_name) : "Player 3";
+  const colA = document.getElementById("pc-col-a");
+  const colB = document.getElementById("pc-col-b");
+  if (colA) colA.textContent = nameA;
+  if (colB) colB.textContent = nameB;
+  if (colC) colC.textContent = nameC;
+  const quotes = group ? pcQuoteForMatch(group.m, key) : new Map();
+  const quoteOf = (row) => quotes.get(Math.round(num(row?.dg_id, NaN))) || {};
+  const slotColor = { a: "#3d8bfd", b: "#f0a05a", c: "#00d088" };
+  const legend = document.getElementById("pc-legend");
+  if (legend) {
+    legend.innerHTML = "";
+    const addLeg = (name, color, on) => {
+      const el = document.createElement("span");
+      el.className = "pc-legend-item";
+      el.style.opacity = on ? "1" : "0.35";
+      el.innerHTML = `<span class="pc-dot" style="background:${color}"></span>${escapeHtml(pcChartName({ player_name: name }))}`;
+      legend.appendChild(el);
+    };
+    addLeg(nameA, slotColor.a, showA);
+    addLeg(nameB, slotColor.b, showB);
+    if (three) addLeg(nameC, slotColor.c, showC);
+  }
+
+  const forms = rows.map(pcForm);
+  const formA = rowA ? pcForm(rowA) : pcForm(null);
+  const formB = rowB ? pcForm(rowB) : pcForm(null);
+  const formC = rowC ? pcForm(rowC) : pcForm(null);
+  const pack = (row, form) => {
+    const q = quoteOf(row);
+    if (!row) {
+      return { score: NaN, birdies: NaN, pars: NaN, bogeys: NaN, q, fit: NaN, cond: NaN, weather: "", form };
+    }
+    return {
+      score: ouProjectedMean("Total score", row),
+      birdies: ouProjectedMean("Birdies", row),
+      pars: ouProjectedMean("Pars", row),
+      bogeys: ouProjectedMean("Bogeys", row),
+      q,
+      fit: NaN,
+      cond: pcConditionShift(row),
+      weather: formatEffectiveWeatherLine(row),
+      form,
+    };
+  };
+  const fitMap = pcCourseFitMap(rows);
+  const buildPack = (row, form) => {
+    const base = pack(row, form);
+    if (row) base.fit = fitMap.get(Math.round(num(row.dg_id, NaN))) ?? NaN;
+    return base;
+  };
+  const A = buildPack(rowA, formA);
+  const B = buildPack(rowB, formB);
+  const C = three ? buildPack(rowC, formC) : null;
+  const slots = three ? ["a", "b", "c"] : ["a", "b"];
+  const bySlot = { a: A, b: B, c: C };
+  const names = { a: nameA, b: nameB, c: nameC };
+
+  const series = [
+    {
+      show: showA && !!rowA,
+      stroke: "#3d8bfd",
+      fill: "rgba(61,139,253,0.22)",
+      values: [
+        pcPct(formA.tot, forms.map((f) => f.tot), true),
+        pcPct(formA.ott, forms.map((f) => f.ott), true),
+        pcPct(formA.app, forms.map((f) => f.app), true),
+        pcPct(formA.arg, forms.map((f) => f.arg), true),
+        pcPct(formA.putt, forms.map((f) => f.putt), true),
+      ],
+    },
+    {
+      show: showB && !!rowB,
+      stroke: "#f0a05a",
+      fill: "rgba(240,160,90,0.22)",
+      values: [
+        pcPct(formB.tot, forms.map((f) => f.tot), true),
+        pcPct(formB.ott, forms.map((f) => f.ott), true),
+        pcPct(formB.app, forms.map((f) => f.app), true),
+        pcPct(formB.arg, forms.map((f) => f.arg), true),
+        pcPct(formB.putt, forms.map((f) => f.putt), true),
+      ],
+    },
+    ...(three
+      ? [
+          {
+            show: showC && !!rowC,
+            stroke: "#00d088",
+            fill: "rgba(0,208,136,0.22)",
+            values: [
+              pcPct(formC.tot, forms.map((f) => f.tot), true),
+              pcPct(formC.ott, forms.map((f) => f.ott), true),
+              pcPct(formC.app, forms.map((f) => f.app), true),
+              pcPct(formC.arg, forms.map((f) => f.arg), true),
+              pcPct(formC.putt, forms.map((f) => f.putt), true),
+            ],
+          },
+        ]
+      : []),
+  ];
+  pcState.series = series;
+  drawPcRadar(document.getElementById("pc-radar"), series);
+
+  const tbody = document.querySelector("#pc-table tbody");
+  if (!tbody) return;
+  const fmtNum = (v) => (Number.isFinite(v) ? v.toFixed(2) : "—");
+  const span = slots.length + 2;
+  const cell = (text, sub, tone) => {
+    const cls = tone ? `pc-val is-${tone}` : "pc-val";
+    const subHtml = sub ? `<span class="pc-sub">${escapeHtml(sub)}</span>` : "";
+    return `<td><span class="${cls}">${escapeHtml(text)}</span>${subHtml}</td>`;
+  };
+  const rowHtml = (label, pick, higher, fmt, diff, subOf, textOf) => {
+    const vals = slots.map((s) => ({ slot: s, v: pick(bySlot[s]) }));
+    const best = pcBestOf(vals, higher);
+    const hasEdge = !!(best.slot && Number.isFinite(best.diff) && best.diff > 0);
+    const adv = hasEdge ? `${names[best.slot]} ${diff(best.diff)}` : vals.some((x) => Number.isFinite(x.v)) ? "Even" : "—";
+    const tds = slots
+      .map((s) => {
+        const raw = pick(bySlot[s]);
+        const text = textOf ? textOf(bySlot[s]) : Number.isFinite(raw) ? fmt(raw) : "—";
+        const tone = hasEdge && Number.isFinite(raw) ? (s === best.slot ? "good" : "bad") : "";
+        return cell(text, subOf ? subOf(bySlot[s]) : "", tone);
+      })
+      .join("");
+    return `<tr><td>${escapeHtml(label)}</td>${tds}<td class="pc-adv${hasEdge ? " is-good" : ""}">${escapeHtml(adv)}</td></tr>`;
+  };
+  const priceLabel = key === "3_balls" ? "3-ball" : key === "tournament_matchups" ? "Tournament matchup" : "Round matchup";
+  const html = [];
+  if (!group) {
+    html.push(`<tr><td colspan="${span}" class="text-muted">No ${escapeHtml(priceLabel.toLowerCase())} prices posted for this event.</td></tr>`);
+  } else {
+    if (key !== "tournament_matchups") {
+      html.push(`<tr class="pc-section"><td colspan="${span}">Upcoming round</td></tr>`);
+      html.push(rowHtml("Round score", (p) => p?.score, false, fmtNum, (d) => `${d.toFixed(2)} strokes`));
+      html.push(rowHtml("Birdies", (p) => p?.birdies, true, fmtNum, (d) => d.toFixed(2)));
+      html.push(rowHtml("Pars", (p) => p?.pars, true, fmtNum, (d) => d.toFixed(2)));
+      html.push(rowHtml("Bogeys", (p) => p?.bogeys, false, fmtNum, (d) => d.toFixed(2)));
+    } else {
+      html.push(`<tr class="pc-section"><td colspan="${span}">Tournament matchup</td></tr>`);
+    }
+    html.push(`<tr class="pc-section"><td colspan="${span}">${escapeHtml(priceLabel)}</td></tr>`);
+    html.push(rowHtml("Model", (p) => p?.q?.modelPct, true, (v) => `${(v * 100).toFixed(1)}%`, (d) => `${(d * 100).toFixed(1)}pp`));
+    html.push(
+      rowHtml(
+        "Best price",
+        (p) => p?.q?.implied,
+        true,
+        () => "—",
+        (d) => `${(d * 100).toFixed(1)}pp shorter`,
+        (p) => (p?.q?.book ? bookMeta(p.q.book).short || p.q.book : ""),
+        (p) => (Number.isFinite(p?.q?.am) ? formatAmerican(Math.round(p.q.am)) : "—"),
+      ),
+    );
+    html.push(rowHtml("EV", (p) => p?.q?.ev, true, (v) => `${(v * 100).toFixed(1)}%`, (d) => `${(d * 100).toFixed(1)}%`));
+    html.push(`<tr class="pc-section"><td colspan="${span}">Course fit</td></tr>`);
+    html.push(rowHtml("Course rating", (p) => p?.fit, true, (v) => pcSigned(v), (d) => `${d.toFixed(2)} z`));
+    html.push(`<tr class="pc-section"><td colspan="${span}">Course conditions</td></tr>`);
+    html.push(rowHtml("Stroke shift", (p) => p?.cond, false, (v) => pcSigned(v), (d) => `${d.toFixed(2)} strokes`, (p) => p?.weather || ""));
+    html.push(`<tr class="pc-section"><td colspan="${span}">Current form</td></tr>`);
+    html.push(rowHtml("SG: Total L12", (p) => p?.form?.tot, true, (v) => pcSigned(v), (d) => `${d.toFixed(2)} SG`));
+    html.push(rowHtml("vs baseline", (p) => p?.form?.delta, true, (v) => pcSigned(v), (d) => `${d.toFixed(2)} SG`));
+    html.push(rowHtml("Off the tee", (p) => p?.form?.ott, true, (v) => pcSigned(v), (d) => `${d.toFixed(2)} SG`));
+    html.push(rowHtml("Approach", (p) => p?.form?.app, true, (v) => pcSigned(v), (d) => `${d.toFixed(2)} SG`));
+    html.push(rowHtml("Around the green", (p) => p?.form?.arg, true, (v) => pcSigned(v), (d) => `${d.toFixed(2)} SG`));
+    html.push(rowHtml("Putting", (p) => p?.form?.putt, true, (v) => pcSigned(v), (d) => `${d.toFixed(2)} SG`));
+  }
+  tbody.innerHTML = html.join("");
+  void ensurePlayerHeadshotsLoaded().then(() => hydrateVisiblePlayerAvatars());
+}
+
 function buildMatchupsTable() {
+  wireEvOddsFormatToggleOnce();
+  initMatchupsTableSortOnce();
+  wireMatchupsMarketOnce();
+  setEvOddsDisplayFormat(getEvOddsDisplayFormat());
   const tbody = document.querySelector("#table-matchups tbody");
   const note = document.getElementById("matchups-source-note");
   if (!tbody) return;
@@ -22466,18 +23760,29 @@ function buildMatchupsTable() {
   const listRaw = pack && pack.match_list;
   if (typeof listRaw === "string") {
     if (note) {
-      note.hidden = true;
-      note.textContent = "";
+      note.hidden = false;
+      note.textContent = String(listRaw).trim() || "No matchups posted for this market.";
     }
+    updateMatchupsSortIndicators();
     return;
   }
-  if (note) note.hidden = true;
   const list = mergeDuplicateMatchupRows(Array.isArray(listRaw) ? listRaw : []);
   if (!list.length) {
+    if (note) {
+      note.hidden = false;
+      note.textContent = "No matchup rows in this projections file — refresh live odds / fetch:dg.";
+    }
+    updateMatchupsSortIndicators();
     return;
+  }
+  if (note) {
+    note.hidden = true;
+    note.textContent = "";
   }
   const r = getModelRoundForEv();
   const elim = dgIdsEliminatedFromEventPostCut();
+  /** @type {Array<{ label: string, sides: Array<{ name: string, modelPct: number, ev: number, book: string, dec: number }> }>} */
+  const groups = [];
   for (const m of list) {
     const id1 = Math.round(num(m.p1_dg_id, NaN));
     const id2 = Math.round(num(m.p2_dg_id, NaN));
@@ -22489,61 +23794,150 @@ function buildMatchupsTable() {
     const mu2 = effectiveMuSg(row2, id2, key);
     const mu3 = effectiveMuSg(row3, id3, key);
     const odds = m.odds || {};
-    const b1 = bestBookDecimalForSide(odds, "p1", { allowDatagolf: true });
-    const b2 = bestBookDecimalForSide(odds, "p2", { allowDatagolf: true });
-    const b3 = bestBookDecimalForSide(odds, "p3", { allowDatagolf: true });
+    // Best Book = sportsbooks only — never DataGolf (fair/reference source).
+    const b1 = bestBookDecimalForSide(odds, "p1", { allowDatagolf: false });
+    const b2 = bestBookDecimalForSide(odds, "p2", { allowDatagolf: false });
+    const b3 = bestBookDecimalForSide(odds, "p3", { allowDatagolf: false });
     const isThree = key === "3_balls" && Number.isFinite(id3) && id3 > 0;
     if (elim.size && (elim.has(id1) || elim.has(id2) || (isThree && elim.has(id3)))) continue;
-    const label = isThree
-      ? `${m.p1_player_name || ""} / ${m.p2_player_name || ""} / ${m.p3_player_name || ""}`
-      : `${m.p1_player_name || ""} vs ${m.p2_player_name || ""}`;
-    const span = isThree ? 3 : 2;
-    function row(side, name, modelPct, ev, bb) {
+    const n1 = displayGolferName(m.p1_player_name);
+    const n2 = displayGolferName(m.p2_player_name);
+    const n3 = displayGolferName(m.p3_player_name);
+    const label = isThree ? `${n1} / ${n2} / ${n3}` : `${n1} vs ${n2}`;
+    /** @type {Array<{ name: string, modelPct: number, ev: number, book: string, dec: number }>} */
+    const sides = [];
+    if (isThree) {
+      const [tp1, tp2, tp3] = threeBallModelProbsLiveBlended(mu1, mu2, mu3, row1, row2, row3);
+      sides.push({
+        name: n1,
+        dg_id: id1,
+        modelPct: tp1,
+        ev: Number.isFinite(b1.dec) ? tp1 * b1.dec - 1 : NaN,
+        book: b1.book,
+        dec: b1.dec,
+      });
+      sides.push({
+        name: n2,
+        dg_id: id2,
+        modelPct: tp2,
+        ev: Number.isFinite(b2.dec) ? tp2 * b2.dec - 1 : NaN,
+        book: b2.book,
+        dec: b2.dec,
+      });
+      sides.push({
+        name: n3,
+        dg_id: id3,
+        modelPct: tp3,
+        ev: Number.isFinite(b3.dec) ? tp3 * b3.dec - 1 : NaN,
+        book: b3.book,
+        dec: b3.dec,
+      });
+    } else {
+      const p1m = matchupWinProbLiveBlended(mu1, mu2, key, row1, row2);
+      sides.push({
+        name: n1,
+        dg_id: id1,
+        modelPct: p1m,
+        ev: Number.isFinite(b1.dec) ? p1m * b1.dec - 1 : NaN,
+        book: b1.book,
+        dec: b1.dec,
+      });
+      sides.push({
+        name: n2,
+        dg_id: id2,
+        modelPct: 1 - p1m,
+        ev: Number.isFinite(b2.dec) ? (1 - p1m) * b2.dec - 1 : NaN,
+        book: b2.book,
+        dec: b2.dec,
+      });
+    }
+    groups.push({ label, sides });
+  }
+
+  const sk = matchupsSort.key;
+  const dir = matchupsSort.dir;
+  const sideSortVal = (s) => {
+    if (sk === "player") return String(s.name || "").toLowerCase();
+    if (sk === "model") return num(s.modelPct, -Infinity);
+    if (sk === "best") return num(s.dec, -Infinity);
+    return num(s.ev, -Infinity);
+  };
+  const groupSortVal = (g) => {
+    if (sk === "matchup") return String(g.label || "").toLowerCase();
+    if (sk === "player") return String(g.sides[0]?.name || "").toLowerCase();
+    let best = sk === "model" || sk === "best" || sk === "ev" ? -Infinity : "";
+    for (const s of g.sides) {
+      const v = sideSortVal(s);
+      if (typeof v === "string") return v;
+      if (Number.isFinite(v) && v > best) best = v;
+    }
+    return best;
+  };
+  groups.sort((a, b) => {
+    const av = groupSortVal(a);
+    const bv = groupSortVal(b);
+    if (typeof av === "string" || typeof bv === "string") {
+      return dir * String(av).localeCompare(String(bv));
+    }
+    if (!Number.isFinite(av) && !Number.isFinite(bv)) return 0;
+    if (!Number.isFinite(av)) return 1;
+    if (!Number.isFinite(bv)) return -1;
+    return dir * (av - bv);
+  });
+  if (sk === "player" || sk === "model" || sk === "ev" || sk === "best") {
+    for (const g of groups) {
+      g.sides.sort((a, b) => {
+        const av = sideSortVal(a);
+        const bv = sideSortVal(b);
+        if (typeof av === "string" || typeof bv === "string") {
+          return dir * String(av).localeCompare(String(bv));
+        }
+        if (!Number.isFinite(av) && !Number.isFinite(bv)) return 0;
+        if (!Number.isFinite(av)) return 1;
+        if (!Number.isFinite(bv)) return -1;
+        return dir * (av - bv);
+      });
+    }
+  }
+
+  const frag = document.createDocumentFragment();
+  for (const g of groups) {
+    const span = g.sides.length;
+    g.sides.forEach((s, i) => {
       const tr = document.createElement("tr");
-      const td0 = document.createElement("td");
-      if (side === 1) {
+      if (i === 0) {
+        const td0 = document.createElement("td");
         td0.rowSpan = span;
-        td0.textContent = label;
+        td0.textContent = g.label;
+        tr.appendChild(td0);
       }
       const td1 = document.createElement("td");
-      td1.textContent = String(name || "");
+      fillPlayerGolferCell(td1, { dg_id: s.dg_id, player_name: s.name, size: 28 });
       const td2 = document.createElement("td");
       td2.className = "num";
-      td2.textContent = Number.isFinite(modelPct) ? `${(modelPct * 100).toFixed(1)}%` : "—";
+      td2.textContent = formatOddsByDisplayFormat({
+        prob: s.modelPct,
+        dec: Number.isFinite(s.modelPct) && s.modelPct > 0 && s.modelPct < 1 ? 1 / s.modelPct : NaN,
+      });
       const td3 = document.createElement("td");
       td3.className = "num";
-      if (Number.isFinite(ev)) {
-        td3.textContent = `${(ev * 100).toFixed(1)}%`;
-        td3.classList.add(ev >= 0 ? "ev-pos" : "ev-neg");
-      } else td3.textContent = "—";
+      paintValueChip(td3, s.ev, Number.isFinite(s.ev) ? `${(s.ev * 100).toFixed(1)}%` : "—", "ev");
       const td4 = document.createElement("td");
       td4.className = "num best-book-td";
-      if (bb.book && Number.isFinite(bb.dec)) {
-        td4.innerHTML = `${bookBadgeHtml(bb.book)} <span class="best-book-odds">${bb.dec.toFixed(2)}</span>`;
+      if (s.book && Number.isFinite(s.dec) && s.dec > 1) {
+        const oddsTxt = formatOddsByDisplayFormat({ dec: s.dec });
+        td4.innerHTML = `${bookBadgeHtml(s.book)} <span class="best-book-odds">${oddsTxt}</span>`;
       } else td4.textContent = "—";
-      if (side === 1) tr.appendChild(td0);
       tr.appendChild(td1);
       tr.appendChild(td2);
       tr.appendChild(td3);
       tr.appendChild(td4);
-      tbody.appendChild(tr);
-    }
-    if (isThree) {
-      const [tp1, tp2, tp3] = threeBallModelProbsLiveBlended(mu1, mu2, mu3, row1, row2, row3);
-      const ev1 = Number.isFinite(b1.dec) ? tp1 * b1.dec - 1 : NaN;
-      const ev2 = Number.isFinite(b2.dec) ? tp2 * b2.dec - 1 : NaN;
-      const ev3 = Number.isFinite(b3.dec) ? tp3 * b3.dec - 1 : NaN;
-      row(1, m.p1_player_name, tp1, ev1, b1);
-      row(2, m.p2_player_name, tp2, ev2, b2);
-      row(3, m.p3_player_name, tp3, ev3, b3);
-    } else {
-      const p1m = matchupWinProbLiveBlended(mu1, mu2, key, row1, row2);
-      const ev1 = Number.isFinite(b1.dec) ? p1m * b1.dec - 1 : NaN;
-      const ev2 = Number.isFinite(b2.dec) ? (1 - p1m) * b2.dec - 1 : NaN;
-      row(1, m.p1_player_name, p1m, ev1, b1);
-      row(2, m.p2_player_name, 1 - p1m, ev2, b2);
-    }
+      frag.appendChild(tr);
+    });
   }
+  tbody.appendChild(frag);
+  void ensurePlayerHeadshotsLoaded().then(() => hydrateVisiblePlayerAvatars());
+  updateMatchupsSortIndicators();
 }
 
 function impliedPctFromBookField(v) {
@@ -23444,7 +24838,11 @@ function buildOutrightsTableBodyOnly() {
     const tr = document.createElement("tr");
     tr.className = "outrights-data-row" + (i % 2 ? " outrights-row-alt" : "");
     const nameTd = document.createElement("td");
-    nameTd.textContent = String(it.row.player_name || "");
+    fillPlayerGolferCell(nameTd, {
+      dg_id: it.row.dg_id,
+      player_name: it.row.player_name || "",
+      size: 28,
+    });
     tr.appendChild(nameTd);
     for (const bk of bookKeys) {
       const td = document.createElement("td");
@@ -23459,10 +24857,7 @@ function buildOutrightsTableBodyOnly() {
     tr.appendChild(mTd);
     const evTd = document.createElement("td");
     evTd.className = "num";
-    if (Number.isFinite(it.bestEv)) {
-      evTd.textContent = `${(it.bestEv * 100).toFixed(1)}%`;
-      evTd.classList.add(it.bestEv >= 0 ? "ev-pos" : "ev-neg");
-    } else evTd.textContent = "—";
+    paintValueChip(evTd, it.bestEv, Number.isFinite(it.bestEv) ? `${(it.bestEv * 100).toFixed(1)}%` : "—", "ev");
     tr.appendChild(evTd);
     const bbTd = document.createElement("td");
     bbTd.className = "num best-book-td";
@@ -23473,6 +24868,7 @@ function buildOutrightsTableBodyOnly() {
     tbody.appendChild(tr);
     i++;
   }
+  void ensurePlayerHeadshotsLoaded().then(() => hydrateVisiblePlayerAvatars());
 }
 
 function buildOutrightsTable() {
@@ -29546,7 +30942,7 @@ function renderPropsHitRateAndTopTable(statKey, line, winN, courseWindowEntriesO
       return td;
     };
     tr.appendChild(mk(String(i + 1), "num"));
-    tr.appendChild(mk(r.name));
+    tr.appendChild(mk(displayGolferName(r.name)));
     tr.appendChild(mk(`${(r.overRate * 100).toFixed(1)}%`, "num"));
     tr.appendChild(mk(`${r.over} / ${r.valid}`, "num"));
     tr.appendChild(mk(`${(r.underRate * 100).toFixed(1)}%`, "num"));
@@ -31601,12 +32997,12 @@ async function refreshAll() {
   if (tab === "ou") {
     scheduleBuildOuTable(true);
   } else if (tab === "ev") buildEvTable();
-  else if (tab === "matchups") buildMatchupsTable();
+  else if (tab === "matchups") buildPlayerComparison();
   else if (tab === "matchup-analysis") buildMatchupAnalysisTool();
   else if (tab === "hole-board") void buildHoleBoardTab();
 
   const pm = document.getElementById("panel-matchups");
-  if (pm && !pm.hidden) buildMatchupsTable();
+  if (pm && !pm.hidden) buildPlayerComparison();
   const po = document.getElementById("panel-outrights");
   if (po && !po.hidden) buildOutrightsTable();
 
@@ -32892,7 +34288,7 @@ async function buildLiveStatsTab() {
             return `<td class="${c.cls}">${c.html}</td>`;
           })
           .join("");
-        const nm = r.player_display || r.player;
+        const nm = displayGolferName(r.player_display || r.player);
         return `<tr>
         <td class="ls-pos">${escapeHtml(r.pos)}</td>
         <td class="ls-player"><span class="player-golfer-cell">${playerAvatarHtml({
@@ -33037,7 +34433,7 @@ async function buildLiveStatsTab() {
           return `<td class="${c.cls}">${c.html}</td>`;
         })
         .join("");
-      const nm = r.player_display || r.player;
+      const nm = displayGolferName(r.player_display || r.player);
       return `<tr>
         <td class="ls-pos">${escapeHtml(r.pos)}</td>
         <td class="ls-player"><span class="player-golfer-cell">${playerAvatarHtml({
@@ -33123,26 +34519,35 @@ async function ensureParlayCorrLoaded() {
 function wireDeskToolFiltersOnce() {
   if (deskToolsWired) return;
   deskToolsWired = true;
-  document.getElementById("hole-board-round")?.addEventListener("change", () => void buildHoleBoardTab());
-  document.getElementById("hole-board-hole")?.addEventListener("change", () => void buildHoleBoardTab());
+  document.getElementById("live-stats-player")?.addEventListener("change", () => void buildHoleBoardTab());
+  document.getElementById("live-stats-round")?.addEventListener("change", () => void buildHoleBoardTab());
   document.getElementById("rh-screener-split")?.addEventListener("change", () => void buildRhScreenerTab());
 }
 
 function deskPaintRows(tbody, rows, cellFns) {
   if (!tbody) return;
   const frag = document.createDocumentFragment();
+  let needsHeads = false;
   for (const r of rows) {
     const tr = document.createElement("tr");
     for (const fn of cellFns) {
       const spec = fn(r);
       const td = document.createElement("td");
       if (spec.cls) td.className = spec.cls;
-      td.textContent = spec.text == null || spec.text === "" ? "—" : String(spec.text);
+      if (spec.player) {
+        fillPlayerGolferCell(td, spec.player);
+        needsHeads = true;
+      } else if (spec.heat != null) {
+        paintValueChip(td, spec.heat, spec.text == null || spec.text === "" ? "—" : String(spec.text), spec.heatMode || "sg");
+      } else {
+        td.textContent = spec.text == null || spec.text === "" ? "—" : String(spec.text);
+      }
       tr.appendChild(td);
     }
     frag.appendChild(tr);
   }
   tbody.replaceChildren(frag);
+  if (needsHeads) void ensurePlayerHeadshotsLoaded().then(() => hydrateVisiblePlayerAvatars());
 }
 
 function deskHoleBoardRowsFromPayload(payload) {
@@ -33209,110 +34614,603 @@ function deskFmtHoleSide(row, side) {
   return "—";
 }
 
+function lsCardFmtToPar(n, digits = 0) {
+  if (!Number.isFinite(n)) return "—";
+  const v = digits > 0 ? n : Math.round(n);
+  if (Math.abs(v) < (digits > 0 ? 0.05 : 0.5)) return "E";
+  const body = digits > 0 ? Math.abs(v).toFixed(digits) : String(Math.abs(Math.round(v)));
+  return `${v > 0 ? "+" : "−"}${body}`;
+}
+
+function liveStatsPct(v) {
+  if (!Number.isFinite(v)) return "—";
+  return `${(v * 100).toFixed(1)}%`;
+}
+
+function liveStatsSg(v) {
+  if (!Number.isFinite(v)) return "—";
+  const body = Math.abs(v).toFixed(2);
+  if (Math.abs(v) < 0.005) return "0.00";
+  return `${v > 0 ? "+" : "−"}${body}`;
+}
+
+function liveStatsPosLabel(raw) {
+  const s = String(raw ?? "").trim();
+  if (!s || s === "—") return "—";
+  const tie = /^t/i.test(s);
+  const n = parseInt(s.replace(/\D/g, ""), 10);
+  if (!Number.isFinite(n)) return s;
+  const teen = n % 100;
+  const suf = teen >= 11 && teen <= 13 ? "th" : { 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th";
+  return `${tie ? "T" : ""}${n}${suf}`;
+}
+
+function liveStatsPosNum(raw) {
+  const n = parseInt(String(raw ?? "").replace(/\D/g, ""), 10);
+  return Number.isFinite(n) ? n : 999;
+}
+
+async function ensureLiveStatsBundle() {
+  const cached = lastLiveInPlayBundleForHistory;
+  if (cached?.live_tournament_stats_by_round && Array.isArray(cached?.data) && cached.data.length) return cached;
+  const res = await fetch(cacheBustFetchUrl(liveInPlayJsonUrl()), { cache: "no-store" });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const bundle = await res.json();
+  lastLiveInPlayBundleForHistory = bundle;
+  return bundle;
+}
+
+function liveStatsRoundsPosted(bundle) {
+  const rows = Array.isArray(bundle?.data) ? bundle.data : [];
+  const out = [];
+  for (let r = 1; r <= 4; r++) {
+    if (rows.some((row) => Number.isFinite(num(row[`R${r}`], NaN)))) out.push(r);
+  }
+  return out.length ? out : [1];
+}
+
+/** Round block is only that round when DataGolf's stat_round matches. Later keys can repeat round 1 before the next round starts. */
+function liveStatsForRound(bundle, round) {
+  const block = bundle?.live_tournament_stats_by_round?.[String(round)];
+  const statRound = Math.round(num(block?.stat_round, NaN));
+  if (statRound !== round) return [];
+  return Array.isArray(block?.live_stats) ? block.live_stats : [];
+}
+
+function liveHoleRowsForRound(bundle, round) {
+  const courses = bundle?.live_hole_stats?.courses || [];
+  for (const course of courses) {
+    for (const rd of course?.rounds || []) {
+      if (Math.round(num(rd?.round_num, NaN)) === round && Array.isArray(rd.holes) && rd.holes.length) {
+        return rd.holes;
+      }
+    }
+  }
+  return [];
+}
+
+function liveCoursePar(holes) {
+  const pars = (holes || []).map((h) => num(h?.par, NaN)).filter((n) => Number.isFinite(n) && n > 0);
+  if (pars.length >= 9) return pars.reduce((a, b) => a + b, 0);
+  const fromMeta = num(DATA?.meta?.course_par ?? DATA?.course_par_18 ?? DATA?.meta?.course_par_18, NaN);
+  return Number.isFinite(fromMeta) && fromMeta > 0 ? fromMeta : 72;
+}
+
+function liveStatsCountPair(rate, denom) {
+  if (!Number.isFinite(rate) || !Number.isFinite(denom) || denom <= 0) return null;
+  return `${Math.round(rate * denom)}/${Math.round(denom)}`;
+}
+
+function lsRankLabel(info) {
+  if (!info || !Number.isFinite(info.rank)) return "";
+  const n = info.rank;
+  const teen = n % 100;
+  const suf = teen >= 11 && teen <= 13 ? "th" : { 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th";
+  return `${info.tie ? "T" : ""}${n}${suf}`;
+}
+
+function lsFieldRank(rows, valueOf, higherBetter) {
+  const vals = [];
+  for (const row of rows) {
+    const v = valueOf(row);
+    const id = Math.round(num(row?.dg_id, NaN));
+    if (!Number.isFinite(v) || !Number.isFinite(id)) continue;
+    vals.push({ id, v });
+  }
+  vals.sort((a, b) => (higherBetter ? b.v - a.v : a.v - b.v));
+  const out = new Map();
+  let i = 0;
+  while (i < vals.length) {
+    let j = i;
+    while (j + 1 < vals.length && Math.abs(vals[j + 1].v - vals[i].v) < 1e-6) j++;
+    for (let k = i; k <= j; k++) out.set(vals[k].id, { rank: i + 1, tie: j > i });
+    i = j + 1;
+  }
+  return out;
+}
+
+function lsSgHeat(v) {
+  if (!Number.isFinite(v) || Math.abs(v) < 0.05) return "ls-heat-zero";
+  if (v >= 1) return "ls-heat-pos2";
+  if (v > 0) return "ls-heat-pos";
+  return v <= -1 ? "ls-heat-neg2" : "ls-heat-neg";
+}
+
+function lsSgChip(v) {
+  return `<span class="ls-chip ${lsSgHeat(v)}">${liveStatsSg(v)}</span>`;
+}
+
+let liveShotsCache = null;
+async function ensureLiveShots() {
+  if (liveShotsCache) return liveShotsCache;
+  try {
+    const res = await fetch("data/live-shots.json", { cache: "no-store" });
+    if (!res.ok) return null;
+    liveShotsCache = await res.json();
+  } catch {
+    liveShotsCache = null;
+  }
+  return liveShotsCache;
+}
+
+function lsShotRows(bundle, round) {
+  const block = bundle?.rounds?.[String(round)];
+  return block?.byDg && typeof block.byDg === "object" ? block.byDg : {};
+}
+
+const lsTableSort = {
+  field: { key: "pos", dir: 1 },
+  holes: { key: "hole", dir: 1 },
+};
+
+const LS_SORT_DEFAULT_DIR = {
+  name: 1,
+  pos: 1,
+  score: 1,
+  topar: 1,
+  prox: 1,
+  thru: -1,
+  fw: -1,
+  gir: -1,
+  scram: -1,
+  drive: -1,
+  ott: -1,
+  app: -1,
+  arg: -1,
+  putt: -1,
+  total: -1,
+  hole: 1,
+  par: 1,
+  yds: -1,
+  avg: 1,
+  diff: 1,
+  bob: -1,
+  bogey: -1,
+  played: -1,
+};
+
+function lsSortValueMissing(v) {
+  return v == null || v === "" || (typeof v === "number" && !Number.isFinite(v));
+}
+
+function lsCmpSort(a, b, key, dir) {
+  const av = a?.[key];
+  const bv = b?.[key];
+  const aMiss = lsSortValueMissing(av);
+  const bMiss = lsSortValueMissing(bv);
+  if (aMiss && bMiss) return 0;
+  if (aMiss) return 1;
+  if (bMiss) return -1;
+  if (typeof av === "string" || typeof bv === "string") {
+    return String(av).localeCompare(String(bv), undefined, { sensitivity: "base" }) * dir;
+  }
+  return (av - bv) * dir;
+}
+
+function lsSortTh(table, key, label, numeric) {
+  const st = lsTableSort[table];
+  const active = st.key === key;
+  const aria = active ? (st.dir < 0 ? "descending" : "ascending") : "none";
+  return `<th scope="col" class="${numeric ? "num " : ""}ls-sort" data-ls-table="${table}" data-ls-sort="${key}" aria-sort="${aria}">${label}</th>`;
+}
+
+function paintLiveStats(bundle, dgId, round, shotsBundle) {
+  const root = document.getElementById("live-stats-root");
+  const empty = document.getElementById("live-stats-empty");
+  if (!root) return;
+  const field = Array.isArray(bundle?.data) ? bundle.data : [];
+  const player = field.find((p) => Math.round(num(p?.dg_id, NaN)) === dgId) || null;
+  const statsRows = liveStatsForRound(bundle, round);
+  const stats = statsRows.find((p) => Math.round(num(p?.dg_id, NaN)) === dgId) || null;
+  const holes = liveHoleRowsForRound(bundle, round);
+  const par = liveCoursePar(holes);
+  if (!player && !stats) {
+    if (empty) {
+      empty.hidden = false;
+      empty.textContent = "No live row for that player.";
+    }
+    root.hidden = true;
+    root.innerHTML = "";
+    return;
+  }
+  if (empty) empty.hidden = true;
+  root.hidden = false;
+
+  const gross = num(player?.[`R${round}`], NaN);
+  const roundToPar = Number.isFinite(num(stats?.round, NaN))
+    ? num(stats.round, NaN)
+    : Number.isFinite(gross)
+      ? gross - par
+      : NaN;
+  let thruRound = round;
+  for (let r = 4; r >= 1; r--) {
+    if (Number.isFinite(num(player?.[`R${r}`], NaN))) {
+      thruRound = r;
+      break;
+    }
+  }
+  let eventToPar = NaN;
+  if (round === thruRound && Number.isFinite(num(player?.current_score, NaN))) {
+    eventToPar = num(player.current_score, NaN);
+  } else {
+    let sum = 0;
+    let n = 0;
+    for (let r = 1; r <= round; r++) {
+      const g = num(player?.[`R${r}`], NaN);
+      if (!Number.isFinite(g)) continue;
+      sum += g;
+      n += 1;
+    }
+    if (n) eventToPar = sum - par * n;
+  }
+  const posRaw = stats?.position || (round === thruRound ? player?.current_pos : "");
+  const thru = Math.round(num(stats?.thru ?? (round === thruRound ? player?.thru : NaN), NaN));
+  const holesPlayed = Number.isFinite(thru) && thru > 0 ? thru : holes.length || 18;
+  const fwHoles = holes.filter((h) => num(h?.par, 0) >= 4).length || null;
+  const fwDenom = Number.isFinite(thru) && thru < 18 ? null : fwHoles;
+  const girDenom = Number.isFinite(thru) && thru > 0 ? thru : holes.length || 18;
+  const girCount = Number.isFinite(num(stats?.gir, NaN)) ? Math.round(num(stats.gir, NaN) * girDenom) : NaN;
+  const scrambleDenom = Number.isFinite(girCount) ? Math.max(0, girDenom - girCount) : NaN;
+  const courseName =
+    formatCourseNameForDisplay(String(DATA?.meta?.course_used || DATA?.course_used || "").trim()) ||
+    String(stats?.course || "").trim();
+  const eventName = String(DATA?.event_name || DATA?.meta?.event_name || "Live").trim();
+  const name = displayGolferName(player?.player_name || stats?.player_name || "");
+  const rankGross = lsFieldRank(statsRows, (r) => num(field.find((p) => Math.round(num(p?.dg_id, NaN)) === Math.round(num(r.dg_id, NaN)))?.[`R${round}`], NaN), false);
+  const rankFw = lsFieldRank(statsRows, (r) => num(r.accuracy, NaN), true);
+  const rankGir = lsFieldRank(statsRows, (r) => num(r.gir, NaN), true);
+  const rankScram = lsFieldRank(statsRows, (r) => num(r.scrambling, NaN), true);
+  const rankDrive = lsFieldRank(statsRows, (r) => num(r.distance, NaN), true);
+  const rankProx = lsFieldRank(statsRows, (r) => num(r.prox_fw, NaN), false);
+  const rankOtt = lsFieldRank(statsRows, (r) => num(r.sg_ott, NaN), true);
+  const rankApp = lsFieldRank(statsRows, (r) => num(r.sg_app, NaN), true);
+  const rankArg = lsFieldRank(statsRows, (r) => num(r.sg_arg, NaN), true);
+  const rankPutt = lsFieldRank(statsRows, (r) => num(r.sg_putt, NaN), true);
+  const rankTot = lsFieldRank(statsRows, (r) => num(r.sg_total, NaN), true);
+  const rk = (map) => {
+    const label = lsRankLabel(map.get(dgId));
+    return label ? `<span class="ls-rk">${label}</span>` : "";
+  };
+
+  const sgRows = [
+    ["Off the Tee", num(stats?.sg_ott, NaN), rankOtt],
+    ["Approach", num(stats?.sg_app, NaN), rankApp],
+    ["Around Green", num(stats?.sg_arg, NaN), rankArg],
+    ["Putting", num(stats?.sg_putt, NaN), rankPutt],
+    ["Total", num(stats?.sg_total, NaN), rankTot],
+  ];
+  const sgMax = Math.max(1, ...sgRows.map(([, v]) => (Number.isFinite(v) ? Math.abs(v) : 0)));
+  const sgHtml = stats
+    ? sgRows
+        .map(([label, v, ranks]) => {
+          const width = Number.isFinite(v) ? Math.max(4, (Math.abs(v) / sgMax) * 100) : 0;
+          const tone = !Number.isFinite(v) || Math.abs(v) < 0.005 ? "ls-sg-flat" : v > 0 ? "ls-sg-pos" : "ls-sg-neg";
+          return `<div class="ls-sg-row${label === "Total" ? " ls-sg-total" : ""}">
+            <span>${label}</span>
+            <span class="ls-sg-track"><span class="${tone}" style="width:${width.toFixed(1)}%"></span></span>
+            <span class="ls-sg-val">${lsSgChip(v)}${rk(ranks)}</span>
+          </div>`;
+        })
+        .join("")
+    : `<p class="ls-note">Strokes gained for round ${round} are not posted yet.</p>`;
+
+  const tile = (kicker, value, sub) =>
+    `<div class="ls-tile"><span class="ls-kicker">${kicker}</span><strong>${value}</strong><span>${sub}</span></div>`;
+  const statTile = (label, primary, sub) =>
+    `<div class="ls-mini"><span>${escapeHtml(label)}</span><strong>${primary}</strong><em>${escapeHtml(sub || "")}</em></div>`;
+
+  const fwRate = num(stats?.accuracy, NaN);
+  const girRate = num(stats?.gir, NaN);
+  const scramRate = num(stats?.scrambling, NaN);
+  const minis = [
+    statTile("Fairways", `${liveStatsPct(fwRate)}${rk(rankFw)}`, liveStatsCountPair(fwRate, fwDenom) || ""),
+    statTile("Greens", `${liveStatsPct(girRate)}${rk(rankGir)}`, liveStatsCountPair(girRate, girDenom) || ""),
+    statTile("Scrambling", `${liveStatsPct(scramRate)}${rk(rankScram)}`, liveStatsCountPair(scramRate, scrambleDenom) || ""),
+    statTile(
+      "Avg drive",
+      `${Number.isFinite(num(stats?.distance, NaN)) ? `${Math.round(num(stats.distance, NaN))} yds` : "—"}${rk(rankDrive)}`,
+      "",
+    ),
+    statTile(
+      "Proximity",
+      `${Number.isFinite(num(stats?.prox_fw, NaN)) ? `${Math.round(num(stats.prox_fw, NaN))} ft` : "—"}${rk(rankProx)}`,
+      "fairway approaches",
+    ),
+    statTile("Thru", Number.isFinite(thru) ? String(thru) : "—", Number.isFinite(thru) && thru >= 18 ? "complete" : ""),
+  ].join("");
+
+  const fieldRows = statsRows.map((row) => {
+    const id = Math.round(num(row.dg_id, NaN));
+    const ip = field.find((p) => Math.round(num(p?.dg_id, NaN)) === id);
+    const g = num(ip?.[`R${round}`], NaN);
+    const toPar = Number.isFinite(num(row.round, NaN)) ? num(row.round, NaN) : Number.isFinite(g) ? g - par : NaN;
+    return {
+      id,
+      name: displayGolferName(row.player_name),
+      rawName: row.player_name,
+      pos: liveStatsPosNum(row.position),
+      posText: String(row.position || "—"),
+      score: Number.isFinite(g) ? g : NaN,
+      topar: toPar,
+      thru: num(row.thru, NaN),
+      fw: num(row.accuracy, NaN),
+      gir: num(row.gir, NaN),
+      scram: num(row.scrambling, NaN),
+      drive: num(row.distance, NaN),
+      ott: num(row.sg_ott, NaN),
+      app: num(row.sg_app, NaN),
+      arg: num(row.sg_arg, NaN),
+      putt: num(row.sg_putt, NaN),
+      total: num(row.sg_total, NaN),
+    };
+  });
+  fieldRows.sort(
+    (a, b) => lsCmpSort(a, b, lsTableSort.field.key, lsTableSort.field.dir) || a.name.localeCompare(b.name),
+  );
+  const fieldHtml = fieldRows.length
+    ? `<table class="cb-table ls-table" id="ls-field-table">
+        <thead><tr>
+          ${lsSortTh("field", "name", "Golfer", false)}
+          ${lsSortTh("field", "pos", "Pos", true)}
+          ${lsSortTh("field", "score", "Score", true)}
+          ${lsSortTh("field", "topar", "To par", true)}
+          ${lsSortTh("field", "thru", "Thru", true)}
+          ${lsSortTh("field", "fw", "FW%", true)}
+          ${lsSortTh("field", "gir", "GIR%", true)}
+          ${lsSortTh("field", "scram", "Scram%", true)}
+          ${lsSortTh("field", "drive", "Drive", true)}
+          ${lsSortTh("field", "ott", "SG OTT", true)}
+          ${lsSortTh("field", "app", "SG APP", true)}
+          ${lsSortTh("field", "arg", "SG ARG", true)}
+          ${lsSortTh("field", "putt", "SG Putt", true)}
+          ${lsSortTh("field", "total", "SG Tot", true)}
+        </tr></thead><tbody>${fieldRows
+          .map((row) => {
+            const id = row.id;
+            const cell = (text, ranks) => `${text}<span class="ls-rk">${lsRankLabel(ranks.get(id))}</span>`;
+            const sgCell = (v, ranks) => `${lsSgChip(v)}<span class="ls-rk">${lsRankLabel(ranks.get(id))}</span>`;
+            return `<tr data-dg="${id}" class="${id === dgId ? "is-selected" : ""}">
+              <td><span class="ls-player">${playerAvatarHtml({ dg_id: id, player_name: row.rawName, size: 28 })}<span>${escapeHtml(row.name)}</span></span></td>
+              <td class="num">${escapeHtml(row.posText)}</td>
+              <td class="num">${cell(Number.isFinite(row.score) ? String(Math.round(row.score)) : "—", rankGross)}</td>
+              <td class="num">${lsCardFmtToPar(row.topar)}</td>
+              <td class="num">${Number.isFinite(row.thru) ? Math.round(row.thru) : "—"}</td>
+              <td class="num">${cell(liveStatsPct(row.fw), rankFw)}</td>
+              <td class="num">${cell(liveStatsPct(row.gir), rankGir)}</td>
+              <td class="num">${cell(liveStatsPct(row.scram), rankScram)}</td>
+              <td class="num">${cell(Number.isFinite(row.drive) ? String(Math.round(row.drive)) : "—", rankDrive)}</td>
+              <td class="num">${sgCell(row.ott, rankOtt)}</td>
+              <td class="num">${sgCell(row.app, rankApp)}</td>
+              <td class="num">${sgCell(row.arg, rankArg)}</td>
+              <td class="num">${sgCell(row.putt, rankPutt)}</td>
+              <td class="num">${sgCell(row.total, rankTot)}</td>
+            </tr>`;
+          })
+          .join("")}</tbody></table>`
+    : `<p class="ls-note">Live strokes gained for round ${round} are not posted yet.</p>`;
+
+  const holeRows = holes.map((h) => {
+    const tot = h.total || {};
+    const avg = num(tot.avg_score, NaN);
+    const hp = num(h.par, NaN);
+    const played = num(tot.players_thru, NaN);
+    return {
+      hole: num(h.hole, NaN),
+      par: hp,
+      yds: num(h.yardage, NaN),
+      avg,
+      diff: Number.isFinite(avg) && Number.isFinite(hp) ? avg - hp : NaN,
+      gir: NaN,
+      fw: NaN,
+      bob: Number.isFinite(played) && played > 0 ? (num(tot.eagles_or_better, 0) + num(tot.birdies, 0)) / played : NaN,
+      bogey: Number.isFinite(played) && played > 0 ? (num(tot.bogeys, 0) + num(tot.doubles_or_worse, 0)) / played : NaN,
+      sg: NaN,
+      played,
+    };
+  });
+  holeRows.sort((a, b) => lsCmpSort(a, b, lsTableSort.holes.key, lsTableSort.holes.dir) || a.hole - b.hole);
+  const holeHtml = holeRows.length
+    ? `<table class="cb-table ls-table ls-holes">
+        <thead><tr>
+          ${lsSortTh("holes", "hole", "Hole", true)}
+          ${lsSortTh("holes", "par", "Par", true)}
+          ${lsSortTh("holes", "yds", "Yds", true)}
+          ${lsSortTh("holes", "avg", "Avg", true)}
+          ${lsSortTh("holes", "diff", "+/−", true)}
+          ${lsSortTh("holes", "gir", "GIR%", true)}
+          ${lsSortTh("holes", "fw", "Fairway%", true)}
+          ${lsSortTh("holes", "bob", "BoB%", true)}
+          ${lsSortTh("holes", "bogey", "Bogey+%", true)}
+          ${lsSortTh("holes", "sg", "SG", true)}
+          ${lsSortTh("holes", "played", "Thru", true)}
+        </tr></thead><tbody>${holeRows
+          .map((h) => `<tr>
+              <td class="num">${Number.isFinite(h.hole) ? Math.round(h.hole) : "—"}</td>
+              <td class="num">${Number.isFinite(h.par) ? h.par : "—"}</td>
+              <td class="num">${Number.isFinite(h.yds) ? Math.round(h.yds) : "—"}</td>
+              <td class="num">${Number.isFinite(h.avg) ? h.avg.toFixed(2) : "—"}</td>
+              <td class="num">${lsCardFmtToPar(h.diff, 1)}</td>
+              <td class="num ls-na">—</td>
+              <td class="num ls-na">—</td>
+              <td class="num">${liveStatsPct(h.bob)}</td>
+              <td class="num">${liveStatsPct(h.bogey)}</td>
+              <td class="num ls-na">—</td>
+              <td class="num">${Number.isFinite(h.played) ? Math.round(h.played) : "—"}</td>
+            </tr>`)
+          .join("")}</tbody></table>
+        <p class="ls-note">Hole +/−, birdie-or-better, and bogey-or-worse are the field on this round. GIR, fairway, and strokes gained by hole are not in the live hole feed.</p>`
+    : `<p class="ls-note">Live hole scoring for round ${round} is not posted yet.</p>`;
+
+  const shotBag = lsShotRows(shotsBundle, round);
+  const playerShots = (shotBag[String(dgId)]?.shots || []).slice().sort((a, b) => num(b.sg, 0) - num(a.sg, 0));
+  const fieldShots = [];
+  for (const [id, bag] of Object.entries(shotBag)) {
+    const who = displayGolferName(bag?.player_name || "");
+    for (const s of bag?.shots || []) fieldShots.push({ ...s, dg: id, name: who });
+  }
+  fieldShots.sort((a, b) => num(b.sg, 0) - num(a.sg, 0));
+  const shotItem = (s, withName) => `<li class="ls-shot" data-dg="${s.dg || dgId}">
+      <div class="ls-shot-copy">
+        ${withName ? playerAvatarHtml({ dg_id: s.dg, player_name: s.name, size: 28 }) : ""}
+        <div>
+          <strong>${withName ? `${escapeHtml(s.name)} · ` : ""}No. ${s.hole}</strong>
+          <p>${escapeHtml(s.text || "")}</p>
+        </div>
+      </div>
+      ${lsSgChip(num(s.sg, NaN))}
+    </li>`;
+  const shotCol = (title, rows, withName) =>
+    `<div><h4>${title}</h4>${
+      rows.length
+        ? `<ul class="ls-shot-list">${rows.map((s) => shotItem(s, withName)).join("")}</ul>`
+        : `<p class="ls-note">Not posted for this round.</p>`
+    }</div>`;
+  const shotsHtml = `<div class="ls-shot-grid">${shotCol("Most valuable shots", playerShots.slice(0, 3), false)}${shotCol("Least valuable shots", playerShots.slice(-3).reverse(), false)}</div>`;
+  const fieldShotsHtml = `<div class="ls-shot-grid">${shotCol("Most valuable · field", fieldShots.slice(0, 8), true)}${shotCol("Least valuable · field", fieldShots.slice(-8).reverse(), true)}</div>`;
+
+  root.innerHTML = `
+    <article class="ls-card">
+      <header class="ls-head">
+        <div>
+          <p class="ls-eyebrow">${escapeHtml(eventName)} · Round ${round}</p>
+          <h3 class="ls-name">${escapeHtml(name)}</h3>
+          <p class="ls-sub">${escapeHtml([courseName, posRaw ? `${liveStatsPosLabel(posRaw)} after round ${round}` : ""].filter(Boolean).join(" · "))}</p>
+        </div>
+        <div class="ls-avatar" id="live-stats-avatar"></div>
+      </header>
+      <div class="ls-tiles">
+        ${tile("Round", `${Number.isFinite(gross) ? String(Math.round(gross)) : "—"}${rk(rankGross)}`, Number.isFinite(roundToPar) ? `${lsCardFmtToPar(roundToPar)} today` : "—")}
+        <div class="ls-tile"><span class="ls-kicker">Position</span><strong>${escapeHtml(liveStatsPosLabel(posRaw))}</strong><span>after round ${round}</span></div>
+        <div class="ls-tile"><span class="ls-kicker">Tournament</span><strong>${lsCardFmtToPar(eventToPar)}</strong><span>to par</span></div>
+      </div>
+      <div class="ls-split">
+        <section>
+          <h4>Strokes gained</h4>
+          ${sgHtml}
+        </section>
+        <section class="ls-minis">${minis}</section>
+      </div>
+      ${shotsHtml}
+    </article>
+    <section class="ls-block">
+      <h4>Live strokes gained · round ${round}</h4>
+      <div class="cb-table-wrap">${fieldHtml}</div>
+    </section>
+    <section class="ls-block">
+      <h4>Most valuable shots · round ${round}</h4>
+      ${fieldShotsHtml}
+    </section>
+    <section class="ls-block">
+      <h4>Live hole stats · round ${round}</h4>
+      <div class="cb-table-wrap">${holeHtml}</div>
+    </section>`;
+
+  const avatarHost = document.getElementById("live-stats-avatar");
+  if (avatarHost) {
+    avatarHost.appendChild(
+      createPlayerAvatarEl({
+        dg_id: dgId,
+        player_name: player?.player_name || stats?.player_name || "",
+        size: 72,
+      }),
+    );
+  }
+}
+
 async function buildHoleBoardTab() {
   wireDeskToolFiltersOnce();
-  await ensureAppWeekPrecomputeLoaded().catch(() => null);
-  const baked = APP_WEEK_PRECOMPUTE?.desk?.holeBoard;
-  const roundSel = document.getElementById("hole-board-round");
-  const holeSel = document.getElementById("hole-board-hole");
-  const empty = document.getElementById("hole-board-empty");
-  const tbody = document.querySelector("#hole-board-table tbody");
-  if (!tbody) return;
-
-  let rows = Array.isArray(baked?.rows) && baked.rows.length ? baked.rows.slice() : [];
-  // Always prefer live score_board when it has fuller 1–18 coverage.
-  try {
-    const payload = await ensureHoleBoardPropsLoaded();
-    const liveRows = deskHoleBoardRowsFromPayload(payload);
-    const bakedHoles = new Set(rows.map((r) => r.hole).filter((h) => h >= 1 && h <= 18));
-    const liveHoles = new Set(liveRows.map((r) => r.hole).filter((h) => h >= 1 && h <= 18));
-    if (liveRows.length && (liveHoles.size > bakedHoles.size || liveRows.length >= rows.length)) {
-      rows = liveRows;
-    }
-  } catch {
-    /* keep baked */
-  }
-
-  const rounds = [...new Set(rows.map((r) => r.round).filter(Number.isFinite))].sort((a, b) => a - b);
-  const activeRoundMeta = Math.round(
-    num(
-      DATA?.display_round ??
-        DATA?.meta?.display_round ??
-        DATA?.meta?.current_round ??
-        DATA?.meta?.round_num ??
-        DATA?.datagolf_field_current_round,
-      NaN,
-    ),
-  );
-  const roundsKey = rounds.join(",") || "none";
-  if (roundSel && roundSel.dataset.roundsKey !== roundsKey) {
-    const prev = roundSel.value;
-    roundSel.innerHTML = "";
-    const opts = rounds.length ? rounds : [1, 2, 3, 4];
-    for (const r of opts) {
-      const op = document.createElement("option");
-      op.value = String(r);
-      op.textContent = `R${r}`;
-      roundSel.appendChild(op);
-    }
-    if (prev && [...roundSel.options].some((o) => o.value === prev)) roundSel.value = prev;
-    else if (Number.isFinite(activeRoundMeta) && [...roundSel.options].some((o) => o.value === String(activeRoundMeta))) {
-      roundSel.value = String(activeRoundMeta);
-    } else if (rounds.length) roundSel.value = String(rounds[0]);
-    roundSel.dataset.roundsKey = roundsKey;
-  }
-  let roundFilter = Math.round(num(roundSel?.value, NaN));
-  // Always offer holes 1–18 (model fills gaps when DK hasn't posted that hole).
-  if (holeSel) {
-    const prev = holeSel.value;
-    holeSel.innerHTML = '<option value="">All</option>';
-    for (let h = 1; h <= 18; h++) {
-      const op = document.createElement("option");
-      op.value = String(h);
-      op.textContent = String(h);
-      holeSel.appendChild(op);
-    }
-    if ([...holeSel.options].some((o) => o.value === prev)) holeSel.value = prev;
-  }
-  const holeFilter = Math.round(num(holeSel?.value, NaN));
-  let filtered = rows.filter((p) => {
-    if (Number.isFinite(roundFilter) && p.round !== roundFilter) return false;
-    if (Number.isFinite(holeFilter) && p.hole !== holeFilter) return false;
-    return true;
-  });
-  // Wrong round selected (e.g. locked R1 while board is R4) — snap to a round that has rows.
-  if (!filtered.length && rows.length && Number.isFinite(roundFilter) && rounds.length && roundSel) {
-    const fallback = rounds.includes(activeRoundMeta) ? activeRoundMeta : rounds[0];
-    roundSel.value = String(fallback);
-    roundFilter = fallback;
-    filtered = rows.filter((p) => {
-      if (p.round !== roundFilter) return false;
-      if (Number.isFinite(holeFilter) && p.hole !== holeFilter) return false;
-      return true;
+  const playerSel = document.getElementById("live-stats-player");
+  const roundSel = document.getElementById("live-stats-round");
+  const root = document.getElementById("live-stats-root");
+  const empty = document.getElementById("live-stats-empty");
+  if (!playerSel || !roundSel || !root) return;
+  if (!root.dataset.wired) {
+    root.dataset.wired = "1";
+    root.addEventListener("click", (ev) => {
+      const th = ev.target.closest("th[data-ls-sort]");
+      if (th && root.contains(th)) {
+        const table = th.dataset.lsTable === "holes" ? "holes" : "field";
+        const key = String(th.dataset.lsSort || "");
+        const cur = lsTableSort[table];
+        if (cur.key === key) cur.dir *= -1;
+        else {
+          cur.key = key;
+          cur.dir = LS_SORT_DEFAULT_DIR[key] ?? -1;
+        }
+        void buildHoleBoardTab();
+        return;
+      }
+      const tr = ev.target.closest("[data-dg]");
+      if (!tr) return;
+      const sel = document.getElementById("live-stats-player");
+      if (!sel || sel.value === tr.dataset.dg) return;
+      sel.value = tr.dataset.dg;
+      void buildHoleBoardTab();
     });
   }
-  filtered.sort(
-    (a, b) =>
-      (a.hole || 0) - (b.hole || 0) ||
-      String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" }),
-  );
-
-  if (empty) {
-    empty.hidden = filtered.length > 0;
-    empty.textContent = filtered.length
-      ? ""
-      : Number.isFinite(holeFilter)
-        ? `No hole projections for hole ${holeFilter} yet.`
-        : "No hole projections loaded — run npm run bake:hole-props.";
+  let bundle = null;
+  try {
+    bundle = await ensureLiveStatsBundle();
+  } catch {
+    bundle = null;
   }
-  deskPaintRows(tbody, filtered, [
-    (r) => ({ text: r.name }),
-    (r) => ({ text: r.hole || "—", cls: "num" }),
-    (r) => ({ text: r.round || "—", cls: "num" }),
-    (r) => ({ text: deskFmtHoleSide(r, "bob"), cls: "num" }),
-    (r) => ({ text: deskFmtHoleSide(r, "par"), cls: "num" }),
-    (r) => ({ text: deskFmtHoleSide(r, "bogey"), cls: "num" }),
-  ]);
+  if (!bundle) {
+    if (empty) {
+      empty.hidden = false;
+      empty.textContent = "Live stats are not loaded for this event.";
+    }
+    root.hidden = true;
+    return;
+  }
+  const field = (Array.isArray(bundle.data) ? bundle.data : [])
+    .slice()
+    .sort(
+      (a, b) =>
+        liveStatsPosNum(a.current_pos) - liveStatsPosNum(b.current_pos) ||
+        String(a.player_name || "").localeCompare(String(b.player_name || "")),
+    );
+  const idKey = field.map((p) => p.dg_id).join(",");
+  if (playerSel.dataset.ids !== idKey) {
+    const prev = playerSel.value;
+    playerSel.innerHTML = field
+      .map((p) => `<option value="${Math.round(num(p.dg_id, 0))}">${escapeHtml(displayGolferName(p.player_name))}</option>`)
+      .join("");
+    if (prev && [...playerSel.options].some((o) => o.value === prev)) playerSel.value = prev;
+    else if (field[0]) playerSel.value = String(Math.round(num(field[0].dg_id, 0)));
+    playerSel.dataset.ids = idKey;
+  }
+  const rounds = liveStatsRoundsPosted(bundle);
+  const roundKey = rounds.join(",");
+  if (roundSel.dataset.rounds !== roundKey) {
+    const prev = roundSel.value;
+    roundSel.innerHTML = rounds.map((r) => `<option value="${r}">Round ${r}</option>`).join("");
+    if (prev && rounds.includes(Number(prev))) roundSel.value = prev;
+    else roundSel.value = String(rounds[rounds.length - 1]);
+    roundSel.dataset.rounds = roundKey;
+  }
+  const shotsBundle = await ensureLiveShots();
+  await ensurePlayerHeadshotsLoaded().catch(() => null);
+  paintLiveStats(bundle, Math.round(num(playerSel.value, NaN)), Math.round(num(roundSel.value, NaN)), shotsBundle);
 }
 
 async function buildRoundStacksTab() {
@@ -33863,6 +35761,7 @@ function dashBuildKeyStatMovers(bakedKeyStat, leadIn) {
       if (!Number.isFinite(l12) || !Number.isFinite(baseV)) continue;
       movers.push({
         name: r.name || base.name,
+        dg_id: id,
         l12,
         base: baseV,
         delta: l12 - baseV,
@@ -33881,6 +35780,7 @@ function dashBuildKeyStatMovers(bakedKeyStat, leadIn) {
       if (!Number.isFinite(l12) || !Number.isFinite(base)) continue;
       movers.push({
         name: displayGolferName(p.player_name) || String(p.player_name || ""),
+        dg_id: id,
         l12,
         base,
         delta: l12 - base,
@@ -33899,6 +35799,31 @@ function dashBuildKeyStatMovers(bakedKeyStat, leadIn) {
       : `${label} is the strongest finish predictor here${Number.isFinite(r) ? ` (r=${r.toFixed(2)})` : ""} · L12 vs baseline.`,
     risers: movers.slice(0, 10),
     fallers: [...movers].reverse().slice(0, 10),
+  };
+}
+
+/** On fire = up vs baseline. Cold = down vs baseline. A 20-man field must not put negative changes on the hot side. */
+function dashSplitHotCold(rows) {
+  const seen = new Set();
+  const list = [];
+  for (const r of rows || []) {
+    const delta = num(r?.delta, NaN);
+    if (!Number.isFinite(delta)) continue;
+    const id = Math.round(num(r.dg_id ?? r.dgId ?? r.id, NaN));
+    const key = Number.isFinite(id) && id > 0 ? `id:${id}` : `n:${String(r.name || "").trim().toLowerCase()}`;
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    list.push(r);
+  }
+  return {
+    hot: list
+      .filter((r) => num(r.delta, 0) > 0.005)
+      .sort((a, b) => num(b.delta, 0) - num(a.delta, 0))
+      .slice(0, 10),
+    cold: list
+      .filter((r) => num(r.delta, 0) < -0.005)
+      .sort((a, b) => num(a.delta, 0) - num(b.delta, 0))
+      .slice(0, 10),
   };
 }
 
@@ -33929,6 +35854,7 @@ async function buildDashboardTab() {
       if (!Number.isFinite(l12)) continue;
       form.push({
         name: displayGolferName(p.player_name) || String(p.player_name || ""),
+        dg_id: id,
         l12,
         delta: Number.isFinite(base) ? l12 - base : l12,
         ott: num(p.sg_ott, NaN),
@@ -33963,28 +35889,34 @@ async function buildDashboardTab() {
       : "Course-success key stat — risers & fallers";
   }
   if (keySub) keySub.textContent = keyStat?.note || "Top predictor of finish at this venue · L12 vs baseline";
+  const deskPlayer = (r) => ({ text: r.name, player: { dg_id: r.dg_id ?? r.id, player_name: r.name, size: 28 } });
+  const deskSg = (v) => ({ text: deskFmtSg(v), cls: "num", heat: num(v, NaN) });
   paintDeskLeaderTable("dash-key-risers-table", keyStat?.risers || [], [
-    (r) => ({ text: r.name }),
-    (r) => ({ text: deskFmtSg(r.l12), cls: "num" }),
-    (r) => ({ text: deskFmtSg(r.base), cls: "num" }),
-    (r) => ({ text: deskFmtSg(r.delta), cls: "num" }),
+    deskPlayer,
+    (r) => deskSg(r.l12),
+    (r) => deskSg(r.base),
+    (r) => deskSg(r.delta),
   ]);
   paintDeskLeaderTable("dash-key-fallers-table", keyStat?.fallers || [], [
-    (r) => ({ text: r.name }),
-    (r) => ({ text: deskFmtSg(r.l12), cls: "num" }),
-    (r) => ({ text: deskFmtSg(r.base), cls: "num" }),
-    (r) => ({ text: deskFmtSg(r.delta), cls: "num" }),
+    deskPlayer,
+    (r) => deskSg(r.l12),
+    (r) => deskSg(r.base),
+    (r) => deskSg(r.delta),
   ]);
 
+  const formBoards = dashSplitHotCold([...(hot || []), ...(cold || [])]);
+  hot = formBoards.hot;
+  cold = formBoards.cold;
+
   paintDeskLeaderTable("dash-hot-table", hot.slice(0, 10), [
-    (r) => ({ text: r.name }),
-    (r) => ({ text: deskFmtSg(r.l12), cls: "num" }),
-    (r) => ({ text: deskFmtSg(r.delta), cls: "num" }),
+    deskPlayer,
+    (r) => deskSg(r.l12),
+    (r) => deskSg(r.delta),
   ]);
   paintDeskLeaderTable("dash-cold-table", cold.slice(0, 10), [
-    (r) => ({ text: r.name }),
-    (r) => ({ text: deskFmtSg(r.l12), cls: "num" }),
-    (r) => ({ text: deskFmtSg(r.delta), cls: "num" }),
+    deskPlayer,
+    (r) => deskSg(r.l12),
+    (r) => deskSg(r.delta),
   ]);
   paintDeskLeaderTable("dash-sg-table", sgCats, [
     (r) => ({ text: r.cat }),
@@ -33997,9 +35929,9 @@ async function buildDashboardTab() {
   if (typeTitle) typeTitle.textContent = typeLabel ? `This course type / surface — ${typeLabel}` : "This course type / surface";
   if (typeSub) typeSub.textContent = typeRows.length ? "" : "Open after week precompute for surface ranks.";
   paintDeskLeaderTable("dash-type-table", typeRows.slice(0, 12), [
-    (r) => ({ text: r.name }),
+    (r) => ({ text: r.name, player: { dg_id: r.dg_id ?? r.id, player_name: r.name, size: 28 } }),
     (r) => ({ text: r.label }),
-    (r) => ({ text: deskFmtSg(r.sg), cls: "num" }),
+    (r) => ({ text: deskFmtSg(r.sg), cls: "num", heat: num(r.sg, NaN) }),
     (r) => ({ text: r.n || "—", cls: "num" }),
   ]);
 
@@ -34432,7 +36364,10 @@ function researchBuildMarketBoostRows(baked, filteredRows, marketKey = researchI
     if (!proj) continue;
     const { muBase, muFilt } = researchMuPairForMarket(m, proj, base, fr);
     if (!Number.isFinite(muBase) || !Number.isFinite(muFilt)) continue;
-    const pick = chooseOuPropLineForProjection(m.market, proj, muBase, { dkOnly: true });
+    const pick = chooseOuPropLineForProjection(m.market, proj, muBase, {
+      dkOnly: false,
+      roundNum: getOuRound(),
+    });
     const line = num(pick?.line, NaN);
     const pBase = Number.isFinite(line) ? researchProbOverAtMu(m.market, proj, line, muBase) : NaN;
     const pFilt = Number.isFinite(line) ? researchProbOverAtMu(m.market, proj, line, muFilt) : NaN;
@@ -34734,7 +36669,7 @@ function paintResearchBoostTable(rows) {
     );
     const nm = document.createElement("span");
     nm.className = "research-golfer-name";
-    nm.textContent = r.name || "—";
+    nm.textContent = displayGolferName(r.name) || "—";
     tdG.appendChild(nm);
     tr.appendChild(tdG);
 
@@ -34873,7 +36808,7 @@ function researchPaintCountingTable(rows, baked) {
     );
     const nm = document.createElement("span");
     nm.className = "research-golfer-name";
-    nm.textContent = r.name || "—";
+    nm.textContent = displayGolferName(r.name) || "—";
     tdG.appendChild(nm);
     tr.appendChild(tdG);
     for (const m of metrics) {
@@ -35527,7 +37462,7 @@ function paintPlayerTrendsCards() {
     idBlock.className = "pt-card-id";
     const nm = document.createElement("div");
     nm.className = "pt-card-name";
-    nm.textContent = m.name;
+    nm.textContent = displayGolferName(m.name);
     idBlock.appendChild(nm);
     const sub = document.createElement("div");
     sub.className = "pt-card-sub";
@@ -35953,15 +37888,17 @@ function paintResearchFormTracker() {
   if (empty) empty.hidden = rows.length > 0;
 
   const byTrend = [...rows].filter((r) => Number.isFinite(r.trend)).sort((a, b) => b.trend - a.trend);
+  const formPlayer = (r) => ({ text: r.name, player: { dg_id: r.id ?? r.dg_id, player_name: r.name, size: 28 } });
+  const formSg = (v) => ({ text: deskFmtSg(v), cls: "num", heat: num(v, NaN) });
   paintDeskLeaderTable("research-form-up-table", byTrend.slice(0, 8), [
-    (r) => ({ text: r.name }),
-    (r) => ({ text: deskFmtSg(r.form), cls: "num" }),
-    (r) => ({ text: deskFmtSg(r.trend), cls: "num" }),
+    formPlayer,
+    (r) => formSg(r.form),
+    (r) => formSg(r.trend),
   ]);
   paintDeskLeaderTable("research-form-down-table", [...byTrend].reverse().slice(0, 8), [
-    (r) => ({ text: r.name }),
-    (r) => ({ text: deskFmtSg(r.form), cls: "num" }),
-    (r) => ({ text: deskFmtSg(r.trend), cls: "num" }),
+    formPlayer,
+    (r) => formSg(r.form),
+    (r) => formSg(r.trend),
   ]);
   const board = [...rows].sort((a, b) => b.form - a.form || b.trend - a.trend).slice(0, 20);
   paintDeskLeaderTable(
@@ -35969,127 +37906,668 @@ function paintResearchFormTracker() {
     board.map((r, i) => ({ ...r, rank: i + 1 })),
     [
       (r) => ({ text: String(r.rank), cls: "num" }),
-      (r) => ({ text: r.name }),
-      (r) => ({ text: deskFmtSg(r.form), cls: "num" }),
-      (r) => ({ text: deskFmtSg(r.trend), cls: "num" }),
-      (r) => ({ text: deskFmtSg(r.ott), cls: "num" }),
-      (r) => ({ text: deskFmtSg(r.app), cls: "num" }),
-      (r) => ({ text: deskFmtSg(r.arg), cls: "num" }),
-      (r) => ({ text: deskFmtSg(r.putt), cls: "num" }),
+      (r) => ({ text: r.name, player: { dg_id: r.id ?? r.dg_id, player_name: r.name, size: 28 } }),
+      (r) => ({ text: deskFmtSg(r.form), cls: "num", heat: num(r.form, NaN) }),
+      (r) => ({ text: deskFmtSg(r.trend), cls: "num", heat: num(r.trend, NaN) }),
+      (r) => ({ text: deskFmtSg(r.ott), cls: "num", heat: num(r.ott, NaN) }),
+      (r) => ({ text: deskFmtSg(r.app), cls: "num", heat: num(r.app, NaN) }),
+      (r) => ({ text: deskFmtSg(r.arg), cls: "num", heat: num(r.arg, NaN) }),
+      (r) => ({ text: deskFmtSg(r.putt), cls: "num", heat: num(r.putt, NaN) }),
     ],
   );
 }
 
-function researchDrawEdgeRows() {
-  const players = researchUniqueFieldPlayers();
-  const diffs = [];
-  const rows = [];
-  for (const p of players) {
-    const d = weatherDifficultyDeltaForProjectionRow(p);
-    if (!Number.isFinite(d)) continue;
-    diffs.push(d);
-    const b = researchPlayerFormBundle(p);
-    rows.push({
-      ...b,
-      difficulty: d,
-      tee: formatDgTeetimeEasternDisplay(playerDgTeetimeForRound(p)),
-      wave: String(p.dg_tee_wave || "").trim(),
-      form: researchFormValueForWindow(b, 24),
-    });
-  }
-  if (!rows.length) return { rows: [], meanD: NaN, am: null, pm: null };
-  const meanD = diffs.reduce((a, b) => a + b, 0) / diffs.length;
-  for (const r of rows) {
-    // Positive = easier than field (gains strokes from draw).
-    r.drawSg = -(r.difficulty - meanD);
-  }
-  rows.sort((a, b) => b.drawSg - a.drawSg);
-  const slots = DATA?.meta?.forecast_wave_slots || {};
-  const am = slots.morning || null;
-  const pm = slots.afternoon || null;
-  return { rows, meanD, am, pm };
+function researchAddDaysYmd(ymd, days) {
+  const m = String(ymd || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return "";
+  const dt = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + days));
+  const y = dt.getUTCFullYear();
+  const mo = String(dt.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(dt.getUTCDate()).padStart(2, "0");
+  return `${y}-${mo}-${d}`;
 }
 
-function paintResearchConditionsDraw() {
-  const { rows, am, pm } = researchDrawEdgeRows();
-  const empty = document.getElementById("research-cond-empty");
+function researchWeekdayName(ymd) {
+  const m = String(ymd || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return "";
+  const dt = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  return ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][dt.getUTCDay()] || "";
+}
+
+function researchHourClock(h) {
+  const ap = h >= 12 ? "pm" : "am";
+  let hr = h % 12;
+  if (hr === 0) hr = 12;
+  return `${hr}${ap}`;
+}
+
+function researchWaveWord(row, parts) {
+  const w = String(row?.dg_tee_wave || "").trim().toLowerCase();
+  if (w.includes("early")) return "early";
+  if (w.includes("late")) return "late";
+  if (w.includes("morning") || w === "am" || w === "a") return "morning";
+  if (w.includes("afternoon") || w === "pm" || w === "p") return "afternoon";
+  const hh = parts?.hh;
+  if (Number.isFinite(hh)) return hh < 12 ? "early" : "late";
+  return "";
+}
+
+function researchOppositeWave(word) {
+  if (word === "early") return "late";
+  if (word === "late") return "early";
+  if (word === "morning") return "afternoon";
+  if (word === "afternoon") return "morning";
+  return "";
+}
+
+function researchWaveDisplay(word) {
+  if (word === "early") return "Early";
+  if (word === "late") return "Late";
+  if (word === "morning") return "AM";
+  if (word === "afternoon") return "PM";
+  return "";
+}
+
+function researchTeeRecord(dgId, round) {
+  const id = Math.round(num(dgId, NaN));
+  const row = (DATA?.players || []).find((p) => Math.round(num(p.dg_id, NaN)) === id && samePlayerRound(p, round));
+  let tee = row ? String(row.dg_teetime_local || "").trim() : "";
+  let waveRaw = row ? String(row.dg_tee_wave || "") : "";
+  if (!tee && typeof fieldUpdatesTeetimeForDgRound === "function") {
+    const slot = fieldUpdatesTeetimeForDgRound(id, round);
+    if (slot?.teetime) {
+      tee = String(slot.teetime).trim();
+      waveRaw = waveRaw || String(slot.wave || "");
+    }
+  }
+  if (!tee && row) tee = playerDgTeetimeForRound(row);
+  const parts = parseDgTeetimeParts(tee);
+  if (!parts) return null;
+  const wave = researchWaveWord({ dg_tee_wave: waveRaw, dg_teetime_local: tee }, parts);
+  if (!wave) return null;
+  return { tee, ymd: parts.ymd, hh: parts.hh, mm: parts.mm, wave, inferred: false };
+}
+
+function researchMedianClock(records) {
+  const mins = (records || []).map((r) => r.hh * 60 + r.mm).filter((n) => Number.isFinite(n));
+  if (!mins.length) return null;
+  const med = medianFinite(mins);
+  if (!Number.isFinite(med)) return null;
+  return { hh: Math.floor(med / 60), mm: Math.round(med % 60) };
+}
+
+function researchHourlyIndexOnDay(hourly, ymd, hh, mm) {
+  if (!hourly?.time || !ymd || !Number.isFinite(hh)) return -1;
+  const tee = `${ymd} ${String(hh).padStart(2, "0")}:${String(mm ?? 0).padStart(2, "0")}`;
+  const ix = hourlyIndexForDgTeetime(hourly.time, tee);
+  if (ix < 0) return -1;
+  if (String(hourly.time[ix] || "").slice(0, 10) !== ymd) return -1;
+  return ix;
+}
+
+function researchSnapshotAtClock(hourly, ymd, clock) {
+  if (!clock) return null;
+  const ix = researchHourlyIndexOnDay(hourly, ymd, clock.hh, clock.mm);
+  if (ix < 0) return null;
+  return hourlySliceWeatherSnapshot(hourly, ix, 3);
+}
+
+const RESEARCH_DRAW_STROKES_PER_MPH = 0.12;
+const RESEARCH_DRAW_HOURS = [6, 8, 10, 12, 14, 16, 18];
+
+function researchTileClock(h) {
+  const ap = h >= 12 ? "p" : "a";
+  let hr = h % 12;
+  if (hr === 0) hr = 12;
+  return `${hr}${ap}`;
+}
+
+function researchClockCompact(mins) {
+  const hh = Math.floor(mins / 60);
+  const mm = Math.round(mins % 60);
+  const tee = `2000-01-01 ${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+  return formatDgTeetimeEasternDisplay(tee).toLowerCase().replace(/\s+/g, "");
+}
+
+function researchDirMean(degs) {
+  const vals = degs.filter((d) => Number.isFinite(d));
+  if (!vals.length) return NaN;
+  let x = 0;
+  let y = 0;
+  for (const d of vals) {
+    const r = (d * Math.PI) / 180;
+    x += Math.cos(r);
+    y += Math.sin(r);
+  }
+  let deg = (Math.atan2(y, x) * 180) / Math.PI;
+  if (deg < 0) deg += 360;
+  return deg;
+}
+
+function researchForecastBlocks(hourly, ymd) {
+  const blocks = [];
+  for (const hour of RESEARCH_DRAW_HOURS) {
+    const ix = researchHourlyIndexOnDay(hourly, ymd, hour, 0);
+    if (ix < 0) continue;
+    const end = Math.min(hourly.time.length, ix + 2);
+    const winds = [];
+    const gusts = [];
+    const dirs = [];
+    let rain = false;
+    for (let i = ix; i < end; i++) {
+      if (String(hourly.time[i] || "").slice(0, 10) !== ymd) break;
+      const w = num(hourly.windspeed_10m?.[i], NaN);
+      if (Number.isFinite(w)) winds.push(w);
+      const g = num(hourly.windgusts_10m?.[i], NaN);
+      if (Number.isFinite(g)) gusts.push(g);
+      const d = num(hourly.winddirection_10m?.[i], NaN);
+      if (Number.isFinite(d)) dirs.push(d);
+      if (num(hourly.precipitation_probability?.[i], 0) >= 40 || num(hourly.precipitation?.[i], 0) >= 0.2) rain = true;
+      const code = num(hourly.weathercode?.[i], NaN);
+      if (Number.isFinite(code) && code >= 51) rain = true;
+    }
+    if (!winds.length) continue;
+    blocks.push({
+      hour,
+      label: researchTileClock(hour),
+      wind: winds.reduce((a, b) => a + b, 0) / winds.length,
+      gust: gusts.length ? Math.max(...gusts) : NaN,
+      dir: researchDirMean(dirs),
+      rain,
+    });
+  }
+  return blocks;
+}
+
+function researchSpanWind(hourly, ymd, startMin, endMin) {
+  if (!Number.isFinite(startMin) || !Number.isFinite(endMin)) return NaN;
+  const h0 = Math.floor(startMin / 60);
+  const h1 = Math.floor(endMin / 60);
+  const winds = [];
+  for (let h = h0; h <= h1; h++) {
+    const ix = researchHourlyIndexOnDay(hourly, ymd, h, 0);
+    if (ix < 0) continue;
+    const w = num(hourly.windspeed_10m?.[ix], NaN);
+    if (Number.isFinite(w)) winds.push(w);
+  }
+  if (!winds.length) return NaN;
+  return winds.reduce((a, b) => a + b, 0) / winds.length;
+}
+
+function researchSignedStrokes(v) {
+  if (!Number.isFinite(v)) return "—";
+  const n = Math.round(v * 100) / 100;
+  const body = Math.abs(n).toFixed(2);
+  if (n > 0) return `+${body}`;
+  if (n < 0) return `−${body}`;
+  return "0.00";
+}
+
+function researchDrawStrokes(v) {
+  if (!Number.isFinite(v)) return "—";
+  const n = Math.round(v * 10) / 10;
+  const body = Math.abs(n).toFixed(1);
+  if (n > 0) return `+${body}`;
+  if (n < 0) return `−${body}`;
+  return "0.0";
+}
+
+function researchWindFill(mph) {
+  const t = Math.max(0, Math.min(1, num(mph, 0) / 16));
+  const light = 86 - t * 58;
+  return `hsl(158 ${36 + t * 16}% ${light}%)`;
+}
+
+function researchWindInk(mph) {
+  const t = Math.max(0, Math.min(1, num(mph, 0) / 16));
+  return t > 0.48 ? "#f4faf7" : "#12352c";
+}
+
+function researchBuildDrawBoard(hourly) {
+  const players = researchUniqueFieldPlayers();
+  const people = [];
+  let anyInferred = false;
+  for (const p of players) {
+    const id = Math.round(num(p.dg_id, NaN));
+    const r1 = researchTeeRecord(id, 1);
+    if (!r1) continue;
+    let r2 = researchTeeRecord(id, 2);
+    if (!r2) {
+      const wave = researchOppositeWave(r1.wave);
+      const ymd = researchAddDaysYmd(r1.ymd, 1);
+      if (!wave || !ymd) continue;
+      r2 = { tee: "", ymd, hh: NaN, mm: NaN, wave, inferred: true };
+      anyInferred = true;
+    }
+    people.push({ player: p, r1, r2 });
+  }
+  if (!people.length) return { status: "no-tees" };
+  if (!hourly?.time?.length) return { status: "no-forecast", people };
+
+  const day1 = people.map((p) => p.r1.ymd).sort()[0];
+  const day2 = people.map((p) => p.r2.ymd).sort()[0] || researchAddDaysYmd(day1, 1);
+  const spans = new Map();
+  for (const person of people) {
+    const mins = person.r1.hh * 60 + person.r1.mm;
+    if (!Number.isFinite(mins)) continue;
+    let span = spans.get(person.r1.wave);
+    if (!span) spans.set(person.r1.wave, { start: mins, end: mins });
+    else {
+      span.start = Math.min(span.start, mins);
+      span.end = Math.max(span.end, mins);
+    }
+  }
+  const windCache = new Map();
+  const windFor = (ymd, wave) => {
+    const key = `${ymd}|${wave}`;
+    if (windCache.has(key)) return windCache.get(key);
+    const span = spans.get(wave);
+    const w = span ? researchSpanWind(hourly, ymd, span.start, span.end) : NaN;
+    windCache.set(key, w);
+    return w;
+  };
+
+  const day2Ready = people.every((p) => Number.isFinite(windFor(p.r2.ymd, p.r2.wave)));
+  const scored = [];
+  for (const person of people) {
+    const w1 = windFor(person.r1.ymd, person.r1.wave);
+    const w2 = day2Ready ? windFor(person.r2.ymd, person.r2.wave) : NaN;
+    if (!Number.isFinite(w1) && !Number.isFinite(w2)) continue;
+    const total = (Number.isFinite(w1) ? w1 : 0) + (Number.isFinite(w2) ? w2 : 0);
+    scored.push({ ...person, total });
+  }
+  if (!scored.length) return { status: "no-hours", day1, day2, people };
+
+  const mean = scored.reduce((a, p) => a + p.total, 0) / scored.length;
+  for (const person of scored) person.edge = -(person.total - mean) * RESEARCH_DRAW_STROKES_PER_MPH;
+
+  const formRank = new Map();
+  const ranked = players
+    .map((p) => {
+      const b = researchPlayerFormBundle(p);
+      return { id: Math.round(num(p.dg_id, NaN)), form: researchFormValueForWindow(b, 24), name: b.name };
+    })
+    .filter((r) => Number.isFinite(r.form))
+    .sort((a, b) => b.form - a.form);
+  ranked.forEach((r, i) => formRank.set(r.id, { rank: i + 1, form: r.form, name: r.name }));
+
+  const groups = new Map();
+  for (const person of scored) {
+    const key = `${person.r1.wave}|${person.r2.wave}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(person);
+  }
+  const sides = [];
+  for (const [key, members] of groups) {
+    const [w1, w2] = key.split("|");
+    const edge = members.reduce((a, p) => a + p.edge, 0) / members.length;
+    const label = `${researchWaveDisplay(w1)}–${researchWaveDisplay(w2)}`;
+    const day1Name = researchWeekdayName(day1);
+    const day2Name = researchWeekdayName(day2);
+    sides.push({
+      key,
+      w1,
+      w2,
+      label,
+      edge,
+      members,
+      blurb: `${researchWaveDisplay(w1)} ${day1Name}, ${researchWaveDisplay(w2).toLowerCase()} ${day2Name}`,
+    });
+  }
+  sides.sort((a, b) => b.edge - a.edge);
+
+  const waveMarks = [...spans.entries()]
+    .map(([wave, span]) => ({
+      wave,
+      label: researchWaveDisplay(wave),
+      startMin: span.start,
+      endMin: span.end,
+      windByDay: Object.fromEntries(
+        [day1, day2].filter(Boolean).map((ymd) => [ymd, windFor(ymd, wave)]),
+      ),
+    }))
+    .sort((a, b) => a.startMin - b.startMin);
+  const easierWave =
+    waveMarks.length >= 2
+      ? [...waveMarks].sort((a, b) => {
+          const aw = (num(a.windByDay[day1], 0) + (day2Ready ? num(a.windByDay[day2], 0) : 0));
+          const bw = (num(b.windByDay[day1], 0) + (day2Ready ? num(b.windByDay[day2], 0) : 0));
+          return aw - bw;
+        })[0].wave
+      : "";
+  const roundYmds = new Set([day1, day2].filter(Boolean));
+  const days = [0, 1, 2, 3]
+    .map((n) => researchAddDaysYmd(day1, n))
+    .filter(Boolean)
+    .map((ymd) => ({
+      ymd,
+      name: researchWeekdayName(ymd),
+      short: researchWeekdayName(ymd).slice(0, 3),
+      roundDay: roundYmds.has(ymd),
+      blocks: researchForecastBlocks(hourly, ymd),
+    }))
+    .filter((day) => day.blocks.length);
+  let windiest = null;
+  for (const day of days) {
+    if (!day.roundDay) continue;
+    for (const block of day.blocks) {
+      if (!windiest || block.wind > windiest.wind) windiest = { ...block, day: day.name };
+    }
+  }
+
+  return {
+    status: sides.length >= 2 ? "ok" : "one-wave",
+    day1,
+    day2,
+    day2Ready,
+    anyInferred,
+    days,
+    waveMarks,
+    easierWave,
+    windiest,
+    sides,
+    formRank,
+    course:
+      formatCourseNameForDisplay(String(DATA?.meta?.course_used || DATA?.course_used || "").trim()) || "this course",
+  };
+}
+
+let RESEARCH_COND_PAINT_GEN = 0;
+
+function researchPaintDrawSide(parent, side, formRank, kickerText, tone) {
+  const card = document.createElement("div");
+  card.className = `research-cond-card${tone === "good" ? " is-good" : tone === "bad" ? " is-tough" : ""}`;
+  const head = document.createElement("div");
+  head.className = "research-cond-card-head";
+  const titles = document.createElement("div");
+  const kicker = document.createElement("div");
+  kicker.className = "research-cond-side-kicker";
+  kicker.textContent = kickerText;
+  const blurb = document.createElement("div");
+  blurb.className = "research-cond-side-sub";
+  blurb.textContent = side.blurb;
+  titles.append(kicker, blurb);
+  const scoreWrap = document.createElement("div");
+  scoreWrap.className = "research-cond-score-wrap";
+  const score = document.createElement("div");
+  score.className = `research-cond-card-score${tone === "good" ? " is-good" : tone === "bad" ? " is-bad" : ""}`;
+  score.textContent = researchDrawStrokes(side.edge);
+  const scoreLab = document.createElement("div");
+  scoreLab.className = "research-cond-side-sub";
+  scoreLab.textContent = "strokes vs field";
+  scoreWrap.append(score, scoreLab);
+  head.append(titles, scoreWrap);
+  card.appendChild(head);
+  const shown = [...side.members].sort((a, b) => {
+    const fa = formRank.get(Math.round(num(a.player.dg_id, NaN)))?.form;
+    const fb = formRank.get(Math.round(num(b.player.dg_id, NaN)))?.form;
+    const aOk = Number.isFinite(fa);
+    const bOk = Number.isFinite(fb);
+    if (aOk && bOk && fb !== fa) return fb - fa;
+    if (aOk !== bOk) return aOk ? -1 : 1;
+    return String(a.player.player_name || "").localeCompare(String(b.player.player_name || ""));
+  });
+  for (const person of shown.slice(0, 16)) {
+    const id = Math.round(num(person.player.dg_id, NaN));
+    const meta = formRank.get(id);
+    const name = meta?.name || displayGolferName(person.player.player_name || "") || person.player.player_name || "";
+    const row = document.createElement("div");
+    row.className = "research-cond-player";
+    const nameEl = document.createElement("div");
+    nameEl.className = "research-cond-player-name";
+    nameEl.textContent = name;
+    if (meta) {
+      const rank = document.createElement("span");
+      rank.className = "research-cond-player-meta";
+      rank.textContent = ` #${meta.rank} form`;
+      nameEl.appendChild(rank);
+    }
+    const teeEl = document.createElement("div");
+    teeEl.className = "research-cond-player-meta";
+    const day = researchWeekdayName(person.r1.ymd).slice(0, 3);
+    const tee = formatDgTeetimeEasternDisplay(person.r1.tee).toLowerCase().replace(/\s+/g, "");
+    teeEl.textContent = `${day} ${tee}`;
+    row.append(nameEl, teeEl);
+    card.appendChild(row);
+  }
+  parent.appendChild(card);
+}
+
+async function paintResearchConditionsDraw() {
+  const gen = ++RESEARCH_COND_PAINT_GEN;
+  const headline = document.getElementById("research-cond-headline");
   const lede = document.getElementById("research-cond-lede");
-  const kpis = document.getElementById("research-cond-kpis");
-  const waves = document.getElementById("research-cond-waves");
-  if (empty) empty.hidden = rows.length > 0;
+  const meta = document.getElementById("research-cond-meta");
+  const grid = document.getElementById("research-cond-grid");
+  const legend = document.getElementById("research-cond-legend");
+  const sides = document.getElementById("research-cond-sides");
+  const empty = document.getElementById("research-cond-empty");
+  const note = document.getElementById("research-cond-note");
+  const who = document.getElementById("research-cond-who");
+  const title = document.getElementById("research-cond-title");
+  const course =
+    formatCourseNameForDisplay(String(DATA?.meta?.course_used || DATA?.course_used || "").trim()) || "this course";
+  const event = String(DATA?.meta?.event_name || DATA?.event_name || "").trim();
+  if (title) title.textContent = event ? `${event} conditions & draw` : "Conditions & the draw";
+  if (meta) meta.textContent = course;
+  if (headline) headline.textContent = "";
+  if (grid) grid.replaceChildren();
+  if (legend) legend.replaceChildren();
+  if (sides) sides.replaceChildren();
+  if (note) note.textContent = "";
+  if (who) who.hidden = true;
 
-  const amD = am ? weatherDifficultyDeltaFromSnapshot(am) : NaN;
-  const pmD = pm ? weatherDifficultyDeltaFromSnapshot(pm) : NaN;
-  const waveGap = Number.isFinite(amD) && Number.isFinite(pmD) ? pmD - amD : NaN;
-  if (lede) {
-    if (Number.isFinite(waveGap) && Math.abs(waveGap) >= 0.05) {
-      const fav = waveGap > 0 ? "AM" : "PM";
-      lede.textContent = `The ${fav} wave looks about ${Math.abs(waveGap).toFixed(1)} strokes easier on your weather model for this round.`;
+  const coords = courseCoordinatesFromMeta();
+  if (!coords) {
+    if (empty) {
+      empty.hidden = false;
+      empty.textContent = `${course} has no forecast location yet, so the draw cannot be scored.`;
+    }
+    if (lede) lede.textContent = "Add a venue location to score the Thursday–Friday wave rotation.";
+    return;
+  }
+  if (lede) lede.textContent = "Loading the venue forecast…";
+  if (empty) empty.hidden = true;
+  const needTees = !researchUniqueFieldPlayers().some((p) =>
+    researchTeeRecord(Math.round(num(p.dg_id, NaN)), 1),
+  );
+  const teePromise = needTees ? fetchAndMergeFieldTeeTimes({ force: true }) : Promise.resolve(0);
+  const [hourly] = await Promise.all([ensureOpenMeteoHourly(), teePromise]);
+  if (gen !== RESEARCH_COND_PAINT_GEN) return;
+
+  const board = researchBuildDrawBoard(hourly);
+  if (board.status === "no-tees") {
+    if (empty) {
+      empty.hidden = false;
+      empty.textContent = "Tee times are still to come, so the draw cannot be scored.";
+    }
+    if (lede) lede.textContent = "The first two rounds split the field into waves once tee times are posted.";
+    return;
+  }
+  if (board.status === "no-forecast" || board.status === "no-hours") {
+    if (empty) {
+      empty.hidden = false;
+      empty.textContent = "The venue forecast did not load, so the draw cannot be scored.";
+    }
+    if (lede) lede.textContent = `The forecast for ${course} is unavailable right now.`;
+    return;
+  }
+
+  if (grid && board.days) {
+    const timelineStart = RESEARCH_DRAW_HOURS[0] * 60;
+    const timelineSpan = 14 * 60;
+    for (const day of board.days) {
+      const dayEl = document.createElement("div");
+      dayEl.className = "research-cond-day";
+      const lab = document.createElement("div");
+      lab.className = "research-cond-day-lab";
+      lab.textContent = day.short || day.name || day.ymd;
+      const track = document.createElement("div");
+      track.className = "research-cond-day-track";
+      const blocks = document.createElement("div");
+      blocks.className = "research-cond-blocks";
+      for (const block of day.blocks) {
+        const slot = document.createElement("div");
+        slot.className = "research-cond-slot";
+        const slotLab = document.createElement("div");
+        slotLab.className = "research-cond-slot-lab";
+        slotLab.textContent = block.label;
+        const cell = document.createElement("div");
+        cell.className = `research-cond-block${block.rain ? " is-rain" : ""}`;
+        cell.style.background = researchWindFill(block.wind);
+        cell.style.color = researchWindInk(block.wind);
+        const gustTxt = Number.isFinite(block.gust) ? `gust ${Math.round(block.gust)}` : "";
+        cell.title = [`${Math.round(block.wind)} mph`, gustTxt, block.rain ? "Rain" : ""].filter(Boolean).join(" · ");
+        const top = document.createElement("div");
+        top.className = "research-cond-block-top";
+        if (Number.isFinite(block.dir)) {
+          const arrow = document.createElement("i");
+          arrow.className = "research-cond-arrow";
+          arrow.style.transform = `rotate(${Math.round(block.dir + 180)}deg)`;
+          arrow.title = "Wind direction";
+          top.appendChild(arrow);
+        }
+        const wind = document.createElement("div");
+        wind.className = "research-cond-block-wind";
+        wind.textContent = String(Math.round(block.wind));
+        top.appendChild(wind);
+        const gust = document.createElement("div");
+        gust.className = "research-cond-block-gust";
+        gust.textContent = block.rain ? `${gustTxt} · rain` : gustTxt;
+        cell.append(top, gust);
+        slot.append(slotLab, cell);
+        blocks.appendChild(slot);
+      }
+      track.appendChild(blocks);
+      if (day.roundDay && board.waveMarks?.length) {
+        const bars = document.createElement("div");
+        bars.className = "research-cond-wavebars";
+        for (const mark of board.waveMarks) {
+          const wind = num(mark.windByDay?.[day.ymd], NaN);
+          const bar = document.createElement("div");
+          const calmerBothDays = (board.waveMarks || []).every((other) => {
+            if (other.wave === mark.wave) return true;
+            return [board.day1, board.day2].filter(Boolean).every((ymd) => {
+              const mine = num(mark.windByDay?.[ymd], NaN);
+              const theirs = num(other.windByDay?.[ymd], NaN);
+              return Number.isFinite(mine) && Number.isFinite(theirs) && mine + 0.4 < theirs;
+            });
+          });
+          bar.className = `research-cond-wavebar${calmerBothDays ? " is-easier" : ""}`;
+          const left = Math.max(0, Math.min(92, ((mark.startMin - timelineStart) / timelineSpan) * 100));
+          bar.style.marginLeft = `${left}%`;
+          const mph = Number.isFinite(wind) ? `${Math.round(wind)} mph` : "";
+          bar.textContent = `${mark.label} · ${researchClockCompact(mark.startMin)}–${researchClockCompact(mark.endMin)}${mph ? ` · ${mph}` : ""}`;
+          bars.appendChild(bar);
+        }
+        track.appendChild(bars);
+      }
+      dayEl.append(lab, track);
+      grid.appendChild(dayEl);
+    }
+  }
+  if (legend) {
+    const calm = document.createElement("span");
+    calm.innerHTML = `<i class="research-cond-swatch" style="background:${researchWindFill(3)}"></i> Calm`;
+    const windy = document.createElement("span");
+    windy.innerHTML = `<i class="research-cond-swatch" style="background:${researchWindFill(16)}"></i> 16+ mph`;
+    const easier = document.createElement("span");
+    easier.innerHTML = `<i class="research-cond-swatch research-cond-swatch-wave"></i> Easier wave`;
+    const rain = document.createElement("span");
+    rain.innerHTML = `<i class="research-cond-swatch" style="background:${researchWindFill(8)};box-shadow:inset 0 -3px 0 #60a5fa"></i> Rain`;
+    legend.append(calm, windy, easier, rain);
+    const weekend = document.createElement("span");
+    weekend.textContent = "Weekend tee times go by score, so Saturday and Sunday have no fixed waves.";
+    legend.appendChild(weekend);
+  }
+
+  const good = board.sides[0];
+  const bad = board.sides[1];
+  const gap = good && bad ? good.edge - bad.edge : NaN;
+  const even = !Number.isFinite(gap) || Math.abs(gap) < 0.05;
+  const day1Name = researchWeekdayName(board.day1);
+  const day2Name = researchWeekdayName(board.day2);
+  const waveMph = (mark, ymd) => {
+    const w = num(mark?.windByDay?.[ymd], NaN);
+    return Number.isFinite(w) ? Math.round(w) : NaN;
+  };
+  if (headline) {
+    if (board.status === "one-wave" || !bad) {
+      headline.textContent = "The field is on one wave for the opening rounds.";
+    } else if (even) {
+      headline.textContent = "The two draws look about even.";
     } else {
-      lede.textContent =
-        "Forecast difficulty by tee time from your weather model — who gets the easier start.";
+      headline.textContent = `The ${good.label} draw looks about ${Math.abs(gap).toFixed(1)} strokes easier.`;
     }
   }
-
-  if (kpis) {
-    kpis.replaceChildren();
-    const mk = (lab, val, sub) => {
-      const d = document.createElement("div");
-      d.className = "research-cond-kpi";
-      d.innerHTML = `<div class="research-cond-kpi-lab">${escapeHtmlText(lab)}</div>
-        <div class="research-cond-kpi-val">${escapeHtmlText(val)}</div>
-        <div class="research-cond-kpi-sub">${escapeHtmlText(sub || "")}</div>`;
-      kpis.appendChild(d);
-    };
-    mk(
-      "Wave gap",
-      Number.isFinite(waveGap) ? `${waveGap > 0 ? "AM +" : "PM +"}${Math.abs(waveGap).toFixed(2)} SG` : "—",
-      "Easier wave vs the other",
+  if (lede) {
+    const bits = [];
+    bits.push(
+      `Each square is two hours at ${board.course || course}. The number is the wind and the line under it is the gust. Darker squares are windier.`,
     );
-    mk(
-      "Field with tee weather",
-      String(rows.length),
-      "Players with a forecast at tee time",
+    if (board.windiest) {
+      const gustBit = Number.isFinite(board.windiest.gust)
+        ? `, with gusts to ${Math.round(board.windiest.gust)}`
+        : "";
+      bits.push(
+        `The windiest stretch of the first two days looks like ${board.windiest.day} ${researchHourClock(board.windiest.hour)}–${researchHourClock(board.windiest.hour + 2)}, around ${Math.round(board.windiest.wind)} mph${gustBit}.`,
+      );
+    }
+    bits.push(
+      `Each extra mph of wind one wave faces costs about ${RESEARCH_DRAW_STROKES_PER_MPH.toFixed(2)} strokes.`,
     );
-    const spread =
-      rows.length >= 2 ? rows[0].drawSg - rows[rows.length - 1].drawSg : NaN;
-    mk(
-      "Draw spread",
-      Number.isFinite(spread) ? `${spread.toFixed(2)} SG` : "—",
-      "Best draw − toughest draw",
-    );
+    if (good && bad && !even) {
+      const span = board.day2Ready ? `${day1Name} and ${day2Name}` : day1Name;
+      bits.push(
+        `The ${good.label} side gains about ${Math.abs(good.edge).toFixed(1)} strokes on the field over ${span}.`,
+      );
+    } else if (board.waveMarks?.length >= 2) {
+      const a = board.waveMarks[0];
+      const b = board.waveMarks[1];
+      const a1 = waveMph(a, board.day1);
+      const b1 = waveMph(b, board.day1);
+      if (Number.isFinite(a1) && Number.isFinite(b1)) {
+        bits.push(
+          `${a.label} and ${b.label.toLowerCase()} both tee into about ${a1 === b1 ? `${a1} mph` : `${a1} and ${b1} mph`}, so neither side gains on the field.`,
+        );
+      }
+    }
+    lede.textContent = bits.join(" ");
   }
-
-  if (waves) {
-    waves.replaceChildren();
-    const paintWave = (label, snap, diff, tough) => {
-      const d = document.createElement("div");
-      d.className = `research-cond-wave${tough ? " is-tough" : ""}`;
-      const compact = formatWeatherSnapshotCompact(snap) || "No forecast slot";
-      d.innerHTML = `<div class="research-cond-kpi-lab">${escapeHtmlText(label)}</div>
-        <div class="research-cond-kpi-val">${Number.isFinite(diff) ? `${diff >= 0 ? "+" : ""}${diff.toFixed(2)} diff` : "—"}</div>
-        <div class="research-cond-kpi-sub">${escapeHtmlText(compact)}</div>`;
-      waves.appendChild(d);
-    };
-    if (am || pm) {
-      const amTougher = Number.isFinite(amD) && Number.isFinite(pmD) ? amD > pmD : false;
-      paintWave("Morning wave", am, amD, amTougher);
-      paintWave("Afternoon wave", pm, pmD, !amTougher && Number.isFinite(pmD));
+  if (who) {
+    who.hidden = !(good && bad);
+    who.textContent = good && bad && !even ? "Who has the good draw" : "Thursday and Friday waves";
+  }
+  const drawSub = document.getElementById("research-cond-draw-sub");
+  if (drawSub) {
+    drawSub.textContent = "Strokes gained or lost against the field over the first two rounds, from the wind at each wave’s tee times.";
+  }
+  if (sides && good && bad) {
+    if (even) {
+      researchPaintDrawSide(sides, good, board.formRank, good.label, "");
+      researchPaintDrawSide(sides, bad, board.formRank, bad.label, "");
+    } else {
+      researchPaintDrawSide(sides, good, board.formRank, `Good draw · ${good.label}`, "good");
+      researchPaintDrawSide(sides, bad, board.formRank, `Tough draw · ${bad.label}`, "bad");
     }
   }
-
-  paintDeskLeaderTable("research-draw-good-table", rows.slice(0, 10), [
-    (r) => ({ text: r.name }),
-    (r) => ({ text: r.tee || "—" }),
-    (r) => ({ text: deskFmtSg(r.drawSg), cls: "num" }),
-    (r) => ({ text: deskFmtSg(r.form), cls: "num" }),
-  ]);
-  paintDeskLeaderTable("research-draw-bad-table", [...rows].reverse().slice(0, 10), [
-    (r) => ({ text: r.name }),
-    (r) => ({ text: r.tee || "—" }),
-    (r) => ({ text: deskFmtSg(r.drawSg), cls: "num" }),
-    (r) => ({ text: deskFmtSg(r.form), cls: "num" }),
-  ]);
+  if (note) {
+    const lines = [];
+    if (board.anyInferred) {
+      lines.push(
+        `${day2Name || "Friday"} tee times are still to come. This board treats that round as the opposite wave.`,
+      );
+    }
+    if (!board.day2Ready) {
+      lines.push(`${day2Name || "The second round"} is outside the current forecast, so the number uses ${day1Name || "the first round"} only.`);
+    }
+    lines.push("Forecast from Open-Meteo. Tee times from DataGolf.");
+    note.textContent = lines.join(" ");
+  }
+  if (empty) {
+    empty.hidden = true;
+    empty.textContent = "";
+  }
 }
 
 function researchTrendsSkillRows() {
@@ -36202,10 +38680,10 @@ function paintResearchLeaderboardTrends() {
     fieldRows.slice(0, 25).map((r, i) => ({ ...r, rank: i + 1 })),
     [
       (r) => ({ text: String(r.rank), cls: "num" }),
-      (r) => ({ text: r.name }),
-      (r) => ({ text: deskFmtSg(r.skill), cls: "num" }),
-      (r) => ({ text: deskFmtSg(r.form), cls: "num" }),
-      (r) => ({ text: deskFmtSg(r.muSg), cls: "num" }),
+      (r) => ({ text: r.name, player: { dg_id: r.id ?? r.dg_id, player_name: r.name, size: 28 } }),
+      (r) => ({ text: deskFmtSg(r.skill), cls: "num", heat: num(r.skill, NaN) }),
+      (r) => ({ text: deskFmtSg(r.form), cls: "num", heat: num(r.form, NaN) }),
+      (r) => ({ text: deskFmtSg(r.muSg), cls: "num", heat: num(r.muSg, NaN) }),
     ],
   );
 }
@@ -36225,7 +38703,7 @@ function researchShowView(view) {
   if (label) {
     if (v === "players") label.textContent = "Player trends — rolling / YTD / course hit rates";
     else if (v === "form") label.textContent = "Form tracker — who’s playing well in this field";
-    else if (v === "conditions") label.textContent = "Conditions & draw — weather model by tee wave";
+    else if (v === "conditions") label.textContent = "Conditions & draw — Thursday–Friday wave rotation";
     else if (v === "trends") label.textContent = "Leaderboard trends — skills that separate finishes here";
     else label.textContent = "Counting rates & condition impact on markets";
   }
@@ -36242,7 +38720,7 @@ async function paintResearchAnalyticsViews() {
   await ensurePropsRhBootstrap().catch(() => null);
   await ensureOuRhStatsLoaded().catch(() => null);
   paintResearchFormTracker();
-  paintResearchConditionsDraw();
+  await paintResearchConditionsDraw();
   paintResearchLeaderboardTrends();
 }
 
@@ -36313,7 +38791,8 @@ async function buildResearchTab() {
 }
 
 function showHomeView() {
-  document.documentElement.classList.remove("cks-theme", "cb-theme");
+  document.documentElement.classList.add("cks-theme");
+  document.documentElement.classList.remove("cb-theme");
   document.querySelectorAll(".tabs .tab").forEach((b) => {
     b.classList.remove("active");
     b.setAttribute("aria-selected", "false");
@@ -36351,7 +38830,7 @@ function showAppTab(tab) {
   if (tab === "course-fit" || tab === "course-breakdown") tab = "course";
 
   setToolsChromeVisible(true);
-  document.documentElement.classList.toggle("cks-theme", deskThemeTabs().has(tab));
+  document.documentElement.classList.add("cks-theme");
   document.documentElement.classList.toggle("cb-theme", tab === "course");
   const btn = document.querySelector(`.tabs .tab[data-tab="${tab}"]`);
   document.querySelectorAll(".tabs .tab").forEach((b) => {
@@ -36390,7 +38869,7 @@ function showAppTab(tab) {
     requestAnimationFrame(() => buildEvTable());
   }
   if (tab === "matchups") {
-    requestAnimationFrame(() => buildMatchupsTable());
+    requestAnimationFrame(() => buildPlayerComparison());
   }
   if (tab === "hole-board") {
     requestAnimationFrame(() => void buildHoleBoardTab());

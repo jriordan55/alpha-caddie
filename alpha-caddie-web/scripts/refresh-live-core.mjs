@@ -130,6 +130,18 @@ async function mirrorPublishArtifacts() {
       path.join(destDir, "app_week_precompute-euro-b.json"),
     ],
     [
+      path.join(WEB_ROOT, "data", "player_trends_slim.json"),
+      path.join(destDir, "player_trends_slim.json"),
+    ],
+    [
+      path.join(WEB_ROOT, "data", "player_trends_slim-euro.json"),
+      path.join(destDir, "player_trends_slim-euro.json"),
+    ],
+    [
+      path.join(WEB_ROOT, "data", "player_trends_slim-euro-b.json"),
+      path.join(destDir, "player_trends_slim-euro-b.json"),
+    ],
+    [
       path.join(WEB_ROOT, "paper-book", "paper-book-lines.json"),
       path.join(REPO_ROOT, "website", "public", "paper-book", "paper-book-lines.json"),
     ],
@@ -291,6 +303,9 @@ if (!envTruthy("GOLF_REFRESH_LIVE_SKIP_HISTORY_SHARDS", false)) {
   run("patch-current-event-history-shards.mjs", "Patch live rows into field history shards", tourArtifactEnv(), softOpt);
   run("rebuild-field-season-bundle.mjs", "Rebuild field-{year}.json for Trends", tourArtifactEnv(), softOpt);
   run("build-ou-season-avgs.mjs", "Slim season avgs for Round projections Average column", tourArtifactEnv(), softOpt);
+  run("build-player-trends-slim.mjs", "Slim Player Trends (PGA)", {}, { ...softOpt, args: ["--tour=pga"] });
+  run("build-player-trends-slim.mjs", "Slim Player Trends (DP World A)", {}, { ...softOpt, args: ["--tour=euro"] });
+  run("build-player-trends-slim.mjs", "Slim Player Trends (DP World B)", {}, { ...softOpt, args: ["--tour=euro", "--slot=b"] });
 }
 
 run(

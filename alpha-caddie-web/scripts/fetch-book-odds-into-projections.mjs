@@ -56,6 +56,7 @@ import {
   titleTokenOverlapRatio,
   tokenizeEventTitle,
 } from "./dg-events-align.mjs";
+import { applyBookScreenMarkets } from "./book-screen-markets.mjs";
 import { fetchDataGolfOutrightsApi } from "./datagolf-outrights-api.mjs";
 import { fetchSportsbookOutrightsFromUrls } from "./sportsbook-outrights-scraper.mjs";
 import { appendDkRoundProjectionAuditCsv } from "./export-dk-round-model-audit-csv.mjs";
@@ -388,6 +389,21 @@ async function main() {
       stale_cleared: true,
       note: `DataGolf still returned ${mev}; cleared so Odds Screen does not show last week`,
     };
+  }
+
+  try {
+    console.log("Fetching Odds Screen markets from round-projection books (FanDuel, Onyx, Courtside, Kalshi)…");
+    const screen = await applyBookScreenMarkets({
+      outrights,
+      matchups,
+      payload,
+      tour: tourForFeeds,
+    });
+    outrights = screen.outrights || outrights;
+    matchups = screen.matchups || matchups;
+    for (const msg of screen.logs || []) console.log("[book-screen]", msg);
+  } catch (e) {
+    console.warn("[book-screen] skipped:", e.message || e);
   }
 
   const next = {

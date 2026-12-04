@@ -6,7 +6,7 @@
  * Env:
  *   GOLF_SKIP_UD_HOLE=1 — skip
  *   UD_SPORT_ID — default PGA
- *   UD_API_BASE — default https://api.underdogfantasy.com/beta/v5
+ *   UD_API_BASE — default https://api.underdogfantasy.com/v1
  *   UD_TARGET_ROUND — override round filter
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
@@ -31,7 +31,7 @@ const OUT = join(WEB, "data", "ud_hole_props.json");
 
 const UD_SPORT_ID = String(process.env.UD_SPORT_ID || "PGA").trim() || "PGA";
 const UD_API_BASE = String(
-  process.env.UD_API_BASE || "https://api.underdogfantasy.com/beta/v5",
+  process.env.UD_API_BASE || "https://api.underdogfantasy.com/v1",
 ).replace(/\/$/, "");
 
 const FETCH_HEADERS = {

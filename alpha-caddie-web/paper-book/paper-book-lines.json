@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T03:30:06.224Z",
+  "updated_at": "2026-12-04T04:22:40.808Z",
   "event_name": "Hero World Challenge",
   "round": 2,
   "round_label": "R2 — Friday (auto, America/New_York)",
@@ -8,25 +8,25 @@
       "cards": [],
       "fetchError": "",
       "count": 0,
-      "fetchedAt": "2026-12-04T03:30:06.224Z"
+      "fetchedAt": "2026-12-04T04:22:40.808Z"
     },
     "prizepicks": {
       "cards": [],
       "fetchError": "PrizePicks partner API does not expose per-pick posted odds for standard lines",
       "count": 0,
-      "fetchedAt": "2026-12-04T03:30:06.225Z"
+      "fetchedAt": "2026-12-04T04:22:40.809Z"
     },
     "sleeper": {
       "cards": [],
       "fetchError": "Book API timed out — try again",
       "count": 0,
-      "fetchedAt": "2026-12-04T03:30:06.226Z"
+      "fetchedAt": "2026-12-04T04:22:40.809Z"
     },
     "underdog": {
       "cards": [],
       "fetchError": "Underdog API HTTP 426",
       "count": 0,
-      "fetchedAt": "2026-12-04T03:30:18.254Z"
+      "fetchedAt": "2026-12-04T04:22:52.820Z"
     },
     "kalshi": {
       "cards": [
@@ -38,24 +38,24 @@
           "playerName": "Bhatia, Akshay",
           "market": "Total score",
           "line": 70.5,
-          "overOdds": -106,
-          "underOdds": 106,
+          "overOdds": -127,
+          "underOdds": 127,
           "overBookOdds": {
             "kind": "american",
-            "raw": -106,
-            "display": "-106"
+            "raw": -127,
+            "display": "-127"
           },
           "underBookOdds": {
             "kind": "american",
-            "raw": 106,
-            "display": "+106"
+            "raw": 127,
+            "display": "+127"
           },
-          "overPayoutMultiplier": 1.9433962264150944,
-          "underPayoutMultiplier": 2.06,
+          "overPayoutMultiplier": 1.7874015748031495,
+          "underPayoutMultiplier": 2.27,
           "oddsSource": "book_api_live",
           "bookId": "kalshi",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
         },
         {
           "cardKey": "13872|Total score",
@@ -65,24 +65,24 @@
           "playerName": "Bradley, Keegan",
           "market": "Total score",
           "line": 70.5,
-          "overOdds": 108,
-          "underOdds": -108,
+          "overOdds": 102,
+          "underOdds": -102,
           "overBookOdds": {
             "kind": "american",
-            "raw": 108,
-            "display": "+108"
+            "raw": 102,
+            "display": "+102"
           },
           "underBookOdds": {
             "kind": "american",
-            "raw": -108,
-            "display": "-108"
+            "raw": -102,
+            "display": "-102"
           },
-          "overPayoutMultiplier": 2.08,
-          "underPayoutMultiplier": 1.925925925925926,
+          "overPayoutMultiplier": 2.02,
+          "underPayoutMultiplier": 1.9803921568627452,
           "oddsSource": "book_api_live",
           "bookId": "kalshi",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
         },
         {
           "cardKey": "29197|Total score",
@@ -90,6 +90,141 @@
           "round": 2,
           "dg_id": 29197,
           "playerName": "Brennan, Michael",
+          "market": "Total score",
+          "line": 70.5,
+          "overOdds": 120,
+          "underOdds": -120,
+          "overBookOdds": {
+            "kind": "american",
+            "raw": 120,
+            "display": "+120"
+          },
+          "underBookOdds": {
+            "kind": "american",
+            "raw": -120,
+            "display": "-120"
+          },
+          "overPayoutMultiplier": 2.2,
+          "underPayoutMultiplier": 1.8333333333333335,
+          "oddsSource": "book_api_live",
+          "bookId": "kalshi",
+          "gradeable": true,
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
+        },
+        {
+          "cardKey": "29433|Total score",
+          "eventName": "Hero World Challenge",
+          "round": 2,
+          "dg_id": 29433,
+          "playerName": "Bridgeman, Jacob",
+          "market": "Total score",
+          "line": 69.5,
+          "overOdds": -135,
+          "underOdds": 135,
+          "overBookOdds": {
+            "kind": "american",
+            "raw": -135,
+            "display": "-135"
+          },
+          "underBookOdds": {
+            "kind": "american",
+            "raw": 135,
+            "display": "+135"
+          },
+          "overPayoutMultiplier": 1.7407407407407407,
+          "underPayoutMultiplier": 2.35,
+          "oddsSource": "book_api_live",
+          "bookId": "kalshi",
+          "gradeable": true,
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
+        },
+        {
+          "cardKey": "19483|Total score",
+          "eventName": "Hero World Challenge",
+          "round": 2,
+          "dg_id": 19483,
+          "playerName": "Burns, Sam",
+          "market": "Total score",
+          "line": 68.5,
+          "overOdds": -182,
+          "underOdds": 182,
+          "overBookOdds": {
+            "kind": "american",
+            "raw": -182,
+            "display": "-182"
+          },
+          "underBookOdds": {
+            "kind": "american",
+            "raw": 182,
+            "display": "+182"
+          },
+          "overPayoutMultiplier": 1.5494505494505495,
+          "underPayoutMultiplier": 2.8200000000000003,
+          "oddsSource": "book_api_live",
+          "bookId": "kalshi",
+          "gradeable": true,
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
+        },
+        {
+          "cardKey": "17646|Total score",
+          "eventName": "Hero World Challenge",
+          "round": 2,
+          "dg_id": 17646,
+          "playerName": "Fitzpatrick, Matt",
+          "market": "Total score",
+          "line": 68.5,
+          "overOdds": -190,
+          "underOdds": 190,
+          "overBookOdds": {
+            "kind": "american",
+            "raw": -190,
+            "display": "-190"
+          },
+          "underBookOdds": {
+            "kind": "american",
+            "raw": 190,
+            "display": "+190"
+          },
+          "overPayoutMultiplier": 1.526315789473684,
+          "underPayoutMultiplier": 2.9,
+          "oddsSource": "book_api_live",
+          "bookId": "kalshi",
+          "gradeable": true,
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
+        },
+        {
+          "cardKey": "12965|Total score",
+          "eventName": "Hero World Challenge",
+          "round": 2,
+          "dg_id": 12965,
+          "playerName": "Fowler, Rickie",
+          "market": "Total score",
+          "line": 70.5,
+          "overOdds": -111,
+          "underOdds": 111,
+          "overBookOdds": {
+            "kind": "american",
+            "raw": -111,
+            "display": "-111"
+          },
+          "underBookOdds": {
+            "kind": "american",
+            "raw": 111,
+            "display": "+111"
+          },
+          "overPayoutMultiplier": 1.900900900900901,
+          "underPayoutMultiplier": 2.1100000000000003,
+          "oddsSource": "book_api_live",
+          "bookId": "kalshi",
+          "gradeable": true,
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
+        },
+        {
+          "cardKey": "29767|Total score",
+          "eventName": "Hero World Challenge",
+          "round": 2,
+          "dg_id": 29767,
+          "playerName": "Gerard, Ryan",
           "market": "Total score",
           "line": 70.5,
           "overOdds": 125,
@@ -109,14 +244,14 @@
           "oddsSource": "book_api_live",
           "bookId": "kalshi",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
         },
         {
-          "cardKey": "29433|Total score",
+          "cardKey": "27774|Total score",
           "eventName": "Hero World Challenge",
           "round": 2,
-          "dg_id": 29433,
-          "playerName": "Bridgeman, Jacob",
+          "dg_id": 27774,
+          "playerName": "Gotterup, Chris",
           "market": "Total score",
           "line": 69.5,
           "overOdds": -127,
@@ -136,142 +271,7 @@
           "oddsSource": "book_api_live",
           "bookId": "kalshi",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
-        },
-        {
-          "cardKey": "19483|Total score",
-          "eventName": "Hero World Challenge",
-          "round": 2,
-          "dg_id": 19483,
-          "playerName": "Burns, Sam",
-          "market": "Total score",
-          "line": 68.5,
-          "overOdds": -186,
-          "underOdds": 186,
-          "overBookOdds": {
-            "kind": "american",
-            "raw": -186,
-            "display": "-186"
-          },
-          "underBookOdds": {
-            "kind": "american",
-            "raw": 186,
-            "display": "+186"
-          },
-          "overPayoutMultiplier": 1.5376344086021505,
-          "underPayoutMultiplier": 2.8600000000000003,
-          "oddsSource": "book_api_live",
-          "bookId": "kalshi",
-          "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
-        },
-        {
-          "cardKey": "17646|Total score",
-          "eventName": "Hero World Challenge",
-          "round": 2,
-          "dg_id": 17646,
-          "playerName": "Fitzpatrick, Matt",
-          "market": "Total score",
-          "line": 68.5,
-          "overOdds": -186,
-          "underOdds": 186,
-          "overBookOdds": {
-            "kind": "american",
-            "raw": -186,
-            "display": "-186"
-          },
-          "underBookOdds": {
-            "kind": "american",
-            "raw": 186,
-            "display": "+186"
-          },
-          "overPayoutMultiplier": 1.5376344086021505,
-          "underPayoutMultiplier": 2.8600000000000003,
-          "oddsSource": "book_api_live",
-          "bookId": "kalshi",
-          "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
-        },
-        {
-          "cardKey": "12965|Total score",
-          "eventName": "Hero World Challenge",
-          "round": 2,
-          "dg_id": 12965,
-          "playerName": "Fowler, Rickie",
-          "market": "Total score",
-          "line": 70.5,
-          "overOdds": -106,
-          "underOdds": 106,
-          "overBookOdds": {
-            "kind": "american",
-            "raw": -106,
-            "display": "-106"
-          },
-          "underBookOdds": {
-            "kind": "american",
-            "raw": 106,
-            "display": "+106"
-          },
-          "overPayoutMultiplier": 1.9433962264150944,
-          "underPayoutMultiplier": 2.06,
-          "oddsSource": "book_api_live",
-          "bookId": "kalshi",
-          "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
-        },
-        {
-          "cardKey": "29767|Total score",
-          "eventName": "Hero World Challenge",
-          "round": 2,
-          "dg_id": 29767,
-          "playerName": "Gerard, Ryan",
-          "market": "Total score",
-          "line": 70.5,
-          "overOdds": 147,
-          "underOdds": -147,
-          "overBookOdds": {
-            "kind": "american",
-            "raw": 147,
-            "display": "+147"
-          },
-          "underBookOdds": {
-            "kind": "american",
-            "raw": -147,
-            "display": "-147"
-          },
-          "overPayoutMultiplier": 2.4699999999999998,
-          "underPayoutMultiplier": 1.6802721088435373,
-          "oddsSource": "book_api_live",
-          "bookId": "kalshi",
-          "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
-        },
-        {
-          "cardKey": "27774|Total score",
-          "eventName": "Hero World Challenge",
-          "round": 2,
-          "dg_id": 27774,
-          "playerName": "Gotterup, Chris",
-          "market": "Total score",
-          "line": 69.5,
-          "overOdds": -125,
-          "underOdds": 125,
-          "overBookOdds": {
-            "kind": "american",
-            "raw": -125,
-            "display": "-125"
-          },
-          "underBookOdds": {
-            "kind": "american",
-            "raw": 125,
-            "display": "+125"
-          },
-          "overPayoutMultiplier": 1.8,
-          "underPayoutMultiplier": 2.25,
-          "oddsSource": "book_api_live",
-          "bookId": "kalshi",
-          "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
         },
         {
           "cardKey": "14609|Total score",
@@ -281,24 +281,24 @@
           "playerName": "Kim, Si Woo",
           "market": "Total score",
           "line": 69.5,
-          "overOdds": -106,
-          "underOdds": 106,
+          "overOdds": -111,
+          "underOdds": 111,
           "overBookOdds": {
             "kind": "american",
-            "raw": -106,
-            "display": "-106"
+            "raw": -111,
+            "display": "-111"
           },
           "underBookOdds": {
             "kind": "american",
-            "raw": 106,
-            "display": "+106"
+            "raw": 111,
+            "display": "+111"
           },
-          "overPayoutMultiplier": 1.9433962264150944,
-          "underPayoutMultiplier": 2.06,
+          "overPayoutMultiplier": 1.900900900900901,
+          "underPayoutMultiplier": 2.1100000000000003,
           "oddsSource": "book_api_live",
           "bookId": "kalshi",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
         },
         {
           "cardKey": "24766|Total score",
@@ -325,7 +325,7 @@
           "oddsSource": "book_api_live",
           "bookId": "kalshi",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
         },
         {
           "cardKey": "23323|Total score",
@@ -335,24 +335,24 @@
           "playerName": "MacIntyre, Robert",
           "market": "Total score",
           "line": 70.5,
-          "overOdds": 120,
-          "underOdds": -120,
+          "overOdds": 117,
+          "underOdds": -117,
           "overBookOdds": {
             "kind": "american",
-            "raw": 120,
-            "display": "+120"
+            "raw": 117,
+            "display": "+117"
           },
           "underBookOdds": {
             "kind": "american",
-            "raw": -120,
-            "display": "-120"
+            "raw": -117,
+            "display": "-117"
           },
-          "overPayoutMultiplier": 2.2,
-          "underPayoutMultiplier": 1.8333333333333335,
+          "overPayoutMultiplier": 2.17,
+          "underPayoutMultiplier": 1.8547008547008548,
           "oddsSource": "book_api_live",
           "bookId": "kalshi",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
         },
         {
           "cardKey": "13562|Total score",
@@ -379,7 +379,7 @@
           "oddsSource": "book_api_live",
           "bookId": "kalshi",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
         },
         {
           "cardKey": "19895|Total score",
@@ -406,7 +406,7 @@
           "oddsSource": "book_api_live",
           "bookId": "kalshi",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
         },
         {
           "cardKey": "18417|Total score",
@@ -433,7 +433,7 @@
           "oddsSource": "book_api_live",
           "bookId": "kalshi",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
         },
         {
           "cardKey": "17536|Total score",
@@ -441,6 +441,114 @@
           "round": 2,
           "dg_id": 17536,
           "playerName": "Spaun, J.J.",
+          "market": "Total score",
+          "line": 69.5,
+          "overOdds": -120,
+          "underOdds": 120,
+          "overBookOdds": {
+            "kind": "american",
+            "raw": -120,
+            "display": "-120"
+          },
+          "underBookOdds": {
+            "kind": "american",
+            "raw": 120,
+            "display": "+120"
+          },
+          "overPayoutMultiplier": 1.8333333333333335,
+          "underPayoutMultiplier": 2.2,
+          "oddsSource": "book_api_live",
+          "bookId": "kalshi",
+          "gradeable": true,
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
+        },
+        {
+          "cardKey": "17511|Total score",
+          "eventName": "Hero World Challenge",
+          "round": 2,
+          "dg_id": 17511,
+          "playerName": "Straka, Sepp",
+          "market": "Total score",
+          "line": 70.5,
+          "overOdds": -125,
+          "underOdds": 125,
+          "overBookOdds": {
+            "kind": "american",
+            "raw": -125,
+            "display": "-125"
+          },
+          "underBookOdds": {
+            "kind": "american",
+            "raw": 125,
+            "display": "+125"
+          },
+          "overPayoutMultiplier": 1.8,
+          "underPayoutMultiplier": 2.25,
+          "oddsSource": "book_api_live",
+          "bookId": "kalshi",
+          "gradeable": true,
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
+        },
+        {
+          "cardKey": "14139|Total score",
+          "eventName": "Hero World Challenge",
+          "round": 2,
+          "dg_id": 14139,
+          "playerName": "Thomas, Justin",
+          "market": "Total score",
+          "line": 69.5,
+          "overOdds": -135,
+          "underOdds": 135,
+          "overBookOdds": {
+            "kind": "american",
+            "raw": -135,
+            "display": "-135"
+          },
+          "underBookOdds": {
+            "kind": "american",
+            "raw": 135,
+            "display": "+135"
+          },
+          "overPayoutMultiplier": 1.7407407407407407,
+          "underPayoutMultiplier": 2.35,
+          "oddsSource": "book_api_live",
+          "bookId": "kalshi",
+          "gradeable": true,
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
+        },
+        {
+          "cardKey": "5321|Total score",
+          "eventName": "Hero World Challenge",
+          "round": 2,
+          "dg_id": 5321,
+          "playerName": "Woods, Tiger",
+          "market": "Total score",
+          "line": 76.5,
+          "overOdds": 317,
+          "underOdds": -317,
+          "overBookOdds": {
+            "kind": "american",
+            "raw": 317,
+            "display": "+317"
+          },
+          "underBookOdds": {
+            "kind": "american",
+            "raw": -317,
+            "display": "-317"
+          },
+          "overPayoutMultiplier": 4.17,
+          "underPayoutMultiplier": 1.3154574132492114,
+          "oddsSource": "book_api_live",
+          "bookId": "kalshi",
+          "gradeable": true,
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
+        },
+        {
+          "cardKey": "26651|Total score",
+          "eventName": "Hero World Challenge",
+          "round": 2,
+          "dg_id": 26651,
+          "playerName": "Young, Cameron",
           "market": "Total score",
           "line": 69.5,
           "overOdds": -115,
@@ -460,120 +568,12 @@
           "oddsSource": "book_api_live",
           "bookId": "kalshi",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
-        },
-        {
-          "cardKey": "17511|Total score",
-          "eventName": "Hero World Challenge",
-          "round": 2,
-          "dg_id": 17511,
-          "playerName": "Straka, Sepp",
-          "market": "Total score",
-          "line": 70.5,
-          "overOdds": -122,
-          "underOdds": 122,
-          "overBookOdds": {
-            "kind": "american",
-            "raw": -122,
-            "display": "-122"
-          },
-          "underBookOdds": {
-            "kind": "american",
-            "raw": 122,
-            "display": "+122"
-          },
-          "overPayoutMultiplier": 1.819672131147541,
-          "underPayoutMultiplier": 2.2199999999999998,
-          "oddsSource": "book_api_live",
-          "bookId": "kalshi",
-          "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
-        },
-        {
-          "cardKey": "14139|Total score",
-          "eventName": "Hero World Challenge",
-          "round": 2,
-          "dg_id": 14139,
-          "playerName": "Thomas, Justin",
-          "market": "Total score",
-          "line": 69.5,
-          "overOdds": -133,
-          "underOdds": 133,
-          "overBookOdds": {
-            "kind": "american",
-            "raw": -133,
-            "display": "-133"
-          },
-          "underBookOdds": {
-            "kind": "american",
-            "raw": 133,
-            "display": "+133"
-          },
-          "overPayoutMultiplier": 1.7518796992481203,
-          "underPayoutMultiplier": 2.33,
-          "oddsSource": "book_api_live",
-          "bookId": "kalshi",
-          "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
-        },
-        {
-          "cardKey": "5321|Total score",
-          "eventName": "Hero World Challenge",
-          "round": 2,
-          "dg_id": 5321,
-          "playerName": "Woods, Tiger",
-          "market": "Total score",
-          "line": 76.5,
-          "overOdds": 344,
-          "underOdds": -344,
-          "overBookOdds": {
-            "kind": "american",
-            "raw": 344,
-            "display": "+344"
-          },
-          "underBookOdds": {
-            "kind": "american",
-            "raw": -344,
-            "display": "-344"
-          },
-          "overPayoutMultiplier": 4.4399999999999995,
-          "underPayoutMultiplier": 1.2906976744186047,
-          "oddsSource": "book_api_live",
-          "bookId": "kalshi",
-          "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
-        },
-        {
-          "cardKey": "26651|Total score",
-          "eventName": "Hero World Challenge",
-          "round": 2,
-          "dg_id": 26651,
-          "playerName": "Young, Cameron",
-          "market": "Total score",
-          "line": 69.5,
-          "overOdds": -111,
-          "underOdds": 111,
-          "overBookOdds": {
-            "kind": "american",
-            "raw": -111,
-            "display": "-111"
-          },
-          "underBookOdds": {
-            "kind": "american",
-            "raw": 111,
-            "display": "+111"
-          },
-          "overPayoutMultiplier": 1.900900900900901,
-          "underPayoutMultiplier": 2.1100000000000003,
-          "oddsSource": "book_api_live",
-          "bookId": "kalshi",
-          "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.410Z"
+          "fetchedAt": "2026-12-04T04:22:52.966Z"
         }
       ],
       "fetchError": "",
       "count": 20,
-      "fetchedAt": "2026-12-04T03:30:18.410Z"
+      "fetchedAt": "2026-12-04T04:22:52.966Z"
     },
     "dk_matchups": {
       "cards": [
@@ -604,7 +604,7 @@
           "oddsSource": "draftkings_matchups",
           "bookId": "dk_matchups",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.425Z"
+          "fetchedAt": "2026-12-04T04:22:52.979Z"
         },
         {
           "cardKind": "matchup",
@@ -633,7 +633,7 @@
           "oddsSource": "draftkings_matchups",
           "bookId": "dk_matchups",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.425Z"
+          "fetchedAt": "2026-12-04T04:22:52.979Z"
         },
         {
           "cardKind": "matchup",
@@ -662,7 +662,7 @@
           "oddsSource": "draftkings_matchups",
           "bookId": "dk_matchups",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.425Z"
+          "fetchedAt": "2026-12-04T04:22:52.979Z"
         },
         {
           "cardKind": "matchup",
@@ -691,7 +691,7 @@
           "oddsSource": "draftkings_matchups",
           "bookId": "dk_matchups",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.425Z"
+          "fetchedAt": "2026-12-04T04:22:52.979Z"
         },
         {
           "cardKind": "matchup",
@@ -720,7 +720,7 @@
           "oddsSource": "draftkings_matchups",
           "bookId": "dk_matchups",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.425Z"
+          "fetchedAt": "2026-12-04T04:22:52.979Z"
         },
         {
           "cardKind": "matchup",
@@ -749,7 +749,7 @@
           "oddsSource": "draftkings_matchups",
           "bookId": "dk_matchups",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.425Z"
+          "fetchedAt": "2026-12-04T04:22:52.979Z"
         },
         {
           "cardKind": "matchup",
@@ -778,7 +778,7 @@
           "oddsSource": "draftkings_matchups",
           "bookId": "dk_matchups",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.425Z"
+          "fetchedAt": "2026-12-04T04:22:52.979Z"
         },
         {
           "cardKind": "matchup",
@@ -807,7 +807,7 @@
           "oddsSource": "draftkings_matchups",
           "bookId": "dk_matchups",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.425Z"
+          "fetchedAt": "2026-12-04T04:22:52.979Z"
         },
         {
           "cardKind": "matchup",
@@ -836,7 +836,7 @@
           "oddsSource": "draftkings_matchups",
           "bookId": "dk_matchups",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.425Z"
+          "fetchedAt": "2026-12-04T04:22:52.979Z"
         },
         {
           "cardKind": "matchup",
@@ -865,7 +865,7 @@
           "oddsSource": "draftkings_matchups",
           "bookId": "dk_matchups",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.425Z"
+          "fetchedAt": "2026-12-04T04:22:52.979Z"
         },
         {
           "cardKind": "matchup",
@@ -894,7 +894,7 @@
           "oddsSource": "draftkings_matchups",
           "bookId": "dk_matchups",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.425Z"
+          "fetchedAt": "2026-12-04T04:22:52.979Z"
         },
         {
           "cardKind": "matchup",
@@ -923,7 +923,7 @@
           "oddsSource": "draftkings_matchups",
           "bookId": "dk_matchups",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.425Z"
+          "fetchedAt": "2026-12-04T04:22:52.979Z"
         },
         {
           "cardKind": "matchup",
@@ -952,7 +952,7 @@
           "oddsSource": "draftkings_matchups",
           "bookId": "dk_matchups",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.425Z"
+          "fetchedAt": "2026-12-04T04:22:52.979Z"
         },
         {
           "cardKind": "matchup",
@@ -981,7 +981,7 @@
           "oddsSource": "draftkings_matchups",
           "bookId": "dk_matchups",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.425Z"
+          "fetchedAt": "2026-12-04T04:22:52.979Z"
         },
         {
           "cardKind": "matchup",
@@ -1010,7 +1010,7 @@
           "oddsSource": "draftkings_matchups",
           "bookId": "dk_matchups",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.425Z"
+          "fetchedAt": "2026-12-04T04:22:52.979Z"
         },
         {
           "cardKind": "matchup",
@@ -1039,7 +1039,7 @@
           "oddsSource": "draftkings_matchups",
           "bookId": "dk_matchups",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.425Z"
+          "fetchedAt": "2026-12-04T04:22:52.979Z"
         },
         {
           "cardKind": "matchup",
@@ -1068,7 +1068,7 @@
           "oddsSource": "draftkings_matchups",
           "bookId": "dk_matchups",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.425Z"
+          "fetchedAt": "2026-12-04T04:22:52.979Z"
         },
         {
           "cardKind": "matchup",
@@ -1097,12 +1097,12 @@
           "oddsSource": "draftkings_matchups",
           "bookId": "dk_matchups",
           "gradeable": true,
-          "fetchedAt": "2026-12-04T03:30:18.425Z"
+          "fetchedAt": "2026-12-04T04:22:52.979Z"
         }
       ],
       "fetchError": "",
       "count": 18,
-      "fetchedAt": "2026-12-04T03:30:18.425Z"
+      "fetchedAt": "2026-12-04T04:22:52.979Z"
     }
   }
 }

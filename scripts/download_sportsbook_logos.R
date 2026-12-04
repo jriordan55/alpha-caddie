@@ -8,7 +8,9 @@ book_domains <- c(
   "PointsBet" = "pointsbet.com", "William Hill" = "williamhill.com", "Betway" = "betway.com",
   "Unibet" = "unibet.com", "SkyBet" = "skybet.com", "Pinnacle" = "pinnacle.com",
   "BetOnline" = "betonline.ag", "DataGolf" = "datagolf.com", "Circa" = "circasports.com",
-  "BetCRIS" = "betcris.com"
+  "BetCRIS" = "betcris.com", "PrizePicks" = "prizepicks.com", "Sleeper" = "sleeper.com",
+  "Underdog" = "underdogfantasy.com", "Kalshi" = "kalshi.com", "Onyx" = "onyxodds.com",
+  "Courtside" = "courtside.app", "WynnBET" = "wynnbet.com"
 )
 
 app_dir <- if (nzchar(Sys.getenv("GOLF_MODEL_DIR"))) Sys.getenv("GOLF_MODEL_DIR") else getwd()

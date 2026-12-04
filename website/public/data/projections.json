@@ -136,13 +136,13 @@
       },
       "gir": {
         "1": 11.47,
-        "2": 11.82,
+        "2": 11.7,
         "3": 11.47,
         "4": 11.47
       },
       "fairways": {
         "1": 8.09,
-        "2": 7.62,
+        "2": 7.53,
         "3": 8.09,
         "4": 8.09
       }
@@ -152,7 +152,7 @@
     "course_adj_gir_rate": 0.6296,
     "field_avg_score_by_round": {
       "1": 70.46,
-      "2": 69.88,
+      "2": 70.1,
       "3": 70.45,
       "4": 70.45
     }
@@ -4137,18 +4137,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 1,
-      "mu_sg": 4.588,
-      "implied_mu_sg": 4.588,
+      "mu_sg": 4.651,
+      "implied_mu_sg": 4.651,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.109,
-      "score_to_par": -3.51,
-      "total_score": 68.49,
+      "score_to_par": -3.38,
+      "total_score": 68.62,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.238,
-      "gir": 12.53,
+      "round_sd": 3.281,
+      "gir": 12.59,
       "fairways": 8.26,
-      "putts": 28.2,
+      "putts": 28.3,
       "eagles": 0.109,
       "birdies": 5.75,
       "pars": 10.32,
@@ -4201,62 +4201,62 @@
       },
       "current_score": -5,
       "dg_auto_weather": {
-        "tempF": 81.7,
-        "windMph": 11.36,
-        "humidityPct": 77.2,
+        "tempF": 82.04,
+        "windMph": 12.64,
+        "humidityPct": 77.4,
         "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "priorPrecipMm": 0.9,
         "priorRainSoft": true,
-        "windMphPeak": 12.3,
+        "windMphPeak": 14,
         "hourlyWinds": [
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           },
           {
             "time": "2026-12-04T15:00",
-            "windMph": 11.4
+            "windMph": 12.1
           },
           {
             "time": "2026-12-04T16:00",
-            "windMph": 9.4
+            "windMph": 10.7
           }
         ]
       },
-      "weather_temp_f": 81.7,
-      "weather_wind_mph": 11.4,
+      "weather_temp_f": 82,
+      "weather_wind_mph": 12.6,
       "weather_humidity": 77,
       "weather_condition": "windy",
-      "weather_prior_precip_mm": 0.7,
+      "weather_prior_precip_mm": 0.9,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         },
         {
           "time": "2026-12-04T15:00",
-          "windMph": 11.4
+          "windMph": 12.1
         },
         {
           "time": "2026-12-04T16:00",
-          "windMph": 9.4
+          "windMph": 10.7
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -4265,14 +4265,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.7,
-        "windMph": 11.36,
-        "humidityPct": 77.2,
+        "tempF": 82.04,
+        "windMph": 12.64,
+        "humidityPct": 77.4,
         "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "priorPrecipMm": 0.9,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.684,
+      "weather_difficulty_delta": 0.808,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 62.8,
       "gir_pct": 71.3,
@@ -4402,18 +4402,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 2,
-      "mu_sg": 4.097,
-      "implied_mu_sg": 4.097,
+      "mu_sg": 4.153,
+      "implied_mu_sg": 4.153,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.155,
-      "score_to_par": -3.06,
-      "total_score": 68.94,
+      "score_to_par": -2.93,
+      "total_score": 69.07,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.365,
-      "gir": 11.4,
+      "round_sd": 3.411,
+      "gir": 11.46,
       "fairways": 8.13,
-      "putts": 29.2,
+      "putts": 29.3,
       "eagles": 0.096,
       "birdies": 5.38,
       "pars": 10.53,
@@ -4466,62 +4466,62 @@
       },
       "current_score": -7,
       "dg_auto_weather": {
-        "tempF": 81.7,
-        "windMph": 11.36,
-        "humidityPct": 77.2,
+        "tempF": 82.04,
+        "windMph": 12.64,
+        "humidityPct": 77.4,
         "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "priorPrecipMm": 0.9,
         "priorRainSoft": true,
-        "windMphPeak": 12.3,
+        "windMphPeak": 14,
         "hourlyWinds": [
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           },
           {
             "time": "2026-12-04T15:00",
-            "windMph": 11.4
+            "windMph": 12.1
           },
           {
             "time": "2026-12-04T16:00",
-            "windMph": 9.4
+            "windMph": 10.7
           }
         ]
       },
-      "weather_temp_f": 81.7,
-      "weather_wind_mph": 11.4,
+      "weather_temp_f": 82,
+      "weather_wind_mph": 12.6,
       "weather_humidity": 77,
       "weather_condition": "windy",
-      "weather_prior_precip_mm": 0.7,
+      "weather_prior_precip_mm": 0.9,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         },
         {
           "time": "2026-12-04T15:00",
-          "windMph": 11.4
+          "windMph": 12.1
         },
         {
           "time": "2026-12-04T16:00",
-          "windMph": 9.4
+          "windMph": 10.7
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -4530,14 +4530,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.7,
-        "windMph": 11.36,
-        "humidityPct": 77.2,
+        "tempF": 82.04,
+        "windMph": 12.64,
+        "humidityPct": 77.4,
         "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "priorPrecipMm": 0.9,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.684,
+      "weather_difficulty_delta": 0.808,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 64,
       "gir_pct": 65.8,
@@ -4667,18 +4667,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 3,
-      "mu_sg": 3.804,
-      "implied_mu_sg": 3.804,
+      "mu_sg": 3.856,
+      "implied_mu_sg": 3.856,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.142,
-      "score_to_par": -2.79,
-      "total_score": 69.21,
+      "score_to_par": -2.66,
+      "total_score": 69.34,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.374,
-      "gir": 11.96,
+      "round_sd": 3.42,
+      "gir": 12.02,
       "fairways": 8.02,
-      "putts": 29.3,
+      "putts": 29.4,
       "eagles": 0.112,
       "birdies": 5.36,
       "pars": 10.42,
@@ -4731,62 +4731,62 @@
       },
       "current_score": -6,
       "dg_auto_weather": {
-        "tempF": 81.7,
-        "windMph": 11.36,
-        "humidityPct": 77.2,
+        "tempF": 82.04,
+        "windMph": 12.64,
+        "humidityPct": 77.4,
         "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "priorPrecipMm": 0.9,
         "priorRainSoft": true,
-        "windMphPeak": 12.3,
+        "windMphPeak": 14,
         "hourlyWinds": [
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           },
           {
             "time": "2026-12-04T15:00",
-            "windMph": 11.4
+            "windMph": 12.1
           },
           {
             "time": "2026-12-04T16:00",
-            "windMph": 9.4
+            "windMph": 10.7
           }
         ]
       },
-      "weather_temp_f": 81.7,
-      "weather_wind_mph": 11.4,
+      "weather_temp_f": 82,
+      "weather_wind_mph": 12.6,
       "weather_humidity": 77,
       "weather_condition": "windy",
-      "weather_prior_precip_mm": 0.7,
+      "weather_prior_precip_mm": 0.9,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         },
         {
           "time": "2026-12-04T15:00",
-          "windMph": 11.4
+          "windMph": 12.1
         },
         {
           "time": "2026-12-04T16:00",
-          "windMph": 9.4
+          "windMph": 10.7
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -4795,14 +4795,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.7,
-        "windMph": 11.36,
-        "humidityPct": 77.2,
+        "tempF": 82.04,
+        "windMph": 12.64,
+        "humidityPct": 77.4,
         "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "priorPrecipMm": 0.9,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.684,
+      "weather_difficulty_delta": 0.808,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 59.6,
       "gir_pct": 68.6,
@@ -4932,18 +4932,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 4,
-      "mu_sg": 3.217,
-      "implied_mu_sg": 3.217,
+      "mu_sg": 3.311,
+      "implied_mu_sg": 3.311,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.081,
-      "score_to_par": -2.21,
-      "total_score": 69.79,
+      "score_to_par": -1.95,
+      "total_score": 70.05,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.27,
-      "gir": 11.35,
+      "round_sd": 3.345,
+      "gir": 11.33,
       "fairways": 8.17,
-      "putts": 30,
+      "putts": 30.1,
       "eagles": 0.06,
       "birdies": 5.1,
       "pars": 10.49,
@@ -4996,62 +4996,62 @@
       },
       "current_score": -2,
       "dg_auto_weather": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true,
-        "windMphPeak": 12.8,
+        "windMphPeak": 14.5,
         "hourlyWinds": [
           {
             "time": "2026-12-04T11:00",
-            "windMph": 12.8
+            "windMph": 14.5
           },
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           },
           {
             "time": "2026-12-04T15:00",
-            "windMph": 11.4
+            "windMph": 12.1
           }
         ]
       },
-      "weather_temp_f": 81.8,
-      "weather_wind_mph": 12,
+      "weather_temp_f": 82.3,
+      "weather_wind_mph": 13.4,
       "weather_humidity": 77,
-      "weather_condition": "windy",
-      "weather_prior_precip_mm": 0.7,
+      "weather_condition": "rain",
+      "weather_prior_precip_mm": 0.8,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T11:00",
-          "windMph": 12.8
+          "windMph": 14.5
         },
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         },
         {
           "time": "2026-12-04T15:00",
-          "windMph": 11.4
+          "windMph": 12.1
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -5060,14 +5060,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.746,
+      "weather_difficulty_delta": 1.011,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 63.5,
       "gir_pct": 65.3,
@@ -5197,18 +5197,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 5,
-      "mu_sg": 3.052,
-      "implied_mu_sg": 3.052,
+      "mu_sg": 3.093,
+      "implied_mu_sg": 3.093,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.127,
-      "score_to_par": -2.1,
-      "total_score": 69.9,
+      "score_to_par": -1.97,
+      "total_score": 70.03,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.619,
-      "gir": 11.38,
+      "round_sd": 3.668,
+      "gir": 11.44,
       "fairways": 7.7,
-      "putts": 27.9,
+      "putts": 28,
       "eagles": 0.078,
       "birdies": 5.31,
       "pars": 10.2,
@@ -5261,62 +5261,62 @@
       },
       "current_score": -5,
       "dg_auto_weather": {
-        "tempF": 81.7,
-        "windMph": 11.36,
-        "humidityPct": 77.2,
+        "tempF": 82.04,
+        "windMph": 12.64,
+        "humidityPct": 77.4,
         "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "priorPrecipMm": 0.9,
         "priorRainSoft": true,
-        "windMphPeak": 12.3,
+        "windMphPeak": 14,
         "hourlyWinds": [
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           },
           {
             "time": "2026-12-04T15:00",
-            "windMph": 11.4
+            "windMph": 12.1
           },
           {
             "time": "2026-12-04T16:00",
-            "windMph": 9.4
+            "windMph": 10.7
           }
         ]
       },
-      "weather_temp_f": 81.7,
-      "weather_wind_mph": 11.4,
+      "weather_temp_f": 82,
+      "weather_wind_mph": 12.6,
       "weather_humidity": 77,
       "weather_condition": "windy",
-      "weather_prior_precip_mm": 0.7,
+      "weather_prior_precip_mm": 0.9,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         },
         {
           "time": "2026-12-04T15:00",
-          "windMph": 11.4
+          "windMph": 12.1
         },
         {
           "time": "2026-12-04T16:00",
-          "windMph": 9.4
+          "windMph": 10.7
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -5325,14 +5325,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.7,
-        "windMph": 11.36,
-        "humidityPct": 77.2,
+        "tempF": 82.04,
+        "windMph": 12.64,
+        "humidityPct": 77.4,
         "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "priorPrecipMm": 0.9,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.684,
+      "weather_difficulty_delta": 0.808,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 57.6,
       "gir_pct": 66.2,
@@ -5462,18 +5462,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 6,
-      "mu_sg": 2.908,
-      "implied_mu_sg": 2.908,
+      "mu_sg": 2.99,
+      "implied_mu_sg": 2.99,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.082,
-      "score_to_par": -1.93,
-      "total_score": 70.07,
+      "score_to_par": -1.67,
+      "total_score": 70.33,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.737,
-      "gir": 11.36,
-      "fairways": 7.9,
-      "putts": 30.1,
+      "round_sd": 3.822,
+      "gir": 11.34,
+      "fairways": 7.91,
+      "putts": 30.2,
       "eagles": 0.108,
       "birdies": 5.3,
       "pars": 10.2,
@@ -5526,62 +5526,62 @@
       },
       "current_score": -2,
       "dg_auto_weather": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true,
-        "windMphPeak": 12.8,
+        "windMphPeak": 14.5,
         "hourlyWinds": [
           {
             "time": "2026-12-04T11:00",
-            "windMph": 12.8
+            "windMph": 14.5
           },
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           },
           {
             "time": "2026-12-04T15:00",
-            "windMph": 11.4
+            "windMph": 12.1
           }
         ]
       },
-      "weather_temp_f": 81.8,
-      "weather_wind_mph": 12,
+      "weather_temp_f": 82.3,
+      "weather_wind_mph": 13.4,
       "weather_humidity": 77,
-      "weather_condition": "windy",
-      "weather_prior_precip_mm": 0.7,
+      "weather_condition": "rain",
+      "weather_prior_precip_mm": 0.8,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T11:00",
-          "windMph": 12.8
+          "windMph": 14.5
         },
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         },
         {
           "time": "2026-12-04T15:00",
-          "windMph": 11.4
+          "windMph": 12.1
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -5590,14 +5590,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.746,
+      "weather_difficulty_delta": 1.011,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 58,
       "gir_pct": 66.3,
@@ -5711,18 +5711,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 7,
-      "mu_sg": 3.083,
-      "implied_mu_sg": 3.083,
+      "mu_sg": 3.171,
+      "implied_mu_sg": 3.171,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.037,
-      "score_to_par": -2.09,
-      "total_score": 69.91,
+      "score_to_par": -1.83,
+      "total_score": 70.17,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.618,
-      "gir": 11.44,
+      "round_sd": 3.701,
+      "gir": 11.42,
       "fairways": 7.63,
-      "putts": 29.2,
+      "putts": 29.3,
       "eagles": 0.077,
       "birdies": 5.06,
       "pars": 10.48,
@@ -5775,62 +5775,62 @@
       },
       "current_score": 1,
       "dg_auto_weather": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true,
-        "windMphPeak": 12.8,
+        "windMphPeak": 14.5,
         "hourlyWinds": [
           {
             "time": "2026-12-04T11:00",
-            "windMph": 12.8
+            "windMph": 14.5
           },
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           },
           {
             "time": "2026-12-04T15:00",
-            "windMph": 11.4
+            "windMph": 12.1
           }
         ]
       },
-      "weather_temp_f": 81.8,
-      "weather_wind_mph": 12,
+      "weather_temp_f": 82.3,
+      "weather_wind_mph": 13.4,
       "weather_humidity": 77,
-      "weather_condition": "windy",
-      "weather_prior_precip_mm": 0.7,
+      "weather_condition": "rain",
+      "weather_prior_precip_mm": 0.8,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T11:00",
-          "windMph": 12.8
+          "windMph": 14.5
         },
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         },
         {
           "time": "2026-12-04T15:00",
-          "windMph": 11.4
+          "windMph": 12.1
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -5839,14 +5839,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.746,
+      "weather_difficulty_delta": 1.011,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 53.9,
       "gir_pct": 68.9,
@@ -5944,18 +5944,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 8,
-      "mu_sg": 3.347,
-      "implied_mu_sg": 3.347,
+      "mu_sg": 3.446,
+      "implied_mu_sg": 3.446,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.023,
-      "score_to_par": -2.32,
-      "total_score": 69.68,
+      "score_to_par": -2.04,
+      "total_score": 69.96,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.441,
-      "gir": 11.12,
+      "round_sd": 3.523,
+      "gir": 11.11,
       "fairways": 7.93,
-      "putts": 28,
+      "putts": 28.1,
       "eagles": 0.08,
       "birdies": 5.35,
       "pars": 10.12,
@@ -6008,62 +6008,62 @@
       },
       "current_score": 2,
       "dg_auto_weather": {
-        "tempF": 81.74,
-        "windMph": 12.399999999999999,
-        "humidityPct": 76.8,
-        "condition": "windy",
+        "tempF": 82.22,
+        "windMph": 13.8,
+        "humidityPct": 77.6,
+        "condition": "rain",
         "priorPrecipMm": 0.7,
         "priorRainSoft": true,
-        "windMphPeak": 13.2,
+        "windMphPeak": 14.5,
         "hourlyWinds": [
           {
             "time": "2026-12-04T10:00",
-            "windMph": 13.2
+            "windMph": 14.1
           },
           {
             "time": "2026-12-04T11:00",
-            "windMph": 12.8
+            "windMph": 14.5
           },
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           }
         ]
       },
-      "weather_temp_f": 81.7,
-      "weather_wind_mph": 12.4,
-      "weather_humidity": 77,
-      "weather_condition": "windy",
+      "weather_temp_f": 82.2,
+      "weather_wind_mph": 13.8,
+      "weather_humidity": 78,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.7,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T10:00",
-          "windMph": 13.2
+          "windMph": 14.1
         },
         {
           "time": "2026-12-04T11:00",
-          "windMph": 12.8
+          "windMph": 14.5
         },
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -6072,14 +6072,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.74,
-        "windMph": 12.399999999999999,
-        "humidityPct": 76.8,
-        "condition": "windy",
+        "tempF": 82.22,
+        "windMph": 13.8,
+        "humidityPct": 77.6,
+        "condition": "rain",
         "priorPrecipMm": 0.7,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.774,
+      "weather_difficulty_delta": 1.047,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 61.4,
       "gir_pct": 66.6,
@@ -6169,18 +6169,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 9,
-      "mu_sg": 3.186,
-      "implied_mu_sg": 3.186,
+      "mu_sg": 3.278,
+      "implied_mu_sg": 3.278,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.069,
-      "score_to_par": -2.19,
-      "total_score": 69.81,
+      "score_to_par": -1.93,
+      "total_score": 70.07,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.577,
-      "gir": 11.18,
+      "round_sd": 3.659,
+      "gir": 11.16,
       "fairways": 8.08,
-      "putts": 28.9,
+      "putts": 29,
       "eagles": 0.1,
       "birdies": 5.1,
       "pars": 10.28,
@@ -6232,62 +6232,62 @@
       },
       "current_score": -1,
       "dg_auto_weather": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true,
-        "windMphPeak": 12.8,
+        "windMphPeak": 14.5,
         "hourlyWinds": [
           {
             "time": "2026-12-04T11:00",
-            "windMph": 12.8
+            "windMph": 14.5
           },
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           },
           {
             "time": "2026-12-04T15:00",
-            "windMph": 11.4
+            "windMph": 12.1
           }
         ]
       },
-      "weather_temp_f": 81.8,
-      "weather_wind_mph": 12,
+      "weather_temp_f": 82.3,
+      "weather_wind_mph": 13.4,
       "weather_humidity": 77,
-      "weather_condition": "windy",
-      "weather_prior_precip_mm": 0.7,
+      "weather_condition": "rain",
+      "weather_prior_precip_mm": 0.8,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T11:00",
-          "windMph": 12.8
+          "windMph": 14.5
         },
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         },
         {
           "time": "2026-12-04T15:00",
-          "windMph": 11.4
+          "windMph": 12.1
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -6296,14 +6296,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.746,
+      "weather_difficulty_delta": 1.011,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 63.1,
       "gir_pct": 66.4,
@@ -6401,18 +6401,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 10,
-      "mu_sg": 3.057,
-      "implied_mu_sg": 3.057,
+      "mu_sg": 3.146,
+      "implied_mu_sg": 3.146,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.101,
-      "score_to_par": -2.06,
-      "total_score": 69.94,
+      "score_to_par": -1.8,
+      "total_score": 70.2,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.437,
-      "gir": 11.26,
-      "fairways": 7.81,
-      "putts": 29.7,
+      "round_sd": 3.515,
+      "gir": 11.24,
+      "fairways": 7.82,
+      "putts": 29.8,
       "eagles": 0.153,
       "birdies": 5.15,
       "pars": 10.4,
@@ -6434,9 +6434,9 @@
       "driving_distance": 285,
       "driving_distance_rating": -1.01,
       "dg_gir_pct": 0.611,
-      "dg_fairway_pct": 0.601,
+      "dg_fairway_pct": 0.602,
       "driving_acc": 0.606,
-      "driving_accuracy": 60.1,
+      "driving_accuracy": 60.2,
       "dg_teetime_local": "2026-12-04 11:52",
       "dg_tee_wave": "late",
       "dg_course_num": 232,
@@ -6465,62 +6465,62 @@
       },
       "current_score": -3,
       "dg_auto_weather": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true,
-        "windMphPeak": 12.8,
+        "windMphPeak": 14.5,
         "hourlyWinds": [
           {
             "time": "2026-12-04T11:00",
-            "windMph": 12.8
+            "windMph": 14.5
           },
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           },
           {
             "time": "2026-12-04T15:00",
-            "windMph": 11.4
+            "windMph": 12.1
           }
         ]
       },
-      "weather_temp_f": 81.8,
-      "weather_wind_mph": 12,
+      "weather_temp_f": 82.3,
+      "weather_wind_mph": 13.4,
       "weather_humidity": 77,
-      "weather_condition": "windy",
-      "weather_prior_precip_mm": 0.7,
+      "weather_condition": "rain",
+      "weather_prior_precip_mm": 0.8,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T11:00",
-          "windMph": 12.8
+          "windMph": 14.5
         },
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         },
         {
           "time": "2026-12-04T15:00",
-          "windMph": 11.4
+          "windMph": 12.1
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -6529,14 +6529,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.746,
+      "weather_difficulty_delta": 1.011,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 60.6,
       "gir_pct": 67.7,
@@ -6666,18 +6666,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 11,
-      "mu_sg": 3.131,
-      "implied_mu_sg": 3.131,
+      "mu_sg": 3.221,
+      "implied_mu_sg": 3.221,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.056,
-      "score_to_par": -2.13,
-      "total_score": 69.87,
+      "score_to_par": -1.87,
+      "total_score": 70.13,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.514,
-      "gir": 11.45,
+      "round_sd": 3.594,
+      "gir": 11.43,
       "fairways": 8.15,
-      "putts": 29.6,
+      "putts": 29.7,
       "eagles": 0.045,
       "birdies": 5.13,
       "pars": 10.5,
@@ -6730,62 +6730,62 @@
       },
       "current_score": 0,
       "dg_auto_weather": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true,
-        "windMphPeak": 12.8,
+        "windMphPeak": 14.5,
         "hourlyWinds": [
           {
             "time": "2026-12-04T11:00",
-            "windMph": 12.8
+            "windMph": 14.5
           },
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           },
           {
             "time": "2026-12-04T15:00",
-            "windMph": 11.4
+            "windMph": 12.1
           }
         ]
       },
-      "weather_temp_f": 81.8,
-      "weather_wind_mph": 12,
+      "weather_temp_f": 82.3,
+      "weather_wind_mph": 13.4,
       "weather_humidity": 77,
-      "weather_condition": "windy",
-      "weather_prior_precip_mm": 0.7,
+      "weather_condition": "rain",
+      "weather_prior_precip_mm": 0.8,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T11:00",
-          "windMph": 12.8
+          "windMph": 14.5
         },
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         },
         {
           "time": "2026-12-04T15:00",
-          "windMph": 11.4
+          "windMph": 12.1
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -6794,14 +6794,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.746,
+      "weather_difficulty_delta": 1.011,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 65.3,
       "gir_pct": 67.5,
@@ -6915,18 +6915,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 12,
-      "mu_sg": 3.233,
-      "implied_mu_sg": 3.233,
+      "mu_sg": 3.276,
+      "implied_mu_sg": 3.276,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.119,
-      "score_to_par": -2.26,
-      "total_score": 69.74,
+      "score_to_par": -2.13,
+      "total_score": 69.87,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.409,
-      "gir": 11.43,
+      "round_sd": 3.455,
+      "gir": 11.49,
       "fairways": 8.34,
-      "putts": 29.6,
+      "putts": 29.7,
       "eagles": 0.1,
       "birdies": 5.23,
       "pars": 10.1,
@@ -6979,62 +6979,62 @@
       },
       "current_score": -4,
       "dg_auto_weather": {
-        "tempF": 81.7,
-        "windMph": 11.36,
-        "humidityPct": 77.2,
+        "tempF": 82.04,
+        "windMph": 12.64,
+        "humidityPct": 77.4,
         "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "priorPrecipMm": 0.9,
         "priorRainSoft": true,
-        "windMphPeak": 12.3,
+        "windMphPeak": 14,
         "hourlyWinds": [
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           },
           {
             "time": "2026-12-04T15:00",
-            "windMph": 11.4
+            "windMph": 12.1
           },
           {
             "time": "2026-12-04T16:00",
-            "windMph": 9.4
+            "windMph": 10.7
           }
         ]
       },
-      "weather_temp_f": 81.7,
-      "weather_wind_mph": 11.4,
+      "weather_temp_f": 82,
+      "weather_wind_mph": 12.6,
       "weather_humidity": 77,
       "weather_condition": "windy",
-      "weather_prior_precip_mm": 0.7,
+      "weather_prior_precip_mm": 0.9,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         },
         {
           "time": "2026-12-04T15:00",
-          "windMph": 11.4
+          "windMph": 12.1
         },
         {
           "time": "2026-12-04T16:00",
-          "windMph": 9.4
+          "windMph": 10.7
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -7043,14 +7043,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.7,
-        "windMph": 11.36,
-        "humidityPct": 77.2,
+        "tempF": 82.04,
+        "windMph": 12.64,
+        "humidityPct": 77.4,
         "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "priorPrecipMm": 0.9,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.684,
+      "weather_difficulty_delta": 0.808,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 64,
       "gir_pct": 69.2,
@@ -7140,18 +7140,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 13,
-      "mu_sg": 3.171,
-      "implied_mu_sg": 3.171,
+      "mu_sg": 3.262,
+      "implied_mu_sg": 3.262,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.09,
-      "score_to_par": -2.17,
-      "total_score": 69.83,
+      "score_to_par": -1.91,
+      "total_score": 70.09,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.385,
-      "gir": 11.56,
+      "round_sd": 3.462,
+      "gir": 11.54,
       "fairways": 8.14,
-      "putts": 30.6,
+      "putts": 30.7,
       "eagles": 0.202,
       "birdies": 5.15,
       "pars": 10.25,
@@ -7204,62 +7204,62 @@
       },
       "current_score": -2,
       "dg_auto_weather": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true,
-        "windMphPeak": 12.8,
+        "windMphPeak": 14.5,
         "hourlyWinds": [
           {
             "time": "2026-12-04T11:00",
-            "windMph": 12.8
+            "windMph": 14.5
           },
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           },
           {
             "time": "2026-12-04T15:00",
-            "windMph": 11.4
+            "windMph": 12.1
           }
         ]
       },
-      "weather_temp_f": 81.8,
-      "weather_wind_mph": 12,
+      "weather_temp_f": 82.3,
+      "weather_wind_mph": 13.4,
       "weather_humidity": 77,
-      "weather_condition": "windy",
-      "weather_prior_precip_mm": 0.7,
+      "weather_condition": "rain",
+      "weather_prior_precip_mm": 0.8,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T11:00",
-          "windMph": 12.8
+          "windMph": 14.5
         },
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         },
         {
           "time": "2026-12-04T15:00",
-          "windMph": 11.4
+          "windMph": 12.1
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -7268,14 +7268,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.746,
+      "weather_difficulty_delta": 1.011,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 63.8,
       "gir_pct": 68.5,
@@ -7405,18 +7405,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 14,
-      "mu_sg": 3.745,
-      "implied_mu_sg": 3.745,
+      "mu_sg": 3.853,
+      "implied_mu_sg": 3.853,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.074,
-      "score_to_par": -2.7,
-      "total_score": 69.3,
+      "score_to_par": -2.44,
+      "total_score": 69.56,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.498,
-      "gir": 11.24,
+      "round_sd": 3.578,
+      "gir": 11.22,
       "fairways": 7.81,
-      "putts": 28.7,
+      "putts": 28.8,
       "eagles": 0.188,
       "birdies": 5.26,
       "pars": 10.38,
@@ -7469,62 +7469,62 @@
       },
       "current_score": -1,
       "dg_auto_weather": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true,
-        "windMphPeak": 12.8,
+        "windMphPeak": 14.5,
         "hourlyWinds": [
           {
             "time": "2026-12-04T11:00",
-            "windMph": 12.8
+            "windMph": 14.5
           },
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           },
           {
             "time": "2026-12-04T15:00",
-            "windMph": 11.4
+            "windMph": 12.1
           }
         ]
       },
-      "weather_temp_f": 81.8,
-      "weather_wind_mph": 12,
+      "weather_temp_f": 82.3,
+      "weather_wind_mph": 13.4,
       "weather_humidity": 77,
-      "weather_condition": "windy",
-      "weather_prior_precip_mm": 0.7,
+      "weather_condition": "rain",
+      "weather_prior_precip_mm": 0.8,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T11:00",
-          "windMph": 12.8
+          "windMph": 14.5
         },
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         },
         {
           "time": "2026-12-04T15:00",
-          "windMph": 11.4
+          "windMph": 12.1
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -7533,14 +7533,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.746,
+      "weather_difficulty_delta": 1.011,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 57.8,
       "gir_pct": 65.5,
@@ -7662,18 +7662,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 15,
-      "mu_sg": 3.193,
-      "implied_mu_sg": 3.193,
+      "mu_sg": 3.286,
+      "implied_mu_sg": 3.286,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.015,
-      "score_to_par": -2.18,
-      "total_score": 69.82,
+      "score_to_par": -1.9,
+      "total_score": 70.1,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.684,
-      "gir": 11.35,
+      "round_sd": 3.772,
+      "gir": 11.34,
       "fairways": 7.62,
-      "putts": 30.2,
+      "putts": 30.3,
       "eagles": 0.076,
       "birdies": 5.27,
       "pars": 10.39,
@@ -7726,62 +7726,62 @@
       },
       "current_score": 3,
       "dg_auto_weather": {
-        "tempF": 81.74,
-        "windMph": 12.399999999999999,
-        "humidityPct": 76.8,
-        "condition": "windy",
+        "tempF": 82.22,
+        "windMph": 13.8,
+        "humidityPct": 77.6,
+        "condition": "rain",
         "priorPrecipMm": 0.7,
         "priorRainSoft": true,
-        "windMphPeak": 13.2,
+        "windMphPeak": 14.5,
         "hourlyWinds": [
           {
             "time": "2026-12-04T10:00",
-            "windMph": 13.2
+            "windMph": 14.1
           },
           {
             "time": "2026-12-04T11:00",
-            "windMph": 12.8
+            "windMph": 14.5
           },
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           }
         ]
       },
-      "weather_temp_f": 81.7,
-      "weather_wind_mph": 12.4,
-      "weather_humidity": 77,
-      "weather_condition": "windy",
+      "weather_temp_f": 82.2,
+      "weather_wind_mph": 13.8,
+      "weather_humidity": 78,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.7,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T10:00",
-          "windMph": 13.2
+          "windMph": 14.1
         },
         {
           "time": "2026-12-04T11:00",
-          "windMph": 12.8
+          "windMph": 14.5
         },
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -7790,14 +7790,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.74,
-        "windMph": 12.399999999999999,
-        "humidityPct": 76.8,
-        "condition": "windy",
+        "tempF": 82.22,
+        "windMph": 13.8,
+        "humidityPct": 77.6,
+        "condition": "rain",
         "priorPrecipMm": 0.7,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.774,
+      "weather_difficulty_delta": 1.047,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 56.6,
       "gir_pct": 67.4,
@@ -7927,18 +7927,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 16,
-      "mu_sg": 2.822,
-      "implied_mu_sg": 2.822,
+      "mu_sg": 2.905,
+      "implied_mu_sg": 2.905,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.032,
-      "score_to_par": -1.84,
-      "total_score": 70.16,
+      "score_to_par": -1.56,
+      "total_score": 70.44,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.537,
-      "gir": 11.3,
+      "round_sd": 3.621,
+      "gir": 11.29,
       "fairways": 7.67,
-      "putts": 28.5,
+      "putts": 28.6,
       "eagles": 0.157,
       "birdies": 5.12,
       "pars": 10.1,
@@ -7991,62 +7991,62 @@
       },
       "current_score": 2,
       "dg_auto_weather": {
-        "tempF": 81.74,
-        "windMph": 12.399999999999999,
-        "humidityPct": 76.8,
-        "condition": "windy",
+        "tempF": 82.22,
+        "windMph": 13.8,
+        "humidityPct": 77.6,
+        "condition": "rain",
         "priorPrecipMm": 0.7,
         "priorRainSoft": true,
-        "windMphPeak": 13.2,
+        "windMphPeak": 14.5,
         "hourlyWinds": [
           {
             "time": "2026-12-04T10:00",
-            "windMph": 13.2
+            "windMph": 14.1
           },
           {
             "time": "2026-12-04T11:00",
-            "windMph": 12.8
+            "windMph": 14.5
           },
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           }
         ]
       },
-      "weather_temp_f": 81.7,
-      "weather_wind_mph": 12.4,
-      "weather_humidity": 77,
-      "weather_condition": "windy",
+      "weather_temp_f": 82.2,
+      "weather_wind_mph": 13.8,
+      "weather_humidity": 78,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.7,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T10:00",
-          "windMph": 13.2
+          "windMph": 14.1
         },
         {
           "time": "2026-12-04T11:00",
-          "windMph": 12.8
+          "windMph": 14.5
         },
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -8055,14 +8055,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.74,
-        "windMph": 12.399999999999999,
-        "humidityPct": 76.8,
-        "condition": "windy",
+        "tempF": 82.22,
+        "windMph": 13.8,
+        "humidityPct": 77.6,
+        "condition": "rain",
         "priorPrecipMm": 0.7,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.774,
+      "weather_difficulty_delta": 1.047,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 60.8,
       "gir_pct": 67,
@@ -8184,18 +8184,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 17,
-      "mu_sg": 2.336,
-      "implied_mu_sg": 2.336,
+      "mu_sg": 2.367,
+      "implied_mu_sg": 2.367,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.124,
-      "score_to_par": -1.44,
-      "total_score": 70.56,
+      "score_to_par": -1.31,
+      "total_score": 70.69,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.577,
-      "gir": 11.3,
+      "round_sd": 3.626,
+      "gir": 11.36,
       "fairways": 7.97,
-      "putts": 29,
+      "putts": 29.1,
       "eagles": 0.162,
       "birdies": 4.92,
       "pars": 10.37,
@@ -8248,62 +8248,62 @@
       },
       "current_score": -4,
       "dg_auto_weather": {
-        "tempF": 81.7,
-        "windMph": 11.36,
-        "humidityPct": 77.2,
+        "tempF": 82.04,
+        "windMph": 12.64,
+        "humidityPct": 77.4,
         "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "priorPrecipMm": 0.9,
         "priorRainSoft": true,
-        "windMphPeak": 12.3,
+        "windMphPeak": 14,
         "hourlyWinds": [
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           },
           {
             "time": "2026-12-04T15:00",
-            "windMph": 11.4
+            "windMph": 12.1
           },
           {
             "time": "2026-12-04T16:00",
-            "windMph": 9.4
+            "windMph": 10.7
           }
         ]
       },
-      "weather_temp_f": 81.7,
-      "weather_wind_mph": 11.4,
+      "weather_temp_f": 82,
+      "weather_wind_mph": 12.6,
       "weather_humidity": 77,
       "weather_condition": "windy",
-      "weather_prior_precip_mm": 0.7,
+      "weather_prior_precip_mm": 0.9,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         },
         {
           "time": "2026-12-04T15:00",
-          "windMph": 11.4
+          "windMph": 12.1
         },
         {
           "time": "2026-12-04T16:00",
-          "windMph": 9.4
+          "windMph": 10.7
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -8312,14 +8312,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.7,
-        "windMph": 11.36,
-        "humidityPct": 77.2,
+        "tempF": 82.04,
+        "windMph": 12.64,
+        "humidityPct": 77.4,
         "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "priorPrecipMm": 0.9,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.684,
+      "weather_difficulty_delta": 0.808,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 61.5,
       "gir_pct": 66.6,
@@ -8449,18 +8449,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 18,
-      "mu_sg": 2.878,
-      "implied_mu_sg": 2.878,
+      "mu_sg": 2.961,
+      "implied_mu_sg": 2.961,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.078,
-      "score_to_par": -1.9,
-      "total_score": 70.1,
+      "score_to_par": -1.64,
+      "total_score": 70.36,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.449,
-      "gir": 11.49,
+      "round_sd": 3.527,
+      "gir": 11.47,
       "fairways": 8.07,
-      "putts": 29.9,
+      "putts": 30,
       "eagles": 0.149,
       "birdies": 5.14,
       "pars": 10.24,
@@ -8513,62 +8513,62 @@
       },
       "current_score": -1,
       "dg_auto_weather": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true,
-        "windMphPeak": 12.8,
+        "windMphPeak": 14.5,
         "hourlyWinds": [
           {
             "time": "2026-12-04T11:00",
-            "windMph": 12.8
+            "windMph": 14.5
           },
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           },
           {
             "time": "2026-12-04T15:00",
-            "windMph": 11.4
+            "windMph": 12.1
           }
         ]
       },
-      "weather_temp_f": 81.8,
-      "weather_wind_mph": 12,
+      "weather_temp_f": 82.3,
+      "weather_wind_mph": 13.4,
       "weather_humidity": 77,
-      "weather_condition": "windy",
-      "weather_prior_precip_mm": 0.7,
+      "weather_condition": "rain",
+      "weather_prior_precip_mm": 0.8,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T11:00",
-          "windMph": 12.8
+          "windMph": 14.5
         },
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         },
         {
           "time": "2026-12-04T15:00",
-          "windMph": 11.4
+          "windMph": 12.1
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -8577,14 +8577,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.746,
+      "weather_difficulty_delta": 1.011,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 63.5,
       "gir_pct": 67.8,
@@ -8714,18 +8714,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 19,
-      "mu_sg": 2.779,
-      "implied_mu_sg": 2.779,
+      "mu_sg": 2.857,
+      "implied_mu_sg": 2.857,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.09,
-      "score_to_par": -1.81,
-      "total_score": 70.19,
+      "score_to_par": -1.55,
+      "total_score": 70.45,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.708,
-      "gir": 11.56,
+      "round_sd": 3.792,
+      "gir": 11.54,
       "fairways": 7.92,
-      "putts": 30.4,
+      "putts": 30.5,
       "eagles": 0.092,
       "birdies": 5.07,
       "pars": 10.35,
@@ -8778,62 +8778,62 @@
       },
       "current_score": -1,
       "dg_auto_weather": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true,
-        "windMphPeak": 12.8,
+        "windMphPeak": 14.5,
         "hourlyWinds": [
           {
             "time": "2026-12-04T11:00",
-            "windMph": 12.8
+            "windMph": 14.5
           },
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           },
           {
             "time": "2026-12-04T15:00",
-            "windMph": 11.4
+            "windMph": 12.1
           }
         ]
       },
-      "weather_temp_f": 81.8,
-      "weather_wind_mph": 12,
+      "weather_temp_f": 82.3,
+      "weather_wind_mph": 13.4,
       "weather_humidity": 77,
-      "weather_condition": "windy",
-      "weather_prior_precip_mm": 0.7,
+      "weather_condition": "rain",
+      "weather_prior_precip_mm": 0.8,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T11:00",
-          "windMph": 12.8
+          "windMph": 14.5
         },
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         },
         {
           "time": "2026-12-04T15:00",
-          "windMph": 11.4
+          "windMph": 12.1
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -8842,14 +8842,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.82,
-        "windMph": 12.040000000000001,
-        "humidityPct": 77,
-        "condition": "windy",
-        "priorPrecipMm": 0.7,
+        "tempF": 82.3,
+        "windMph": 13.4,
+        "humidityPct": 77.2,
+        "condition": "rain",
+        "priorPrecipMm": 0.8,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.746,
+      "weather_difficulty_delta": 1.011,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 62.7,
       "gir_pct": 67.4,
@@ -8979,18 +8979,18 @@
       "round_label": "R2 (Friday)",
       "next_round": 2,
       "position": 20,
-      "mu_sg": 0.567,
-      "implied_mu_sg": 0.567,
+      "mu_sg": 0.58,
+      "implied_mu_sg": 0.58,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.029,
-      "score_to_par": 0.22,
-      "total_score": 72.22,
+      "score_to_par": 0.5,
+      "total_score": 72.5,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.807,
-      "gir": 10.65,
+      "round_sd": 3.898,
+      "gir": 10.64,
       "fairways": 7.73,
-      "putts": 32.4,
+      "putts": 32.5,
       "eagles": 0,
       "birdies": 4.55,
       "pars": 9.91,
@@ -9041,62 +9041,62 @@
       },
       "current_score": 5,
       "dg_auto_weather": {
-        "tempF": 81.74,
-        "windMph": 12.399999999999999,
-        "humidityPct": 76.8,
-        "condition": "windy",
+        "tempF": 82.22,
+        "windMph": 13.8,
+        "humidityPct": 77.6,
+        "condition": "rain",
         "priorPrecipMm": 0.7,
         "priorRainSoft": true,
-        "windMphPeak": 13.2,
+        "windMphPeak": 14.5,
         "hourlyWinds": [
           {
             "time": "2026-12-04T10:00",
-            "windMph": 13.2
+            "windMph": 14.1
           },
           {
             "time": "2026-12-04T11:00",
-            "windMph": 12.8
+            "windMph": 14.5
           },
           {
             "time": "2026-12-04T12:00",
-            "windMph": 12.3
+            "windMph": 14
           },
           {
             "time": "2026-12-04T13:00",
-            "windMph": 12.3
+            "windMph": 13.4
           },
           {
             "time": "2026-12-04T14:00",
-            "windMph": 11.4
+            "windMph": 13
           }
         ]
       },
-      "weather_temp_f": 81.7,
-      "weather_wind_mph": 12.4,
-      "weather_humidity": 77,
-      "weather_condition": "windy",
+      "weather_temp_f": 82.2,
+      "weather_wind_mph": 13.8,
+      "weather_humidity": 78,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.7,
       "weather_prior_rain_soft": true,
       "weather_hourly_winds": [
         {
           "time": "2026-12-04T10:00",
-          "windMph": 13.2
+          "windMph": 14.1
         },
         {
           "time": "2026-12-04T11:00",
-          "windMph": 12.8
+          "windMph": 14.5
         },
         {
           "time": "2026-12-04T12:00",
-          "windMph": 12.3
+          "windMph": 14
         },
         {
           "time": "2026-12-04T13:00",
-          "windMph": 12.3
+          "windMph": 13.4
         },
         {
           "time": "2026-12-04T14:00",
-          "windMph": 11.4
+          "windMph": 13
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -9105,14 +9105,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.74,
-        "windMph": 12.399999999999999,
-        "humidityPct": 76.8,
-        "condition": "windy",
+        "tempF": 82.22,
+        "windMph": 13.8,
+        "humidityPct": 77.6,
+        "condition": "rain",
         "priorPrecipMm": 0.7,
         "priorRainSoft": true
       },
-      "weather_difficulty_delta": 0.774,
+      "weather_difficulty_delta": 1.047,
       "sg_source": "betsperts",
       "driving_acc": 0.604,
       "betsperts_dr_accuracy": 60.4,
@@ -19656,918 +19656,6 @@
       "p_under_implied": 0.5555555555555556
     },
     {
-      "player_name": "Bhatia, Akshay",
-      "dg_id": 26096,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -112,
-      "under_odds": -125,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5283018867924528,
-      "p_under_implied": 0.5555555555555556
-    },
-    {
-      "player_name": "Brennan, Michael",
-      "dg_id": 29197,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -152,
-      "under_odds": 108,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.6031746031746031,
-      "p_under_implied": 0.4807692307692308
-    },
-    {
-      "player_name": "Matsuyama, Hideki",
-      "dg_id": 13562,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -130,
-      "under_odds": -110,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5652173913043478,
-      "p_under_implied": 0.5238095238095238
-    },
-    {
-      "player_name": "Schauffele, Xander",
-      "dg_id": 19895,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -178,
-      "under_odds": 126,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.6402877697841727,
-      "p_under_implied": 0.4424778761061947
-    },
-    {
-      "player_name": "Scheffler, Scottie",
-      "dg_id": 18417,
-      "market": "Birdies",
-      "line": 5.5,
-      "over_odds": -120,
-      "under_odds": -118,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5454545454545454,
-      "p_under_implied": 0.5412844036697247
-    },
-    {
-      "player_name": "Fitzpatrick, Matt",
-      "dg_id": 17646,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -138,
-      "under_odds": -102,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5798319327731093,
-      "p_under_implied": 0.504950495049505
-    },
-    {
-      "player_name": "Spaun, J.J.",
-      "dg_id": 17536,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -142,
-      "under_odds": 100,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5867768595041323,
-      "p_under_implied": 0.5
-    },
-    {
-      "player_name": "Gotterup, Chris",
-      "dg_id": 27774,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -166,
-      "under_odds": 118,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.6240601503759399,
-      "p_under_implied": 0.45871559633027525
-    },
-    {
-      "player_name": "Thomas, Justin",
-      "dg_id": 14139,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -148,
-      "under_odds": 106,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5967741935483871,
-      "p_under_implied": 0.4854368932038835
-    },
-    {
-      "player_name": "Bridgeman, Jacob",
-      "dg_id": 29433,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -140,
-      "under_odds": -102,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5833333333333334,
-      "p_under_implied": 0.504950495049505
-    },
-    {
-      "player_name": "Kim, Tom",
-      "dg_id": 24766,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -128,
-      "under_odds": -112,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5614035087719298,
-      "p_under_implied": 0.5283018867924528
-    },
-    {
-      "player_name": "Bradley, Keegan",
-      "dg_id": 13872,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -120,
-      "under_odds": -118,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5454545454545454,
-      "p_under_implied": 0.5412844036697247
-    },
-    {
-      "player_name": "Burns, Sam",
-      "dg_id": 19483,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -164,
-      "under_odds": 116,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.6212121212121212,
-      "p_under_implied": 0.46296296296296297
-    },
-    {
-      "player_name": "Kim, Si Woo",
-      "dg_id": 14609,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -138,
-      "under_odds": -104,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5798319327731093,
-      "p_under_implied": 0.5098039215686274
-    },
-    {
-      "player_name": "Woods, Tiger",
-      "dg_id": 5321,
-      "market": "Birdies",
-      "line": 3.5,
-      "over_odds": -190,
-      "under_odds": 134,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.6551724137931034,
-      "p_under_implied": 0.42735042735042733
-    },
-    {
-      "player_name": "Straka, Sepp",
-      "dg_id": 17511,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -115,
-      "under_odds": -124,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5348837209302325,
-      "p_under_implied": 0.5535714285714286
-    },
-    {
-      "player_name": "Fowler, Rickie",
-      "dg_id": 12965,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -104,
-      "under_odds": -136,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5098039215686274,
-      "p_under_implied": 0.576271186440678
-    },
-    {
-      "player_name": "Gerard, Ryan",
-      "dg_id": 29767,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -140,
-      "under_odds": -102,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5833333333333334,
-      "p_under_implied": 0.504950495049505
-    },
-    {
-      "player_name": "MacIntyre, Robert",
-      "dg_id": 23323,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -138,
-      "under_odds": -102,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5798319327731093,
-      "p_under_implied": 0.504950495049505
-    },
-    {
-      "player_name": "Young, Cameron",
-      "dg_id": 26651,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -178,
-      "under_odds": 126,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.6402877697841727,
-      "p_under_implied": 0.4424778761061947
-    },
-    {
-      "player_name": "Bhatia, Akshay",
-      "dg_id": 26096,
-      "market": "Total Score",
-      "line": 70.5,
-      "over_odds": -142,
-      "under_odds": 106,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5867768595041323,
-      "p_under_implied": 0.4854368932038835
-    },
-    {
-      "player_name": "Bradley, Keegan",
-      "dg_id": 13872,
-      "market": "Total Score",
-      "line": 70.5,
-      "over_odds": -115,
-      "under_odds": -116,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5348837209302325,
-      "p_under_implied": 0.5370370370370371
-    },
-    {
-      "player_name": "Woods, Tiger",
-      "dg_id": 5321,
-      "market": "Total Score",
-      "line": 72.5,
-      "over_odds": -166,
-      "under_odds": 120,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.6240601503759399,
-      "p_under_implied": 0.45454545454545453
-    },
-    {
-      "player_name": "Thomas, Justin",
-      "dg_id": 14139,
-      "market": "Total Score",
-      "line": 70.5,
-      "over_odds": 108,
-      "under_odds": -146,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.4807692307692308,
-      "p_under_implied": 0.5934959349593496
-    },
-    {
-      "player_name": "Burns, Sam",
-      "dg_id": 19483,
-      "market": "Total Score",
-      "line": 69.5,
-      "over_odds": -140,
-      "under_odds": 105,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5833333333333334,
-      "p_under_implied": 0.4878048780487805
-    },
-    {
-      "player_name": "Spaun, J.J.",
-      "dg_id": 17536,
-      "market": "Total Score",
-      "line": 70.5,
-      "over_odds": 110,
-      "under_odds": -148,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.47619047619047616,
-      "p_under_implied": 0.5967741935483871
-    },
-    {
-      "player_name": "MacIntyre, Robert",
-      "dg_id": 23323,
-      "market": "Total Score",
-      "line": 70.5,
-      "over_odds": 102,
-      "under_odds": -138,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.49504950495049505,
-      "p_under_implied": 0.5798319327731093
-    },
-    {
-      "player_name": "Matsuyama, Hideki",
-      "dg_id": 13562,
-      "market": "Total Score",
-      "line": 70.5,
-      "over_odds": 100,
-      "under_odds": -136,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5,
-      "p_under_implied": 0.576271186440678
-    },
-    {
-      "player_name": "Schauffele, Xander",
-      "dg_id": 19895,
-      "market": "Total Score",
-      "line": 69.5,
-      "over_odds": -130,
-      "under_odds": -104,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5652173913043478,
-      "p_under_implied": 0.5098039215686274
-    },
-    {
-      "player_name": "Gotterup, Chris",
-      "dg_id": 27774,
-      "market": "Total Score",
-      "line": 69.5,
-      "over_odds": -154,
-      "under_odds": 114,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.6062992125984252,
-      "p_under_implied": 0.4672897196261682
-    },
-    {
-      "player_name": "Kim, Si Woo",
-      "dg_id": 14609,
-      "market": "Total Score",
-      "line": 69.5,
-      "over_odds": -146,
-      "under_odds": 108,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5934959349593496,
-      "p_under_implied": 0.4807692307692308
-    },
-    {
-      "player_name": "Kim, Tom",
-      "dg_id": 24766,
-      "market": "Total Score",
-      "line": 70.5,
-      "over_odds": 108,
-      "under_odds": -146,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.4807692307692308,
-      "p_under_implied": 0.5934959349593496
-    },
-    {
-      "player_name": "Straka, Sepp",
-      "dg_id": 17511,
-      "market": "Total Score",
-      "line": 70.5,
-      "over_odds": -138,
-      "under_odds": 102,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5798319327731093,
-      "p_under_implied": 0.49504950495049505
-    },
-    {
-      "player_name": "Fowler, Rickie",
-      "dg_id": 12965,
-      "market": "Total Score",
-      "line": 70.5,
-      "over_odds": -140,
-      "under_odds": 104,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5833333333333334,
-      "p_under_implied": 0.49019607843137253
-    },
-    {
-      "player_name": "Bridgeman, Jacob",
-      "dg_id": 29433,
-      "market": "Total Score",
-      "line": 70.5,
-      "over_odds": 100,
-      "under_odds": -136,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5,
-      "p_under_implied": 0.576271186440678
-    },
-    {
-      "player_name": "Scheffler, Scottie",
-      "dg_id": 18417,
-      "market": "Total Score",
-      "line": 68.5,
-      "over_odds": -115,
-      "under_odds": -118,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5348837209302325,
-      "p_under_implied": 0.5412844036697247
-    },
-    {
-      "player_name": "Gerard, Ryan",
-      "dg_id": 29767,
-      "market": "Total Score",
-      "line": 70.5,
-      "over_odds": 110,
-      "under_odds": -148,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.47619047619047616,
-      "p_under_implied": 0.5967741935483871
-    },
-    {
-      "player_name": "Fitzpatrick, Matt",
-      "dg_id": 17646,
-      "market": "Total Score",
-      "line": 69.5,
-      "over_odds": -146,
-      "under_odds": 108,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5934959349593496,
-      "p_under_implied": 0.4807692307692308
-    },
-    {
-      "player_name": "Brennan, Michael",
-      "dg_id": 29197,
-      "market": "Total Score",
-      "line": 70.5,
-      "over_odds": -108,
-      "under_odds": -125,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5192307692307693,
-      "p_under_implied": 0.5555555555555556
-    },
-    {
-      "player_name": "Young, Cameron",
-      "dg_id": 26651,
-      "market": "Total Score",
-      "line": 69.5,
-      "over_odds": -132,
-      "under_odds": -102,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5689655172413793,
-      "p_under_implied": 0.504950495049505
-    },
-    {
-      "player_name": "Spaun, J.J.",
-      "dg_id": 17536,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -116,
-      "under_odds": -122,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5370370370370371,
-      "p_under_implied": 0.5495495495495496
-    },
-    {
-      "player_name": "Gerard, Ryan",
-      "dg_id": 29767,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -116,
-      "under_odds": -122,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5370370370370371,
-      "p_under_implied": 0.5495495495495496
-    },
-    {
-      "player_name": "Scheffler, Scottie",
-      "dg_id": 18417,
-      "market": "Bogeys",
-      "line": 1.5,
-      "over_odds": -176,
-      "under_odds": 125,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.6376811594202898,
-      "p_under_implied": 0.4444444444444444
-    },
-    {
-      "player_name": "Kim, Si Woo",
-      "dg_id": 14609,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": 106,
-      "under_odds": -150,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.4854368932038835,
-      "p_under_implied": 0.6
-    },
-    {
-      "player_name": "Young, Cameron",
-      "dg_id": 26651,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -108,
-      "under_odds": -132,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5192307692307693,
-      "p_under_implied": 0.5689655172413793
-    },
-    {
-      "player_name": "Bhatia, Akshay",
-      "dg_id": 26096,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -190,
-      "under_odds": 136,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.6551724137931034,
-      "p_under_implied": 0.423728813559322
-    },
-    {
-      "player_name": "Fowler, Rickie",
-      "dg_id": 12965,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -174,
-      "under_odds": 122,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.635036496350365,
-      "p_under_implied": 0.45045045045045046
-    },
-    {
-      "player_name": "Schauffele, Xander",
-      "dg_id": 19895,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -106,
-      "under_odds": -134,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5145631067961165,
-      "p_under_implied": 0.5726495726495726
-    },
-    {
-      "player_name": "Matsuyama, Hideki",
-      "dg_id": 13562,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -124,
-      "under_odds": -114,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5535714285714286,
-      "p_under_implied": 0.5327102803738317
-    },
-    {
-      "player_name": "Kim, Tom",
-      "dg_id": 24766,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -108,
-      "under_odds": -132,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5192307692307693,
-      "p_under_implied": 0.5689655172413793
-    },
-    {
-      "player_name": "Thomas, Justin",
-      "dg_id": 14139,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -124,
-      "under_odds": -114,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5535714285714286,
-      "p_under_implied": 0.5327102803738317
-    },
-    {
-      "player_name": "Bridgeman, Jacob",
-      "dg_id": 29433,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -132,
-      "under_odds": -108,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5689655172413793,
-      "p_under_implied": 0.5192307692307693
-    },
-    {
-      "player_name": "Fitzpatrick, Matt",
-      "dg_id": 17646,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": 104,
-      "under_odds": -146,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.49019607843137253,
-      "p_under_implied": 0.5934959349593496
-    },
-    {
-      "player_name": "Brennan, Michael",
-      "dg_id": 29197,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -164,
-      "under_odds": 116,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.6212121212121212,
-      "p_under_implied": 0.46296296296296297
-    },
-    {
-      "player_name": "Burns, Sam",
-      "dg_id": 19483,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -108,
-      "under_odds": -130,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5192307692307693,
-      "p_under_implied": 0.5652173913043478
-    },
-    {
-      "player_name": "Gotterup, Chris",
-      "dg_id": 27774,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -128,
-      "under_odds": -110,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5614035087719298,
-      "p_under_implied": 0.5238095238095238
-    },
-    {
-      "player_name": "MacIntyre, Robert",
-      "dg_id": 23323,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -130,
-      "under_odds": -110,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5652173913043478,
-      "p_under_implied": 0.5238095238095238
-    },
-    {
-      "player_name": "Bradley, Keegan",
-      "dg_id": 13872,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -146,
-      "under_odds": 102,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5934959349593496,
-      "p_under_implied": 0.49504950495049505
-    },
-    {
-      "player_name": "Bradley, Keegan",
-      "dg_id": 13872,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -134,
-      "under_odds": -105,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5726495726495726,
-      "p_under_implied": 0.5121951219512195
-    },
-    {
-      "player_name": "Thomas, Justin",
-      "dg_id": 14139,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -124,
-      "under_odds": -114,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5535714285714286,
-      "p_under_implied": 0.5327102803738317
-    },
-    {
-      "player_name": "Young, Cameron",
-      "dg_id": 26651,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -118,
-      "under_odds": -120,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5412844036697247,
-      "p_under_implied": 0.5454545454545454
-    },
-    {
-      "player_name": "Gotterup, Chris",
-      "dg_id": 27774,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -110,
-      "under_odds": -128,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5238095238095238,
-      "p_under_implied": 0.5614035087719298
-    },
-    {
-      "player_name": "Kim, Tom",
-      "dg_id": 24766,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -158,
-      "under_odds": 112,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.6124031007751938,
-      "p_under_implied": 0.4716981132075472
-    },
-    {
-      "player_name": "Burns, Sam",
-      "dg_id": 19483,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -128,
-      "under_odds": -112,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5614035087719298,
-      "p_under_implied": 0.5283018867924528
-    },
-    {
-      "player_name": "Fitzpatrick, Matt",
-      "dg_id": 17646,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -160,
-      "under_odds": 112,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.6153846153846154,
-      "p_under_implied": 0.4716981132075472
-    },
-    {
-      "player_name": "MacIntyre, Robert",
-      "dg_id": 23323,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -128,
-      "under_odds": -110,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5614035087719298,
-      "p_under_implied": 0.5238095238095238
-    },
-    {
-      "player_name": "Schauffele, Xander",
-      "dg_id": 19895,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -120,
-      "under_odds": -118,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5454545454545454,
-      "p_under_implied": 0.5412844036697247
-    },
-    {
-      "player_name": "Gerard, Ryan",
-      "dg_id": 29767,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -138,
-      "under_odds": -102,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5798319327731093,
-      "p_under_implied": 0.504950495049505
-    },
-    {
-      "player_name": "Spaun, J.J.",
-      "dg_id": 17536,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -136,
-      "under_odds": -104,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.576271186440678,
-      "p_under_implied": 0.5098039215686274
-    },
-    {
-      "player_name": "Fowler, Rickie",
-      "dg_id": 12965,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -132,
-      "under_odds": -108,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5689655172413793,
-      "p_under_implied": 0.5192307692307693
-    },
-    {
-      "player_name": "Bhatia, Akshay",
-      "dg_id": 26096,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -112,
-      "under_odds": -128,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5283018867924528,
-      "p_under_implied": 0.5614035087719298
-    },
-    {
-      "player_name": "Brennan, Michael",
-      "dg_id": 29197,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": 100,
-      "under_odds": -142,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5,
-      "p_under_implied": 0.5867768595041323
-    },
-    {
-      "player_name": "Scheffler, Scottie",
-      "dg_id": 18417,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -120,
-      "under_odds": -118,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5454545454545454,
-      "p_under_implied": 0.5412844036697247
-    },
-    {
-      "player_name": "Bridgeman, Jacob",
-      "dg_id": 29433,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -126,
-      "under_odds": -112,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5575221238938053,
-      "p_under_implied": 0.5283018867924528
-    },
-    {
-      "player_name": "Kim, Si Woo",
-      "dg_id": 14609,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -164,
-      "under_odds": 116,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.6212121212121212,
-      "p_under_implied": 0.46296296296296297
-    },
-    {
-      "player_name": "Matsuyama, Hideki",
-      "dg_id": 13562,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -142,
-      "under_odds": 100,
-      "round_num": 2,
-      "source": "onyx",
-      "p_over_implied": 0.5867768595041323,
-      "p_under_implied": 0.5
-    },
-    {
       "player_name": "Thomas, Justin",
       "dg_id": 14139,
       "market": "Birdies",
@@ -21478,6 +20566,1594 @@
       "source": "courtside",
       "p_over_implied": 0.5652173913043478,
       "p_under_implied": 0.5098039215686274
+    },
+    {
+      "player_name": "Scheffler, Scottie",
+      "line": 68.5,
+      "over_odds": -102,
+      "under_odds": -121,
+      "market": "Total Score",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.504950495049505,
+      "p_under_implied": 0.5475113122171946,
+      "dg_id": 18417,
+      "round_num": 2
+    },
+    {
+      "player_name": "Scheffler, Scottie",
+      "line": 5.5,
+      "over_odds": -112,
+      "under_odds": -110,
+      "market": "Birdies",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5283018867924528,
+      "p_under_implied": 0.5238095238095238,
+      "dg_id": 18417,
+      "round_num": 2
+    },
+    {
+      "player_name": "Scheffler, Scottie",
+      "line": 1.5,
+      "over_odds": -186,
+      "under_odds": 148,
+      "market": "Bogeys",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.6503496503496503,
+      "p_under_implied": 0.4032258064516129,
+      "dg_id": 18417,
+      "round_num": 2
+    },
+    {
+      "player_name": "Thomas, Justin",
+      "line": 70.5,
+      "over_odds": 100,
+      "under_odds": -122,
+      "market": "Total Score",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5,
+      "p_under_implied": 0.5495495495495496,
+      "dg_id": 14139,
+      "round_num": 2
+    },
+    {
+      "player_name": "Thomas, Justin",
+      "line": 4.5,
+      "over_odds": -127,
+      "under_odds": 103,
+      "market": "Birdies",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5594713656387665,
+      "p_under_implied": 0.49261083743842365,
+      "dg_id": 14139,
+      "round_num": 2
+    },
+    {
+      "player_name": "Thomas, Justin",
+      "line": 2.5,
+      "over_odds": -132,
+      "under_odds": 107,
+      "market": "Bogeys",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5689655172413793,
+      "p_under_implied": 0.4830917874396135,
+      "dg_id": 14139,
+      "round_num": 2
+    },
+    {
+      "player_name": "Matsuyama, Hideki",
+      "line": 70.5,
+      "over_odds": -124,
+      "under_odds": 101,
+      "market": "Total Score",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5535714285714286,
+      "p_under_implied": 0.4975124378109453,
+      "dg_id": 13562,
+      "round_num": 2
+    },
+    {
+      "player_name": "Matsuyama, Hideki",
+      "line": 4.5,
+      "over_odds": -103,
+      "under_odds": -120,
+      "market": "Birdies",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5073891625615764,
+      "p_under_implied": 0.5454545454545454,
+      "dg_id": 13562,
+      "round_num": 2
+    },
+    {
+      "player_name": "Matsuyama, Hideki",
+      "line": 2.5,
+      "over_odds": -132,
+      "under_odds": 107,
+      "market": "Bogeys",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5689655172413793,
+      "p_under_implied": 0.4830917874396135,
+      "dg_id": 13562,
+      "round_num": 2
+    },
+    {
+      "player_name": "Fitzpatrick, Matt",
+      "line": 70.5,
+      "over_odds": 111,
+      "under_odds": -136,
+      "market": "Total Score",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.47393364928909953,
+      "p_under_implied": 0.576271186440678,
+      "dg_id": 17646,
+      "round_num": 2
+    },
+    {
+      "player_name": "Fitzpatrick, Matt",
+      "line": 4.5,
+      "over_odds": -137,
+      "under_odds": 112,
+      "market": "Birdies",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5780590717299579,
+      "p_under_implied": 0.4716981132075472,
+      "dg_id": 17646,
+      "round_num": 2
+    },
+    {
+      "player_name": "Fitzpatrick, Matt",
+      "line": 2.5,
+      "over_odds": -104,
+      "under_odds": -120,
+      "market": "Bogeys",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5098039215686274,
+      "p_under_implied": 0.5454545454545454,
+      "dg_id": 17646,
+      "round_num": 2
+    },
+    {
+      "player_name": "Fowler, Rickie",
+      "line": 71.5,
+      "over_odds": -136,
+      "under_odds": 111,
+      "market": "Total Score",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.576271186440678,
+      "p_under_implied": 0.47393364928909953,
+      "dg_id": 12965,
+      "round_num": 2
+    },
+    {
+      "player_name": "Fowler, Rickie",
+      "line": 4.5,
+      "over_odds": 113,
+      "under_odds": -139,
+      "market": "Birdies",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.4694835680751174,
+      "p_under_implied": 0.5815899581589958,
+      "dg_id": 12965,
+      "round_num": 2
+    },
+    {
+      "player_name": "Fowler, Rickie",
+      "line": 3.5,
+      "over_odds": 146,
+      "under_odds": -182,
+      "market": "Bogeys",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.4065040650406504,
+      "p_under_implied": 0.6453900709219859,
+      "dg_id": 12965,
+      "round_num": 2
+    },
+    {
+      "player_name": "Straka, Sepp",
+      "line": 71.5,
+      "over_odds": 113,
+      "under_odds": -139,
+      "market": "Total Score",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.4694835680751174,
+      "p_under_implied": 0.5815899581589958,
+      "dg_id": 17511,
+      "round_num": 2
+    },
+    {
+      "player_name": "Straka, Sepp",
+      "line": 4.5,
+      "over_odds": 103,
+      "under_odds": -127,
+      "market": "Birdies",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.49261083743842365,
+      "p_under_implied": 0.5594713656387665,
+      "dg_id": 17511,
+      "round_num": 2
+    },
+    {
+      "player_name": "Kim, Tom",
+      "line": 70.5,
+      "over_odds": 100,
+      "under_odds": -122,
+      "market": "Total Score",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5,
+      "p_under_implied": 0.5495495495495496,
+      "dg_id": 24766,
+      "round_num": 2
+    },
+    {
+      "player_name": "MacIntyre, Robert",
+      "line": 70.5,
+      "over_odds": -108,
+      "under_odds": -114,
+      "market": "Total Score",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5192307692307693,
+      "p_under_implied": 0.5327102803738317,
+      "dg_id": 23323,
+      "round_num": 2
+    },
+    {
+      "player_name": "Kim, Tom",
+      "line": 4.5,
+      "over_odds": -118,
+      "under_odds": -104,
+      "market": "Birdies",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5412844036697247,
+      "p_under_implied": 0.5098039215686274,
+      "dg_id": 24766,
+      "round_num": 2
+    },
+    {
+      "player_name": "MacIntyre, Robert",
+      "line": 4.5,
+      "over_odds": -122,
+      "under_odds": 100,
+      "market": "Birdies",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5495495495495496,
+      "p_under_implied": 0.5,
+      "dg_id": 23323,
+      "round_num": 2
+    },
+    {
+      "player_name": "Kim, Tom",
+      "line": 2.5,
+      "over_odds": 100,
+      "under_odds": -122,
+      "market": "Bogeys",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5,
+      "p_under_implied": 0.5495495495495496,
+      "dg_id": 24766,
+      "round_num": 2
+    },
+    {
+      "player_name": "MacIntyre, Robert",
+      "line": 2.5,
+      "over_odds": -137,
+      "under_odds": 112,
+      "market": "Bogeys",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5780590717299579,
+      "p_under_implied": 0.4716981132075472,
+      "dg_id": 23323,
+      "round_num": 2
+    },
+    {
+      "player_name": "Kim, Si Woo",
+      "line": 70.5,
+      "over_odds": 111,
+      "under_odds": -137,
+      "market": "Total Score",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.47393364928909953,
+      "p_under_implied": 0.5780590717299579,
+      "dg_id": 14609,
+      "round_num": 2
+    },
+    {
+      "player_name": "Kim, Si Woo",
+      "line": 4.5,
+      "over_odds": -121,
+      "under_odds": -102,
+      "market": "Birdies",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5475113122171946,
+      "p_under_implied": 0.504950495049505,
+      "dg_id": 14609,
+      "round_num": 2
+    },
+    {
+      "player_name": "Kim, Si Woo",
+      "line": 2.5,
+      "over_odds": 100,
+      "under_odds": -122,
+      "market": "Bogeys",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5,
+      "p_under_implied": 0.5495495495495496,
+      "dg_id": 14609,
+      "round_num": 2
+    },
+    {
+      "player_name": "Spaun, J.J.",
+      "line": 70.5,
+      "over_odds": 103,
+      "under_odds": -127,
+      "market": "Total Score",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.49261083743842365,
+      "p_under_implied": 0.5594713656387665,
+      "dg_id": 17536,
+      "round_num": 2
+    },
+    {
+      "player_name": "Bradley, Keegan",
+      "line": 70.5,
+      "over_odds": -127,
+      "under_odds": 103,
+      "market": "Total Score",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5594713656387665,
+      "p_under_implied": 0.49261083743842365,
+      "dg_id": 13872,
+      "round_num": 2
+    },
+    {
+      "player_name": "Young, Cameron",
+      "line": 69.5,
+      "over_odds": -145,
+      "under_odds": 118,
+      "market": "Total Score",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5918367346938775,
+      "p_under_implied": 0.45871559633027525,
+      "dg_id": 26651,
+      "round_num": 2
+    },
+    {
+      "player_name": "Bhatia, Akshay",
+      "line": 71.5,
+      "over_odds": 111,
+      "under_odds": -136,
+      "market": "Total Score",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.47393364928909953,
+      "p_under_implied": 0.576271186440678,
+      "dg_id": 26096,
+      "round_num": 2
+    },
+    {
+      "player_name": "Gotterup, Chris",
+      "line": 70.5,
+      "over_odds": 104,
+      "under_odds": -129,
+      "market": "Total Score",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.49019607843137253,
+      "p_under_implied": 0.5633187772925764,
+      "dg_id": 27774,
+      "round_num": 2
+    },
+    {
+      "player_name": "Brennan, Michael",
+      "line": 70.5,
+      "over_odds": -136,
+      "under_odds": 111,
+      "market": "Total Score",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.576271186440678,
+      "p_under_implied": 0.47393364928909953,
+      "dg_id": 29197,
+      "round_num": 2
+    },
+    {
+      "player_name": "Woods, Tiger",
+      "line": 72.5,
+      "over_odds": -186,
+      "under_odds": 149,
+      "market": "Total Score",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.6503496503496503,
+      "p_under_implied": 0.40160642570281124,
+      "dg_id": 5321,
+      "round_num": 2
+    },
+    {
+      "player_name": "Gerard, Ryan",
+      "line": 70.5,
+      "over_odds": 100,
+      "under_odds": -122,
+      "market": "Total Score",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5,
+      "p_under_implied": 0.5495495495495496,
+      "dg_id": 29767,
+      "round_num": 2
+    },
+    {
+      "player_name": "Bridgeman, Jacob",
+      "line": 70.5,
+      "over_odds": 100,
+      "under_odds": -122,
+      "market": "Total Score",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5,
+      "p_under_implied": 0.5495495495495496,
+      "dg_id": 29433,
+      "round_num": 2
+    },
+    {
+      "player_name": "Gerard, Ryan",
+      "line": 4.5,
+      "over_odds": -118,
+      "under_odds": -105,
+      "market": "Birdies",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5412844036697247,
+      "p_under_implied": 0.5121951219512195,
+      "dg_id": 29767,
+      "round_num": 2
+    },
+    {
+      "player_name": "Young, Cameron",
+      "line": 4.5,
+      "over_odds": -150,
+      "under_odds": 121,
+      "market": "Birdies",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.6,
+      "p_under_implied": 0.45248868778280543,
+      "dg_id": 26651,
+      "round_num": 2
+    },
+    {
+      "player_name": "Gotterup, Chris",
+      "line": 4.5,
+      "over_odds": -139,
+      "under_odds": 113,
+      "market": "Birdies",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5815899581589958,
+      "p_under_implied": 0.4694835680751174,
+      "dg_id": 27774,
+      "round_num": 2
+    },
+    {
+      "player_name": "Spaun, J.J.",
+      "line": 4.5,
+      "over_odds": -120,
+      "under_odds": -104,
+      "market": "Birdies",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5454545454545454,
+      "p_under_implied": 0.5098039215686274,
+      "dg_id": 17536,
+      "round_num": 2
+    },
+    {
+      "player_name": "Woods, Tiger",
+      "line": 3.5,
+      "over_odds": -162,
+      "under_odds": 130,
+      "market": "Birdies",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.6183206106870229,
+      "p_under_implied": 0.43478260869565216,
+      "dg_id": 5321,
+      "round_num": 2
+    },
+    {
+      "player_name": "Bridgeman, Jacob",
+      "line": 4.5,
+      "over_odds": -118,
+      "under_odds": -104,
+      "market": "Birdies",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5412844036697247,
+      "p_under_implied": 0.5098039215686274,
+      "dg_id": 29433,
+      "round_num": 2
+    },
+    {
+      "player_name": "Bhatia, Akshay",
+      "line": 4.5,
+      "over_odds": 105,
+      "under_odds": -129,
+      "market": "Birdies",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.4878048780487805,
+      "p_under_implied": 0.5633187772925764,
+      "dg_id": 26096,
+      "round_num": 2
+    },
+    {
+      "player_name": "Bradley, Keegan",
+      "line": 4.5,
+      "over_odds": -112,
+      "under_odds": -110,
+      "market": "Birdies",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5283018867924528,
+      "p_under_implied": 0.5238095238095238,
+      "dg_id": 13872,
+      "round_num": 2
+    },
+    {
+      "player_name": "Brennan, Michael",
+      "line": 4.5,
+      "over_odds": -127,
+      "under_odds": 104,
+      "market": "Birdies",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5594713656387665,
+      "p_under_implied": 0.49019607843137253,
+      "dg_id": 29197,
+      "round_num": 2
+    },
+    {
+      "player_name": "Gotterup, Chris",
+      "line": 2.5,
+      "over_odds": -136,
+      "under_odds": 111,
+      "market": "Bogeys",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.576271186440678,
+      "p_under_implied": 0.47393364928909953,
+      "dg_id": 27774,
+      "round_num": 2
+    },
+    {
+      "player_name": "Gerard, Ryan",
+      "line": 2.5,
+      "over_odds": -108,
+      "under_odds": -114,
+      "market": "Bogeys",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5192307692307693,
+      "p_under_implied": 0.5327102803738317,
+      "dg_id": 29767,
+      "round_num": 2
+    },
+    {
+      "player_name": "Spaun, J.J.",
+      "line": 2.5,
+      "over_odds": -124,
+      "under_odds": 101,
+      "market": "Bogeys",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5535714285714286,
+      "p_under_implied": 0.4975124378109453,
+      "dg_id": 17536,
+      "round_num": 2
+    },
+    {
+      "player_name": "Bridgeman, Jacob",
+      "line": 2.5,
+      "over_odds": -139,
+      "under_odds": 113,
+      "market": "Bogeys",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5815899581589958,
+      "p_under_implied": 0.4694835680751174,
+      "dg_id": 29433,
+      "round_num": 2
+    },
+    {
+      "player_name": "Young, Cameron",
+      "line": 2.5,
+      "over_odds": 100,
+      "under_odds": -122,
+      "market": "Bogeys",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.5,
+      "p_under_implied": 0.5495495495495496,
+      "dg_id": 26651,
+      "round_num": 2
+    },
+    {
+      "player_name": "Bhatia, Akshay",
+      "line": 3.5,
+      "over_odds": 134,
+      "under_odds": -164,
+      "market": "Bogeys",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.42735042735042733,
+      "p_under_implied": 0.6212121212121212,
+      "dg_id": 26096,
+      "round_num": 2
+    },
+    {
+      "player_name": "Bradley, Keegan",
+      "line": 2.5,
+      "over_odds": -154,
+      "under_odds": 126,
+      "market": "Bogeys",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.6062992125984252,
+      "p_under_implied": 0.4424778761061947,
+      "dg_id": 13872,
+      "round_num": 2
+    },
+    {
+      "player_name": "Brennan, Michael",
+      "line": 2.5,
+      "over_odds": -173,
+      "under_odds": 141,
+      "market": "Bogeys",
+      "source": "underdog",
+      "ud_odds_method": "underdog_api",
+      "p_over_implied": 0.6336996336996337,
+      "p_under_implied": 0.4149377593360996,
+      "dg_id": 29197,
+      "round_num": 2
+    },
+    {
+      "player_name": "Straka, Sepp",
+      "dg_id": 17511,
+      "market": "Total Score",
+      "line": 71.5,
+      "over_odds": 108,
+      "under_odds": -146,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.4807692307692308,
+      "p_under_implied": 0.5934959349593496
+    },
+    {
+      "player_name": "Woods, Tiger",
+      "dg_id": 5321,
+      "market": "Total Score",
+      "line": 72.5,
+      "over_odds": -198,
+      "under_odds": 142,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.6644295302013423,
+      "p_under_implied": 0.4132231404958678
+    },
+    {
+      "player_name": "MacIntyre, Robert",
+      "dg_id": 23323,
+      "market": "Total Score",
+      "line": 70.5,
+      "over_odds": -114,
+      "under_odds": -120,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5327102803738317,
+      "p_under_implied": 0.5454545454545454
+    },
+    {
+      "player_name": "Bridgeman, Jacob",
+      "dg_id": 29433,
+      "market": "Total Score",
+      "line": 70.5,
+      "over_odds": -114,
+      "under_odds": -118,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5327102803738317,
+      "p_under_implied": 0.5412844036697247
+    },
+    {
+      "player_name": "Kim, Tom",
+      "dg_id": 24766,
+      "market": "Total Score",
+      "line": 70.5,
+      "over_odds": -105,
+      "under_odds": -128,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5121951219512195,
+      "p_under_implied": 0.5614035087719298
+    },
+    {
+      "player_name": "Burns, Sam",
+      "dg_id": 19483,
+      "market": "Total Score",
+      "line": 70.5,
+      "over_odds": 108,
+      "under_odds": -146,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.4807692307692308,
+      "p_under_implied": 0.5934959349593496
+    },
+    {
+      "player_name": "Scheffler, Scottie",
+      "dg_id": 18417,
+      "market": "Total Score",
+      "line": 68.5,
+      "over_odds": -132,
+      "under_odds": -102,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5689655172413793,
+      "p_under_implied": 0.504950495049505
+    },
+    {
+      "player_name": "Young, Cameron",
+      "dg_id": 26651,
+      "market": "Total Score",
+      "line": 69.5,
+      "over_odds": -152,
+      "under_odds": 114,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.6031746031746031,
+      "p_under_implied": 0.4672897196261682
+    },
+    {
+      "player_name": "Matsuyama, Hideki",
+      "dg_id": 13562,
+      "market": "Total Score",
+      "line": 70.5,
+      "over_odds": -115,
+      "under_odds": -118,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5348837209302325,
+      "p_under_implied": 0.5412844036697247
+    },
+    {
+      "player_name": "Gotterup, Chris",
+      "dg_id": 27774,
+      "market": "Total Score",
+      "line": 70.5,
+      "over_odds": 100,
+      "under_odds": -134,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5,
+      "p_under_implied": 0.5726495726495726
+    },
+    {
+      "player_name": "Gerard, Ryan",
+      "dg_id": 29767,
+      "market": "Total Score",
+      "line": 70.5,
+      "over_odds": -105,
+      "under_odds": -128,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5121951219512195,
+      "p_under_implied": 0.5614035087719298
+    },
+    {
+      "player_name": "Bradley, Keegan",
+      "dg_id": 13872,
+      "market": "Total Score",
+      "line": 70.5,
+      "over_odds": -134,
+      "under_odds": -102,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5726495726495726,
+      "p_under_implied": 0.504950495049505
+    },
+    {
+      "player_name": "Brennan, Michael",
+      "dg_id": 29197,
+      "market": "Total Score",
+      "line": 70.5,
+      "over_odds": -124,
+      "under_odds": -108,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5535714285714286,
+      "p_under_implied": 0.5192307692307693
+    },
+    {
+      "player_name": "Spaun, J.J.",
+      "dg_id": 17536,
+      "market": "Total Score",
+      "line": 70.5,
+      "over_odds": -104,
+      "under_odds": -128,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5098039215686274,
+      "p_under_implied": 0.5614035087719298
+    },
+    {
+      "player_name": "Fitzpatrick, Matt",
+      "dg_id": 17646,
+      "market": "Total Score",
+      "line": 70.5,
+      "over_odds": 106,
+      "under_odds": -142,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.4854368932038835,
+      "p_under_implied": 0.5867768595041323
+    },
+    {
+      "player_name": "Schauffele, Xander",
+      "dg_id": 19895,
+      "market": "Total Score",
+      "line": 69.5,
+      "over_odds": -150,
+      "under_odds": 112,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.6,
+      "p_under_implied": 0.4716981132075472
+    },
+    {
+      "player_name": "Thomas, Justin",
+      "dg_id": 14139,
+      "market": "Total Score",
+      "line": 70.5,
+      "over_odds": -105,
+      "under_odds": -128,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5121951219512195,
+      "p_under_implied": 0.5614035087719298
+    },
+    {
+      "player_name": "Bhatia, Akshay",
+      "dg_id": 26096,
+      "market": "Total Score",
+      "line": 71.5,
+      "over_odds": 106,
+      "under_odds": -142,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.4854368932038835,
+      "p_under_implied": 0.5867768595041323
+    },
+    {
+      "player_name": "Fowler, Rickie",
+      "dg_id": 12965,
+      "market": "Total Score",
+      "line": 71.5,
+      "over_odds": 102,
+      "under_odds": -138,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.49504950495049505,
+      "p_under_implied": 0.5798319327731093
+    },
+    {
+      "player_name": "Kim, Si Woo",
+      "dg_id": 14609,
+      "market": "Total Score",
+      "line": 70.5,
+      "over_odds": 106,
+      "under_odds": -144,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.4854368932038835,
+      "p_under_implied": 0.5901639344262295
+    },
+    {
+      "player_name": "Fowler, Rickie",
+      "dg_id": 12965,
+      "market": "Bogeys",
+      "line": 3.5,
+      "over_odds": 138,
+      "under_odds": -194,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.42016806722689076,
+      "p_under_implied": 0.6598639455782312
+    },
+    {
+      "player_name": "MacIntyre, Robert",
+      "dg_id": 23323,
+      "market": "Bogeys",
+      "line": 2.5,
+      "over_odds": -148,
+      "under_odds": 105,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5967741935483871,
+      "p_under_implied": 0.4878048780487805
+    },
+    {
+      "player_name": "Bridgeman, Jacob",
+      "dg_id": 29433,
+      "market": "Bogeys",
+      "line": 2.5,
+      "over_odds": -150,
+      "under_odds": 106,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.6,
+      "p_under_implied": 0.4854368932038835
+    },
+    {
+      "player_name": "Kim, Tom",
+      "dg_id": 24766,
+      "market": "Bogeys",
+      "line": 2.5,
+      "over_odds": -122,
+      "under_odds": -116,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5495495495495496,
+      "p_under_implied": 0.5370370370370371
+    },
+    {
+      "player_name": "Burns, Sam",
+      "dg_id": 19483,
+      "market": "Bogeys",
+      "line": 2.5,
+      "over_odds": -124,
+      "under_odds": -114,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5535714285714286,
+      "p_under_implied": 0.5327102803738317
+    },
+    {
+      "player_name": "Scheffler, Scottie",
+      "dg_id": 18417,
+      "market": "Bogeys",
+      "line": 1.5,
+      "over_odds": -198,
+      "under_odds": 140,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.6644295302013423,
+      "p_under_implied": 0.4166666666666667
+    },
+    {
+      "player_name": "Young, Cameron",
+      "dg_id": 26651,
+      "market": "Bogeys",
+      "line": 2.5,
+      "over_odds": -124,
+      "under_odds": -115,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5535714285714286,
+      "p_under_implied": 0.5348837209302325
+    },
+    {
+      "player_name": "Matsuyama, Hideki",
+      "dg_id": 13562,
+      "market": "Bogeys",
+      "line": 2.5,
+      "over_odds": -142,
+      "under_odds": 100,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5867768595041323,
+      "p_under_implied": 0.5
+    },
+    {
+      "player_name": "Gotterup, Chris",
+      "dg_id": 27774,
+      "market": "Bogeys",
+      "line": 2.5,
+      "over_odds": -146,
+      "under_odds": 104,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5934959349593496,
+      "p_under_implied": 0.49019607843137253
+    },
+    {
+      "player_name": "Gerard, Ryan",
+      "dg_id": 29767,
+      "market": "Bogeys",
+      "line": 2.5,
+      "over_odds": -132,
+      "under_odds": -108,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5689655172413793,
+      "p_under_implied": 0.5192307692307693
+    },
+    {
+      "player_name": "Bradley, Keegan",
+      "dg_id": 13872,
+      "market": "Bogeys",
+      "line": 2.5,
+      "over_odds": -166,
+      "under_odds": 118,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.6240601503759399,
+      "p_under_implied": 0.45871559633027525
+    },
+    {
+      "player_name": "Brennan, Michael",
+      "dg_id": 29197,
+      "market": "Bogeys",
+      "line": 2.5,
+      "over_odds": -188,
+      "under_odds": 132,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.6527777777777778,
+      "p_under_implied": 0.43103448275862066
+    },
+    {
+      "player_name": "Spaun, J.J.",
+      "dg_id": 17536,
+      "market": "Bogeys",
+      "line": 2.5,
+      "over_odds": -134,
+      "under_odds": -106,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5726495726495726,
+      "p_under_implied": 0.5145631067961165
+    },
+    {
+      "player_name": "Fitzpatrick, Matt",
+      "dg_id": 17646,
+      "market": "Bogeys",
+      "line": 2.5,
+      "over_odds": -110,
+      "under_odds": -128,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5238095238095238,
+      "p_under_implied": 0.5614035087719298
+    },
+    {
+      "player_name": "Schauffele, Xander",
+      "dg_id": 19895,
+      "market": "Bogeys",
+      "line": 2.5,
+      "over_odds": -120,
+      "under_odds": -118,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5454545454545454,
+      "p_under_implied": 0.5412844036697247
+    },
+    {
+      "player_name": "Thomas, Justin",
+      "dg_id": 14139,
+      "market": "Bogeys",
+      "line": 2.5,
+      "over_odds": -142,
+      "under_odds": 100,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5867768595041323,
+      "p_under_implied": 0.5
+    },
+    {
+      "player_name": "Bhatia, Akshay",
+      "dg_id": 26096,
+      "market": "Bogeys",
+      "line": 3.5,
+      "over_odds": 126,
+      "under_odds": -178,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.4424778761061947,
+      "p_under_implied": 0.6402877697841727
+    },
+    {
+      "player_name": "Kim, Si Woo",
+      "dg_id": 14609,
+      "market": "Bogeys",
+      "line": 2.5,
+      "over_odds": -108,
+      "under_odds": -132,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5192307692307693,
+      "p_under_implied": 0.5689655172413793
+    },
+    {
+      "player_name": "Woods, Tiger",
+      "dg_id": 5321,
+      "market": "Birdies",
+      "line": 3.5,
+      "over_odds": -174,
+      "under_odds": 122,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.635036496350365,
+      "p_under_implied": 0.45045045045045046
+    },
+    {
+      "player_name": "MacIntyre, Robert",
+      "dg_id": 23323,
+      "market": "Birdies",
+      "line": 4.5,
+      "over_odds": -125,
+      "under_odds": -112,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5555555555555556,
+      "p_under_implied": 0.5283018867924528
+    },
+    {
+      "player_name": "Bridgeman, Jacob",
+      "dg_id": 29433,
+      "market": "Birdies",
+      "line": 4.5,
+      "over_odds": -128,
+      "under_odds": -112,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5614035087719298,
+      "p_under_implied": 0.5283018867924528
+    },
+    {
+      "player_name": "Kim, Tom",
+      "dg_id": 24766,
+      "market": "Birdies",
+      "line": 4.5,
+      "over_odds": -115,
+      "under_odds": -122,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5348837209302325,
+      "p_under_implied": 0.5495495495495496
+    },
+    {
+      "player_name": "Burns, Sam",
+      "dg_id": 19483,
+      "market": "Birdies",
+      "line": 4.5,
+      "over_odds": -148,
+      "under_odds": 104,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5967741935483871,
+      "p_under_implied": 0.49019607843137253
+    },
+    {
+      "player_name": "Scheffler, Scottie",
+      "dg_id": 18417,
+      "market": "Birdies",
+      "line": 5.5,
+      "over_odds": -108,
+      "under_odds": -130,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5192307692307693,
+      "p_under_implied": 0.5652173913043478
+    },
+    {
+      "player_name": "Straka, Sepp",
+      "dg_id": 17511,
+      "market": "Birdies",
+      "line": 4.5,
+      "over_odds": -104,
+      "under_odds": -136,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5098039215686274,
+      "p_under_implied": 0.576271186440678
+    },
+    {
+      "player_name": "Young, Cameron",
+      "dg_id": 26651,
+      "market": "Birdies",
+      "line": 4.5,
+      "over_odds": -160,
+      "under_odds": 114,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.6153846153846154,
+      "p_under_implied": 0.4672897196261682
+    },
+    {
+      "player_name": "Matsuyama, Hideki",
+      "dg_id": 13562,
+      "market": "Birdies",
+      "line": 4.5,
+      "over_odds": -118,
+      "under_odds": -122,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5412844036697247,
+      "p_under_implied": 0.5495495495495496
+    },
+    {
+      "player_name": "Gotterup, Chris",
+      "dg_id": 27774,
+      "market": "Birdies",
+      "line": 4.5,
+      "over_odds": -150,
+      "under_odds": 106,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.6,
+      "p_under_implied": 0.4854368932038835
+    },
+    {
+      "player_name": "Gerard, Ryan",
+      "dg_id": 29767,
+      "market": "Birdies",
+      "line": 4.5,
+      "over_odds": -126,
+      "under_odds": -112,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5575221238938053,
+      "p_under_implied": 0.5283018867924528
+    },
+    {
+      "player_name": "Bradley, Keegan",
+      "dg_id": 13872,
+      "market": "Birdies",
+      "line": 4.5,
+      "over_odds": -108,
+      "under_odds": -130,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5192307692307693,
+      "p_under_implied": 0.5652173913043478
+    },
+    {
+      "player_name": "Brennan, Michael",
+      "dg_id": 29197,
+      "market": "Birdies",
+      "line": 4.5,
+      "over_odds": -138,
+      "under_odds": -104,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5798319327731093,
+      "p_under_implied": 0.5098039215686274
+    },
+    {
+      "player_name": "Spaun, J.J.",
+      "dg_id": 17536,
+      "market": "Birdies",
+      "line": 4.5,
+      "over_odds": -128,
+      "under_odds": -110,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5614035087719298,
+      "p_under_implied": 0.5238095238095238
+    },
+    {
+      "player_name": "Fitzpatrick, Matt",
+      "dg_id": 17646,
+      "market": "Birdies",
+      "line": 4.5,
+      "over_odds": -125,
+      "under_odds": -114,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5555555555555556,
+      "p_under_implied": 0.5327102803738317
+    },
+    {
+      "player_name": "Schauffele, Xander",
+      "dg_id": 19895,
+      "market": "Birdies",
+      "line": 4.5,
+      "over_odds": -162,
+      "under_odds": 115,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.6183206106870229,
+      "p_under_implied": 0.46511627906976744
+    },
+    {
+      "player_name": "Thomas, Justin",
+      "dg_id": 14139,
+      "market": "Birdies",
+      "line": 4.5,
+      "over_odds": -136,
+      "under_odds": -104,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.576271186440678,
+      "p_under_implied": 0.5098039215686274
+    },
+    {
+      "player_name": "Bhatia, Akshay",
+      "dg_id": 26096,
+      "market": "Birdies",
+      "line": 4.5,
+      "over_odds": -102,
+      "under_odds": -138,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.504950495049505,
+      "p_under_implied": 0.5798319327731093
+    },
+    {
+      "player_name": "Fowler, Rickie",
+      "dg_id": 12965,
+      "market": "Birdies",
+      "line": 4.5,
+      "over_odds": 106,
+      "under_odds": -150,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.4854368932038835,
+      "p_under_implied": 0.6
+    },
+    {
+      "player_name": "Kim, Si Woo",
+      "dg_id": 14609,
+      "market": "Birdies",
+      "line": 4.5,
+      "over_odds": -124,
+      "under_odds": -114,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5535714285714286,
+      "p_under_implied": 0.5327102803738317
+    },
+    {
+      "player_name": "Schauffele, Xander",
+      "dg_id": 19895,
+      "market": "Pars",
+      "line": 10.5,
+      "over_odds": -120,
+      "under_odds": -118,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5454545454545454,
+      "p_under_implied": 0.5412844036697247
+    },
+    {
+      "player_name": "Bhatia, Akshay",
+      "dg_id": 26096,
+      "market": "Pars",
+      "line": 10.5,
+      "over_odds": -112,
+      "under_odds": -128,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5283018867924528,
+      "p_under_implied": 0.5614035087719298
+    },
+    {
+      "player_name": "MacIntyre, Robert",
+      "dg_id": 23323,
+      "market": "Pars",
+      "line": 10.5,
+      "over_odds": -128,
+      "under_odds": -110,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5614035087719298,
+      "p_under_implied": 0.5238095238095238
+    },
+    {
+      "player_name": "Thomas, Justin",
+      "dg_id": 14139,
+      "market": "Pars",
+      "line": 10.5,
+      "over_odds": -124,
+      "under_odds": -114,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5535714285714286,
+      "p_under_implied": 0.5327102803738317
+    },
+    {
+      "player_name": "Fowler, Rickie",
+      "dg_id": 12965,
+      "market": "Pars",
+      "line": 10.5,
+      "over_odds": -132,
+      "under_odds": -108,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5689655172413793,
+      "p_under_implied": 0.5192307692307693
+    },
+    {
+      "player_name": "Kim, Tom",
+      "dg_id": 24766,
+      "market": "Pars",
+      "line": 10.5,
+      "over_odds": -158,
+      "under_odds": 112,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.6124031007751938,
+      "p_under_implied": 0.4716981132075472
+    },
+    {
+      "player_name": "Fitzpatrick, Matt",
+      "dg_id": 17646,
+      "market": "Pars",
+      "line": 10.5,
+      "over_odds": -160,
+      "under_odds": 112,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.6153846153846154,
+      "p_under_implied": 0.4716981132075472
+    },
+    {
+      "player_name": "Brennan, Michael",
+      "dg_id": 29197,
+      "market": "Pars",
+      "line": 10.5,
+      "over_odds": 100,
+      "under_odds": -142,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5,
+      "p_under_implied": 0.5867768595041323
+    },
+    {
+      "player_name": "Gotterup, Chris",
+      "dg_id": 27774,
+      "market": "Pars",
+      "line": 10.5,
+      "over_odds": -110,
+      "under_odds": -128,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5238095238095238,
+      "p_under_implied": 0.5614035087719298
+    },
+    {
+      "player_name": "Bradley, Keegan",
+      "dg_id": 13872,
+      "market": "Pars",
+      "line": 10.5,
+      "over_odds": -134,
+      "under_odds": -105,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5726495726495726,
+      "p_under_implied": 0.5121951219512195
+    },
+    {
+      "player_name": "Bridgeman, Jacob",
+      "dg_id": 29433,
+      "market": "Pars",
+      "line": 10.5,
+      "over_odds": -126,
+      "under_odds": -112,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5575221238938053,
+      "p_under_implied": 0.5283018867924528
+    },
+    {
+      "player_name": "Spaun, J.J.",
+      "dg_id": 17536,
+      "market": "Pars",
+      "line": 10.5,
+      "over_odds": -136,
+      "under_odds": -104,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.576271186440678,
+      "p_under_implied": 0.5098039215686274
+    },
+    {
+      "player_name": "Scheffler, Scottie",
+      "dg_id": 18417,
+      "market": "Pars",
+      "line": 10.5,
+      "over_odds": -120,
+      "under_odds": -118,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5454545454545454,
+      "p_under_implied": 0.5412844036697247
+    },
+    {
+      "player_name": "Kim, Si Woo",
+      "dg_id": 14609,
+      "market": "Pars",
+      "line": 10.5,
+      "over_odds": -164,
+      "under_odds": 116,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.6212121212121212,
+      "p_under_implied": 0.46296296296296297
+    },
+    {
+      "player_name": "Matsuyama, Hideki",
+      "dg_id": 13562,
+      "market": "Pars",
+      "line": 10.5,
+      "over_odds": -142,
+      "under_odds": 100,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5867768595041323,
+      "p_under_implied": 0.5
+    },
+    {
+      "player_name": "Gerard, Ryan",
+      "dg_id": 29767,
+      "market": "Pars",
+      "line": 10.5,
+      "over_odds": -138,
+      "under_odds": -102,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5798319327731093,
+      "p_under_implied": 0.504950495049505
+    },
+    {
+      "player_name": "Burns, Sam",
+      "dg_id": 19483,
+      "market": "Pars",
+      "line": 10.5,
+      "over_odds": -128,
+      "under_odds": -112,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5614035087719298,
+      "p_under_implied": 0.5283018867924528
+    },
+    {
+      "player_name": "Young, Cameron",
+      "dg_id": 26651,
+      "market": "Pars",
+      "line": 10.5,
+      "over_odds": -118,
+      "under_odds": -120,
+      "round_num": 2,
+      "source": "onyx",
+      "p_over_implied": 0.5412844036697247,
+      "p_under_implied": 0.5454545454545454
     }
   ],
   "outrights": {
@@ -30826,39 +31502,39 @@
   "datagolf_live_in_tournament": true,
   "live_matchup_model_blend": 0,
   "forecast_weather_archive_precip_merged": true,
-  "forecast_weather_archive_precip_mm": 2.8,
-  "forecast_weather_archive_hours_overlaid": 14,
+  "forecast_weather_archive_precip_mm": 2.5,
+  "forecast_weather_archive_hours_overlaid": 16,
   "forecast_weather_display_round": 2,
   "forecast_weather_status": "ok_tee_time",
-  "forecast_weather_updated_at": "2026-12-04T04:12:44Z",
+  "forecast_weather_updated_at": "2026-12-04T20:30:59Z",
   "forecast_weather_coords": {
     "lat": 25.0044,
     "lon": -77.506,
     "timezone": "America/Nassau"
   },
-  "forecast_weather_prior_precip_mm": 0.7,
+  "forecast_weather_prior_precip_mm": 0.81,
   "forecast_weather_turf_soft": true,
   "forecast_wave_slots": {
     "morning": {
-      "tempF": 81.82,
-      "windMph": 12.040000000000001,
-      "humidityPct": 77,
-      "condition": "windy",
-      "priorPrecipMm": 0.7,
+      "tempF": 82.3,
+      "windMph": 13.4,
+      "humidityPct": 77.2,
+      "condition": "rain",
+      "priorPrecipMm": 0.8,
       "priorRainSoft": true
     },
     "afternoon": {
-      "tempF": 81.7,
-      "windMph": 11.36,
-      "humidityPct": 77.2,
-      "condition": "windy",
-      "priorPrecipMm": 0.7,
+      "tempF": 82.04,
+      "windMph": 12.64,
+      "humidityPct": 77.4,
+      "condition": "rain",
+      "priorPrecipMm": 0.9,
       "priorRainSoft": true
     }
   },
-  "forecast_wave_summary": "Morning tees: 81.8°F · 12.0 mph · 77% · windy.\nAfternoon tees: 81.7°F · 11.4 mph · 77% · windy.",
+  "forecast_wave_summary": "Morning tees: 82.3°F · 13.4 mph · 77% · rain.\nAfternoon tees: 82.0°F · 12.6 mph · 77% · rain.",
   "projection_counts_weather_baked_round": 2,
-  "projection_counts_weather_baked_at": "2026-12-04T04:12:44Z",
+  "projection_counts_weather_baked_at": "2026-12-04T20:30:59Z",
   "projection_recipe": "hierarchical_mu",
   "projection_recipe_note": "Bayesian hierarchical round model: shrunk baseline + course + skill×course traits + tee-window sustained wind + small form update. Birdies/Bogeys/Pars are NegBin. Putts omitted.",
   "hierarchical_mu": {

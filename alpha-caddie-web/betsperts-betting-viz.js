@@ -65,9 +65,49 @@
     return String(m.course_used || window.DATA?.course_used || "").trim();
   }
 
+  function displayRound() {
+    const m = window.DATA?.meta || {};
+    return Math.round(num(m.display_round ?? m.datagolf_live_current_round, NaN));
+  }
+
   function fieldPlayers() {
-    const rows = Array.isArray(window.DATA?.players) ? window.DATA.players : [];
-    return rows.filter((r) => Number.isFinite(num(r.dg_id, NaN)));
+    const rows = (Array.isArray(window.DATA?.players) ? window.DATA.players : []).filter((r) =>
+      Number.isFinite(num(r.dg_id, NaN)),
+    );
+    const dr = displayRound();
+    if (!Number.isFinite(dr)) return rows;
+    const forRound = rows.filter((r) => Math.round(num(r.round, NaN)) === dr);
+    return forRound.length ? forRound : rows;
+  }
+
+  /** Total-score book line for this golfer's display round (props[], DraftKings first). */
+  function bookTotalScoreLine(player) {
+    if (!player) return NaN;
+    const rawDirect = player.total_score_book_line ?? player.score_book_line;
+    if (rawDirect != null && String(rawDirect).trim() !== "") {
+      const direct = num(rawDirect, NaN);
+      if (Number.isFinite(direct)) return direct;
+    }
+    const dg = Math.round(num(player.dg_id, NaN));
+    if (!Number.isFinite(dg)) return NaN;
+    const round = Math.round(num(player.round ?? player.round_num, displayRound()));
+    const props = Array.isArray(window.DATA?.props) ? window.DATA.props : [];
+    const hits = props.filter((pr) => {
+      if (String(pr.market || "").trim().toLowerCase() !== "total score") return false;
+      if (Math.round(num(pr.dg_id, NaN)) !== dg) return false;
+      const rn = Math.round(num(pr.round_num ?? pr.round, NaN));
+      return !Number.isFinite(round) || rn === round;
+    });
+    const ranked = hits.slice().sort((a, b) => {
+      const pref = (s) => (String(s || "").toLowerCase() === "draftkings" ? 0 : 1);
+      return pref(a.source) - pref(b.source);
+    });
+    for (const h of ranked) {
+      if (h.line == null || String(h.line).trim() === "") continue;
+      const line = num(h.line, NaN);
+      if (Number.isFinite(line) && line > 0) return line;
+    }
+    return NaN;
   }
 
   function playerRec(dg) {
@@ -349,7 +389,7 @@
     const par = num(window.DATA?.meta?.course_par_18 ?? window.DATA?.course_par_18, 72);
     const mu = num(p.mu_sg ?? p.implied_mu_sg, 0);
     const modelScore = par - mu;
-    const book = num(p.total_score_book_line ?? p.score_book_line ?? p.line, NaN);
+    const book = bookTotalScoreLine(p);
     const cor = num(p.plus4_cor?.cor_delta, 0);
     const extra = num(p.plus4_cor?.extra_stroke, 0);
     const venueStp = num(basis.venue_avg_score_to_par, 0);
@@ -406,7 +446,7 @@
         const dg = Math.round(num(p.dg_id, NaN));
         const par = num(window.DATA?.meta?.course_par_18 ?? window.DATA?.course_par_18, 72);
         const model = par - num(p.mu_sg, 0);
-        const book = num(p.total_score_book_line ?? p.score_book_line ?? p.line, NaN);
+        const book = bookTotalScoreLine(p);
         const pr = playerRec(dg);
         const course = resolveCourseRec(activeCourseLabel());
         const venueGreen = course?.grass?.greens?.[0] || "";

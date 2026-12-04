@@ -262,18 +262,34 @@ async function fetchUnderdogCards(projections, round, bookId) {
   const fieldPlayers = Array.isArray(projections?.players) ? projections.players : [];
   const eventName = String(projections?.event_name || "").trim();
   const sportId = String(projections?.meta?.underdog_sport_id || "PGA").trim() || "PGA";
-  let res = await fetchWithTimeout(
-    `https://api.underdogfantasy.com/beta/v5/over_under_lines?sport_id=${encodeURIComponent(sportId)}`,
-    { headers: UD_HEADERS },
-  );
-  if (!res.ok) throw new Error(`Underdog API HTTP ${res.status}`);
-  let body = await res.json();
-  if (!(body?.over_under_lines || []).length) {
-    res = await fetchWithTimeout("https://api.underdogfantasy.com/beta/v5/over_under_lines", {
-      headers: UD_HEADERS,
-    });
-    if (!res.ok) throw new Error(`Underdog API HTTP ${res.status}`);
+  const bases = ["https://api.underdogfantasy.com/v1", "https://api.underdogfantasy.com/beta/v5"];
+  let body = null;
+  let lastStatus = 0;
+  for (const base of bases) {
+    let res = await fetchWithTimeout(
+      `${base}/over_under_lines?sport_id=${encodeURIComponent(sportId)}`,
+      { headers: UD_HEADERS },
+    );
+    if (res.status === 426) {
+      lastStatus = 426;
+      continue;
+    }
+    if (!res.ok) {
+      lastStatus = res.status;
+      continue;
+    }
     body = await res.json();
+    if (!(body?.over_under_lines || []).length) {
+      res = await fetchWithTimeout(`${base}/over_under_lines`, { headers: UD_HEADERS });
+      if (res.ok) {
+        const allBody = await res.json();
+        if ((allBody?.over_under_lines || []).length) body = allBody;
+      }
+    }
+    if ((body?.over_under_lines || []).length) break;
+  }
+  if (!(body?.over_under_lines || []).length) {
+    throw new Error(`Underdog API HTTP ${lastStatus || 426}`);
   }
 
   const players = new Map((body?.players || []).map((p) => [String(p.id), p]));
