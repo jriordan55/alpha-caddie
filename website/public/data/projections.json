@@ -9,7 +9,7 @@
   "datagolf_field_current_round": 2,
   "display_round": 2,
   "display_round_label": "R2 — Friday (auto, America/New_York)",
-  "updated_at": "2026-12-04T18:51:10Z",
+  "updated_at": "2026-12-05T02:21:44Z",
   "source": "DataGolf API (field-updates, preds/live-hole-stats hole pars, skill-ratings, player-decompositions, preds/live-tournament-stats when available, preds/pre-tournament, betting-tools/outrights, betting-tools/matchups)",
   "sg_source": "betsperts",
   "betsperts_sg_n": 1842,
@@ -16527,10 +16527,10 @@
       "round_num": 2,
       "dg_id": 18417,
       "source": "draftkings",
-      "bet_over": "NO",
-      "bet_under": "YES",
-      "bet_reason_over": "wrong_side",
-      "bet_reason_under": "policy"
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Burns, Sam",
@@ -17078,7 +17078,7 @@
     },
     {
       "player_name": "Burns, Sam",
-      "line": 27.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -17316,10 +17316,10 @@
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
       "pp_odds_method": "prizepicks_fixed",
-      "bet_over": "NO",
-      "bet_under": "YES",
-      "bet_reason_over": "wrong_side",
-      "bet_reason_under": "policy"
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Fitzpatrick, Matt",
@@ -17350,10 +17350,10 @@
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
       "pp_odds_method": "prizepicks_fixed",
-      "bet_over": "NO",
-      "bet_under": "YES",
-      "bet_reason_over": "wrong_side",
-      "bet_reason_under": "policy"
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Gotterup, Chris",
@@ -17367,10 +17367,10 @@
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
       "pp_odds_method": "prizepicks_fixed",
-      "bet_over": "NO",
-      "bet_under": "YES",
-      "bet_reason_over": "wrong_side",
-      "bet_reason_under": "policy"
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Kim, Si Woo",
@@ -17385,9 +17385,9 @@
       "p_under_implied": 0.576271186440678,
       "pp_odds_method": "prizepicks_fixed",
       "bet_over": "NO",
-      "bet_under": "YES",
-      "bet_reason_over": "wrong_side",
-      "bet_reason_under": "policy"
+      "bet_under": "NO",
+      "bet_reason_over": "inside_gap",
+      "bet_reason_under": "inside_gap"
     },
     {
       "player_name": "Kim, Tom",
@@ -17401,10 +17401,10 @@
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
       "pp_odds_method": "prizepicks_fixed",
-      "bet_over": "NO",
-      "bet_under": "YES",
-      "bet_reason_over": "wrong_side",
-      "bet_reason_under": "policy"
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "MacIntyre, Robert",
@@ -17435,10 +17435,10 @@
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
       "pp_odds_method": "prizepicks_fixed",
-      "bet_over": "NO",
-      "bet_under": "YES",
-      "bet_reason_over": "wrong_side",
-      "bet_reason_under": "policy"
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Spaun, J.J.",
@@ -17452,10 +17452,10 @@
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
       "pp_odds_method": "prizepicks_fixed",
-      "bet_over": "NO",
-      "bet_under": "YES",
-      "bet_reason_over": "wrong_side",
-      "bet_reason_under": "policy"
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Thomas, Justin",
@@ -17469,10 +17469,10 @@
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
       "pp_odds_method": "prizepicks_fixed",
-      "bet_over": "NO",
-      "bet_under": "YES",
-      "bet_reason_over": "wrong_side",
-      "bet_reason_under": "policy"
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Young, Cameron",
@@ -18251,10 +18251,10 @@
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
       "pp_odds_method": "prizepicks_fixed",
-      "bet_over": "NO",
-      "bet_under": "YES",
-      "bet_reason_over": "wrong_side",
-      "bet_reason_under": "policy"
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Burns, Sam",
@@ -18591,10 +18591,10 @@
       "p_under_implied": 0.5780590717299579,
       "dg_id": 18417,
       "round_num": 2,
-      "bet_over": "NO",
-      "bet_under": "YES",
-      "bet_reason_over": "wrong_side",
-      "bet_reason_under": "policy"
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Straka, Sepp",
@@ -19424,10 +19424,10 @@
       "kalshi_ticker": "KXPGAROUNDSCORE-HEWC26R2-SSCH68",
       "p_over_implied": 0.47393364928909953,
       "p_under_implied": 0.5260663507109005,
-      "bet_over": "NO",
-      "bet_under": "YES",
-      "bet_reason_over": "wrong_side",
-      "bet_reason_under": "policy"
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Burns, Sam",
@@ -22447,7 +22447,7 @@
       "match_list": "No 3_balls being offered right now."
     }
   },
-  "book_odds_refreshed_at": "2026-12-04T18:51:10Z",
+  "book_odds_refreshed_at": "2026-12-05T02:21:44Z",
   "dk_round_props_note": "playwright: browserType.launch: Executable doesn't exist at C:\\Users\\student\\AppData\\Local\\Temp\\cursor-sandbox-cache\\d1a3b34b23bd0e00379c5f4cb6eb0b06\\playwright\\chromium-1148\\chrome-win\\chrome.exe\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝",
   "pp_round_props_refreshed_at": "2026-12-04T03:30:01Z",
   "sl_round_props_refreshed_at": "2026-12-04T03:30:01Z",
@@ -29793,5 +29793,5 @@
   "trad_stats_source": "betsperts",
   "betsperts_trad_n": 160,
   "betsperts_trad_at": "2026-12-04T04:07:07.038Z",
-  "dk_round_props_refreshed_at": "2026-12-04T18:51:10Z"
+  "dk_round_props_refreshed_at": "2026-12-05T02:21:44Z"
 }
