@@ -9,7 +9,7 @@
   "datagolf_field_current_round": 3,
   "display_round": 3,
   "display_round_label": "R3 — Saturday (auto, America/New_York)",
-  "updated_at": "2026-12-05T10:05:08.054Z",
+  "updated_at": "2026-12-05T13:04:25Z",
   "source": "DataGolf API (field-updates, preds/live-hole-stats hole pars, skill-ratings, player-decompositions, preds/live-tournament-stats when available, preds/pre-tournament, betting-tools/outrights, betting-tools/matchups)",
   "sg_source": "betsperts",
   "betsperts_sg_n": 1842,
@@ -16644,7 +16644,11 @@
       "market": "Total Score",
       "round_num": 3,
       "dg_id": 13872,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Gerard, Ryan",
@@ -16654,7 +16658,11 @@
       "market": "Total Score",
       "round_num": 3,
       "dg_id": 29767,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Young, Cameron",
@@ -16664,7 +16672,11 @@
       "market": "Total Score",
       "round_num": 3,
       "dg_id": 26651,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Straka, Sepp",
@@ -16674,7 +16686,11 @@
       "market": "Total Score",
       "round_num": 3,
       "dg_id": 17511,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Scheffler, Scottie",
@@ -16684,7 +16700,11 @@
       "market": "Total Score",
       "round_num": 3,
       "dg_id": 18417,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Schauffele, Xander",
@@ -16694,7 +16714,11 @@
       "market": "Total Score",
       "round_num": 3,
       "dg_id": 19895,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Fitzpatrick, Matt",
@@ -16704,7 +16728,11 @@
       "market": "Total Score",
       "round_num": 3,
       "dg_id": 17646,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Burns, Sam",
@@ -16714,7 +16742,11 @@
       "market": "Total Score",
       "round_num": 3,
       "dg_id": 19483,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Matsuyama, Hideki",
@@ -16724,7 +16756,11 @@
       "market": "Total Score",
       "round_num": 3,
       "dg_id": 13562,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Bridgeman, Jacob",
@@ -16734,7 +16770,11 @@
       "market": "Total Score",
       "round_num": 3,
       "dg_id": 29433,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Kim, Si Woo",
@@ -16744,7 +16784,11 @@
       "market": "Total Score",
       "round_num": 3,
       "dg_id": 14609,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Spaun, J.J.",
@@ -16754,7 +16798,11 @@
       "market": "Total Score",
       "round_num": 3,
       "dg_id": 17536,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Woods, Tiger",
@@ -16764,7 +16812,11 @@
       "market": "Total Score",
       "round_num": 3,
       "dg_id": 5321,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Gotterup, Chris",
@@ -16774,7 +16826,11 @@
       "market": "Total Score",
       "round_num": 3,
       "dg_id": 27774,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Bhatia, Akshay",
@@ -16784,7 +16840,11 @@
       "market": "Total Score",
       "round_num": 3,
       "dg_id": 26096,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "MacIntyre, Robert",
@@ -16794,7 +16854,11 @@
       "market": "Total Score",
       "round_num": 3,
       "dg_id": 23323,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Fowler, Rickie",
@@ -16804,7 +16868,11 @@
       "market": "Total Score",
       "round_num": 3,
       "dg_id": 12965,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Brennan, Michael",
@@ -16814,7 +16882,11 @@
       "market": "Total Score",
       "round_num": 3,
       "dg_id": 29197,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Kim, Tom",
@@ -16824,7 +16896,11 @@
       "market": "Total Score",
       "round_num": 3,
       "dg_id": 24766,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Bradley, Keegan",
@@ -16834,7 +16910,11 @@
       "market": "Birdies",
       "round_num": 3,
       "dg_id": 13872,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Straka, Sepp",
@@ -16844,7 +16924,11 @@
       "market": "Birdies",
       "round_num": 3,
       "dg_id": 17511,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Young, Cameron",
@@ -16854,7 +16938,11 @@
       "market": "Birdies",
       "round_num": 3,
       "dg_id": 26651,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Schauffele, Xander",
@@ -16864,7 +16952,11 @@
       "market": "Birdies",
       "round_num": 3,
       "dg_id": 19895,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Spaun, J.J.",
@@ -16874,7 +16966,11 @@
       "market": "Birdies",
       "round_num": 3,
       "dg_id": 17536,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Fitzpatrick, Matt",
@@ -16884,7 +16980,11 @@
       "market": "Birdies",
       "round_num": 3,
       "dg_id": 17646,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Burns, Sam",
@@ -16894,7 +16994,11 @@
       "market": "Birdies",
       "round_num": 3,
       "dg_id": 19483,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Bridgeman, Jacob",
@@ -16904,7 +17008,11 @@
       "market": "Birdies",
       "round_num": 3,
       "dg_id": 29433,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Matsuyama, Hideki",
@@ -16914,7 +17022,11 @@
       "market": "Birdies",
       "round_num": 3,
       "dg_id": 13562,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Kim, Si Woo",
@@ -16924,7 +17036,11 @@
       "market": "Birdies",
       "round_num": 3,
       "dg_id": 14609,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Scheffler, Scottie",
@@ -16934,7 +17050,11 @@
       "market": "Birdies",
       "round_num": 3,
       "dg_id": 18417,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Gerard, Ryan",
@@ -16944,7 +17064,11 @@
       "market": "Birdies",
       "round_num": 3,
       "dg_id": 29767,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Woods, Tiger",
@@ -16954,7 +17078,11 @@
       "market": "Birdies",
       "round_num": 3,
       "dg_id": 5321,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "MacIntyre, Robert",
@@ -16964,7 +17092,11 @@
       "market": "Birdies",
       "round_num": 3,
       "dg_id": 23323,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Bhatia, Akshay",
@@ -16974,7 +17106,11 @@
       "market": "Birdies",
       "round_num": 3,
       "dg_id": 26096,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Gotterup, Chris",
@@ -16984,7 +17120,11 @@
       "market": "Birdies",
       "round_num": 3,
       "dg_id": 27774,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Fowler, Rickie",
@@ -16994,7 +17134,11 @@
       "market": "Birdies",
       "round_num": 3,
       "dg_id": 12965,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Brennan, Michael",
@@ -17004,7 +17148,11 @@
       "market": "Birdies",
       "round_num": 3,
       "dg_id": 29197,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Kim, Tom",
@@ -17014,11 +17162,15 @@
       "market": "Birdies",
       "round_num": 3,
       "dg_id": 24766,
-      "source": "draftkings"
+      "source": "draftkings",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Scheffler, Scottie",
-      "line": 27.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -17028,7 +17180,7 @@
     },
     {
       "player_name": "Fitzpatrick, Matt",
-      "line": 28.5,
+      "line": 29.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -17038,7 +17190,7 @@
     },
     {
       "player_name": "Schauffele, Xander",
-      "line": 28.5,
+      "line": 29.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -17078,7 +17230,7 @@
     },
     {
       "player_name": "Gotterup, Chris",
-      "line": 28.5,
+      "line": 29.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -17158,7 +17310,7 @@
     },
     {
       "player_name": "Thomas, Justin",
-      "line": 29.5,
+      "line": 30.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -17168,7 +17320,7 @@
     },
     {
       "player_name": "Bhatia, Akshay",
-      "line": 27.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -17188,7 +17340,7 @@
     },
     {
       "player_name": "Fowler, Rickie",
-      "line": 28.5,
+      "line": 29.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -17198,7 +17350,7 @@
     },
     {
       "player_name": "Straka, Sepp",
-      "line": 29.5,
+      "line": 30.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -17208,7 +17360,7 @@
     },
     {
       "player_name": "Woods, Tiger",
-      "line": 31.5,
+      "line": 32.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -17227,7 +17379,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "MacIntyre, Robert",
@@ -17240,7 +17396,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "MacIntyre, Robert",
@@ -17253,7 +17413,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "odds_floor"
     },
     {
       "player_name": "Woods, Tiger",
@@ -17266,7 +17430,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "odds_floor"
     },
     {
       "player_name": "MacIntyre, Robert",
@@ -17279,7 +17447,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Woods, Tiger",
@@ -17292,7 +17464,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Woods, Tiger",
@@ -17305,7 +17481,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "MacIntyre, Robert",
@@ -17318,7 +17498,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Kim, Tom",
@@ -17331,7 +17515,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Kim, Tom",
@@ -17344,7 +17532,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Kim, Tom",
@@ -17357,7 +17549,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Bhatia, Akshay",
@@ -17370,7 +17566,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Gotterup, Chris",
@@ -17383,7 +17583,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Gotterup, Chris",
@@ -17396,7 +17600,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Bhatia, Akshay",
@@ -17409,7 +17617,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Gotterup, Chris",
@@ -17422,7 +17634,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Fowler, Rickie",
@@ -17435,7 +17651,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Brennan, Michael",
@@ -17448,7 +17668,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Fowler, Rickie",
@@ -17461,7 +17685,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "odds_floor"
     },
     {
       "player_name": "Brennan, Michael",
@@ -17474,7 +17702,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Bradley, Keegan",
@@ -17487,7 +17719,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Gerard, Ryan",
@@ -17500,7 +17736,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Bradley, Keegan",
@@ -17513,7 +17753,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "odds_floor"
     },
     {
       "player_name": "Gerard, Ryan",
@@ -17526,7 +17770,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "odds_floor"
     },
     {
       "player_name": "Gerard, Ryan",
@@ -17539,7 +17787,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Bradley, Keegan",
@@ -17552,7 +17804,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Bradley, Keegan",
@@ -17565,7 +17821,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Gerard, Ryan",
@@ -17578,7 +17838,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Straka, Sepp",
@@ -17591,7 +17855,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Young, Cameron",
@@ -17604,7 +17872,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Straka, Sepp",
@@ -17617,7 +17889,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Young, Cameron",
@@ -17630,7 +17906,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Bridgeman, Jacob",
@@ -17643,7 +17923,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Burns, Sam",
@@ -17656,7 +17940,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Bridgeman, Jacob",
@@ -17669,7 +17957,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "odds_floor"
     },
     {
       "player_name": "Burns, Sam",
@@ -17682,7 +17974,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "odds_floor"
     },
     {
       "player_name": "Bridgeman, Jacob",
@@ -17695,7 +17991,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Bridgeman, Jacob",
@@ -17708,7 +18008,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Matsuyama, Hideki",
@@ -17721,7 +18025,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Kim, Si Woo",
@@ -17734,7 +18042,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Matsuyama, Hideki",
@@ -17747,7 +18059,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "odds_floor"
     },
     {
       "player_name": "Kim, Si Woo",
@@ -17760,7 +18076,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Matsuyama, Hideki",
@@ -17773,7 +18093,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Matsuyama, Hideki",
@@ -17786,7 +18110,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Spaun, J.J.",
@@ -17799,7 +18127,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Fitzpatrick, Matt",
@@ -17812,7 +18144,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Spaun, J.J.",
@@ -17825,7 +18161,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "odds_floor"
     },
     {
       "player_name": "Fitzpatrick, Matt",
@@ -17838,7 +18178,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Spaun, J.J.",
@@ -17851,7 +18195,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Spaun, J.J.",
@@ -17864,7 +18212,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Schauffele, Xander",
@@ -17877,7 +18229,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Scheffler, Scottie",
@@ -17890,7 +18246,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Scheffler, Scottie",
@@ -17903,7 +18263,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Schauffele, Xander",
@@ -17916,7 +18280,11 @@
       "under_odds": -136,
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
-      "pp_odds_method": "prizepicks_fixed"
+      "pp_odds_method": "prizepicks_fixed",
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Bhatia, Akshay",
@@ -17929,7 +18297,11 @@
       "p_over_implied": 0.6212121212121212,
       "p_under_implied": 0.5024875621890548,
       "dg_id": 26096,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Bhatia, Akshay",
@@ -17942,7 +18314,11 @@
       "p_over_implied": 0.6575342465753424,
       "p_under_implied": 0.4716981132075472,
       "dg_id": 26096,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Bhatia, Akshay",
@@ -17955,7 +18331,11 @@
       "p_over_implied": 0.5145631067961165,
       "p_under_implied": 0.6062992125984252,
       "dg_id": 26096,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Fitzpatrick, Matt",
@@ -17968,7 +18348,11 @@
       "p_over_implied": 0.4784688995215311,
       "p_under_implied": 0.6491228070175439,
       "dg_id": 17646,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Fitzpatrick, Matt",
@@ -17981,7 +18365,11 @@
       "p_over_implied": 0.4878048780487805,
       "p_under_implied": 0.6363636363636364,
       "dg_id": 17646,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Fitzpatrick, Matt",
@@ -17994,7 +18382,11 @@
       "p_over_implied": 0.5215311004784688,
       "p_under_implied": 0.6031746031746031,
       "dg_id": 17646,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Gotterup, Chris",
@@ -18007,7 +18399,11 @@
       "p_over_implied": 0.5555555555555556,
       "p_under_implied": 0.5689655172413793,
       "dg_id": 27774,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Scheffler, Scottie",
@@ -18020,7 +18416,11 @@
       "p_over_implied": 0.4672897196261682,
       "p_under_implied": 0.6621621621621622,
       "dg_id": 18417,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Scheffler, Scottie",
@@ -18033,7 +18433,11 @@
       "p_over_implied": 0.6415770609318996,
       "p_under_implied": 0.4830917874396135,
       "dg_id": 18417,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Straka, Sepp",
@@ -18046,7 +18450,11 @@
       "p_over_implied": 0.574468085106383,
       "p_under_implied": 0.5454545454545454,
       "dg_id": 17511,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Straka, Sepp",
@@ -18059,7 +18467,11 @@
       "p_over_implied": 0.6539792387543253,
       "p_under_implied": 0.4716981132075472,
       "dg_id": 17511,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Straka, Sepp",
@@ -18072,7 +18484,11 @@
       "p_over_implied": 0.5370370370370371,
       "p_under_implied": 0.5850622406639004,
       "dg_id": 17511,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "MacIntyre, Robert",
@@ -18085,7 +18501,11 @@
       "p_over_implied": 0.49504950495049505,
       "p_under_implied": 0.6282527881040892,
       "dg_id": 23323,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "MacIntyre, Robert",
@@ -18098,7 +18518,11 @@
       "p_over_implied": 0.5614035087719298,
       "p_under_implied": 0.5614035087719298,
       "dg_id": 23323,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "MacIntyre, Robert",
@@ -18111,7 +18535,11 @@
       "p_over_implied": 0.574468085106383,
       "p_under_implied": 0.5454545454545454,
       "dg_id": 23323,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Fowler, Rickie",
@@ -18124,7 +18552,11 @@
       "p_over_implied": 0.6138996138996139,
       "p_under_implied": 0.5073891625615764,
       "dg_id": 12965,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Fowler, Rickie",
@@ -18137,7 +18569,11 @@
       "p_over_implied": 0.6282527881040892,
       "p_under_implied": 0.49504950495049505,
       "dg_id": 12965,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Schauffele, Xander",
@@ -18150,7 +18586,11 @@
       "p_over_implied": 0.5283018867924528,
       "p_under_implied": 0.5951417004048583,
       "dg_id": 19895,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Schauffele, Xander",
@@ -18163,7 +18603,11 @@
       "p_over_implied": 0.5098039215686274,
       "p_under_implied": 0.6138996138996139,
       "dg_id": 19895,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Schauffele, Xander",
@@ -18176,7 +18620,11 @@
       "p_over_implied": 0.588477366255144,
       "p_under_implied": 0.5370370370370371,
       "dg_id": 19895,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Spaun, J.J.",
@@ -18189,7 +18637,11 @@
       "p_over_implied": 0.46296296296296297,
       "p_under_implied": 0.6666666666666666,
       "dg_id": 17536,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Spaun, J.J.",
@@ -18202,7 +18654,11 @@
       "p_over_implied": 0.5370370370370371,
       "p_under_implied": 0.5850622406639004,
       "dg_id": 17536,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Spaun, J.J.",
@@ -18215,7 +18671,11 @@
       "p_over_implied": 0.5327102803738317,
       "p_under_implied": 0.5918367346938775,
       "dg_id": 17536,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Kim, Tom",
@@ -18228,7 +18688,11 @@
       "p_over_implied": 0.6621621621621622,
       "p_under_implied": 0.46511627906976744,
       "dg_id": 24766,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Kim, Tom",
@@ -18241,7 +18705,11 @@
       "p_over_implied": 0.5327102803738317,
       "p_under_implied": 0.5918367346938775,
       "dg_id": 24766,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Kim, Tom",
@@ -18254,7 +18722,11 @@
       "p_over_implied": 0.5850622406639004,
       "p_under_implied": 0.5412844036697247,
       "dg_id": 24766,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Woods, Tiger",
@@ -18267,7 +18739,11 @@
       "p_over_implied": 0.6753246753246753,
       "p_under_implied": 0.45454545454545453,
       "dg_id": 5321,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Gerard, Ryan",
@@ -18280,7 +18756,11 @@
       "p_over_implied": 0.4975124378109453,
       "p_under_implied": 0.6254681647940075,
       "dg_id": 29767,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Gerard, Ryan",
@@ -18293,7 +18773,11 @@
       "p_over_implied": 0.5348837209302325,
       "p_under_implied": 0.588477366255144,
       "dg_id": 29767,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Gerard, Ryan",
@@ -18306,7 +18790,11 @@
       "p_over_implied": 0.5515695067264574,
       "p_under_implied": 0.5708154506437768,
       "dg_id": 29767,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Bridgeman, Jacob",
@@ -18319,7 +18807,11 @@
       "p_over_implied": 0.5614035087719298,
       "p_under_implied": 0.5614035087719298,
       "dg_id": 29433,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Bridgeman, Jacob",
@@ -18332,7 +18824,11 @@
       "p_over_implied": 0.5689655172413793,
       "p_under_implied": 0.5555555555555556,
       "dg_id": 29433,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Burns, Sam",
@@ -18345,7 +18841,11 @@
       "p_over_implied": 0.49261083743842365,
       "p_under_implied": 0.6323529411764706,
       "dg_id": 19483,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Burns, Sam",
@@ -18358,7 +18858,11 @@
       "p_over_implied": 0.5192307692307693,
       "p_under_implied": 0.6031746031746031,
       "dg_id": 19483,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Young, Cameron",
@@ -18371,7 +18875,11 @@
       "p_over_implied": 0.504950495049505,
       "p_under_implied": 0.6168582375478927,
       "dg_id": 26651,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Young, Cameron",
@@ -18384,7 +18892,11 @@
       "p_over_implied": 0.5192307692307693,
       "p_under_implied": 0.6062992125984252,
       "dg_id": 26651,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Young, Cameron",
@@ -18397,7 +18909,11 @@
       "p_over_implied": 0.6363636363636364,
       "p_under_implied": 0.4878048780487805,
       "dg_id": 26651,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Bradley, Keegan",
@@ -18410,7 +18926,11 @@
       "p_over_implied": 0.6491228070175439,
       "p_under_implied": 0.4784688995215311,
       "dg_id": 13872,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Bradley, Keegan",
@@ -18423,7 +18943,11 @@
       "p_over_implied": 0.5918367346938775,
       "p_under_implied": 0.5327102803738317,
       "dg_id": 13872,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Bradley, Keegan",
@@ -18436,7 +18960,11 @@
       "p_over_implied": 0.5983935742971888,
       "p_under_implied": 0.5238095238095238,
       "dg_id": 13872,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Matsuyama, Hideki",
@@ -18449,7 +18977,11 @@
       "p_over_implied": 0.4784688995215311,
       "p_under_implied": 0.6491228070175439,
       "dg_id": 13562,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Matsuyama, Hideki",
@@ -18462,7 +18994,11 @@
       "p_over_implied": 0.5815899581589958,
       "p_under_implied": 0.5412844036697247,
       "dg_id": 13562,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Matsuyama, Hideki",
@@ -18475,7 +19011,11 @@
       "p_over_implied": 0.5614035087719298,
       "p_under_implied": 0.5614035087719298,
       "dg_id": 13562,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Kim, Si Woo",
@@ -18488,7 +19028,11 @@
       "p_over_implied": 0.49261083743842365,
       "p_under_implied": 0.6323529411764706,
       "dg_id": 14609,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Kim, Si Woo",
@@ -18501,7 +19045,11 @@
       "p_over_implied": 0.5327102803738317,
       "p_under_implied": 0.5918367346938775,
       "dg_id": 14609,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Brennan, Michael",
@@ -18514,7 +19062,11 @@
       "p_over_implied": 0.5951417004048583,
       "p_under_implied": 0.5283018867924528,
       "dg_id": 29197,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "NO",
+      "bet_under": "NO",
+      "bet_reason_over": "market_off",
+      "bet_reason_under": "market_off"
     },
     {
       "player_name": "Brennan, Michael",
@@ -18527,7 +19079,11 @@
       "p_over_implied": 0.588477366255144,
       "p_under_implied": 0.5348837209302325,
       "dg_id": 29197,
-      "round_num": 3
+      "round_num": 3,
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Schauffele, Xander",
@@ -19508,894 +20064,6 @@
       "source": "caesars",
       "p_over_implied": 0.5121951219512195,
       "p_under_implied": 0.5555555555555556
-    },
-    {
-      "player_name": "Burns, Sam",
-      "dg_id": 19483,
-      "market": "Total Score",
-      "line": 68.5,
-      "over_odds": -154,
-      "under_odds": 115,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.6062992125984252,
-      "p_under_implied": 0.46511627906976744
-    },
-    {
-      "player_name": "Young, Cameron",
-      "dg_id": 26651,
-      "market": "Total Score",
-      "line": 68.5,
-      "over_odds": -148,
-      "under_odds": 110,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5967741935483871,
-      "p_under_implied": 0.47619047619047616
-    },
-    {
-      "player_name": "Fowler, Rickie",
-      "dg_id": 12965,
-      "market": "Total Score",
-      "line": 69.5,
-      "over_odds": -150,
-      "under_odds": 112,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.6,
-      "p_under_implied": 0.4716981132075472
-    },
-    {
-      "player_name": "Straka, Sepp",
-      "dg_id": 17511,
-      "market": "Total Score",
-      "line": 69.5,
-      "over_odds": -152,
-      "under_odds": 112,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.6031746031746031,
-      "p_under_implied": 0.4716981132075472
-    },
-    {
-      "player_name": "Bradley, Keegan",
-      "dg_id": 13872,
-      "market": "Total Score",
-      "line": 69.5,
-      "over_odds": -128,
-      "under_odds": -105,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5614035087719298,
-      "p_under_implied": 0.5121951219512195
-    },
-    {
-      "player_name": "Scheffler, Scottie",
-      "dg_id": 18417,
-      "market": "Total Score",
-      "line": 67.5,
-      "over_odds": -132,
-      "under_odds": -102,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5689655172413793,
-      "p_under_implied": 0.504950495049505
-    },
-    {
-      "player_name": "Schauffele, Xander",
-      "dg_id": 19895,
-      "market": "Total Score",
-      "line": 68.5,
-      "over_odds": -144,
-      "under_odds": 108,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5901639344262295,
-      "p_under_implied": 0.4807692307692308
-    },
-    {
-      "player_name": "Bhatia, Akshay",
-      "dg_id": 26096,
-      "market": "Total Score",
-      "line": 70.5,
-      "over_odds": 112,
-      "under_odds": -152,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.4716981132075472,
-      "p_under_implied": 0.6031746031746031
-    },
-    {
-      "player_name": "Gotterup, Chris",
-      "dg_id": 27774,
-      "market": "Total Score",
-      "line": 69.5,
-      "over_odds": 104,
-      "under_odds": -140,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.49019607843137253,
-      "p_under_implied": 0.5833333333333334
-    },
-    {
-      "player_name": "Matsuyama, Hideki",
-      "dg_id": 13562,
-      "market": "Total Score",
-      "line": 69.5,
-      "over_odds": -120,
-      "under_odds": -114,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5454545454545454,
-      "p_under_implied": 0.5327102803738317
-    },
-    {
-      "player_name": "Bridgeman, Jacob",
-      "dg_id": 29433,
-      "market": "Total Score",
-      "line": 69.5,
-      "over_odds": -110,
-      "under_odds": -124,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5238095238095238,
-      "p_under_implied": 0.5535714285714286
-    },
-    {
-      "player_name": "Spaun, J.J.",
-      "dg_id": 17536,
-      "market": "Total Score",
-      "line": 69.5,
-      "over_odds": -102,
-      "under_odds": -132,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.504950495049505,
-      "p_under_implied": 0.5689655172413793
-    },
-    {
-      "player_name": "Fitzpatrick, Matt",
-      "dg_id": 17646,
-      "market": "Total Score",
-      "line": 69.5,
-      "over_odds": 110,
-      "under_odds": -148,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.47619047619047616,
-      "p_under_implied": 0.5967741935483871
-    },
-    {
-      "player_name": "Brennan, Michael",
-      "dg_id": 29197,
-      "market": "Total Score",
-      "line": 69.5,
-      "over_odds": -114,
-      "under_odds": -118,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5327102803738317,
-      "p_under_implied": 0.5412844036697247
-    },
-    {
-      "player_name": "MacIntyre, Robert",
-      "dg_id": 23323,
-      "market": "Total Score",
-      "line": 69.5,
-      "over_odds": -106,
-      "under_odds": -126,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5145631067961165,
-      "p_under_implied": 0.5575221238938053
-    },
-    {
-      "player_name": "Gerard, Ryan",
-      "dg_id": 29767,
-      "market": "Total Score",
-      "line": 69.5,
-      "over_odds": -102,
-      "under_odds": -132,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.504950495049505,
-      "p_under_implied": 0.5689655172413793
-    },
-    {
-      "player_name": "Kim, Si Woo",
-      "dg_id": 14609,
-      "market": "Total Score",
-      "line": 69.5,
-      "over_odds": 110,
-      "under_odds": -148,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.47619047619047616,
-      "p_under_implied": 0.5967741935483871
-    },
-    {
-      "player_name": "Woods, Tiger",
-      "dg_id": 5321,
-      "market": "Total Score",
-      "line": 72.5,
-      "over_odds": -175,
-      "under_odds": 115,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.6363636363636364,
-      "p_under_implied": 0.46511627906976744
-    },
-    {
-      "player_name": "Kim, Tom",
-      "dg_id": 24766,
-      "market": "Total Score",
-      "line": 69.5,
-      "over_odds": -128,
-      "under_odds": -105,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5614035087719298,
-      "p_under_implied": 0.5121951219512195
-    },
-    {
-      "player_name": "Gotterup, Chris",
-      "dg_id": 27774,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": 115,
-      "under_odds": -162,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.46511627906976744,
-      "p_under_implied": 0.6183206106870229
-    },
-    {
-      "player_name": "Brennan, Michael",
-      "dg_id": 29197,
-      "market": "Pars",
-      "line": 9.5,
-      "over_odds": -160,
-      "under_odds": 114,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.6153846153846154,
-      "p_under_implied": 0.4672897196261682
-    },
-    {
-      "player_name": "Bhatia, Akshay",
-      "dg_id": 26096,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": 116,
-      "under_odds": -164,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.46296296296296297,
-      "p_under_implied": 0.6212121212121212
-    },
-    {
-      "player_name": "Young, Cameron",
-      "dg_id": 26651,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": 118,
-      "under_odds": -166,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.45871559633027525,
-      "p_under_implied": 0.6240601503759399
-    },
-    {
-      "player_name": "Matsuyama, Hideki",
-      "dg_id": 13562,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": 106,
-      "under_odds": -152,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.4854368932038835,
-      "p_under_implied": 0.6031746031746031
-    },
-    {
-      "player_name": "Bridgeman, Jacob",
-      "dg_id": 29433,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": 105,
-      "under_odds": -148,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.4878048780487805,
-      "p_under_implied": 0.5967741935483871
-    },
-    {
-      "player_name": "Spaun, J.J.",
-      "dg_id": 17536,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": 102,
-      "under_odds": -146,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.49504950495049505,
-      "p_under_implied": 0.5934959349593496
-    },
-    {
-      "player_name": "Bradley, Keegan",
-      "dg_id": 13872,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": 102,
-      "under_odds": -144,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.49504950495049505,
-      "p_under_implied": 0.5901639344262295
-    },
-    {
-      "player_name": "Fitzpatrick, Matt",
-      "dg_id": 17646,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -114,
-      "under_odds": -125,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5327102803738317,
-      "p_under_implied": 0.5555555555555556
-    },
-    {
-      "player_name": "Fowler, Rickie",
-      "dg_id": 12965,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": 102,
-      "under_odds": -146,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.49504950495049505,
-      "p_under_implied": 0.5934959349593496
-    },
-    {
-      "player_name": "MacIntyre, Robert",
-      "dg_id": 23323,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": 108,
-      "under_odds": -152,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.4807692307692308,
-      "p_under_implied": 0.6031746031746031
-    },
-    {
-      "player_name": "Gerard, Ryan",
-      "dg_id": 29767,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": 100,
-      "under_odds": -142,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5,
-      "p_under_implied": 0.5867768595041323
-    },
-    {
-      "player_name": "Burns, Sam",
-      "dg_id": 19483,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": 110,
-      "under_odds": -156,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.47619047619047616,
-      "p_under_implied": 0.609375
-    },
-    {
-      "player_name": "Scheffler, Scottie",
-      "dg_id": 18417,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": 118,
-      "under_odds": -168,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.45871559633027525,
-      "p_under_implied": 0.6268656716417911
-    },
-    {
-      "player_name": "Straka, Sepp",
-      "dg_id": 17511,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": 118,
-      "under_odds": -168,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.45871559633027525,
-      "p_under_implied": 0.6268656716417911
-    },
-    {
-      "player_name": "Kim, Si Woo",
-      "dg_id": 14609,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -118,
-      "under_odds": -120,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5412844036697247,
-      "p_under_implied": 0.5454545454545454
-    },
-    {
-      "player_name": "Kim, Tom",
-      "dg_id": 24766,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": -124,
-      "under_odds": -114,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5535714285714286,
-      "p_under_implied": 0.5327102803738317
-    },
-    {
-      "player_name": "Schauffele, Xander",
-      "dg_id": 19895,
-      "market": "Pars",
-      "line": 10.5,
-      "over_odds": 116,
-      "under_odds": -166,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.46296296296296297,
-      "p_under_implied": 0.6240601503759399
-    },
-    {
-      "player_name": "Bhatia, Akshay",
-      "dg_id": 26096,
-      "market": "Birdies",
-      "line": 5.5,
-      "over_odds": 132,
-      "under_odds": -186,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.43103448275862066,
-      "p_under_implied": 0.6503496503496503
-    },
-    {
-      "player_name": "Straka, Sepp",
-      "dg_id": 17511,
-      "market": "Birdies",
-      "line": 5.5,
-      "over_odds": 128,
-      "under_odds": -180,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.43859649122807015,
-      "p_under_implied": 0.6428571428571429
-    },
-    {
-      "player_name": "Matsuyama, Hideki",
-      "dg_id": 13562,
-      "market": "Birdies",
-      "line": 5.5,
-      "over_odds": 115,
-      "under_odds": -162,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.46511627906976744,
-      "p_under_implied": 0.6183206106870229
-    },
-    {
-      "player_name": "Bradley, Keegan",
-      "dg_id": 13872,
-      "market": "Birdies",
-      "line": 5.5,
-      "over_odds": 122,
-      "under_odds": -172,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.45045045045045046,
-      "p_under_implied": 0.6323529411764706
-    },
-    {
-      "player_name": "Scheffler, Scottie",
-      "dg_id": 18417,
-      "market": "Birdies",
-      "line": 6.5,
-      "over_odds": 118,
-      "under_odds": -168,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.45871559633027525,
-      "p_under_implied": 0.6268656716417911
-    },
-    {
-      "player_name": "Woods, Tiger",
-      "dg_id": 5321,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": 116,
-      "under_odds": -164,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.46296296296296297,
-      "p_under_implied": 0.6212121212121212
-    },
-    {
-      "player_name": "Young, Cameron",
-      "dg_id": 26651,
-      "market": "Birdies",
-      "line": 5.5,
-      "over_odds": -122,
-      "under_odds": -115,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5495495495495496,
-      "p_under_implied": 0.5348837209302325
-    },
-    {
-      "player_name": "Gotterup, Chris",
-      "dg_id": 27774,
-      "market": "Birdies",
-      "line": 5.5,
-      "over_odds": -106,
-      "under_odds": -132,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5145631067961165,
-      "p_under_implied": 0.5689655172413793
-    },
-    {
-      "player_name": "Bridgeman, Jacob",
-      "dg_id": 29433,
-      "market": "Birdies",
-      "line": 5.5,
-      "over_odds": 106,
-      "under_odds": -150,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.4854368932038835,
-      "p_under_implied": 0.6
-    },
-    {
-      "player_name": "Spaun, J.J.",
-      "dg_id": 17536,
-      "market": "Birdies",
-      "line": 5.5,
-      "over_odds": 105,
-      "under_odds": -148,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.4878048780487805,
-      "p_under_implied": 0.5967741935483871
-    },
-    {
-      "player_name": "Fitzpatrick, Matt",
-      "dg_id": 17646,
-      "market": "Birdies",
-      "line": 5.5,
-      "over_odds": 106,
-      "under_odds": -150,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.4854368932038835,
-      "p_under_implied": 0.6
-    },
-    {
-      "player_name": "Brennan, Michael",
-      "dg_id": 29197,
-      "market": "Birdies",
-      "line": 5.5,
-      "over_odds": -105,
-      "under_odds": -134,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5121951219512195,
-      "p_under_implied": 0.5726495726495726
-    },
-    {
-      "player_name": "Fowler, Rickie",
-      "dg_id": 12965,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -182,
-      "under_odds": 128,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.6453900709219859,
-      "p_under_implied": 0.43859649122807015
-    },
-    {
-      "player_name": "MacIntyre, Robert",
-      "dg_id": 23323,
-      "market": "Birdies",
-      "line": 5.5,
-      "over_odds": 105,
-      "under_odds": -148,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.4878048780487805,
-      "p_under_implied": 0.5967741935483871
-    },
-    {
-      "player_name": "Gerard, Ryan",
-      "dg_id": 29767,
-      "market": "Birdies",
-      "line": 5.5,
-      "over_odds": 104,
-      "under_odds": -146,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.49019607843137253,
-      "p_under_implied": 0.5934959349593496
-    },
-    {
-      "player_name": "Burns, Sam",
-      "dg_id": 19483,
-      "market": "Birdies",
-      "line": 5.5,
-      "over_odds": -114,
-      "under_odds": -124,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5327102803738317,
-      "p_under_implied": 0.5535714285714286
-    },
-    {
-      "player_name": "Kim, Si Woo",
-      "dg_id": 14609,
-      "market": "Birdies",
-      "line": 5.5,
-      "over_odds": 106,
-      "under_odds": -150,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.4854368932038835,
-      "p_under_implied": 0.6
-    },
-    {
-      "player_name": "Kim, Tom",
-      "dg_id": 24766,
-      "market": "Birdies",
-      "line": 4.5,
-      "over_odds": -178,
-      "under_odds": 126,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.6402877697841727,
-      "p_under_implied": 0.4424778761061947
-    },
-    {
-      "player_name": "Schauffele, Xander",
-      "dg_id": 19895,
-      "market": "Birdies",
-      "line": 5.5,
-      "over_odds": -122,
-      "under_odds": -115,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5495495495495496,
-      "p_under_implied": 0.5348837209302325
-    },
-    {
-      "player_name": "Bhatia, Akshay",
-      "dg_id": 26096,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -156,
-      "under_odds": 110,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.609375,
-      "p_under_implied": 0.47619047619047616
-    },
-    {
-      "player_name": "Young, Cameron",
-      "dg_id": 26651,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": 112,
-      "under_odds": -158,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.4716981132075472,
-      "p_under_implied": 0.6124031007751938
-    },
-    {
-      "player_name": "Gotterup, Chris",
-      "dg_id": 27774,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -104,
-      "under_odds": -138,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5098039215686274,
-      "p_under_implied": 0.5798319327731093
-    },
-    {
-      "player_name": "Matsuyama, Hideki",
-      "dg_id": 13562,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -118,
-      "under_odds": -120,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5412844036697247,
-      "p_under_implied": 0.5454545454545454
-    },
-    {
-      "player_name": "Bridgeman, Jacob",
-      "dg_id": 29433,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -106,
-      "under_odds": -132,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5145631067961165,
-      "p_under_implied": 0.5689655172413793
-    },
-    {
-      "player_name": "Spaun, J.J.",
-      "dg_id": 17536,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": 102,
-      "under_odds": -144,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.49504950495049505,
-      "p_under_implied": 0.5901639344262295
-    },
-    {
-      "player_name": "Bradley, Keegan",
-      "dg_id": 13872,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -122,
-      "under_odds": -116,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5495495495495496,
-      "p_under_implied": 0.5370370370370371
-    },
-    {
-      "player_name": "Fitzpatrick, Matt",
-      "dg_id": 17646,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": 125,
-      "under_odds": -176,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.4444444444444444,
-      "p_under_implied": 0.6376811594202898
-    },
-    {
-      "player_name": "Brennan, Michael",
-      "dg_id": 29197,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -132,
-      "under_odds": -108,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5689655172413793,
-      "p_under_implied": 0.5192307692307693
-    },
-    {
-      "player_name": "Fowler, Rickie",
-      "dg_id": 12965,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -140,
-      "under_odds": -102,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5833333333333334,
-      "p_under_implied": 0.504950495049505
-    },
-    {
-      "player_name": "MacIntyre, Robert",
-      "dg_id": 23323,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -106,
-      "under_odds": -134,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5145631067961165,
-      "p_under_implied": 0.5726495726495726
-    },
-    {
-      "player_name": "Gerard, Ryan",
-      "dg_id": 29767,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": 102,
-      "under_odds": -146,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.49504950495049505,
-      "p_under_implied": 0.5934959349593496
-    },
-    {
-      "player_name": "Burns, Sam",
-      "dg_id": 19483,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": 110,
-      "under_odds": -156,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.47619047619047616,
-      "p_under_implied": 0.609375
-    },
-    {
-      "player_name": "Scheffler, Scottie",
-      "dg_id": 18417,
-      "market": "Bogeys",
-      "line": 1.5,
-      "over_odds": -152,
-      "under_odds": 106,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.6031746031746031,
-      "p_under_implied": 0.4854368932038835
-    },
-    {
-      "player_name": "Straka, Sepp",
-      "dg_id": 17511,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -156,
-      "under_odds": 110,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.609375,
-      "p_under_implied": 0.47619047619047616
-    },
-    {
-      "player_name": "Kim, Si Woo",
-      "dg_id": 14609,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": 128,
-      "under_odds": -180,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.43859649122807015,
-      "p_under_implied": 0.6428571428571429
-    },
-    {
-      "player_name": "Kim, Tom",
-      "dg_id": 24766,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": -104,
-      "under_odds": -136,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.5098039215686274,
-      "p_under_implied": 0.576271186440678
-    },
-    {
-      "player_name": "Schauffele, Xander",
-      "dg_id": 19895,
-      "market": "Bogeys",
-      "line": 2.5,
-      "over_odds": 114,
-      "under_odds": -160,
-      "round_num": 3,
-      "source": "courtside",
-      "p_over_implied": 0.4672897196261682,
-      "p_under_implied": 0.6153846153846154
     }
   ],
   "outrights": {
@@ -22361,8 +22029,8 @@
       "match_list": "No 3_balls being offered right now."
     }
   },
-  "book_odds_refreshed_at": "2026-12-05T10:03:22Z",
-  "dk_round_props_refreshed_at": "2026-12-05T10:03:22Z",
+  "book_odds_refreshed_at": "2026-12-05T13:04:25Z",
+  "dk_round_props_refreshed_at": "2026-12-05T13:04:25Z",
   "pp_round_props_refreshed_at": "2026-12-05T10:03:22Z",
   "sl_round_props_refreshed_at": "2026-12-05T10:03:22Z",
   "kl_round_props_refreshed_at": "2026-12-05T10:03:22Z",
