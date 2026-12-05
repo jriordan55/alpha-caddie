@@ -14,16 +14,6 @@
         "CurrentActive": "490",
         "UniqueTournamentID": "2026_478",
         "CourseName": "Albany GC"
-      },
-      {
-        "TNum": "493",
-        "TourneyName": "The RSM Classic",
-        "Year": "2026",
-        "CourseID": "776",
-        "SlugName": "",
-        "CurrentActive": "480",
-        "UniqueTournamentID": "2026_493",
-        "CourseName": "Sea Island GC (Seaside)"
       }
     ],
     "response_code": 200
@@ -35,20 +25,20 @@
     "error": [],
     "data": [
       {
+        "TNum": "551",
+        "TourneyName": "Grant Thornton Invitational",
+        "Year": "2026",
+        "CourseID": "920",
+        "SlugName": "",
+        "CurrentActive": "500"
+      },
+      {
         "TNum": "478",
         "TourneyName": "Hero World Challenge",
         "Year": "2026",
         "CourseID": "232",
         "SlugName": "",
         "CurrentActive": "490"
-      },
-      {
-        "TNum": "493",
-        "TourneyName": "The RSM Classic",
-        "Year": "2026",
-        "CourseID": "776",
-        "SlugName": "",
-        "CurrentActive": "480"
       }
     ],
     "response_code": 200
