@@ -274,12 +274,33 @@ async function mapPool(items, limit, fn) {
   return out;
 }
 
-const live = JSON.parse(fs.readFileSync(path.join(WEB, "live-in-play-pga.json"), "utf8"));
+function pgaTournamentId(live) {
+  const fu = live?.field_updates || {};
+  const raw = String(fu.event_id ?? live?.event_id ?? "").trim();
+  if (/^R\d{5,}$/i.test(raw)) return raw.toUpperCase();
+  const yearMatch = String(fu.date_start || fu.date_end || "").match(/(20\d{2})/);
+  const year = yearMatch ? yearMatch[1] : String(new Date().getFullYear());
+  const n = Math.round(Number(raw));
+  if (!Number.isFinite(n) || n <= 0) throw new Error("live-in-play-pga.json has no PGA event_id");
+  return `R${year}${String(n).padStart(3, "0")}`;
+}
+
+if (process.env.GOLF_SKIP_LIVE_SHOTS === "1") {
+  console.log("[live-shots] GOLF_SKIP_LIVE_SHOTS=1 — skip.");
+  process.exit(0);
+}
+
+const livePath = path.join(WEB, "live-in-play-pga.json");
+const live = JSON.parse(fs.readFileSync(livePath, "utf8"));
 const field = Array.isArray(live.data) ? live.data : [];
-const eventId = "R2026478";
+const eventId = pgaTournamentId(live);
+const eventName = String(live?.info?.event_name || live?.field_updates?.event_name || "PGA").trim();
 const rounds = [];
 for (let r = 1; r <= 4; r++) {
-  if (field.some((row) => row[`R${r}`] != null && row[`R${r}`] !== "" && Number(row[`R${r}`]) > 0)) rounds.push(r);
+  if (field.some((row) => Number.isFinite(Number(row[`R${r}`])) && Number(row[`R${r}`]) > 0)) rounds.push(r);
+}
+if (!rounds.length) {
+  console.warn("[live-shots] no posted rounds in live-in-play-pga.json");
 }
 const map = pgaIdByDg();
 
@@ -322,7 +343,7 @@ for (const round of rounds) {
 const out = {
   updated_at: new Date().toISOString(),
   tournament_id: eventId,
-  event_name: live.event_name || "Hero World Challenge",
+  event_name: eventName,
   source: "pga-shot-details",
   rounds: byRound,
 };

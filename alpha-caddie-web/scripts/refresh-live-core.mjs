@@ -3,7 +3,7 @@
  * Lean live publish — what push:live actually needs:
  *   1) projections.json (field, μ, display round)
  *   2) sportsbook odds in projections + paper-book-lines.json
- *   3) prior-round / live tab data (live-in-play, Trends shards, projection tracker CSV)
+ *   3) prior-round / live tab data (live-in-play, Trends shards, projection tracker CSV, PGA shot values)
  *
  * Full depth (weather archive, hole props, ROI backtests, full history rebuild):
  *   npm run refresh:live:full
@@ -145,6 +145,7 @@ async function mirrorPublishArtifacts() {
       path.join(WEB_ROOT, "paper-book", "paper-book-lines.json"),
       path.join(REPO_ROOT, "website", "public", "paper-book", "paper-book-lines.json"),
     ],
+    [path.join(WEB_ROOT, "data", "live-shots.json"), path.join(destDir, "live-shots.json")],
   ];
   console.log("\n[refresh:live] Mirroring publish artifacts …\n");
   // Soft: OneDrive/editor locks on website/public must never abort push:live.
@@ -431,6 +432,17 @@ if (tours.includes("euro")) {
   }
 }
 
+
+if (tours.includes("pga") && !envTruthy("GOLF_SKIP_LIVE_SHOTS", false)) {
+  run(
+    "fetch-live-shots.mjs",
+    "PGA shot-by-shot values → data/live-shots.json (Live Stats most/least valuable)",
+    {},
+    softOpt,
+  );
+} else if (!tours.includes("pga")) {
+  console.log("\n[refresh:live] Skipping live shots (this publish is not PGA).\n");
+}
 
 await mirrorPublishArtifacts();
 

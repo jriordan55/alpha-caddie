@@ -670,6 +670,7 @@ Copy-PublishMirror (Join-Path $webRoot "approach_skill_ytd.json") (Join-Path $we
 Copy-PublishMirror (Join-Path $webRoot "approach_skill_l12.json") (Join-Path $webDataDir "approach_skill_l12.json") "approach_skill_l12.json -> website/public/data/approach_skill_l12.json"
 Copy-PublishMirror (Join-Path $webRoot "data/parlay_correlations.json") (Join-Path $webDataDir "parlay_correlations.json") "parlay_correlations.json -> website/public/data/parlay_correlations.json"
 Copy-PublishMirror (Join-Path $webRoot "paper-book/paper-book-lines.json") (Join-Path $repoRoot "website/public/paper-book/paper-book-lines.json") "paper-book-lines.json -> website/public/paper-book/"
+Copy-PublishMirror (Join-Path $webRoot "data/live-shots.json") (Join-Path $webDataDir "live-shots.json") "live-shots.json -> website/public/data/live-shots.json"
 
 Run-Npm "Grading paper book open bets from vs-actual CSV ..." run grade:paper-book
 
@@ -737,6 +738,8 @@ $artifacts = @(
   "alpha-caddie-web/data/round_sg_putt_by_distance_baselines.json",
   # Slim hole-props publish only — full player_course_hole_sg.csv is gitignored (~29MB)
   "alpha-caddie-web/data/course_hole_sg_baselines.json",
+  "alpha-caddie-web/data/live-shots.json",
+  "website/public/data/live-shots.json",
   "alpha-caddie-web/data/live_hole_props.json",
   "alpha-caddie-web/data/dk_hole_props.json",
   "alpha-caddie-web/data/ud_hole_props.json",
