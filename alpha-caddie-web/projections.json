@@ -9,7 +9,7 @@
   "datagolf_field_current_round": 3,
   "display_round": 3,
   "display_round_label": "R3 — Saturday (auto, America/New_York)",
-  "updated_at": "2026-12-05T21:48:44Z",
+  "updated_at": "2026-12-06T03:04:10Z",
   "source": "DataGolf API (field-updates, preds/live-hole-stats hole pars, skill-ratings, player-decompositions, preds/live-tournament-stats when available, preds/pre-tournament, betting-tools/outrights, betting-tools/matchups)",
   "sg_source": "betsperts",
   "betsperts_sg_n": 1842,
@@ -16659,10 +16659,10 @@
       "round_num": 3,
       "dg_id": 29767,
       "source": "draftkings",
-      "bet_over": "YES",
-      "bet_under": "NO",
-      "bet_reason_over": "policy",
-      "bet_reason_under": "wrong_side"
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Young, Cameron",
@@ -16757,10 +16757,10 @@
       "round_num": 3,
       "dg_id": 13562,
       "source": "draftkings",
-      "bet_over": "YES",
+      "bet_over": "NO",
       "bet_under": "NO",
-      "bet_reason_over": "policy",
-      "bet_reason_under": "wrong_side"
+      "bet_reason_over": "inside_gap",
+      "bet_reason_under": "inside_gap"
     },
     {
       "player_name": "Bridgeman, Jacob",
@@ -16799,10 +16799,10 @@
       "round_num": 3,
       "dg_id": 17536,
       "source": "draftkings",
-      "bet_over": "YES",
-      "bet_under": "NO",
-      "bet_reason_over": "policy",
-      "bet_reason_under": "wrong_side"
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Woods, Tiger",
@@ -16883,10 +16883,10 @@
       "round_num": 3,
       "dg_id": 29197,
       "source": "draftkings",
-      "bet_over": "YES",
-      "bet_under": "NO",
-      "bet_reason_over": "policy",
-      "bet_reason_under": "wrong_side"
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Kim, Tom",
@@ -16897,10 +16897,10 @@
       "round_num": 3,
       "dg_id": 24766,
       "source": "draftkings",
-      "bet_over": "YES",
-      "bet_under": "NO",
-      "bet_reason_over": "policy",
-      "bet_reason_under": "wrong_side"
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Bradley, Keegan",
@@ -17340,7 +17340,7 @@
     },
     {
       "player_name": "Fowler, Rickie",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -17516,10 +17516,10 @@
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
       "pp_odds_method": "prizepicks_fixed",
-      "bet_over": "YES",
-      "bet_under": "NO",
-      "bet_reason_over": "policy",
-      "bet_reason_under": "wrong_side"
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Kim, Tom",
@@ -17737,10 +17737,10 @@
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
       "pp_odds_method": "prizepicks_fixed",
-      "bet_over": "YES",
-      "bet_under": "NO",
-      "bet_reason_over": "policy",
-      "bet_reason_under": "wrong_side"
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Bradley, Keegan",
@@ -18026,10 +18026,10 @@
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
       "pp_odds_method": "prizepicks_fixed",
-      "bet_over": "YES",
+      "bet_over": "NO",
       "bet_under": "NO",
-      "bet_reason_over": "policy",
-      "bet_reason_under": "wrong_side"
+      "bet_reason_over": "inside_gap",
+      "bet_reason_under": "inside_gap"
     },
     {
       "player_name": "Kim, Si Woo",
@@ -18128,10 +18128,10 @@
       "p_over_implied": 0.576271186440678,
       "p_under_implied": 0.576271186440678,
       "pp_odds_method": "prizepicks_fixed",
-      "bet_over": "YES",
-      "bet_under": "NO",
-      "bet_reason_over": "policy",
-      "bet_reason_under": "wrong_side"
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Fitzpatrick, Matt",
@@ -18672,10 +18672,10 @@
       "p_under_implied": 0.5918367346938775,
       "dg_id": 17536,
       "round_num": 3,
-      "bet_over": "YES",
-      "bet_under": "NO",
-      "bet_reason_over": "policy",
-      "bet_reason_under": "wrong_side"
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Kim, Tom",
@@ -18723,10 +18723,10 @@
       "p_under_implied": 0.5412844036697247,
       "dg_id": 24766,
       "round_num": 3,
-      "bet_over": "YES",
-      "bet_under": "NO",
-      "bet_reason_over": "policy",
-      "bet_reason_under": "wrong_side"
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Woods, Tiger",
@@ -18791,10 +18791,10 @@
       "p_under_implied": 0.5708154506437768,
       "dg_id": 29767,
       "round_num": 3,
-      "bet_over": "YES",
-      "bet_under": "NO",
-      "bet_reason_over": "policy",
-      "bet_reason_under": "wrong_side"
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Bridgeman, Jacob",
@@ -19012,10 +19012,10 @@
       "p_under_implied": 0.5614035087719298,
       "dg_id": 13562,
       "round_num": 3,
-      "bet_over": "YES",
+      "bet_over": "NO",
       "bet_under": "NO",
-      "bet_reason_over": "policy",
-      "bet_reason_under": "wrong_side"
+      "bet_reason_over": "inside_gap",
+      "bet_reason_under": "inside_gap"
     },
     {
       "player_name": "Kim, Si Woo",
@@ -19080,10 +19080,10 @@
       "p_under_implied": 0.5348837209302325,
       "dg_id": 29197,
       "round_num": 3,
-      "bet_over": "YES",
-      "bet_under": "NO",
-      "bet_reason_over": "policy",
-      "bet_reason_under": "wrong_side"
+      "bet_over": "NO",
+      "bet_under": "YES",
+      "bet_reason_over": "wrong_side",
+      "bet_reason_under": "policy"
     },
     {
       "player_name": "Schauffele, Xander",
@@ -22029,8 +22029,8 @@
       "match_list": "No 3_balls being offered right now."
     }
   },
-  "book_odds_refreshed_at": "2026-12-05T21:48:44Z",
-  "dk_round_props_refreshed_at": "2026-12-05T21:48:44Z",
+  "book_odds_refreshed_at": "2026-12-06T03:04:10Z",
+  "dk_round_props_refreshed_at": "2026-12-06T03:04:10Z",
   "pp_round_props_refreshed_at": "2026-12-05T10:03:22Z",
   "sl_round_props_refreshed_at": "2026-12-05T10:03:22Z",
   "kl_round_props_refreshed_at": "2026-12-05T10:03:22Z",
