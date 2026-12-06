@@ -136,13 +136,13 @@
         "1": 11.44,
         "2": 11.44,
         "3": 11.44,
-        "4": 12.04
+        "4": 11.82
       },
       "fairways": {
         "1": 8.09,
         "2": 8.09,
         "3": 8.09,
-        "4": 7.7
+        "4": 7.53
       }
     },
     "fairway_holes_modeled": 13,
@@ -152,7 +152,7 @@
       "1": 70.45,
       "2": 70.25,
       "3": 70.36,
-      "4": 69.73
+      "4": 70.16
     }
   },
   "pga_tour_market_benchmarks": {
@@ -11691,18 +11691,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 1,
-      "mu_sg": 4.999,
-      "implied_mu_sg": 4.999,
+      "mu_sg": 5.228,
+      "implied_mu_sg": 5.228,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.494,
-      "score_to_par": -3.62,
-      "total_score": 68.38,
+      "score_to_par": -3.22,
+      "total_score": 68.78,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 2.94,
-      "gir": 12.49,
-      "fairways": 8.27,
-      "putts": 28.4,
+      "round_sd": 3.172,
+      "gir": 12.5,
+      "fairways": 8.28,
+      "putts": 28.5,
       "eagles": 0.122,
       "birdies": 5.72,
       "pars": 10.34,
@@ -11724,9 +11724,9 @@
       "driving_distance": 301,
       "driving_distance_rating": 7.51,
       "dg_gir_pct": 0.685,
-      "dg_fairway_pct": 0.636,
+      "dg_fairway_pct": 0.637,
       "driving_acc": 0.628,
-      "driving_accuracy": 63.6,
+      "driving_accuracy": 63.7,
       "dg_teetime_local": "2026-12-06 12:30",
       "dg_tee_wave": "late",
       "dg_course_num": 232,
@@ -11756,62 +11756,62 @@
       },
       "current_score": -14,
       "dg_auto_weather": {
-        "tempF": 81.24,
-        "windMph": 6.480000000000001,
-        "humidityPct": 78.4,
-        "condition": "clear",
+        "tempF": 81.8,
+        "windMph": 8.74,
+        "humidityPct": 75.8,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false,
-        "windMphPeak": 7.4,
+        "windMphPeak": 9.9,
         "hourlyWinds": [
           {
             "time": "2026-12-06T12:00",
-            "windMph": 6.5
+            "windMph": 9.9
           },
           {
             "time": "2026-12-06T13:00",
-            "windMph": 6.7
+            "windMph": 9.6
           },
           {
             "time": "2026-12-06T14:00",
-            "windMph": 7.4
+            "windMph": 9
           },
           {
             "time": "2026-12-06T15:00",
-            "windMph": 6.6
+            "windMph": 8
           },
           {
             "time": "2026-12-06T16:00",
-            "windMph": 5.2
+            "windMph": 7.2
           }
         ]
       },
-      "weather_temp_f": 81.2,
-      "weather_wind_mph": 6.5,
-      "weather_humidity": 78,
-      "weather_condition": "clear",
+      "weather_temp_f": 81.8,
+      "weather_wind_mph": 8.7,
+      "weather_humidity": 76,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "weather_hourly_winds": [
         {
           "time": "2026-12-06T12:00",
-          "windMph": 6.5
+          "windMph": 9.9
         },
         {
           "time": "2026-12-06T13:00",
-          "windMph": 6.7
+          "windMph": 9.6
         },
         {
           "time": "2026-12-06T14:00",
-          "windMph": 7.4
+          "windMph": 9
         },
         {
           "time": "2026-12-06T15:00",
-          "windMph": 6.6
+          "windMph": 8
         },
         {
           "time": "2026-12-06T16:00",
-          "windMph": 5.2
+          "windMph": 7.2
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -11820,14 +11820,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.24,
-        "windMph": 6.480000000000001,
-        "humidityPct": 78.4,
-        "condition": "clear",
+        "tempF": 81.8,
+        "windMph": 8.74,
+        "humidityPct": 75.8,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.566,
+      "weather_difficulty_delta": 0.973,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 62.8,
       "gir_pct": 71.3,
@@ -11957,18 +11957,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 2,
-      "mu_sg": 4.514,
-      "implied_mu_sg": 4.514,
+      "mu_sg": 4.72,
+      "implied_mu_sg": 4.72,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.529,
-      "score_to_par": -3.17,
-      "total_score": 68.83,
+      "score_to_par": -2.77,
+      "total_score": 69.23,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.055,
-      "gir": 11.36,
+      "round_sd": 3.297,
+      "gir": 11.37,
       "fairways": 8.14,
-      "putts": 29.4,
+      "putts": 29.5,
       "eagles": 0.084,
       "birdies": 5.35,
       "pars": 10.58,
@@ -12022,62 +12022,62 @@
       },
       "current_score": -13,
       "dg_auto_weather": {
-        "tempF": 81.24,
-        "windMph": 6.480000000000001,
-        "humidityPct": 78.4,
-        "condition": "clear",
+        "tempF": 81.8,
+        "windMph": 8.74,
+        "humidityPct": 75.8,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false,
-        "windMphPeak": 7.4,
+        "windMphPeak": 9.9,
         "hourlyWinds": [
           {
             "time": "2026-12-06T12:00",
-            "windMph": 6.5
+            "windMph": 9.9
           },
           {
             "time": "2026-12-06T13:00",
-            "windMph": 6.7
+            "windMph": 9.6
           },
           {
             "time": "2026-12-06T14:00",
-            "windMph": 7.4
+            "windMph": 9
           },
           {
             "time": "2026-12-06T15:00",
-            "windMph": 6.6
+            "windMph": 8
           },
           {
             "time": "2026-12-06T16:00",
-            "windMph": 5.2
+            "windMph": 7.2
           }
         ]
       },
-      "weather_temp_f": 81.2,
-      "weather_wind_mph": 6.5,
-      "weather_humidity": 78,
-      "weather_condition": "clear",
+      "weather_temp_f": 81.8,
+      "weather_wind_mph": 8.7,
+      "weather_humidity": 76,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "weather_hourly_winds": [
         {
           "time": "2026-12-06T12:00",
-          "windMph": 6.5
+          "windMph": 9.9
         },
         {
           "time": "2026-12-06T13:00",
-          "windMph": 6.7
+          "windMph": 9.6
         },
         {
           "time": "2026-12-06T14:00",
-          "windMph": 7.4
+          "windMph": 9
         },
         {
           "time": "2026-12-06T15:00",
-          "windMph": 6.6
+          "windMph": 8
         },
         {
           "time": "2026-12-06T16:00",
-          "windMph": 5.2
+          "windMph": 7.2
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -12086,14 +12086,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.24,
-        "windMph": 6.480000000000001,
-        "humidityPct": 78.4,
-        "condition": "clear",
+        "tempF": 81.8,
+        "windMph": 8.74,
+        "humidityPct": 75.8,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.566,
+      "weather_difficulty_delta": 0.973,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 64,
       "gir_pct": 65.8,
@@ -12223,18 +12223,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 3,
-      "mu_sg": 4.225,
-      "implied_mu_sg": 4.225,
+      "mu_sg": 4.417,
+      "implied_mu_sg": 4.417,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.533,
-      "score_to_par": -2.9,
-      "total_score": 69.1,
+      "score_to_par": -2.5,
+      "total_score": 69.5,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.064,
-      "gir": 11.92,
+      "round_sd": 3.306,
+      "gir": 11.93,
       "fairways": 8.03,
-      "putts": 29.5,
+      "putts": 29.6,
       "eagles": 0.105,
       "birdies": 5.33,
       "pars": 10.46,
@@ -12288,62 +12288,62 @@
       },
       "current_score": -13,
       "dg_auto_weather": {
-        "tempF": 81.24,
-        "windMph": 6.480000000000001,
-        "humidityPct": 78.4,
-        "condition": "clear",
+        "tempF": 81.8,
+        "windMph": 8.74,
+        "humidityPct": 75.8,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false,
-        "windMphPeak": 7.4,
+        "windMphPeak": 9.9,
         "hourlyWinds": [
           {
             "time": "2026-12-06T12:00",
-            "windMph": 6.5
+            "windMph": 9.9
           },
           {
             "time": "2026-12-06T13:00",
-            "windMph": 6.7
+            "windMph": 9.6
           },
           {
             "time": "2026-12-06T14:00",
-            "windMph": 7.4
+            "windMph": 9
           },
           {
             "time": "2026-12-06T15:00",
-            "windMph": 6.6
+            "windMph": 8
           },
           {
             "time": "2026-12-06T16:00",
-            "windMph": 5.2
+            "windMph": 7.2
           }
         ]
       },
-      "weather_temp_f": 81.2,
-      "weather_wind_mph": 6.5,
-      "weather_humidity": 78,
-      "weather_condition": "clear",
+      "weather_temp_f": 81.8,
+      "weather_wind_mph": 8.7,
+      "weather_humidity": 76,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "weather_hourly_winds": [
         {
           "time": "2026-12-06T12:00",
-          "windMph": 6.5
+          "windMph": 9.9
         },
         {
           "time": "2026-12-06T13:00",
-          "windMph": 6.7
+          "windMph": 9.6
         },
         {
           "time": "2026-12-06T14:00",
-          "windMph": 7.4
+          "windMph": 9
         },
         {
           "time": "2026-12-06T15:00",
-          "windMph": 6.6
+          "windMph": 8
         },
         {
           "time": "2026-12-06T16:00",
-          "windMph": 5.2
+          "windMph": 7.2
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -12352,14 +12352,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.24,
-        "windMph": 6.480000000000001,
-        "humidityPct": 78.4,
-        "condition": "clear",
+        "tempF": 81.8,
+        "windMph": 8.74,
+        "humidityPct": 75.8,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.566,
+      "weather_difficulty_delta": 0.973,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 59.6,
       "gir_pct": 68.6,
@@ -12489,18 +12489,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 4,
-      "mu_sg": 3.68,
-      "implied_mu_sg": 3.68,
+      "mu_sg": 3.848,
+      "implied_mu_sg": 3.848,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.517,
-      "score_to_par": -2.39,
-      "total_score": 69.61,
+      "score_to_par": -1.99,
+      "total_score": 70.01,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 2.949,
-      "gir": 11.35,
+      "round_sd": 3.182,
+      "gir": 11.36,
       "fairways": 8.18,
-      "putts": 30.1,
+      "putts": 30.2,
       "eagles": 0.06,
       "birdies": 5.07,
       "pars": 10.52,
@@ -12554,62 +12554,62 @@
       },
       "current_score": -12,
       "dg_auto_weather": {
-        "tempF": 81.24,
-        "windMph": 6.480000000000001,
-        "humidityPct": 78.4,
-        "condition": "clear",
+        "tempF": 81.8,
+        "windMph": 8.74,
+        "humidityPct": 75.8,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false,
-        "windMphPeak": 7.4,
+        "windMphPeak": 9.9,
         "hourlyWinds": [
           {
             "time": "2026-12-06T12:00",
-            "windMph": 6.5
+            "windMph": 9.9
           },
           {
             "time": "2026-12-06T13:00",
-            "windMph": 6.7
+            "windMph": 9.6
           },
           {
             "time": "2026-12-06T14:00",
-            "windMph": 7.4
+            "windMph": 9
           },
           {
             "time": "2026-12-06T15:00",
-            "windMph": 6.6
+            "windMph": 8
           },
           {
             "time": "2026-12-06T16:00",
-            "windMph": 5.2
+            "windMph": 7.2
           }
         ]
       },
-      "weather_temp_f": 81.2,
-      "weather_wind_mph": 6.5,
-      "weather_humidity": 78,
-      "weather_condition": "clear",
+      "weather_temp_f": 81.8,
+      "weather_wind_mph": 8.7,
+      "weather_humidity": 76,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "weather_hourly_winds": [
         {
           "time": "2026-12-06T12:00",
-          "windMph": 6.5
+          "windMph": 9.9
         },
         {
           "time": "2026-12-06T13:00",
-          "windMph": 6.7
+          "windMph": 9.6
         },
         {
           "time": "2026-12-06T14:00",
-          "windMph": 7.4
+          "windMph": 9
         },
         {
           "time": "2026-12-06T15:00",
-          "windMph": 6.6
+          "windMph": 8
         },
         {
           "time": "2026-12-06T16:00",
-          "windMph": 5.2
+          "windMph": 7.2
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -12618,14 +12618,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.24,
-        "windMph": 6.480000000000001,
-        "humidityPct": 78.4,
-        "condition": "clear",
+        "tempF": 81.8,
+        "windMph": 8.74,
+        "humidityPct": 75.8,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.566,
+      "weather_difficulty_delta": 0.973,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 63.5,
       "gir_pct": 65.3,
@@ -12755,18 +12755,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 5,
-      "mu_sg": 3.484,
-      "implied_mu_sg": 3.484,
+      "mu_sg": 3.64,
+      "implied_mu_sg": 3.64,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.548,
-      "score_to_par": -2.21,
-      "total_score": 69.79,
+      "score_to_par": -1.81,
+      "total_score": 70.19,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.286,
-      "gir": 11.34,
-      "fairways": 7.7,
-      "putts": 28,
+      "round_sd": 3.546,
+      "gir": 11.35,
+      "fairways": 7.71,
+      "putts": 28.1,
       "eagles": 0.09,
       "birdies": 5.28,
       "pars": 10.23,
@@ -12788,9 +12788,9 @@
       "driving_distance": 302,
       "driving_distance_rating": 8.23,
       "dg_gir_pct": 0.648,
-      "dg_fairway_pct": 0.592,
+      "dg_fairway_pct": 0.593,
       "driving_acc": 0.5760000000000001,
-      "driving_accuracy": 59.2,
+      "driving_accuracy": 59.3,
       "dg_teetime_local": "2026-12-06 12:30",
       "dg_tee_wave": "late",
       "dg_course_num": 232,
@@ -12820,62 +12820,62 @@
       },
       "current_score": -14,
       "dg_auto_weather": {
-        "tempF": 81.24,
-        "windMph": 6.480000000000001,
-        "humidityPct": 78.4,
-        "condition": "clear",
+        "tempF": 81.8,
+        "windMph": 8.74,
+        "humidityPct": 75.8,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false,
-        "windMphPeak": 7.4,
+        "windMphPeak": 9.9,
         "hourlyWinds": [
           {
             "time": "2026-12-06T12:00",
-            "windMph": 6.5
+            "windMph": 9.9
           },
           {
             "time": "2026-12-06T13:00",
-            "windMph": 6.7
+            "windMph": 9.6
           },
           {
             "time": "2026-12-06T14:00",
-            "windMph": 7.4
+            "windMph": 9
           },
           {
             "time": "2026-12-06T15:00",
-            "windMph": 6.6
+            "windMph": 8
           },
           {
             "time": "2026-12-06T16:00",
-            "windMph": 5.2
+            "windMph": 7.2
           }
         ]
       },
-      "weather_temp_f": 81.2,
-      "weather_wind_mph": 6.5,
-      "weather_humidity": 78,
-      "weather_condition": "clear",
+      "weather_temp_f": 81.8,
+      "weather_wind_mph": 8.7,
+      "weather_humidity": 76,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "weather_hourly_winds": [
         {
           "time": "2026-12-06T12:00",
-          "windMph": 6.5
+          "windMph": 9.9
         },
         {
           "time": "2026-12-06T13:00",
-          "windMph": 6.7
+          "windMph": 9.6
         },
         {
           "time": "2026-12-06T14:00",
-          "windMph": 7.4
+          "windMph": 9
         },
         {
           "time": "2026-12-06T15:00",
-          "windMph": 6.6
+          "windMph": 8
         },
         {
           "time": "2026-12-06T16:00",
-          "windMph": 5.2
+          "windMph": 7.2
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -12884,14 +12884,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.24,
-        "windMph": 6.480000000000001,
-        "humidityPct": 78.4,
-        "condition": "clear",
+        "tempF": 81.8,
+        "windMph": 8.74,
+        "humidityPct": 75.8,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.566,
+      "weather_difficulty_delta": 0.973,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 57.6,
       "gir_pct": 66.2,
@@ -13021,18 +13021,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 6,
-      "mu_sg": 3.378,
-      "implied_mu_sg": 3.378,
+      "mu_sg": 3.528,
+      "implied_mu_sg": 3.528,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.533,
-      "score_to_par": -2.11,
-      "total_score": 69.89,
+      "score_to_par": -1.71,
+      "total_score": 70.29,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.37,
-      "gir": 11.36,
-      "fairways": 7.91,
-      "putts": 30.1,
+      "round_sd": 3.637,
+      "gir": 11.37,
+      "fairways": 7.92,
+      "putts": 30.2,
       "eagles": 0.099,
       "birdies": 5.27,
       "pars": 10.22,
@@ -13054,9 +13054,9 @@
       "driving_distance": 314,
       "driving_distance_rating": 13.26,
       "dg_gir_pct": 0.685,
-      "dg_fairway_pct": 0.608,
+      "dg_fairway_pct": 0.609,
       "driving_acc": 0.58,
-      "driving_accuracy": 60.8,
+      "driving_accuracy": 60.9,
       "dg_teetime_local": "2026-12-06 12:19",
       "dg_tee_wave": "late",
       "dg_course_num": 232,
@@ -13086,62 +13086,62 @@
       },
       "current_score": -13,
       "dg_auto_weather": {
-        "tempF": 81.24,
-        "windMph": 6.480000000000001,
-        "humidityPct": 78.4,
-        "condition": "clear",
+        "tempF": 81.8,
+        "windMph": 8.74,
+        "humidityPct": 75.8,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false,
-        "windMphPeak": 7.4,
+        "windMphPeak": 9.9,
         "hourlyWinds": [
           {
             "time": "2026-12-06T12:00",
-            "windMph": 6.5
+            "windMph": 9.9
           },
           {
             "time": "2026-12-06T13:00",
-            "windMph": 6.7
+            "windMph": 9.6
           },
           {
             "time": "2026-12-06T14:00",
-            "windMph": 7.4
+            "windMph": 9
           },
           {
             "time": "2026-12-06T15:00",
-            "windMph": 6.6
+            "windMph": 8
           },
           {
             "time": "2026-12-06T16:00",
-            "windMph": 5.2
+            "windMph": 7.2
           }
         ]
       },
-      "weather_temp_f": 81.2,
-      "weather_wind_mph": 6.5,
-      "weather_humidity": 78,
-      "weather_condition": "clear",
+      "weather_temp_f": 81.8,
+      "weather_wind_mph": 8.7,
+      "weather_humidity": 76,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "weather_hourly_winds": [
         {
           "time": "2026-12-06T12:00",
-          "windMph": 6.5
+          "windMph": 9.9
         },
         {
           "time": "2026-12-06T13:00",
-          "windMph": 6.7
+          "windMph": 9.6
         },
         {
           "time": "2026-12-06T14:00",
-          "windMph": 7.4
+          "windMph": 9
         },
         {
           "time": "2026-12-06T15:00",
-          "windMph": 6.6
+          "windMph": 8
         },
         {
           "time": "2026-12-06T16:00",
-          "windMph": 5.2
+          "windMph": 7.2
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -13150,14 +13150,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.24,
-        "windMph": 6.480000000000001,
-        "humidityPct": 78.4,
-        "condition": "clear",
+        "tempF": 81.8,
+        "windMph": 8.74,
+        "humidityPct": 75.8,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.566,
+      "weather_difficulty_delta": 0.973,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 58,
       "gir_pct": 66.3,
@@ -13271,18 +13271,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 7,
-      "mu_sg": 3.83,
-      "implied_mu_sg": 3.83,
+      "mu_sg": 4.014,
+      "implied_mu_sg": 4.014,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.462,
-      "score_to_par": -2.5,
-      "total_score": 69.5,
+      "score_to_par": -2.06,
+      "total_score": 69.94,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.096,
-      "gir": 11.12,
-      "fairways": 7.94,
-      "putts": 28,
+      "round_sd": 3.354,
+      "gir": 11.13,
+      "fairways": 7.95,
+      "putts": 28.2,
       "eagles": 0.08,
       "birdies": 5.32,
       "pars": 10.15,
@@ -13304,9 +13304,9 @@
       "driving_distance": 296,
       "driving_distance_rating": -0.43,
       "dg_gir_pct": 0.667,
-      "dg_fairway_pct": 0.611,
+      "dg_fairway_pct": 0.612,
       "driving_acc": 0.614,
-      "driving_accuracy": 61.1,
+      "driving_accuracy": 61.2,
       "dg_teetime_local": "2026-12-06 11:57",
       "dg_tee_wave": "late",
       "dg_course_num": 232,
@@ -13336,62 +13336,62 @@
       },
       "current_score": -8,
       "dg_auto_weather": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false,
-        "windMphPeak": 7.4,
+        "windMphPeak": 9.9,
         "hourlyWinds": [
           {
             "time": "2026-12-06T11:00",
-            "windMph": 6.6
+            "windMph": 9.5
           },
           {
             "time": "2026-12-06T12:00",
-            "windMph": 6.5
+            "windMph": 9.9
           },
           {
             "time": "2026-12-06T13:00",
-            "windMph": 6.7
+            "windMph": 9.6
           },
           {
             "time": "2026-12-06T14:00",
-            "windMph": 7.4
+            "windMph": 9
           },
           {
             "time": "2026-12-06T15:00",
-            "windMph": 6.6
+            "windMph": 8
           }
         ]
       },
-      "weather_temp_f": 81.5,
-      "weather_wind_mph": 6.8,
-      "weather_humidity": 77,
-      "weather_condition": "clear",
+      "weather_temp_f": 82.1,
+      "weather_wind_mph": 9.2,
+      "weather_humidity": 76,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "weather_hourly_winds": [
         {
           "time": "2026-12-06T11:00",
-          "windMph": 6.6
+          "windMph": 9.5
         },
         {
           "time": "2026-12-06T12:00",
-          "windMph": 6.5
+          "windMph": 9.9
         },
         {
           "time": "2026-12-06T13:00",
-          "windMph": 6.7
+          "windMph": 9.6
         },
         {
           "time": "2026-12-06T14:00",
-          "windMph": 7.4
+          "windMph": 9
         },
         {
           "time": "2026-12-06T15:00",
-          "windMph": 6.6
+          "windMph": 8
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -13400,14 +13400,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.594,
+      "weather_difficulty_delta": 1.028,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 61.4,
       "gir_pct": 66.6,
@@ -13497,18 +13497,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 8,
-      "mu_sg": 3.569,
-      "implied_mu_sg": 3.569,
+      "mu_sg": 3.749,
+      "implied_mu_sg": 3.749,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.338,
-      "score_to_par": -2.25,
-      "total_score": 69.75,
+      "score_to_par": -1.79,
+      "total_score": 70.21,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.264,
-      "gir": 11.43,
+      "round_sd": 3.551,
+      "gir": 11.41,
       "fairways": 7.64,
-      "putts": 29.2,
+      "putts": 29.4,
       "eagles": 0.078,
       "birdies": 5.03,
       "pars": 10.52,
@@ -13561,62 +13561,62 @@
       },
       "current_score": 0,
       "dg_auto_weather": {
-        "tempF": 81.6,
-        "windMph": 6.7,
+        "tempF": 81.96,
+        "windMph": 9.4,
         "humidityPct": 77,
-        "condition": "clear",
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false,
-        "windMphPeak": 7.4,
+        "windMphPeak": 9.9,
         "hourlyWinds": [
           {
             "time": "2026-12-06T10:00",
-            "windMph": 6.3
+            "windMph": 9
           },
           {
             "time": "2026-12-06T11:00",
-            "windMph": 6.6
+            "windMph": 9.5
           },
           {
             "time": "2026-12-06T12:00",
-            "windMph": 6.5
+            "windMph": 9.9
           },
           {
             "time": "2026-12-06T13:00",
-            "windMph": 6.7
+            "windMph": 9.6
           },
           {
             "time": "2026-12-06T14:00",
-            "windMph": 7.4
+            "windMph": 9
           }
         ]
       },
-      "weather_temp_f": 81.6,
-      "weather_wind_mph": 6.7,
+      "weather_temp_f": 82,
+      "weather_wind_mph": 9.4,
       "weather_humidity": 77,
-      "weather_condition": "clear",
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "weather_hourly_winds": [
         {
           "time": "2026-12-06T10:00",
-          "windMph": 6.3
+          "windMph": 9
         },
         {
           "time": "2026-12-06T11:00",
-          "windMph": 6.6
+          "windMph": 9.5
         },
         {
           "time": "2026-12-06T12:00",
-          "windMph": 6.5
+          "windMph": 9.9
         },
         {
           "time": "2026-12-06T13:00",
-          "windMph": 6.7
+          "windMph": 9.6
         },
         {
           "time": "2026-12-06T14:00",
-          "windMph": 7.4
+          "windMph": 9
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -13625,14 +13625,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.6,
-        "windMph": 6.7,
+        "tempF": 81.96,
+        "windMph": 9.4,
         "humidityPct": 77,
-        "condition": "clear",
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.59,
+      "weather_difficulty_delta": 1.051,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 53.9,
       "gir_pct": 68.9,
@@ -13730,18 +13730,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 9,
-      "mu_sg": 3.663,
-      "implied_mu_sg": 3.663,
+      "mu_sg": 3.838,
+      "implied_mu_sg": 3.838,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.451,
-      "score_to_par": -2.35,
-      "total_score": 69.65,
+      "score_to_par": -1.91,
+      "total_score": 70.09,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.23,
-      "gir": 11.16,
+      "round_sd": 3.499,
+      "gir": 11.17,
       "fairways": 8.09,
-      "putts": 28.9,
+      "putts": 29.1,
       "eagles": 0.1,
       "birdies": 5.07,
       "pars": 10.3,
@@ -13795,62 +13795,62 @@
       },
       "current_score": -7,
       "dg_auto_weather": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false,
-        "windMphPeak": 7.4,
+        "windMphPeak": 9.9,
         "hourlyWinds": [
           {
             "time": "2026-12-06T11:00",
-            "windMph": 6.6
+            "windMph": 9.5
           },
           {
             "time": "2026-12-06T12:00",
-            "windMph": 6.5
+            "windMph": 9.9
           },
           {
             "time": "2026-12-06T13:00",
-            "windMph": 6.7
+            "windMph": 9.6
           },
           {
             "time": "2026-12-06T14:00",
-            "windMph": 7.4
+            "windMph": 9
           },
           {
             "time": "2026-12-06T15:00",
-            "windMph": 6.6
+            "windMph": 8
           }
         ]
       },
-      "weather_temp_f": 81.5,
-      "weather_wind_mph": 6.8,
-      "weather_humidity": 77,
-      "weather_condition": "clear",
+      "weather_temp_f": 82.1,
+      "weather_wind_mph": 9.2,
+      "weather_humidity": 76,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "weather_hourly_winds": [
         {
           "time": "2026-12-06T11:00",
-          "windMph": 6.6
+          "windMph": 9.5
         },
         {
           "time": "2026-12-06T12:00",
-          "windMph": 6.5
+          "windMph": 9.9
         },
         {
           "time": "2026-12-06T13:00",
-          "windMph": 6.7
+          "windMph": 9.6
         },
         {
           "time": "2026-12-06T14:00",
-          "windMph": 7.4
+          "windMph": 9
         },
         {
           "time": "2026-12-06T15:00",
-          "windMph": 6.6
+          "windMph": 8
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -13859,14 +13859,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.594,
+      "weather_difficulty_delta": 1.028,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 63.1,
       "gir_pct": 66.4,
@@ -13964,18 +13964,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 10,
-      "mu_sg": 3.535,
-      "implied_mu_sg": 3.535,
+      "mu_sg": 3.705,
+      "implied_mu_sg": 3.705,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.427,
-      "score_to_par": -2.22,
-      "total_score": 69.78,
+      "score_to_par": -1.78,
+      "total_score": 70.22,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.103,
-      "gir": 11.24,
-      "fairways": 7.82,
-      "putts": 29.8,
+      "round_sd": 3.362,
+      "gir": 11.25,
+      "fairways": 7.83,
+      "putts": 30,
       "eagles": 0.161,
       "birdies": 5.12,
       "pars": 10.42,
@@ -14029,62 +14029,62 @@
       },
       "current_score": -5,
       "dg_auto_weather": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false,
-        "windMphPeak": 7.4,
+        "windMphPeak": 9.9,
         "hourlyWinds": [
           {
             "time": "2026-12-06T11:00",
-            "windMph": 6.6
+            "windMph": 9.5
           },
           {
             "time": "2026-12-06T12:00",
-            "windMph": 6.5
+            "windMph": 9.9
           },
           {
             "time": "2026-12-06T13:00",
-            "windMph": 6.7
+            "windMph": 9.6
           },
           {
             "time": "2026-12-06T14:00",
-            "windMph": 7.4
+            "windMph": 9
           },
           {
             "time": "2026-12-06T15:00",
-            "windMph": 6.6
+            "windMph": 8
           }
         ]
       },
-      "weather_temp_f": 81.5,
-      "weather_wind_mph": 6.8,
-      "weather_humidity": 77,
-      "weather_condition": "clear",
+      "weather_temp_f": 82.1,
+      "weather_wind_mph": 9.2,
+      "weather_humidity": 76,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "weather_hourly_winds": [
         {
           "time": "2026-12-06T11:00",
-          "windMph": 6.6
+          "windMph": 9.5
         },
         {
           "time": "2026-12-06T12:00",
-          "windMph": 6.5
+          "windMph": 9.9
         },
         {
           "time": "2026-12-06T13:00",
-          "windMph": 6.7
+          "windMph": 9.6
         },
         {
           "time": "2026-12-06T14:00",
-          "windMph": 7.4
+          "windMph": 9
         },
         {
           "time": "2026-12-06T15:00",
-          "windMph": 6.6
+          "windMph": 8
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -14093,14 +14093,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.594,
+      "weather_difficulty_delta": 1.028,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 60.6,
       "gir_pct": 67.7,
@@ -14230,18 +14230,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 11,
-      "mu_sg": 3.608,
-      "implied_mu_sg": 3.608,
+      "mu_sg": 3.781,
+      "implied_mu_sg": 3.781,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.412,
-      "score_to_par": -2.29,
-      "total_score": 69.71,
+      "score_to_par": -1.85,
+      "total_score": 70.15,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.173,
-      "gir": 11.43,
+      "round_sd": 3.437,
+      "gir": 11.44,
       "fairways": 8.16,
-      "putts": 29.6,
+      "putts": 29.8,
       "eagles": 0.041,
       "birdies": 5.09,
       "pars": 10.52,
@@ -14295,62 +14295,62 @@
       },
       "current_score": -4,
       "dg_auto_weather": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false,
-        "windMphPeak": 7.4,
+        "windMphPeak": 9.9,
         "hourlyWinds": [
           {
             "time": "2026-12-06T11:00",
-            "windMph": 6.6
+            "windMph": 9.5
           },
           {
             "time": "2026-12-06T12:00",
-            "windMph": 6.5
+            "windMph": 9.9
           },
           {
             "time": "2026-12-06T13:00",
-            "windMph": 6.7
+            "windMph": 9.6
           },
           {
             "time": "2026-12-06T14:00",
-            "windMph": 7.4
+            "windMph": 9
           },
           {
             "time": "2026-12-06T15:00",
-            "windMph": 6.6
+            "windMph": 8
           }
         ]
       },
-      "weather_temp_f": 81.5,
-      "weather_wind_mph": 6.8,
-      "weather_humidity": 77,
-      "weather_condition": "clear",
+      "weather_temp_f": 82.1,
+      "weather_wind_mph": 9.2,
+      "weather_humidity": 76,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "weather_hourly_winds": [
         {
           "time": "2026-12-06T11:00",
-          "windMph": 6.6
+          "windMph": 9.5
         },
         {
           "time": "2026-12-06T12:00",
-          "windMph": 6.5
+          "windMph": 9.9
         },
         {
           "time": "2026-12-06T13:00",
-          "windMph": 6.7
+          "windMph": 9.6
         },
         {
           "time": "2026-12-06T14:00",
-          "windMph": 7.4
+          "windMph": 9
         },
         {
           "time": "2026-12-06T15:00",
-          "windMph": 6.6
+          "windMph": 8
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -14359,14 +14359,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.594,
+      "weather_difficulty_delta": 1.028,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 65.3,
       "gir_pct": 67.5,
@@ -14480,18 +14480,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 12,
-      "mu_sg": 3.646,
-      "implied_mu_sg": 3.646,
+      "mu_sg": 3.822,
+      "implied_mu_sg": 3.822,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.544,
-      "score_to_par": -2.33,
-      "total_score": 69.67,
+      "score_to_par": -1.89,
+      "total_score": 70.11,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.056,
-      "gir": 11.54,
-      "fairways": 8.15,
-      "putts": 30.6,
+      "round_sd": 3.31,
+      "gir": 11.55,
+      "fairways": 8.16,
+      "putts": 30.8,
       "eagles": 0.194,
       "birdies": 5.12,
       "pars": 10.28,
@@ -14513,9 +14513,9 @@
       "driving_distance": 296,
       "driving_distance_rating": 0.07,
       "dg_gir_pct": 0.685,
-      "dg_fairway_pct": 0.627,
+      "dg_fairway_pct": 0.628,
       "driving_acc": 0.638,
-      "driving_accuracy": 62.7,
+      "driving_accuracy": 62.8,
       "dg_teetime_local": "2026-12-06 11:57",
       "dg_tee_wave": "late",
       "dg_course_num": 232,
@@ -14545,62 +14545,62 @@
       },
       "current_score": -12,
       "dg_auto_weather": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false,
-        "windMphPeak": 7.4,
+        "windMphPeak": 9.9,
         "hourlyWinds": [
           {
             "time": "2026-12-06T11:00",
-            "windMph": 6.6
+            "windMph": 9.5
           },
           {
             "time": "2026-12-06T12:00",
-            "windMph": 6.5
+            "windMph": 9.9
           },
           {
             "time": "2026-12-06T13:00",
-            "windMph": 6.7
+            "windMph": 9.6
           },
           {
             "time": "2026-12-06T14:00",
-            "windMph": 7.4
+            "windMph": 9
           },
           {
             "time": "2026-12-06T15:00",
-            "windMph": 6.6
+            "windMph": 8
           }
         ]
       },
-      "weather_temp_f": 81.5,
-      "weather_wind_mph": 6.8,
-      "weather_humidity": 77,
-      "weather_condition": "clear",
+      "weather_temp_f": 82.1,
+      "weather_wind_mph": 9.2,
+      "weather_humidity": 76,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "weather_hourly_winds": [
         {
           "time": "2026-12-06T11:00",
-          "windMph": 6.6
+          "windMph": 9.5
         },
         {
           "time": "2026-12-06T12:00",
-          "windMph": 6.5
+          "windMph": 9.9
         },
         {
           "time": "2026-12-06T13:00",
-          "windMph": 6.7
+          "windMph": 9.6
         },
         {
           "time": "2026-12-06T14:00",
-          "windMph": 7.4
+          "windMph": 9
         },
         {
           "time": "2026-12-06T15:00",
-          "windMph": 6.6
+          "windMph": 8
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -14609,14 +14609,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.594,
+      "weather_difficulty_delta": 1.028,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 63.8,
       "gir_pct": 68.5,
@@ -14746,18 +14746,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 13,
-      "mu_sg": 3.674,
-      "implied_mu_sg": 3.674,
+      "mu_sg": 3.851,
+      "implied_mu_sg": 3.851,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.45,
-      "score_to_par": -2.35,
-      "total_score": 69.65,
+      "score_to_par": -1.91,
+      "total_score": 70.09,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.099,
-      "gir": 11.36,
+      "round_sd": 3.357,
+      "gir": 11.37,
       "fairways": 8.35,
-      "putts": 29.8,
+      "putts": 30,
       "eagles": 0.1,
       "birdies": 5.2,
       "pars": 10.13,
@@ -14811,62 +14811,62 @@
       },
       "current_score": -6,
       "dg_auto_weather": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false,
-        "windMphPeak": 7.4,
+        "windMphPeak": 9.9,
         "hourlyWinds": [
           {
             "time": "2026-12-06T11:00",
-            "windMph": 6.6
+            "windMph": 9.5
           },
           {
             "time": "2026-12-06T12:00",
-            "windMph": 6.5
+            "windMph": 9.9
           },
           {
             "time": "2026-12-06T13:00",
-            "windMph": 6.7
+            "windMph": 9.6
           },
           {
             "time": "2026-12-06T14:00",
-            "windMph": 7.4
+            "windMph": 9
           },
           {
             "time": "2026-12-06T15:00",
-            "windMph": 6.6
+            "windMph": 8
           }
         ]
       },
-      "weather_temp_f": 81.5,
-      "weather_wind_mph": 6.8,
-      "weather_humidity": 77,
-      "weather_condition": "clear",
+      "weather_temp_f": 82.1,
+      "weather_wind_mph": 9.2,
+      "weather_humidity": 76,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "weather_hourly_winds": [
         {
           "time": "2026-12-06T11:00",
-          "windMph": 6.6
+          "windMph": 9.5
         },
         {
           "time": "2026-12-06T12:00",
-          "windMph": 6.5
+          "windMph": 9.9
         },
         {
           "time": "2026-12-06T13:00",
-          "windMph": 6.7
+          "windMph": 9.6
         },
         {
           "time": "2026-12-06T14:00",
-          "windMph": 7.4
+          "windMph": 9
         },
         {
           "time": "2026-12-06T15:00",
-          "windMph": 6.6
+          "windMph": 8
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -14875,14 +14875,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.594,
+      "weather_difficulty_delta": 1.028,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 64,
       "gir_pct": 69.2,
@@ -14972,18 +14972,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 14,
-      "mu_sg": 3.68,
-      "implied_mu_sg": 3.68,
+      "mu_sg": 3.855,
+      "implied_mu_sg": 3.855,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.376,
-      "score_to_par": -2.36,
-      "total_score": 69.64,
+      "score_to_par": -1.92,
+      "total_score": 70.08,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.315,
-      "gir": 11.35,
+      "round_sd": 3.591,
+      "gir": 11.36,
       "fairways": 7.63,
-      "putts": 30.2,
+      "putts": 30.4,
       "eagles": 0.076,
       "birdies": 5.24,
       "pars": 10.42,
@@ -15030,17 +15030,17 @@
       },
       "current_score": 0,
       "dg_auto_weather": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_temp_f": 81.5,
-      "weather_wind_mph": 6.8,
-      "weather_humidity": 77,
-      "weather_condition": "clear",
+      "weather_temp_f": 82.1,
+      "weather_wind_mph": 9.2,
+      "weather_humidity": 76,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "projection_recipe": "hierarchical_mu",
@@ -15049,14 +15049,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.594,
+      "weather_difficulty_delta": 1.028,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 56.6,
       "gir_pct": 67.4,
@@ -15186,18 +15186,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 15,
-      "mu_sg": 4.219,
-      "implied_mu_sg": 4.219,
+      "mu_sg": 4.434,
+      "implied_mu_sg": 4.434,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.317,
-      "score_to_par": -2.86,
-      "total_score": 69.14,
+      "score_to_par": -2.4,
+      "total_score": 69.6,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.156,
-      "gir": 11.23,
+      "round_sd": 3.433,
+      "gir": 11.21,
       "fairways": 7.82,
-      "putts": 28.7,
+      "putts": 28.9,
       "eagles": 0.192,
       "birdies": 5.23,
       "pars": 10.38,
@@ -15250,62 +15250,62 @@
       },
       "current_score": 3,
       "dg_auto_weather": {
-        "tempF": 81.6,
-        "windMph": 6.7,
+        "tempF": 81.96,
+        "windMph": 9.4,
         "humidityPct": 77,
-        "condition": "clear",
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false,
-        "windMphPeak": 7.4,
+        "windMphPeak": 9.9,
         "hourlyWinds": [
           {
             "time": "2026-12-06T10:00",
-            "windMph": 6.3
+            "windMph": 9
           },
           {
             "time": "2026-12-06T11:00",
-            "windMph": 6.6
+            "windMph": 9.5
           },
           {
             "time": "2026-12-06T12:00",
-            "windMph": 6.5
+            "windMph": 9.9
           },
           {
             "time": "2026-12-06T13:00",
-            "windMph": 6.7
+            "windMph": 9.6
           },
           {
             "time": "2026-12-06T14:00",
-            "windMph": 7.4
+            "windMph": 9
           }
         ]
       },
-      "weather_temp_f": 81.6,
-      "weather_wind_mph": 6.7,
+      "weather_temp_f": 82,
+      "weather_wind_mph": 9.4,
       "weather_humidity": 77,
-      "weather_condition": "clear",
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "weather_hourly_winds": [
         {
           "time": "2026-12-06T10:00",
-          "windMph": 6.3
+          "windMph": 9
         },
         {
           "time": "2026-12-06T11:00",
-          "windMph": 6.6
+          "windMph": 9.5
         },
         {
           "time": "2026-12-06T12:00",
-          "windMph": 6.5
+          "windMph": 9.9
         },
         {
           "time": "2026-12-06T13:00",
-          "windMph": 6.7
+          "windMph": 9.6
         },
         {
           "time": "2026-12-06T14:00",
-          "windMph": 7.4
+          "windMph": 9
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -15314,14 +15314,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.6,
-        "windMph": 6.7,
+        "tempF": 81.96,
+        "windMph": 9.4,
         "humidityPct": 77,
-        "condition": "clear",
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.59,
+      "weather_difficulty_delta": 1.051,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 57.8,
       "gir_pct": 65.5,
@@ -15443,18 +15443,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 16,
-      "mu_sg": 3.316,
-      "implied_mu_sg": 3.316,
+      "mu_sg": 3.475,
+      "implied_mu_sg": 3.475,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.369,
-      "score_to_par": -2.02,
-      "total_score": 69.98,
+      "score_to_par": -1.58,
+      "total_score": 70.42,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.182,
-      "gir": 11.31,
+      "round_sd": 3.447,
+      "gir": 11.32,
       "fairways": 7.68,
-      "putts": 28.6,
+      "putts": 28.8,
       "eagles": 0.142,
       "birdies": 5.09,
       "pars": 10.15,
@@ -15507,62 +15507,62 @@
       },
       "current_score": 0,
       "dg_auto_weather": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false,
-        "windMphPeak": 7.4,
+        "windMphPeak": 9.9,
         "hourlyWinds": [
           {
             "time": "2026-12-06T11:00",
-            "windMph": 6.6
+            "windMph": 9.5
           },
           {
             "time": "2026-12-06T12:00",
-            "windMph": 6.5
+            "windMph": 9.9
           },
           {
             "time": "2026-12-06T13:00",
-            "windMph": 6.7
+            "windMph": 9.6
           },
           {
             "time": "2026-12-06T14:00",
-            "windMph": 7.4
+            "windMph": 9
           },
           {
             "time": "2026-12-06T15:00",
-            "windMph": 6.6
+            "windMph": 8
           }
         ]
       },
-      "weather_temp_f": 81.5,
-      "weather_wind_mph": 6.8,
-      "weather_humidity": 77,
-      "weather_condition": "clear",
+      "weather_temp_f": 82.1,
+      "weather_wind_mph": 9.2,
+      "weather_humidity": 76,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "weather_hourly_winds": [
         {
           "time": "2026-12-06T11:00",
-          "windMph": 6.6
+          "windMph": 9.5
         },
         {
           "time": "2026-12-06T12:00",
-          "windMph": 6.5
+          "windMph": 9.9
         },
         {
           "time": "2026-12-06T13:00",
-          "windMph": 6.7
+          "windMph": 9.6
         },
         {
           "time": "2026-12-06T14:00",
-          "windMph": 7.4
+          "windMph": 9
         },
         {
           "time": "2026-12-06T15:00",
-          "windMph": 6.6
+          "windMph": 8
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -15571,14 +15571,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.594,
+      "weather_difficulty_delta": 1.028,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 60.8,
       "gir_pct": 67,
@@ -15700,18 +15700,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 17,
-      "mu_sg": 3.359,
-      "implied_mu_sg": 3.359,
+      "mu_sg": 3.521,
+      "implied_mu_sg": 3.521,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.463,
-      "score_to_par": -2.06,
-      "total_score": 69.94,
+      "score_to_par": -1.62,
+      "total_score": 70.38,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.114,
-      "gir": 11.47,
-      "fairways": 8.08,
-      "putts": 30,
+      "round_sd": 3.373,
+      "gir": 11.48,
+      "fairways": 8.09,
+      "putts": 30.2,
       "eagles": 0.153,
       "birdies": 5.11,
       "pars": 10.24,
@@ -15765,62 +15765,62 @@
       },
       "current_score": -6,
       "dg_auto_weather": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false,
-        "windMphPeak": 7.4,
+        "windMphPeak": 9.9,
         "hourlyWinds": [
           {
             "time": "2026-12-06T11:00",
-            "windMph": 6.6
+            "windMph": 9.5
           },
           {
             "time": "2026-12-06T12:00",
-            "windMph": 6.5
+            "windMph": 9.9
           },
           {
             "time": "2026-12-06T13:00",
-            "windMph": 6.7
+            "windMph": 9.6
           },
           {
             "time": "2026-12-06T14:00",
-            "windMph": 7.4
+            "windMph": 9
           },
           {
             "time": "2026-12-06T15:00",
-            "windMph": 6.6
+            "windMph": 8
           }
         ]
       },
-      "weather_temp_f": 81.5,
-      "weather_wind_mph": 6.8,
-      "weather_humidity": 77,
-      "weather_condition": "clear",
+      "weather_temp_f": 82.1,
+      "weather_wind_mph": 9.2,
+      "weather_humidity": 76,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "weather_hourly_winds": [
         {
           "time": "2026-12-06T11:00",
-          "windMph": 6.6
+          "windMph": 9.5
         },
         {
           "time": "2026-12-06T12:00",
-          "windMph": 6.5
+          "windMph": 9.9
         },
         {
           "time": "2026-12-06T13:00",
-          "windMph": 6.7
+          "windMph": 9.6
         },
         {
           "time": "2026-12-06T14:00",
-          "windMph": 7.4
+          "windMph": 9
         },
         {
           "time": "2026-12-06T15:00",
-          "windMph": 6.6
+          "windMph": 8
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -15829,14 +15829,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.594,
+      "weather_difficulty_delta": 1.028,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 63.5,
       "gir_pct": 67.8,
@@ -15966,18 +15966,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 18,
-      "mu_sg": 2.786,
-      "implied_mu_sg": 2.786,
+      "mu_sg": 2.918,
+      "implied_mu_sg": 2.918,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.435,
-      "score_to_par": -1.53,
-      "total_score": 70.47,
+      "score_to_par": -1.09,
+      "total_score": 70.91,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.252,
-      "gir": 11.24,
-      "fairways": 7.97,
-      "putts": 29.2,
+      "round_sd": 3.523,
+      "gir": 11.25,
+      "fairways": 7.98,
+      "putts": 29.4,
       "eagles": 0.146,
       "birdies": 4.89,
       "pars": 10.37,
@@ -15999,9 +15999,9 @@
       "driving_distance": 291,
       "driving_distance_rating": -0.94,
       "dg_gir_pct": 0.519,
-      "dg_fairway_pct": 0.613,
+      "dg_fairway_pct": 0.614,
       "driving_acc": 0.615,
-      "driving_accuracy": 61.3,
+      "driving_accuracy": 61.4,
       "dg_teetime_local": "2026-12-06 11:19",
       "dg_tee_wave": "early",
       "dg_course_num": 232,
@@ -16031,62 +16031,62 @@
       },
       "current_score": -4,
       "dg_auto_weather": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false,
-        "windMphPeak": 7.4,
+        "windMphPeak": 9.9,
         "hourlyWinds": [
           {
             "time": "2026-12-06T11:00",
-            "windMph": 6.6
+            "windMph": 9.5
           },
           {
             "time": "2026-12-06T12:00",
-            "windMph": 6.5
+            "windMph": 9.9
           },
           {
             "time": "2026-12-06T13:00",
-            "windMph": 6.7
+            "windMph": 9.6
           },
           {
             "time": "2026-12-06T14:00",
-            "windMph": 7.4
+            "windMph": 9
           },
           {
             "time": "2026-12-06T15:00",
-            "windMph": 6.6
+            "windMph": 8
           }
         ]
       },
-      "weather_temp_f": 81.5,
-      "weather_wind_mph": 6.8,
-      "weather_humidity": 77,
-      "weather_condition": "clear",
+      "weather_temp_f": 82.1,
+      "weather_wind_mph": 9.2,
+      "weather_humidity": 76,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "weather_hourly_winds": [
         {
           "time": "2026-12-06T11:00",
-          "windMph": 6.6
+          "windMph": 9.5
         },
         {
           "time": "2026-12-06T12:00",
-          "windMph": 6.5
+          "windMph": 9.9
         },
         {
           "time": "2026-12-06T13:00",
-          "windMph": 6.7
+          "windMph": 9.6
         },
         {
           "time": "2026-12-06T14:00",
-          "windMph": 7.4
+          "windMph": 9
         },
         {
           "time": "2026-12-06T15:00",
-          "windMph": 6.6
+          "windMph": 8
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -16095,14 +16095,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.594,
+      "weather_difficulty_delta": 1.028,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 61.5,
       "gir_pct": 66.6,
@@ -16232,18 +16232,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 19,
-      "mu_sg": 3.262,
-      "implied_mu_sg": 3.262,
+      "mu_sg": 3.416,
+      "implied_mu_sg": 3.416,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.468,
-      "score_to_par": -1.97,
-      "total_score": 70.03,
+      "score_to_par": -1.53,
+      "total_score": 70.47,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.348,
-      "gir": 11.54,
+      "round_sd": 3.627,
+      "gir": 11.55,
       "fairways": 7.93,
-      "putts": 30.4,
+      "putts": 30.6,
       "eagles": 0.126,
       "birdies": 5.03,
       "pars": 10.35,
@@ -16297,62 +16297,62 @@
       },
       "current_score": -4,
       "dg_auto_weather": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false,
-        "windMphPeak": 7.4,
+        "windMphPeak": 9.9,
         "hourlyWinds": [
           {
             "time": "2026-12-06T11:00",
-            "windMph": 6.6
+            "windMph": 9.5
           },
           {
             "time": "2026-12-06T12:00",
-            "windMph": 6.5
+            "windMph": 9.9
           },
           {
             "time": "2026-12-06T13:00",
-            "windMph": 6.7
+            "windMph": 9.6
           },
           {
             "time": "2026-12-06T14:00",
-            "windMph": 7.4
+            "windMph": 9
           },
           {
             "time": "2026-12-06T15:00",
-            "windMph": 6.6
+            "windMph": 8
           }
         ]
       },
-      "weather_temp_f": 81.5,
-      "weather_wind_mph": 6.8,
-      "weather_humidity": 77,
-      "weather_condition": "clear",
+      "weather_temp_f": 82.1,
+      "weather_wind_mph": 9.2,
+      "weather_humidity": 76,
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "weather_hourly_winds": [
         {
           "time": "2026-12-06T11:00",
-          "windMph": 6.6
+          "windMph": 9.5
         },
         {
           "time": "2026-12-06T12:00",
-          "windMph": 6.5
+          "windMph": 9.9
         },
         {
           "time": "2026-12-06T13:00",
-          "windMph": 6.7
+          "windMph": 9.6
         },
         {
           "time": "2026-12-06T14:00",
-          "windMph": 7.4
+          "windMph": 9
         },
         {
           "time": "2026-12-06T15:00",
-          "windMph": 6.6
+          "windMph": 8
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -16361,14 +16361,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.54,
-        "windMph": 6.760000000000001,
-        "humidityPct": 77,
-        "condition": "clear",
+        "tempF": 82.08,
+        "windMph": 9.2,
+        "humidityPct": 76,
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.594,
+      "weather_difficulty_delta": 1.028,
       "sg_source": "betsperts",
       "betsperts_dr_accuracy": 62.7,
       "gir_pct": 67.4,
@@ -16498,18 +16498,18 @@
       "round_label": "R4 (Sunday)",
       "next_round": 4,
       "position": 20,
-      "mu_sg": 1.115,
-      "implied_mu_sg": 1.115,
+      "mu_sg": 1.167,
+      "implied_mu_sg": 1.167,
       "prior_round_course_stroke_shift": 0,
       "within_event_form_shift": 0.36,
-      "score_to_par": 0.04,
-      "total_score": 72.04,
+      "score_to_par": 0.5,
+      "total_score": 72.5,
       "course_par": 72,
       "score_source": "bayesian_hierarchical_round",
-      "round_sd": 3.424,
-      "gir": 10.67,
+      "round_sd": 3.724,
+      "gir": 10.65,
       "fairways": 7.75,
-      "putts": 32.4,
+      "putts": 32.6,
       "eagles": 0,
       "birdies": 4.52,
       "pars": 9.98,
@@ -16560,62 +16560,62 @@
       },
       "current_score": 9,
       "dg_auto_weather": {
-        "tempF": 81.6,
-        "windMph": 6.7,
+        "tempF": 81.96,
+        "windMph": 9.4,
         "humidityPct": 77,
-        "condition": "clear",
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false,
-        "windMphPeak": 7.4,
+        "windMphPeak": 9.9,
         "hourlyWinds": [
           {
             "time": "2026-12-06T10:00",
-            "windMph": 6.3
+            "windMph": 9
           },
           {
             "time": "2026-12-06T11:00",
-            "windMph": 6.6
+            "windMph": 9.5
           },
           {
             "time": "2026-12-06T12:00",
-            "windMph": 6.5
+            "windMph": 9.9
           },
           {
             "time": "2026-12-06T13:00",
-            "windMph": 6.7
+            "windMph": 9.6
           },
           {
             "time": "2026-12-06T14:00",
-            "windMph": 7.4
+            "windMph": 9
           }
         ]
       },
-      "weather_temp_f": 81.6,
-      "weather_wind_mph": 6.7,
+      "weather_temp_f": 82,
+      "weather_wind_mph": 9.4,
       "weather_humidity": 77,
-      "weather_condition": "clear",
+      "weather_condition": "rain",
       "weather_prior_precip_mm": 0.1,
       "weather_prior_rain_soft": false,
       "weather_hourly_winds": [
         {
           "time": "2026-12-06T10:00",
-          "windMph": 6.3
+          "windMph": 9
         },
         {
           "time": "2026-12-06T11:00",
-          "windMph": 6.6
+          "windMph": 9.5
         },
         {
           "time": "2026-12-06T12:00",
-          "windMph": 6.5
+          "windMph": 9.9
         },
         {
           "time": "2026-12-06T13:00",
-          "windMph": 6.7
+          "windMph": 9.6
         },
         {
           "time": "2026-12-06T14:00",
-          "windMph": 7.4
+          "windMph": 9
         }
       ],
       "projection_recipe": "hierarchical_mu",
@@ -16624,14 +16624,14 @@
       "negbin_birdies_r": 40,
       "negbin_bogeys_r": 40,
       "_weather_bake_snapshot": {
-        "tempF": 81.6,
-        "windMph": 6.7,
+        "tempF": 81.96,
+        "windMph": 9.4,
         "humidityPct": 77,
-        "condition": "clear",
+        "condition": "rain",
         "priorPrecipMm": 0.1,
         "priorRainSoft": false
       },
-      "weather_difficulty_delta": 0.59,
+      "weather_difficulty_delta": 1.051,
       "sg_source": "betsperts",
       "driving_acc": 0.604,
       "betsperts_dr_accuracy": 60.4,
@@ -30089,11 +30089,11 @@
   "datagolf_live_in_tournament": true,
   "live_matchup_model_blend": 0,
   "forecast_weather_archive_precip_merged": true,
-  "forecast_weather_archive_precip_mm": 1.3,
-  "forecast_weather_archive_hours_overlaid": 10,
+  "forecast_weather_archive_precip_mm": 0.7,
+  "forecast_weather_archive_hours_overlaid": 6,
   "forecast_weather_display_round": 4,
   "forecast_weather_status": "ok_tee_time",
-  "forecast_weather_updated_at": "2026-12-06T03:09:07Z",
+  "forecast_weather_updated_at": "2026-12-06T20:29:23Z",
   "forecast_weather_coords": {
     "lat": 25.0044,
     "lon": -77.506,
@@ -30103,25 +30103,25 @@
   "forecast_weather_turf_soft": false,
   "forecast_wave_slots": {
     "morning": {
-      "tempF": 81.54,
-      "windMph": 6.760000000000001,
-      "humidityPct": 77,
-      "condition": "clear",
+      "tempF": 82.08,
+      "windMph": 9.2,
+      "humidityPct": 76,
+      "condition": "rain",
       "priorPrecipMm": 0.1,
       "priorRainSoft": false
     },
     "afternoon": {
-      "tempF": 81.24,
-      "windMph": 6.480000000000001,
-      "humidityPct": 78.4,
-      "condition": "clear",
+      "tempF": 81.8,
+      "windMph": 8.74,
+      "humidityPct": 75.8,
+      "condition": "rain",
       "priorPrecipMm": 0.1,
       "priorRainSoft": false
     }
   },
-  "forecast_wave_summary": "Morning tees: 81.5°F · 6.8 mph · 77% · clear.\nAfternoon tees: 81.2°F · 6.5 mph · 78% · clear.",
+  "forecast_wave_summary": "Morning tees: 82.1°F · 9.2 mph · 76% · rain.\nAfternoon tees: 81.8°F · 8.7 mph · 76% · rain.",
   "projection_counts_weather_baked_round": 4,
-  "projection_counts_weather_baked_at": "2026-12-06T03:09:07Z",
+  "projection_counts_weather_baked_at": "2026-12-06T20:29:23Z",
   "projection_recipe": "hierarchical_mu",
   "projection_recipe_note": "Bayesian hierarchical round model: shrunk baseline + course + skill×course traits + tee-window sustained wind + small form update. Birdies/Bogeys/Pars are NegBin. Putts omitted.",
   "hierarchical_mu": {
