@@ -9,7 +9,7 @@
   "datagolf_field_current_round": 4,
   "display_round": 4,
   "display_round_label": "R4 — Sunday (auto, America/New_York)",
-  "updated_at": "2026-12-06T21:41:57Z",
+  "updated_at": "2026-12-07T03:07:19Z",
   "source": "DataGolf API (field-updates, preds/live-hole-stats hole pars, skill-ratings, player-decompositions, preds/live-tournament-stats when available, preds/pre-tournament, betting-tools/outrights, betting-tools/matchups)",
   "sg_source": "betsperts",
   "betsperts_sg_n": 1842,
@@ -19491,10 +19491,10 @@
       "kalshi_ticker": "KXPGAROUNDSCORE-HEWC26R4-SSTR70",
       "p_over_implied": 0.45045045045045046,
       "p_under_implied": 0.5495495495495496,
-      "bet_over": "NO",
-      "bet_under": "YES",
-      "bet_reason_over": "wrong_side",
-      "bet_reason_under": "policy"
+      "bet_over": "YES",
+      "bet_under": "NO",
+      "bet_reason_over": "policy",
+      "bet_reason_under": "wrong_side"
     },
     {
       "player_name": "Scheffler, Scottie",
@@ -22152,8 +22152,8 @@
       "match_list": "No 3_balls being offered right now."
     }
   },
-  "book_odds_refreshed_at": "2026-12-06T21:41:57Z",
-  "dk_round_props_refreshed_at": "2026-12-06T21:41:57Z",
+  "book_odds_refreshed_at": "2026-12-07T03:07:19Z",
+  "dk_round_props_refreshed_at": "2026-12-07T03:07:19Z",
   "pp_round_props_refreshed_at": "2026-12-06T09:46:47Z",
   "sl_round_props_refreshed_at": "2026-12-06T09:46:47Z",
   "kl_round_props_refreshed_at": "2026-12-06T09:46:47Z",
