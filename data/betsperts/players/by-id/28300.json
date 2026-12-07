@@ -906,23 +906,23 @@
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "0.10194444092404512",
-        "Rounds": "36"
+        "StrokesGainedAverage": "-0.03000000644136559",
+        "Rounds": "33"
       },
       {
         "CourseLength": "Long",
-        "StrokesGainedAverage": "-0.6266666787366072",
-        "Rounds": "18"
+        "StrokesGainedAverage": "-0.5229411743143025",
+        "Rounds": "17"
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "0.6690322569901904",
-        "Rounds": "31"
+        "StrokesGainedAverage": "0.6294444390158687",
+        "Rounds": "36"
       },
       {
         "CourseLength": "Very Long",
-        "StrokesGainedAverage": "0.38499998384051853",
-        "Rounds": "18"
+        "StrokesGainedAverage": "0.4282352766569923",
+        "Rounds": "17"
       },
       {
         "CourseLength": "Very Short",
@@ -933,23 +933,23 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "0.3253333251302441",
-        "Rounds": "30"
+        "StrokesGainedAverage": "0.36735292945933695",
+        "Rounds": "34"
       },
       {
         "Condition": "Difficult",
-        "StrokesGainedAverage": "0.07500000639508168",
-        "Rounds": "30"
+        "StrokesGainedAverage": "-0.16142855300789788",
+        "Rounds": "21"
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "0.4850000023841858",
-        "Rounds": "10"
+        "StrokesGainedAverage": "0.5030769201425406",
+        "Rounds": "13"
       },
       {
         "Condition": "Very Difficult",
-        "StrokesGainedAverage": "0.058235274518237394",
-        "Rounds": "34"
+        "StrokesGainedAverage": "0.0888888709143632",
+        "Rounds": "36"
       }
     ],
     "byFieldStrength": [
@@ -1016,7 +1016,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-07T02:30:41.628Z",
+    "pulledAt": "2026-12-07T19:18:23.021Z",
     "ok": true
   }
 }

@@ -507,18 +507,18 @@
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-0.8763999805599451",
-        "Rounds": "25"
+        "StrokesGainedAverage": "-0.24499998735263945",
+        "Rounds": "20"
       },
       {
         "CourseLength": "Long",
-        "StrokesGainedAverage": "-2.5199999809265137",
-        "Rounds": "2"
+        "StrokesGainedAverage": "-2.5999999046325684",
+        "Rounds": "1"
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "-0.5637499839067459",
-        "Rounds": "8"
+        "StrokesGainedAverage": "-1.4684615238354757",
+        "Rounds": "13"
       },
       {
         "CourseLength": "Very Long",
@@ -527,25 +527,25 @@
       },
       {
         "CourseLength": "Very Short",
-        "StrokesGainedAverage": "-0.6866666773955027",
-        "Rounds": "6"
+        "StrokesGainedAverage": "-1.2842857071331568",
+        "Rounds": "7"
       }
     ],
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-0.6204761867189691",
+        "StrokesGainedAverage": "-0.769047615517463",
         "Rounds": "21"
       },
       {
         "Condition": "Difficult",
-        "StrokesGainedAverage": "-1.0988888492186863",
-        "Rounds": "9"
+        "StrokesGainedAverage": "-1.3679999604821205",
+        "Rounds": "10"
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-0.20714282989501953",
-        "Rounds": "7"
+        "StrokesGainedAverage": "0.1516666809717814",
+        "Rounds": "6"
       },
       {
         "Condition": "Very Difficult",
@@ -554,7 +554,7 @@
       },
       {
         "Condition": "Very Easy",
-        "StrokesGainedAverage": "-2.802500009536743",
+        "StrokesGainedAverage": "-1.6649999916553497",
         "Rounds": "4"
       }
     ],
@@ -632,7 +632,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-07T02:30:58.999Z",
+    "pulledAt": "2026-12-07T19:18:41.763Z",
     "ok": true
   }
 }

@@ -2126,7 +2126,7 @@
         "SG TOT 3+": "17.9",
         "SG TOT 4+": "9.4",
         "SG TOT 5+": "4.5",
-        "Rounds": "355"
+        "Rounds": "359"
       }
     ],
     "greenGrass": [
@@ -2155,22 +2155,22 @@
       {
         "Condition": "1",
         "StrokesGainedAverage": "0.6043010823909314",
-        "Rounds": "100"
+        "Rounds": "101"
       },
       {
         "Condition": "2",
         "StrokesGainedAverage": "0.7091304274356883",
-        "Rounds": "99"
+        "Rounds": "100"
       },
       {
         "Condition": "3",
         "StrokesGainedAverage": "0.4715068429351261",
-        "Rounds": "79"
+        "Rounds": "80"
       },
       {
         "Condition": "4",
         "StrokesGainedAverage": "0.5525000081656294",
-        "Rounds": "77"
+        "Rounds": "78"
       }
     ],
     "byCourseLength": [
@@ -2203,13 +2203,13 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "0.3060256476299121",
-        "Rounds": "78"
+        "StrokesGainedAverage": "0.3030379812079894",
+        "Rounds": "79"
       },
       {
         "Condition": "Difficult",
-        "StrokesGainedAverage": "1.1475000012665988",
-        "Rounds": "60"
+        "StrokesGainedAverage": "1.0273684260615132",
+        "Rounds": "57"
       },
       {
         "Condition": "Easy",
@@ -2218,8 +2218,8 @@
       },
       {
         "Condition": "Very Difficult",
-        "StrokesGainedAverage": "0.4166666789382112",
-        "Rounds": "51"
+        "StrokesGainedAverage": "0.5937735927554796",
+        "Rounds": "53"
       },
       {
         "Condition": "Very Easy",
@@ -2263,12 +2263,12 @@
       {
         "AM": "70.13939393939394",
         "PM": "69.89090909090909",
-        "Rounds": "355"
+        "Rounds": "359"
       }
     ],
     "approachProximity": [
       {
-        "Rounds": "355",
+        "Rounds": "359",
         "50-100": "22",
         "100-150": "27.4",
         "150-200": "35.7",
@@ -2316,7 +2316,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-07T02:32:42.333Z",
+    "pulledAt": "2026-12-07T19:20:20.656Z",
     "ok": true
   }
 }

@@ -1,16 +1,16 @@
 {
   "tour": "euro",
-  "updated_at": "2026-12-06T19:13:31.797Z",
+  "updated_at": "2026-12-07T19:10:44.584Z",
   "primary_slot": "a",
   "events": [
     {
-      "id": "e2027102",
+      "id": "e2027103",
       "slot": "a",
-      "name": "Nedbank Golf Challenge in honour of Gary Player",
-      "short_name": "Nedbank Golf Challenge",
-      "course": "Gary Player Country Club",
-      "event_id": "2027102",
-      "start_date": "2026-12-03",
+      "name": "AfrAsia Bank Mauritius Open",
+      "short_name": "AfrAsia Bank Mauritius Open",
+      "course": "Mont Choisy Le Golf",
+      "event_id": "2027103",
+      "start_date": "2026-12-10",
       "source": "field-updates",
       "available": true,
       "reason": null,
@@ -18,20 +18,20 @@
       "live_in_play_file": "live-in-play-euro.json",
       "week_precompute_file": "data/app_week_precompute-euro.json",
       "course_key_stats_file": "data/course_key_stats-euro.json",
-      "players": 264,
-      "display_round": 4
+      "players": 624,
+      "display_round": 1
     },
     {
-      "id": "e2026101",
+      "id": "nedbank-golf-challenge-in-honour-of-gary-player",
       "slot": "b",
-      "name": "Crown Australian Open",
-      "short_name": "Crown Australian Open",
+      "name": "Nedbank Golf Challenge in honour of Gary Player",
+      "short_name": "Nedbank Golf Challenge",
       "course": "Gary Player Country Club",
-      "event_id": "2026101",
-      "start_date": "2025-12-04",
-      "source": "schedule",
+      "event_id": null,
+      "start_date": null,
+      "source": "in-play",
       "available": true,
-      "reason": null,
+      "reason": "Live R4 via preds/in-play (distinct from field-updates)",
       "projections_file": "projections-euro-b.json",
       "live_in_play_file": "live-in-play-euro-b.json",
       "week_precompute_file": "data/app_week_precompute-euro-b.json",
@@ -40,6 +40,23 @@
       "display_round": 4
     }
   ],
-  "pending": [],
+  "pending": [
+    {
+      "id": "e2026103",
+      "slot": "a",
+      "name": "Alfred Dunhill Championship",
+      "short_name": "Alfred Dunhill Champ.",
+      "course": "Royal Johannesburg East Course;Royal Johannesburg East Course (Par 70)",
+      "event_id": "2026103",
+      "start_date": "2025-12-11",
+      "source": "schedule",
+      "available": false,
+      "reason": "On DP World schedule this week; DataGolf live field feed not published yet",
+      "projections_file": "projections-euro.json",
+      "live_in_play_file": "live-in-play-euro.json",
+      "week_precompute_file": "data/app_week_precompute-euro.json",
+      "course_key_stats_file": "data/course_key_stats-euro.json"
+    }
+  ],
   "notes": "Filter between events[]. Slot a = field-updates euro. Slot b = distinct in-play euro event when present, else first same-week schedule event once a feed exists."
 }

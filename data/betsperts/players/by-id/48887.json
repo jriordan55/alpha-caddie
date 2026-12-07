@@ -3531,18 +3531,18 @@
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "0.23398809061784828",
+        "StrokesGainedAverage": "0.2436309470795095",
         "Rounds": "168"
       },
       {
         "CourseLength": "Long",
-        "StrokesGainedAverage": "0.4149206359648988",
-        "Rounds": "63"
+        "StrokesGainedAverage": "0.358333338641872",
+        "Rounds": "60"
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "0.19803921675029534",
-        "Rounds": "153"
+        "StrokesGainedAverage": "0.20533783876060233",
+        "Rounds": "148"
       },
       {
         "CourseLength": "Shot",
@@ -3551,35 +3551,35 @@
       },
       {
         "CourseLength": "Very Long",
-        "StrokesGainedAverage": "0.8357446948264508",
-        "Rounds": "47"
+        "StrokesGainedAverage": "0.7528260991625164",
+        "Rounds": "46"
       },
       {
         "CourseLength": "Very Short",
-        "StrokesGainedAverage": "-0.1754411582780235",
-        "Rounds": "68"
+        "StrokesGainedAverage": "-0.05649349064408959",
+        "Rounds": "77"
       }
     ],
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-0.36446281160759036",
-        "Rounds": "121"
+        "StrokesGainedAverage": "-0.33250000375846867",
+        "Rounds": "128"
       },
       {
         "Condition": "Difficult",
-        "StrokesGainedAverage": "0.6237735836678799",
-        "Rounds": "106"
+        "StrokesGainedAverage": "0.6255913978462578",
+        "Rounds": "93"
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "0.15520001189783217",
-        "Rounds": "100"
+        "StrokesGainedAverage": "0.2212745210009755",
+        "Rounds": "102"
       },
       {
         "Condition": "Very Difficult",
-        "StrokesGainedAverage": "0.8911940335893809",
-        "Rounds": "67"
+        "StrokesGainedAverage": "0.831830992166635",
+        "Rounds": "71"
       },
       {
         "Condition": "Very Easy",
@@ -3671,7 +3671,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-07T02:31:37.196Z",
+    "pulledAt": "2026-12-07T19:19:18.013Z",
     "ok": true
   }
 }

@@ -139,8 +139,13 @@
     "byCourseLength": [
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "-3.080000065267086",
-        "Rounds": "4"
+        "StrokesGainedAverage": "-0.7900000065565109",
+        "Rounds": "2"
+      },
+      {
+        "CourseLength": "Very Short",
+        "StrokesGainedAverage": "-5.370000123977661",
+        "Rounds": "2"
       }
     ],
     "byScoringCondition": [
@@ -194,7 +199,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-07T02:27:14.426Z",
+    "pulledAt": "2026-12-07T19:15:12.974Z",
     "ok": true
   }
 }

@@ -1805,23 +1805,23 @@
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "0.7147222327551356",
+        "StrokesGainedAverage": "0.6822222297390302",
         "Rounds": "108"
       },
       {
         "CourseLength": "Long",
-        "StrokesGainedAverage": "0.3512499942444265",
-        "Rounds": "24"
+        "StrokesGainedAverage": "0.5138095239443439",
+        "Rounds": "21"
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "0.5837142863710012",
-        "Rounds": "70"
+        "StrokesGainedAverage": "0.5629729761716884",
+        "Rounds": "74"
       },
       {
         "CourseLength": "Very Long",
-        "StrokesGainedAverage": "0.7507142758529101",
-        "Rounds": "28"
+        "StrokesGainedAverage": "0.7914814710341118",
+        "Rounds": "27"
       },
       {
         "CourseLength": "Very Short",
@@ -1832,18 +1832,18 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "0.305937516677659",
-        "Rounds": "64"
+        "StrokesGainedAverage": "0.2184058130327342",
+        "Rounds": "69"
       },
       {
         "Condition": "Difficult",
-        "StrokesGainedAverage": "0.8868918934383908",
-        "Rounds": "74"
+        "StrokesGainedAverage": "0.9837681172766547",
+        "Rounds": "69"
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-0.40379309705619154",
-        "Rounds": "29"
+        "StrokesGainedAverage": "-0.24703702716915696",
+        "Rounds": "27"
       },
       {
         "Condition": "Very Difficult",
@@ -1852,8 +1852,8 @@
       },
       {
         "Condition": "Very Easy",
-        "StrokesGainedAverage": "0.6920000005513429",
-        "Rounds": "40"
+        "StrokesGainedAverage": "0.5928571412251109",
+        "Rounds": "42"
       }
     ],
     "byFieldStrength": [
@@ -1940,7 +1940,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-07T02:33:23.725Z",
+    "pulledAt": "2026-12-07T19:21:00.160Z",
     "ok": true
   }
 }

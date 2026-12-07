@@ -1715,44 +1715,49 @@
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "0.2933333425206088",
-        "Rounds": "48"
+        "StrokesGainedAverage": "0.24837837967316848",
+        "Rounds": "43"
       },
       {
         "CourseLength": "Long",
-        "StrokesGainedAverage": "0.049491513899322284",
-        "Rounds": "59"
+        "StrokesGainedAverage": "-0.01814816029811347",
+        "Rounds": "54"
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "0.07986667754749457",
-        "Rounds": "75"
+        "StrokesGainedAverage": "0.25421053801026",
+        "Rounds": "76"
       },
       {
         "CourseLength": "Very Long",
-        "StrokesGainedAverage": "-0.2288888841867447",
-        "Rounds": "45"
+        "StrokesGainedAverage": "-0.24886363101276485",
+        "Rounds": "44"
+      },
+      {
+        "CourseLength": "Very Short",
+        "StrokesGainedAverage": "-0.5649999782443047",
+        "Rounds": "10"
       }
     ],
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "0.22585366252900624",
-        "Rounds": "43"
+        "StrokesGainedAverage": "0.3078723458295807",
+        "Rounds": "49"
       },
       {
         "Condition": "Difficult",
-        "StrokesGainedAverage": "0.37188889369782474",
-        "Rounds": "90"
+        "StrokesGainedAverage": "0.34111111613427414",
+        "Rounds": "81"
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-0.23583333815137544",
-        "Rounds": "16"
+        "StrokesGainedAverage": "-0.16533333957195281",
+        "Rounds": "19"
       },
       {
         "Condition": "Very Difficult",
-        "StrokesGainedAverage": "-0.2357333344221115",
+        "StrokesGainedAverage": "-0.2320000014702479",
         "Rounds": "75"
       },
       {
@@ -1835,7 +1840,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-07T02:31:30.590Z",
+    "pulledAt": "2026-12-07T19:19:11.639Z",
     "ok": true
   }
 }

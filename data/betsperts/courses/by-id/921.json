@@ -101,7 +101,7 @@
     }
   ],
   "_meta": {
-    "pulledAt": "2026-12-07T02:26:55.821Z",
+    "pulledAt": "2026-12-07T19:14:55.594Z",
     "detailStatus": 200,
     "tournamentsStatus": 200
   },
@@ -501,19 +501,19 @@
       "Off the Tee": [
         {
           "year": "5-Year Course AVG",
-          "Driving Distance (yds)": "295.1",
-          "Driver Usage %": "74.0",
-          "Drives 320+ %": "13.0",
-          "Driving Accuracy %": "60.6",
-          "Good Drive %": "84.2",
-          "Left Rough Tendency %": "10.6",
-          "Right Rough Tendency %": "16.0",
-          "Left Tendency %": "43.0",
-          "Right Tendency %": "57.2",
-          "Right Rough Tendency RTP": "-0.13",
+          "Driving Distance (yds)": "295.2",
+          "Driver Usage %": "77.0",
+          "Drives 320+ %": "11.5",
+          "Driving Accuracy %": "63.0",
+          "Good Drive %": "84.9",
+          "Left Rough Tendency %": "10.2",
+          "Right Rough Tendency %": "11.8",
+          "Left Tendency %": "47.4",
+          "Right Tendency %": "52.9",
+          "Right Rough Tendency RTP": "-0.11",
           "Left Rough Tendency RTP": "-0.06",
-          "Distance From Edge of Fairway (ft)": "32.8",
-          "Distance From Center of Fairway (ft)": "24.6"
+          "Distance From Edge of Fairway (ft)": "31.0",
+          "Distance From Center of Fairway (ft)": "22.2"
         },
         {
           "year": "PGA Tour AVG",
@@ -530,6 +530,22 @@
           "Left Rough Tendency RTP": "0.06",
           "Distance From Edge of Fairway (ft)": "27.6",
           "Distance From Center of Fairway (ft)": "22.4"
+        },
+        {
+          "year": "2026",
+          "Driving Distance (yds)": "295.3",
+          "Driver Usage %": "79.9",
+          "Drives 320+ %": "10.0",
+          "Driving Accuracy %": "65.4",
+          "Good Drive %": "85.6",
+          "Left Rough Tendency %": "9.7",
+          "Right Rough Tendency %": "7.6",
+          "Left Tendency %": "51.7",
+          "Right Tendency %": "48.6",
+          "Right Rough Tendency RTP": "-0.10",
+          "Left Rough Tendency RTP": "-0.06",
+          "Distance From Edge of Fairway (ft)": "29.2",
+          "Distance From Center of Fairway (ft)": "19.8"
         },
         {
           "year": "2023",
@@ -551,17 +567,17 @@
       "Approach": [
         {
           "year": "5-Year Course AVG",
-          "GIR %": "68.8",
-          "GIR % Fairway": "78.1",
-          "GIR % Rough": "58.0",
-          "GIR % Fwy Bunker": "56.5",
-          "Overall Proximity (ft)": "40.4",
-          "Fairway Proximity (ft)": "34.3",
-          "Rough Proximity (ft)": "43.9",
-          "GFG %": "61.3",
-          "GFG Hit Green %": "19.4",
-          "GFG BoB %": "61.4",
-          "GFG Proximity (yds)": "25.5"
+          "GIR %": "69.1",
+          "GIR % Fairway": "77.6",
+          "GIR % Rough": "58.2",
+          "GIR % Fwy Bunker": "61.3",
+          "Overall Proximity (ft)": "38.5",
+          "Fairway Proximity (ft)": "32.8",
+          "Rough Proximity (ft)": "42.8",
+          "GFG %": "66.1",
+          "GFG Hit Green %": "20.9",
+          "GFG BoB %": "61.8",
+          "GFG Proximity (yds)": "25.6"
         },
         {
           "year": "PGA Tour AVG",
@@ -576,6 +592,20 @@
           "GFG Hit Green %": "23.5",
           "GFG BoB %": "59.1",
           "GFG Proximity (yds)": "24.4"
+        },
+        {
+          "year": "2026",
+          "GIR %": "69.5",
+          "GIR % Fairway": "77.1",
+          "GIR % Rough": "58.4",
+          "GIR % Fwy Bunker": "66.1",
+          "Overall Proximity (ft)": "36.5",
+          "Fairway Proximity (ft)": "31.2",
+          "Rough Proximity (ft)": "41.6",
+          "GFG %": "71.0",
+          "GFG Hit Green %": "22.5",
+          "GFG BoB %": "62.1",
+          "GFG Proximity (yds)": "25.6"
         },
         {
           "year": "2023",
@@ -595,16 +625,16 @@
       "Around the Green": [
         {
           "year": "5-Year Course AVG",
-          "Scrambling %": "66.7",
-          "ARG Shot % Rough": "31.1",
-          "Scrambling % Rough": "61.8",
-          "ARG Shot % Short Grass": "45.5",
-          "Scrambling % Short Grass": "69.8",
-          "ARG Shot % Sand": "23.4",
-          "Sand Save %": "50.5",
-          "ARG Proximity": "7.2",
-          "ARG Proximity Rough": "7.8",
-          "ARG Proximity Short Grass": "6.2",
+          "Scrambling %": "66.0",
+          "ARG Shot % Rough": "24.1",
+          "Scrambling % Rough": "57.2",
+          "ARG Shot % Short Grass": "51.6",
+          "Scrambling % Short Grass": "71.6",
+          "ARG Shot % Sand": "24.4",
+          "Sand Save %": "48.0",
+          "ARG Proximity": "7.1",
+          "ARG Proximity Rough": "8.2",
+          "ARG Proximity Short Grass": "5.8",
           "ARG Proximity Sand": "10.6"
         },
         {
@@ -620,6 +650,20 @@
           "ARG Proximity Rough": "8.8",
           "ARG Proximity Short Grass": "6.3",
           "ARG Proximity Sand": "9.8"
+        },
+        {
+          "year": "2026",
+          "Scrambling %": "65.3",
+          "ARG Shot % Rough": "17.0",
+          "Scrambling % Rough": "52.6",
+          "ARG Shot % Short Grass": "57.6",
+          "Scrambling % Short Grass": "73.3",
+          "ARG Shot % Sand": "25.4",
+          "Sand Save %": "45.6",
+          "ARG Proximity": "7.0",
+          "ARG Proximity Rough": "8.8",
+          "ARG Proximity Short Grass": "5.4",
+          "ARG Proximity Sand": "10.6"
         },
         {
           "year": "2023",
@@ -639,13 +683,13 @@
       "Putting": [
         {
           "year": "5-Year Course AVG",
-          "GIR Putting Average": "1.728",
-          "3-Putt AVD %": "2.22",
-          "3-Putt AVD 25'+ %": "7.55",
-          "APP Putt Proximity (ft)": "2.08",
-          "One-Putt %": "41.8",
-          "AVG Distance TOT Putts Made/Rd (ft)": "73.0",
-          "AVG Distance Birdie Putts Made (ft)": "9.1"
+          "GIR Putting Average": "1.714",
+          "3-Putt AVD %": "2.16",
+          "3-Putt AVD 25'+ %": "8.11",
+          "APP Putt Proximity (ft)": "2.04",
+          "One-Putt %": "42.7",
+          "AVG Distance TOT Putts Made/Rd (ft)": "72.6",
+          "AVG Distance Birdie Putts Made (ft)": "8.9"
         },
         {
           "year": "PGA Tour AVG",
@@ -656,6 +700,16 @@
           "One-Putt %": "39.4",
           "AVG Distance TOT Putts Made/Rd (ft)": "73.2",
           "AVG Distance Birdie Putts Made (ft)": "9.5"
+        },
+        {
+          "year": "2026",
+          "GIR Putting Average": "1.699",
+          "3-Putt AVD %": "2.10",
+          "3-Putt AVD 25'+ %": "8.67",
+          "APP Putt Proximity (ft)": "2.00",
+          "One-Putt %": "43.5",
+          "AVG Distance TOT Putts Made/Rd (ft)": "72.2",
+          "AVG Distance Birdie Putts Made (ft)": "8.7"
         },
         {
           "year": "2023",
@@ -671,18 +725,18 @@
       "Scoring": [
         {
           "year": "5-Year Course AVG",
-          "Scoring AVG": "68.91",
-          "Birdie or Better %": "24.1",
-          "BoB % Fairway": "24.1",
-          "BoB % Rough": "20.3",
-          "Bogey AVD %": "12.2",
-          "Birdie to Bogey Ratio": "1.97",
-          "AM Scoring AVG": "68.65",
-          "PM Scoring AVG": "69.17",
-          "Round 1 Scoring AVG": "69.21",
-          "Round 2 Scoring AVG": "69.80",
-          "Round 3 Scoring AVG": "68.58",
-          "Round 4 Scoring AVG": "67.05"
+          "Scoring AVG": "68.73",
+          "Birdie or Better %": "25.2",
+          "BoB % Fairway": "25.8",
+          "BoB % Rough": "19.3",
+          "Bogey AVD %": "12.3",
+          "Birdie to Bogey Ratio": "2.04",
+          "AM Scoring AVG": "68.63",
+          "PM Scoring AVG": "68.84",
+          "Round 1 Scoring AVG": "69.08",
+          "Round 2 Scoring AVG": "68.98",
+          "Round 3 Scoring AVG": "68.63",
+          "Round 4 Scoring AVG": "67.73"
         },
         {
           "year": "PGA Tour AVG",
@@ -698,6 +752,21 @@
           "Round 2 Scoring AVG": "70.46",
           "Round 3 Scoring AVG": "70.09",
           "Round 4 Scoring AVG": "70.11"
+        },
+        {
+          "year": "2026",
+          "Scoring AVG": "68.55",
+          "Birdie or Better %": "26.2",
+          "BoB % Fairway": "27.4",
+          "BoB % Rough": "18.3",
+          "Bogey AVD %": "12.4",
+          "Birdie to Bogey Ratio": "2.12",
+          "AM Scoring AVG": "68.61",
+          "PM Scoring AVG": "68.50",
+          "Round 1 Scoring AVG": "68.95",
+          "Round 2 Scoring AVG": "68.16",
+          "Round 3 Scoring AVG": "68.69",
+          "Round 4 Scoring AVG": "68.41"
         },
         {
           "year": "2023",
@@ -718,12 +787,12 @@
       "Strokes Gained": [
         {
           "year": "5-Year Course AVG",
-          "Par 3 Scoring AVG": "3.02",
-          "Par 3 BoB %": "13.8",
+          "Par 3 Scoring AVG": "3.00",
+          "Par 3 BoB %": "15.8",
           "Par 4 Scoring AVG": "3.94",
-          "Par 4 BoB %": "19.8",
+          "Par 4 BoB %": "20.7",
           "Par 5 Scoring AVG": "4.48",
-          "Par 5 BoB %": "53.4"
+          "Par 5 BoB %": "54.0"
         },
         {
           "year": "PGA Tour AVG",
@@ -733,6 +802,15 @@
           "Par 4 BoB %": "17.4",
           "Par 5 Scoring AVG": "4.60",
           "Par 5 BoB %": "46.7"
+        },
+        {
+          "year": "2026",
+          "Par 3 Scoring AVG": "2.98",
+          "Par 3 BoB %": "17.7",
+          "Par 4 Scoring AVG": "3.93",
+          "Par 4 BoB %": "21.6",
+          "Par 5 Scoring AVG": "4.48",
+          "Par 5 BoB %": "54.5"
         },
         {
           "year": "2023",
@@ -746,7 +824,7 @@
       ]
     },
     "_meta": {
-      "pulledAt": "2026-12-07T02:26:56.076Z",
+      "pulledAt": "2026-12-07T19:14:55.883Z",
       "holeStatus": 200,
       "holeTried": [
         {

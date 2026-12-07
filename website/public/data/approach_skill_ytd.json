@@ -1,6 +1,6 @@
 {
   "period": "last td months",
-  "last_updated": "2026-11-24 02:23:34 UTC",
+  "last_updated": "2026-12-07 15:27:11 UTC",
   "players": [
     {
       "dg_id": 26745,
@@ -83,6 +83,22 @@
       "over_150_rgh_sg_per_shot": null
     },
     {
+      "dg_id": 14609,
+      "player_name": "Kim, Si Woo",
+      "50_100_fw_shot_count": 112,
+      "50_100_fw_sg_per_shot": 0.059,
+      "100_150_fw_shot_count": 319,
+      "100_150_fw_sg_per_shot": 0.047,
+      "150_200_fw_shot_count": 541,
+      "150_200_fw_sg_per_shot": 0.067,
+      "over_200_fw_shot_count": 298,
+      "over_200_fw_sg_per_shot": 0.091,
+      "under_150_rgh_shot_count": 138,
+      "under_150_rgh_sg_per_shot": -0.032,
+      "over_150_rgh_shot_count": 140,
+      "over_150_rgh_sg_per_shot": 0.009
+    },
+    {
       "dg_id": 26991,
       "player_name": "Schaper, Jayden",
       "50_100_fw_shot_count": 14,
@@ -129,22 +145,6 @@
       "under_150_rgh_sg_per_shot": -0.079,
       "over_150_rgh_shot_count": 60,
       "over_150_rgh_sg_per_shot": 0.076
-    },
-    {
-      "dg_id": 14609,
-      "player_name": "Kim, Si Woo",
-      "50_100_fw_shot_count": 106,
-      "50_100_fw_sg_per_shot": 0.043,
-      "100_150_fw_shot_count": 316,
-      "100_150_fw_sg_per_shot": 0.047,
-      "150_200_fw_shot_count": 512,
-      "150_200_fw_sg_per_shot": 0.065,
-      "over_200_fw_shot_count": 286,
-      "over_200_fw_sg_per_shot": 0.091,
-      "under_150_rgh_shot_count": 137,
-      "under_150_rgh_sg_per_shot": -0.032,
-      "over_150_rgh_shot_count": 137,
-      "over_150_rgh_sg_per_shot": 0.006
     },
     {
       "dg_id": 7655,
@@ -227,6 +227,22 @@
       "over_150_rgh_sg_per_shot": null
     },
     {
+      "dg_id": 17536,
+      "player_name": "Spaun, J.J.",
+      "50_100_fw_shot_count": 85,
+      "50_100_fw_sg_per_shot": 0.048,
+      "100_150_fw_shot_count": 321,
+      "100_150_fw_sg_per_shot": -0.013,
+      "150_200_fw_shot_count": 451,
+      "150_200_fw_sg_per_shot": 0.056,
+      "over_200_fw_shot_count": 200,
+      "over_200_fw_sg_per_shot": 0.083,
+      "under_150_rgh_shot_count": 109,
+      "under_150_rgh_sg_per_shot": 0.085,
+      "over_150_rgh_shot_count": 120,
+      "over_150_rgh_sg_per_shot": 0.041
+    },
+    {
       "dg_id": 21891,
       "player_name": "Kitayama, Kurt",
       "50_100_fw_shot_count": 92,
@@ -241,22 +257,6 @@
       "under_150_rgh_sg_per_shot": 0.017,
       "over_150_rgh_shot_count": 179,
       "over_150_rgh_sg_per_shot": 0.066
-    },
-    {
-      "dg_id": 17536,
-      "player_name": "Spaun, J.J.",
-      "50_100_fw_shot_count": 82,
-      "50_100_fw_sg_per_shot": 0.051,
-      "100_150_fw_shot_count": 316,
-      "100_150_fw_sg_per_shot": -0.011,
-      "150_200_fw_shot_count": 421,
-      "150_200_fw_sg_per_shot": 0.054,
-      "over_200_fw_shot_count": 183,
-      "over_200_fw_sg_per_shot": 0.075,
-      "under_150_rgh_shot_count": 107,
-      "under_150_rgh_sg_per_shot": 0.09,
-      "over_150_rgh_shot_count": 119,
-      "over_150_rgh_sg_per_shot": 0.039
     },
     {
       "dg_id": 5689,
@@ -403,22 +403,6 @@
       "over_150_rgh_sg_per_shot": null
     },
     {
-      "dg_id": 17646,
-      "player_name": "Fitzpatrick, Matt",
-      "50_100_fw_shot_count": 78,
-      "50_100_fw_sg_per_shot": 0.107,
-      "100_150_fw_shot_count": 306,
-      "100_150_fw_sg_per_shot": 0.017,
-      "150_200_fw_shot_count": 456,
-      "150_200_fw_sg_per_shot": 0.044,
-      "over_200_fw_shot_count": 217,
-      "over_200_fw_sg_per_shot": 0.079,
-      "under_150_rgh_shot_count": 81,
-      "under_150_rgh_sg_per_shot": 0.055,
-      "over_150_rgh_shot_count": 128,
-      "over_150_rgh_sg_per_shot": -0.034
-    },
-    {
       "dg_id": 23416,
       "player_name": "Ravetto, David",
       "50_100_fw_shot_count": null,
@@ -435,22 +419,6 @@
       "over_150_rgh_sg_per_shot": null
     },
     {
-      "dg_id": 18417,
-      "player_name": "Scheffler, Scottie",
-      "50_100_fw_shot_count": 104,
-      "50_100_fw_sg_per_shot": 0.066,
-      "100_150_fw_shot_count": 307,
-      "100_150_fw_sg_per_shot": 0.039,
-      "150_200_fw_shot_count": 406,
-      "150_200_fw_sg_per_shot": 0.041,
-      "over_200_fw_shot_count": 196,
-      "over_200_fw_sg_per_shot": 0.043,
-      "under_150_rgh_shot_count": 110,
-      "under_150_rgh_sg_per_shot": 0.032,
-      "over_150_rgh_shot_count": 131,
-      "over_150_rgh_sg_per_shot": 0.061
-    },
-    {
       "dg_id": 29827,
       "player_name": "James, Ben",
       "50_100_fw_shot_count": 52,
@@ -465,6 +433,22 @@
       "under_150_rgh_sg_per_shot": 0.014,
       "over_150_rgh_shot_count": 36,
       "over_150_rgh_sg_per_shot": -0.218
+    },
+    {
+      "dg_id": 17646,
+      "player_name": "Fitzpatrick, Matt",
+      "50_100_fw_shot_count": 82,
+      "50_100_fw_sg_per_shot": 0.098,
+      "100_150_fw_shot_count": 312,
+      "100_150_fw_sg_per_shot": 0.02,
+      "150_200_fw_shot_count": 480,
+      "150_200_fw_sg_per_shot": 0.04,
+      "over_200_fw_shot_count": 231,
+      "over_200_fw_sg_per_shot": 0.082,
+      "under_150_rgh_shot_count": 84,
+      "under_150_rgh_sg_per_shot": 0.047,
+      "over_150_rgh_shot_count": 136,
+      "over_150_rgh_sg_per_shot": -0.009
     },
     {
       "dg_id": 31343,
@@ -499,20 +483,20 @@
       "over_150_rgh_sg_per_shot": 0.019
     },
     {
-      "dg_id": 19483,
-      "player_name": "Burns, Sam",
-      "50_100_fw_shot_count": 109,
-      "50_100_fw_sg_per_shot": 0.094,
-      "100_150_fw_shot_count": 291,
-      "100_150_fw_sg_per_shot": 0.048,
-      "150_200_fw_shot_count": 374,
+      "dg_id": 24766,
+      "player_name": "Kim, Tom",
+      "50_100_fw_shot_count": 100,
+      "50_100_fw_sg_per_shot": 0.067,
+      "100_150_fw_shot_count": 331,
+      "100_150_fw_sg_per_shot": 0.072,
+      "150_200_fw_shot_count": 573,
       "150_200_fw_sg_per_shot": 0.038,
-      "over_200_fw_shot_count": 195,
-      "over_200_fw_sg_per_shot": 0.025,
-      "under_150_rgh_shot_count": 131,
-      "under_150_rgh_sg_per_shot": 0.067,
-      "over_150_rgh_shot_count": 137,
-      "over_150_rgh_sg_per_shot": -0.025
+      "over_200_fw_shot_count": 250,
+      "over_200_fw_sg_per_shot": 0.008,
+      "under_150_rgh_shot_count": 117,
+      "under_150_rgh_sg_per_shot": 0.086,
+      "over_150_rgh_shot_count": 145,
+      "over_150_rgh_sg_per_shot": 0.017
     },
     {
       "dg_id": 22985,
@@ -531,36 +515,20 @@
       "over_150_rgh_sg_per_shot": 0.045
     },
     {
-      "dg_id": 27774,
-      "player_name": "Gotterup, Chris",
-      "50_100_fw_shot_count": 122,
-      "50_100_fw_sg_per_shot": 0.042,
-      "100_150_fw_shot_count": 361,
-      "100_150_fw_sg_per_shot": 0.01,
-      "150_200_fw_shot_count": 382,
-      "150_200_fw_sg_per_shot": 0.037,
-      "over_200_fw_shot_count": 215,
-      "over_200_fw_sg_per_shot": 0.022,
-      "under_150_rgh_shot_count": 175,
-      "under_150_rgh_sg_per_shot": 0.089,
-      "over_150_rgh_shot_count": 201,
-      "over_150_rgh_sg_per_shot": 0.014
-    },
-    {
       "dg_id": 29433,
       "player_name": "Bridgeman, Jacob",
-      "50_100_fw_shot_count": 99,
-      "50_100_fw_sg_per_shot": 0.079,
-      "100_150_fw_shot_count": 375,
-      "100_150_fw_sg_per_shot": 0.066,
-      "150_200_fw_shot_count": 516,
+      "50_100_fw_shot_count": 104,
+      "50_100_fw_sg_per_shot": 0.068,
+      "100_150_fw_shot_count": 381,
+      "100_150_fw_sg_per_shot": 0.068,
+      "150_200_fw_shot_count": 540,
       "150_200_fw_sg_per_shot": 0.036,
-      "over_200_fw_shot_count": 274,
-      "over_200_fw_sg_per_shot": -0.011,
-      "under_150_rgh_shot_count": 124,
-      "under_150_rgh_sg_per_shot": 0.007,
-      "over_150_rgh_shot_count": 173,
-      "over_150_rgh_sg_per_shot": -0.015
+      "over_200_fw_shot_count": 292,
+      "over_200_fw_sg_per_shot": -0.009,
+      "under_150_rgh_shot_count": 128,
+      "under_150_rgh_sg_per_shot": 0.001,
+      "over_150_rgh_shot_count": 174,
+      "over_150_rgh_sg_per_shot": -0.014
     },
     {
       "dg_id": 35479,
@@ -595,20 +563,36 @@
       "over_150_rgh_sg_per_shot": 0.037
     },
     {
-      "dg_id": 24766,
-      "player_name": "Kim, Tom",
-      "50_100_fw_shot_count": 92,
-      "50_100_fw_sg_per_shot": 0.076,
-      "100_150_fw_shot_count": 326,
-      "100_150_fw_sg_per_shot": 0.071,
-      "150_200_fw_shot_count": 546,
+      "dg_id": 19483,
+      "player_name": "Burns, Sam",
+      "50_100_fw_shot_count": 110,
+      "50_100_fw_sg_per_shot": 0.091,
+      "100_150_fw_shot_count": 297,
+      "100_150_fw_sg_per_shot": 0.045,
+      "150_200_fw_shot_count": 404,
+      "150_200_fw_sg_per_shot": 0.033,
+      "over_200_fw_shot_count": 209,
+      "over_200_fw_sg_per_shot": 0.036,
+      "under_150_rgh_shot_count": 135,
+      "under_150_rgh_sg_per_shot": 0.076,
+      "over_150_rgh_shot_count": 140,
+      "over_150_rgh_sg_per_shot": -0.013
+    },
+    {
+      "dg_id": 18417,
+      "player_name": "Scheffler, Scottie",
+      "50_100_fw_shot_count": 107,
+      "50_100_fw_sg_per_shot": 0.073,
+      "100_150_fw_shot_count": 313,
+      "100_150_fw_sg_per_shot": 0.047,
+      "150_200_fw_shot_count": 433,
       "150_200_fw_sg_per_shot": 0.032,
-      "over_200_fw_shot_count": 232,
-      "over_200_fw_sg_per_shot": 0.01,
-      "under_150_rgh_shot_count": 116,
-      "under_150_rgh_sg_per_shot": 0.084,
-      "over_150_rgh_shot_count": 143,
-      "over_150_rgh_sg_per_shot": 0.019
+      "over_200_fw_shot_count": 210,
+      "over_200_fw_sg_per_shot": 0.055,
+      "under_150_rgh_shot_count": 113,
+      "under_150_rgh_sg_per_shot": 0.039,
+      "over_150_rgh_shot_count": 133,
+      "over_150_rgh_sg_per_shot": 0.064
     },
     {
       "dg_id": 27364,
@@ -641,22 +625,6 @@
       "under_150_rgh_sg_per_shot": null,
       "over_150_rgh_shot_count": null,
       "over_150_rgh_sg_per_shot": null
-    },
-    {
-      "dg_id": 13562,
-      "player_name": "Matsuyama, Hideki",
-      "50_100_fw_shot_count": 94,
-      "50_100_fw_sg_per_shot": 0.1,
-      "100_150_fw_shot_count": 348,
-      "100_150_fw_sg_per_shot": 0.045,
-      "150_200_fw_shot_count": 492,
-      "150_200_fw_sg_per_shot": 0.031,
-      "over_200_fw_shot_count": 258,
-      "over_200_fw_sg_per_shot": 0.054,
-      "under_150_rgh_shot_count": 156,
-      "under_150_rgh_sg_per_shot": 0.037,
-      "over_150_rgh_shot_count": 188,
-      "over_150_rgh_sg_per_shot": -0.004
     },
     {
       "dg_id": 653,
@@ -739,6 +707,22 @@
       "over_150_rgh_sg_per_shot": -0.085
     },
     {
+      "dg_id": 13562,
+      "player_name": "Matsuyama, Hideki",
+      "50_100_fw_shot_count": 100,
+      "50_100_fw_sg_per_shot": 0.121,
+      "100_150_fw_shot_count": 354,
+      "100_150_fw_sg_per_shot": 0.046,
+      "150_200_fw_shot_count": 518,
+      "150_200_fw_sg_per_shot": 0.029,
+      "over_200_fw_shot_count": 271,
+      "over_200_fw_sg_per_shot": 0.052,
+      "under_150_rgh_shot_count": 161,
+      "under_150_rgh_sg_per_shot": 0.044,
+      "over_150_rgh_shot_count": 195,
+      "over_150_rgh_sg_per_shot": -0.007
+    },
+    {
       "dg_id": 11082,
       "player_name": "Burgoon, Bronson",
       "50_100_fw_shot_count": 10,
@@ -817,6 +801,22 @@
       "under_150_rgh_sg_per_shot": -0.063,
       "over_150_rgh_shot_count": 168,
       "over_150_rgh_sg_per_shot": 0.035
+    },
+    {
+      "dg_id": 27774,
+      "player_name": "Gotterup, Chris",
+      "50_100_fw_shot_count": 125,
+      "50_100_fw_sg_per_shot": 0.046,
+      "100_150_fw_shot_count": 364,
+      "100_150_fw_sg_per_shot": 0.007,
+      "150_200_fw_shot_count": 412,
+      "150_200_fw_sg_per_shot": 0.027,
+      "over_200_fw_shot_count": 227,
+      "over_200_fw_sg_per_shot": 0.014,
+      "under_150_rgh_shot_count": 179,
+      "under_150_rgh_sg_per_shot": 0.09,
+      "over_150_rgh_shot_count": 205,
+      "over_150_rgh_sg_per_shot": 0.009
     },
     {
       "dg_id": 26008,
@@ -1091,22 +1091,6 @@
       "over_150_rgh_sg_per_shot": -0.05
     },
     {
-      "dg_id": 19895,
-      "player_name": "Schauffele, Xander",
-      "50_100_fw_shot_count": 75,
-      "50_100_fw_sg_per_shot": 0.041,
-      "100_150_fw_shot_count": 288,
-      "100_150_fw_sg_per_shot": 0.04,
-      "150_200_fw_shot_count": 403,
-      "150_200_fw_sg_per_shot": 0.022,
-      "over_200_fw_shot_count": 205,
-      "over_200_fw_sg_per_shot": 0.04,
-      "under_150_rgh_shot_count": 131,
-      "under_150_rgh_sg_per_shot": 0.037,
-      "over_150_rgh_shot_count": 145,
-      "over_150_rgh_sg_per_shot": 0.009
-    },
-    {
       "dg_id": 32330,
       "player_name": "Clanton, Luke",
       "50_100_fw_shot_count": 62,
@@ -1203,6 +1187,22 @@
       "over_150_rgh_sg_per_shot": 0
     },
     {
+      "dg_id": 26651,
+      "player_name": "Young, Cameron",
+      "50_100_fw_shot_count": 96,
+      "50_100_fw_sg_per_shot": 0.061,
+      "100_150_fw_shot_count": 359,
+      "100_150_fw_sg_per_shot": 0.016,
+      "150_200_fw_shot_count": 409,
+      "150_200_fw_sg_per_shot": 0.02,
+      "over_200_fw_shot_count": 223,
+      "over_200_fw_sg_per_shot": 0.027,
+      "under_150_rgh_shot_count": 150,
+      "under_150_rgh_sg_per_shot": 0.124,
+      "over_150_rgh_shot_count": 129,
+      "over_150_rgh_sg_per_shot": 0.05
+    },
+    {
       "dg_id": 8571,
       "player_name": "Gomez, Fabian",
       "50_100_fw_shot_count": 12,
@@ -1235,22 +1235,6 @@
       "over_150_rgh_sg_per_shot": 0.118
     },
     {
-      "dg_id": 12965,
-      "player_name": "Fowler, Rickie",
-      "50_100_fw_shot_count": 73,
-      "50_100_fw_sg_per_shot": -0.009,
-      "100_150_fw_shot_count": 300,
-      "100_150_fw_sg_per_shot": -0.01,
-      "150_200_fw_shot_count": 397,
-      "150_200_fw_sg_per_shot": 0.019,
-      "over_200_fw_shot_count": 191,
-      "over_200_fw_sg_per_shot": 0.081,
-      "under_150_rgh_shot_count": 112,
-      "under_150_rgh_sg_per_shot": 0.023,
-      "over_150_rgh_shot_count": 141,
-      "over_150_rgh_sg_per_shot": 0.027
-    },
-    {
       "dg_id": 17064,
       "player_name": "Herbert, Lucas",
       "50_100_fw_shot_count": 63,
@@ -1265,22 +1249,6 @@
       "under_150_rgh_sg_per_shot": 0.005,
       "over_150_rgh_shot_count": 81,
       "over_150_rgh_sg_per_shot": 0.06
-    },
-    {
-      "dg_id": 17511,
-      "player_name": "Straka, Sepp",
-      "50_100_fw_shot_count": 77,
-      "50_100_fw_sg_per_shot": 0.036,
-      "100_150_fw_shot_count": 235,
-      "100_150_fw_sg_per_shot": 0.026,
-      "150_200_fw_shot_count": 411,
-      "150_200_fw_sg_per_shot": 0.019,
-      "over_200_fw_shot_count": 181,
-      "over_200_fw_sg_per_shot": 0.039,
-      "under_150_rgh_shot_count": 94,
-      "under_150_rgh_sg_per_shot": 0.006,
-      "over_150_rgh_shot_count": 134,
-      "over_150_rgh_sg_per_shot": -0.015
     },
     {
       "dg_id": 16757,
@@ -1379,22 +1347,6 @@
       "over_150_rgh_sg_per_shot": -0.04
     },
     {
-      "dg_id": 26651,
-      "player_name": "Young, Cameron",
-      "50_100_fw_shot_count": 95,
-      "50_100_fw_sg_per_shot": 0.062,
-      "100_150_fw_shot_count": 354,
-      "100_150_fw_sg_per_shot": 0.009,
-      "150_200_fw_shot_count": 379,
-      "150_200_fw_sg_per_shot": 0.018,
-      "over_200_fw_shot_count": 211,
-      "over_200_fw_sg_per_shot": 0.02,
-      "under_150_rgh_shot_count": 146,
-      "under_150_rgh_sg_per_shot": 0.123,
-      "over_150_rgh_shot_count": 127,
-      "over_150_rgh_sg_per_shot": 0.046
-    },
-    {
       "dg_id": 7672,
       "player_name": "Oosthuizen, Louis",
       "50_100_fw_shot_count": 42,
@@ -1491,6 +1443,38 @@
       "over_150_rgh_sg_per_shot": -0.018
     },
     {
+      "dg_id": 17511,
+      "player_name": "Straka, Sepp",
+      "50_100_fw_shot_count": 80,
+      "50_100_fw_sg_per_shot": 0.028,
+      "100_150_fw_shot_count": 239,
+      "100_150_fw_sg_per_shot": 0.027,
+      "150_200_fw_shot_count": 439,
+      "150_200_fw_sg_per_shot": 0.016,
+      "over_200_fw_shot_count": 201,
+      "over_200_fw_sg_per_shot": 0.034,
+      "under_150_rgh_shot_count": 95,
+      "under_150_rgh_sg_per_shot": 0.009,
+      "over_150_rgh_shot_count": 136,
+      "over_150_rgh_sg_per_shot": -0.015
+    },
+    {
+      "dg_id": 19895,
+      "player_name": "Schauffele, Xander",
+      "50_100_fw_shot_count": 76,
+      "50_100_fw_sg_per_shot": 0.039,
+      "100_150_fw_shot_count": 293,
+      "100_150_fw_sg_per_shot": 0.038,
+      "150_200_fw_shot_count": 435,
+      "150_200_fw_sg_per_shot": 0.016,
+      "over_200_fw_shot_count": 217,
+      "over_200_fw_sg_per_shot": 0.027,
+      "under_150_rgh_shot_count": 134,
+      "under_150_rgh_sg_per_shot": 0.034,
+      "over_150_rgh_shot_count": 147,
+      "over_150_rgh_sg_per_shot": 0.009
+    },
+    {
       "dg_id": 23505,
       "player_name": "McGreevy, Max",
       "50_100_fw_shot_count": 93,
@@ -1523,22 +1507,6 @@
       "over_150_rgh_sg_per_shot": -0.017
     },
     {
-      "dg_id": 26096,
-      "player_name": "Bhatia, Akshay",
-      "50_100_fw_shot_count": 77,
-      "50_100_fw_sg_per_shot": 0.051,
-      "100_150_fw_shot_count": 243,
-      "100_150_fw_sg_per_shot": 0.048,
-      "150_200_fw_shot_count": 359,
-      "150_200_fw_sg_per_shot": 0.015,
-      "over_200_fw_shot_count": 175,
-      "over_200_fw_sg_per_shot": -0.015,
-      "under_150_rgh_shot_count": 131,
-      "under_150_rgh_sg_per_shot": 0.085,
-      "over_150_rgh_shot_count": 154,
-      "over_150_rgh_sg_per_shot": 0.034
-    },
-    {
       "dg_id": 12294,
       "player_name": "Fleetwood, Tommy",
       "50_100_fw_shot_count": 73,
@@ -1553,6 +1521,22 @@
       "under_150_rgh_sg_per_shot": 0.022,
       "over_150_rgh_shot_count": 126,
       "over_150_rgh_sg_per_shot": -0.008
+    },
+    {
+      "dg_id": 13872,
+      "player_name": "Bradley, Keegan",
+      "50_100_fw_shot_count": 89,
+      "50_100_fw_sg_per_shot": -0.006,
+      "100_150_fw_shot_count": 276,
+      "100_150_fw_sg_per_shot": 0.018,
+      "150_200_fw_shot_count": 438,
+      "150_200_fw_sg_per_shot": 0.014,
+      "over_200_fw_shot_count": 218,
+      "over_200_fw_sg_per_shot": 0.061,
+      "under_150_rgh_shot_count": 146,
+      "under_150_rgh_sg_per_shot": 0.039,
+      "over_150_rgh_shot_count": 125,
+      "over_150_rgh_sg_per_shot": -0.001
     },
     {
       "dg_id": 16602,
@@ -1601,6 +1585,22 @@
       "under_150_rgh_sg_per_shot": 0.021,
       "over_150_rgh_shot_count": 57,
       "over_150_rgh_sg_per_shot": 0.022
+    },
+    {
+      "dg_id": 26096,
+      "player_name": "Bhatia, Akshay",
+      "50_100_fw_shot_count": 79,
+      "50_100_fw_sg_per_shot": 0.05,
+      "100_150_fw_shot_count": 247,
+      "100_150_fw_sg_per_shot": 0.048,
+      "150_200_fw_shot_count": 385,
+      "150_200_fw_sg_per_shot": 0.014,
+      "over_200_fw_shot_count": 192,
+      "over_200_fw_sg_per_shot": -0.01,
+      "under_150_rgh_shot_count": 136,
+      "under_150_rgh_sg_per_shot": 0.081,
+      "over_150_rgh_shot_count": 158,
+      "over_150_rgh_sg_per_shot": 0.03
     },
     {
       "dg_id": 15191,
@@ -1681,6 +1681,22 @@
       "under_150_rgh_sg_per_shot": -0.039,
       "over_150_rgh_shot_count": 173,
       "over_150_rgh_sg_per_shot": 0.043
+    },
+    {
+      "dg_id": 12965,
+      "player_name": "Fowler, Rickie",
+      "50_100_fw_shot_count": 80,
+      "50_100_fw_sg_per_shot": -0.014,
+      "100_150_fw_shot_count": 307,
+      "100_150_fw_sg_per_shot": -0.011,
+      "150_200_fw_shot_count": 421,
+      "150_200_fw_sg_per_shot": 0.012,
+      "over_200_fw_shot_count": 208,
+      "over_200_fw_sg_per_shot": 0.089,
+      "under_150_rgh_shot_count": 115,
+      "under_150_rgh_sg_per_shot": 0.027,
+      "over_150_rgh_shot_count": 145,
+      "over_150_rgh_sg_per_shot": 0.031
     },
     {
       "dg_id": 15310,
@@ -1811,6 +1827,22 @@
       "over_150_rgh_sg_per_shot": -0.04
     },
     {
+      "dg_id": 29767,
+      "player_name": "Gerard, Ryan",
+      "50_100_fw_shot_count": 93,
+      "50_100_fw_sg_per_shot": 0.051,
+      "100_150_fw_shot_count": 375,
+      "100_150_fw_sg_per_shot": 0.04,
+      "150_200_fw_shot_count": 537,
+      "150_200_fw_sg_per_shot": 0.009,
+      "over_200_fw_shot_count": 247,
+      "over_200_fw_sg_per_shot": 0.039,
+      "under_150_rgh_shot_count": 141,
+      "under_150_rgh_sg_per_shot": 0.048,
+      "over_150_rgh_shot_count": 160,
+      "over_150_rgh_sg_per_shot": -0.015
+    },
+    {
       "dg_id": 23892,
       "player_name": "Gumberg, Jordan",
       "50_100_fw_shot_count": 8,
@@ -1825,22 +1857,6 @@
       "under_150_rgh_sg_per_shot": -0.094,
       "over_150_rgh_shot_count": null,
       "over_150_rgh_sg_per_shot": null
-    },
-    {
-      "dg_id": 13872,
-      "player_name": "Bradley, Keegan",
-      "50_100_fw_shot_count": 84,
-      "50_100_fw_sg_per_shot": -0.013,
-      "100_150_fw_shot_count": 273,
-      "100_150_fw_sg_per_shot": 0.019,
-      "150_200_fw_shot_count": 410,
-      "150_200_fw_sg_per_shot": 0.008,
-      "over_200_fw_shot_count": 205,
-      "over_200_fw_sg_per_shot": 0.059,
-      "under_150_rgh_shot_count": 146,
-      "under_150_rgh_sg_per_shot": 0.039,
-      "over_150_rgh_shot_count": 116,
-      "over_150_rgh_sg_per_shot": -0.008
     },
     {
       "dg_id": 17780,
@@ -2033,22 +2049,6 @@
       "under_150_rgh_sg_per_shot": 0.088,
       "over_150_rgh_shot_count": 167,
       "over_150_rgh_sg_per_shot": 0.013
-    },
-    {
-      "dg_id": 29767,
-      "player_name": "Gerard, Ryan",
-      "50_100_fw_shot_count": 90,
-      "50_100_fw_sg_per_shot": 0.056,
-      "100_150_fw_shot_count": 373,
-      "100_150_fw_sg_per_shot": 0.041,
-      "150_200_fw_shot_count": 511,
-      "150_200_fw_sg_per_shot": 0.006,
-      "over_200_fw_shot_count": 232,
-      "over_200_fw_sg_per_shot": 0.043,
-      "under_150_rgh_shot_count": 140,
-      "under_150_rgh_sg_per_shot": 0.052,
-      "over_150_rgh_shot_count": 156,
-      "over_150_rgh_sg_per_shot": -0.019
     },
     {
       "dg_id": 7548,
@@ -2819,6 +2819,22 @@
       "over_150_rgh_sg_per_shot": 0.017
     },
     {
+      "dg_id": 29197,
+      "player_name": "Brennan, Michael",
+      "50_100_fw_shot_count": 115,
+      "50_100_fw_sg_per_shot": 0.045,
+      "100_150_fw_shot_count": 337,
+      "100_150_fw_sg_per_shot": -0.007,
+      "150_200_fw_shot_count": 498,
+      "150_200_fw_sg_per_shot": -0.007,
+      "over_200_fw_shot_count": 221,
+      "over_200_fw_sg_per_shot": 0.095,
+      "under_150_rgh_shot_count": 184,
+      "under_150_rgh_sg_per_shot": 0.044,
+      "over_150_rgh_shot_count": 133,
+      "over_150_rgh_sg_per_shot": 0.003
+    },
+    {
       "dg_id": 8820,
       "player_name": "Snedeker, Brandt",
       "50_100_fw_shot_count": 63,
@@ -2881,22 +2897,6 @@
       "under_150_rgh_sg_per_shot": 0.076,
       "over_150_rgh_shot_count": 109,
       "over_150_rgh_sg_per_shot": -0.031
-    },
-    {
-      "dg_id": 29197,
-      "player_name": "Brennan, Michael",
-      "50_100_fw_shot_count": 114,
-      "50_100_fw_sg_per_shot": 0.046,
-      "100_150_fw_shot_count": 334,
-      "100_150_fw_sg_per_shot": -0.005,
-      "150_200_fw_shot_count": 467,
-      "150_200_fw_sg_per_shot": -0.008,
-      "over_200_fw_shot_count": 209,
-      "over_200_fw_sg_per_shot": 0.094,
-      "under_150_rgh_shot_count": 179,
-      "under_150_rgh_sg_per_shot": 0.038,
-      "over_150_rgh_shot_count": 132,
-      "over_150_rgh_sg_per_shot": 0.007
     },
     {
       "dg_id": 19864,
@@ -3907,6 +3907,22 @@
       "over_150_rgh_sg_per_shot": 0.028
     },
     {
+      "dg_id": 23323,
+      "player_name": "MacIntyre, Robert",
+      "50_100_fw_shot_count": 79,
+      "50_100_fw_sg_per_shot": -0.033,
+      "100_150_fw_shot_count": 292,
+      "100_150_fw_sg_per_shot": -0.003,
+      "150_200_fw_shot_count": 420,
+      "150_200_fw_sg_per_shot": -0.023,
+      "over_200_fw_shot_count": 189,
+      "over_200_fw_sg_per_shot": 0.001,
+      "under_150_rgh_shot_count": 143,
+      "under_150_rgh_sg_per_shot": 0.009,
+      "over_150_rgh_shot_count": 136,
+      "over_150_rgh_sg_per_shot": -0.017
+    },
+    {
       "dg_id": 23656,
       "player_name": "Young, Carson",
       "50_100_fw_shot_count": 21,
@@ -3937,38 +3953,6 @@
       "under_150_rgh_sg_per_shot": -0.026,
       "over_150_rgh_shot_count": 27,
       "over_150_rgh_sg_per_shot": -0.147
-    },
-    {
-      "dg_id": 14139,
-      "player_name": "Thomas, Justin",
-      "50_100_fw_shot_count": 67,
-      "50_100_fw_sg_per_shot": 0.038,
-      "100_150_fw_shot_count": 260,
-      "100_150_fw_sg_per_shot": 0.027,
-      "150_200_fw_shot_count": 370,
-      "150_200_fw_sg_per_shot": -0.024,
-      "over_200_fw_shot_count": 164,
-      "over_200_fw_sg_per_shot": 0.018,
-      "under_150_rgh_shot_count": 122,
-      "under_150_rgh_sg_per_shot": 0.044,
-      "over_150_rgh_shot_count": 117,
-      "over_150_rgh_sg_per_shot": -0.027
-    },
-    {
-      "dg_id": 23323,
-      "player_name": "MacIntyre, Robert",
-      "50_100_fw_shot_count": 78,
-      "50_100_fw_sg_per_shot": -0.029,
-      "100_150_fw_shot_count": 285,
-      "100_150_fw_sg_per_shot": 0.002,
-      "150_200_fw_shot_count": 390,
-      "150_200_fw_sg_per_shot": -0.024,
-      "over_200_fw_shot_count": 177,
-      "over_200_fw_sg_per_shot": 0.002,
-      "under_150_rgh_shot_count": 142,
-      "under_150_rgh_sg_per_shot": 0.009,
-      "over_150_rgh_shot_count": 131,
-      "over_150_rgh_sg_per_shot": 0.018
     },
     {
       "dg_id": 13374,
@@ -4401,6 +4385,22 @@
       "under_150_rgh_sg_per_shot": 0.033,
       "over_150_rgh_shot_count": 115,
       "over_150_rgh_sg_per_shot": -0.101
+    },
+    {
+      "dg_id": 14139,
+      "player_name": "Thomas, Justin",
+      "50_100_fw_shot_count": 69,
+      "50_100_fw_sg_per_shot": 0.027,
+      "100_150_fw_shot_count": 260,
+      "100_150_fw_sg_per_shot": 0.027,
+      "150_200_fw_shot_count": 384,
+      "150_200_fw_sg_per_shot": -0.032,
+      "over_200_fw_shot_count": 168,
+      "over_200_fw_sg_per_shot": 0.022,
+      "under_150_rgh_shot_count": 126,
+      "under_150_rgh_sg_per_shot": 0.054,
+      "over_150_rgh_shot_count": 122,
+      "over_150_rgh_sg_per_shot": -0.04
     },
     {
       "dg_id": 14735,
@@ -5217,6 +5217,22 @@
       "under_150_rgh_sg_per_shot": -0.048,
       "over_150_rgh_shot_count": 11,
       "over_150_rgh_sg_per_shot": -0.131
+    },
+    {
+      "dg_id": 5321,
+      "player_name": "Woods, Tiger",
+      "50_100_fw_shot_count": null,
+      "50_100_fw_sg_per_shot": null,
+      "100_150_fw_shot_count": null,
+      "100_150_fw_sg_per_shot": null,
+      "150_200_fw_shot_count": 26,
+      "150_200_fw_sg_per_shot": -0.058,
+      "over_200_fw_shot_count": 14,
+      "over_200_fw_sg_per_shot": 0.122,
+      "under_150_rgh_shot_count": null,
+      "under_150_rgh_sg_per_shot": null,
+      "over_150_rgh_shot_count": null,
+      "over_150_rgh_sg_per_shot": null
     },
     {
       "dg_id": 30463,

@@ -524,18 +524,18 @@
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "0.15083334346612295",
-        "Rounds": "12"
+        "StrokesGainedAverage": "0.11181819438934326",
+        "Rounds": "11"
       },
       {
         "CourseLength": "Long",
-        "StrokesGainedAverage": "2.0975000858306885",
-        "Rounds": "4"
+        "StrokesGainedAverage": "1.7940000653266908",
+        "Rounds": "5"
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "-1.266666683057944",
-        "Rounds": "12"
+        "StrokesGainedAverage": "-1.176923092168111",
+        "Rounds": "13"
       },
       {
         "CourseLength": "Very Long",
@@ -544,35 +544,35 @@
       },
       {
         "CourseLength": "Very Short",
-        "StrokesGainedAverage": "-0.48909088291905145",
-        "Rounds": "11"
+        "StrokesGainedAverage": "-0.527999971061945",
+        "Rounds": "10"
       }
     ],
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-0.8111111033293936",
-        "Rounds": "9"
+        "StrokesGainedAverage": "-1.1650000015894573",
+        "Rounds": "6"
       },
       {
         "Condition": "Difficult",
-        "StrokesGainedAverage": "-0.06399998664855958",
+        "StrokesGainedAverage": "0.17200001701712608",
         "Rounds": "10"
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "0.700000007947286",
-        "Rounds": "3"
+        "StrokesGainedAverage": "-0.0766666978597641",
+        "Rounds": "6"
       },
       {
         "Condition": "Very Difficult",
-        "StrokesGainedAverage": "-0.9366666442818112",
-        "Rounds": "9"
+        "StrokesGainedAverage": "-1.1436363431540402",
+        "Rounds": "11"
       },
       {
         "Condition": "Very Easy",
-        "StrokesGainedAverage": "0.030833338076869648",
-        "Rounds": "12"
+        "StrokesGainedAverage": "0.44100002869963645",
+        "Rounds": "10"
       }
     ],
     "byFieldStrength": [
@@ -644,7 +644,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-07T02:30:30.286Z",
+    "pulledAt": "2026-12-07T19:18:14.723Z",
     "ok": true
   }
 }
