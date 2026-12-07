@@ -3210,122 +3210,6 @@ ev_backtest_all,2026-08-29T02:48:45Z,,(all events),,,(all),(all),Pars,,,,12.5,un
 ev_backtest_all,2026-08-29T02:48:45Z,,(all events),,,(all),(all),Pars,,,,15.0,under,14,5,9,0,-3.96,-28.3
 ev_backtest_all,2026-08-29T02:48:45Z,,(all events),,,(all),(all),Pars,,,,17.5,under,6,2,4,0,-2.00,-33.3
 ev_backtest_all,2026-08-29T02:48:45Z,,(all events),,,(all),(all),Pars,,,,20.0,under,1,0,1,0,-1.00,-100.0
-model_vs_book,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Birdies,0.295,0.212,57,,,,,,,,
-model_vs_book,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Bogeys,0.595,0.553,51,,,,,,,,
-model_vs_book,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Fairways hit,0.832,0.613,51,,,,,,,,
-model_vs_book,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,GIR,0.812,0.645,51,,,,,,,,
-model_vs_book,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Pars,0.492,0.415,51,,,,,,,,
-model_vs_book,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Total score,0.744,0.622,58,,,,,,,,
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Birdies,,,,0.0,over,17,8,9,0,-0.62,-3.7
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Birdies,,,,0.0,under,11,9,2,0,6.16,56.0
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Birdies,,,,2.5,over,7,2,5,0,-2.95,-42.1
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Birdies,,,,2.5,under,8,6,2,0,4.35,54.3
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Birdies,,,,5.0,over,5,2,3,0,-0.95,-19.0
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Birdies,,,,5.0,under,3,2,1,0,1.06,35.3
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Birdies,,,,7.5,over,1,1,0,0,1.18,118.0
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Bogeys,,,,0.0,under,58,38,20,0,4.81,8.3
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Bogeys,,,,10.0,under,51,36,15,0,7.96,15.6
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Bogeys,,,,12.5,under,49,34,15,0,6.07,12.4
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Bogeys,,,,15.0,under,38,27,11,0,8.32,21.9
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Bogeys,,,,17.5,under,23,14,9,0,2.67,11.6
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Bogeys,,,,2.5,under,58,38,20,0,4.81,8.3
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Bogeys,,,,20.0,under,11,7,4,0,2.64,24.0
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Bogeys,,,,5.0,under,57,38,19,0,5.81,10.2
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Bogeys,,,,7.5,under,56,37,19,0,4.55,8.1
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Fairways hit,,,,0.0,over,30,21,9,0,8.46,28.2
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Fairways hit,,,,0.0,under,11,2,9,0,-7.56,-68.7
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Fairways hit,,,,10.0,over,14,12,2,0,8.37,59.8
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Fairways hit,,,,12.5,over,9,9,0,0,7.94,88.2
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Fairways hit,,,,15.0,over,7,7,0,0,6.10,87.2
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Fairways hit,,,,17.5,over,5,5,0,0,4.19,83.9
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Fairways hit,,,,2.5,over,27,20,7,0,9.36,34.7
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Fairways hit,,,,2.5,under,2,0,2,0,-2.00,-100.0
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Fairways hit,,,,20.0,over,4,4,0,0,3.03,75.9
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Fairways hit,,,,5.0,over,23,18,5,0,9.58,41.6
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Fairways hit,,,,5.0,under,2,0,2,0,-2.00,-100.0
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Fairways hit,,,,7.5,over,21,17,4,0,10.01,47.7
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Fairways hit,,,,7.5,under,1,0,1,0,-1.00,-100.0
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,GIR,,,,0.0,over,4,3,1,0,1.71,42.7
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,GIR,,,,0.0,under,41,14,27,0,-14.95,-36.5
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,GIR,,,,10.0,under,12,3,9,0,-6.79,-56.6
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,GIR,,,,12.5,under,10,2,8,0,-6.62,-66.2
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,GIR,,,,15.0,under,8,2,6,0,-4.62,-57.8
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,GIR,,,,17.5,under,6,1,5,0,-4.22,-70.3
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,GIR,,,,2.5,over,2,1,1,0,-0.11,-5.4
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,GIR,,,,2.5,under,29,13,16,0,-5.21,-18.0
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,GIR,,,,20.0,under,4,0,4,0,-4.00,-100.0
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,GIR,,,,5.0,under,22,9,13,0,-5.63,-25.6
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,GIR,,,,7.5,under,18,6,12,0,-6.98,-38.8
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Pars,,,,0.0,over,16,9,7,0,2.83,17.7
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Pars,,,,0.0,under,9,4,5,0,-4.15,-46.1
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Pars,,,,2.5,over,6,4,2,0,2.19,36.5
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Pars,,,,5.0,over,3,2,1,0,1.11,37.1
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Pars,,,,7.5,over,1,0,1,0,-1.00,-100.0
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Total score,,,,0.0,under,52,31,21,0,6.68,12.9
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Total score,,,,10.0,under,13,7,6,0,0.41,3.2
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Total score,,,,12.5,under,2,1,1,0,-0.23,-11.5
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Total score,,,,15.0,under,1,0,1,0,-1.00,-100.0
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Total score,,,,2.5,under,46,28,18,0,7.08,15.4
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Total score,,,,5.0,under,33,20,13,0,4.78,14.5
-ev_backtest,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,default,default,Total score,,,,7.5,under,23,13,10,0,1.74,7.5
-model_vs_book_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Birdies,0.295,0.212,57,,,,,,,,
-model_vs_book_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Bogeys,0.595,0.553,51,,,,,,,,
-model_vs_book_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Fairways hit,0.832,0.613,51,,,,,,,,
-model_vs_book_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),GIR,0.812,0.645,51,,,,,,,,
-model_vs_book_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Pars,0.492,0.415,51,,,,,,,,
-model_vs_book_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Total score,0.744,0.622,58,,,,,,,,
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Birdies,,,,0.0,over,17,8,9,0,-0.62,-3.7
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Birdies,,,,0.0,under,11,9,2,0,6.16,56.0
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Birdies,,,,2.5,over,7,2,5,0,-2.95,-42.1
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Birdies,,,,2.5,under,8,6,2,0,4.35,54.3
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Birdies,,,,5.0,over,5,2,3,0,-0.95,-19.0
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Birdies,,,,5.0,under,3,2,1,0,1.06,35.3
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Birdies,,,,7.5,over,1,1,0,0,1.18,118.0
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Bogeys,,,,0.0,under,58,38,20,0,4.81,8.3
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Bogeys,,,,10.0,under,51,36,15,0,7.96,15.6
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Bogeys,,,,12.5,under,49,34,15,0,6.07,12.4
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Bogeys,,,,15.0,under,38,27,11,0,8.32,21.9
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Bogeys,,,,17.5,under,23,14,9,0,2.67,11.6
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Bogeys,,,,2.5,under,58,38,20,0,4.81,8.3
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Bogeys,,,,20.0,under,11,7,4,0,2.64,24.0
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Bogeys,,,,5.0,under,57,38,19,0,5.81,10.2
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Bogeys,,,,7.5,under,56,37,19,0,4.55,8.1
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Fairways hit,,,,0.0,over,30,21,9,0,8.46,28.2
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Fairways hit,,,,0.0,under,11,2,9,0,-7.56,-68.7
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Fairways hit,,,,10.0,over,14,12,2,0,8.37,59.8
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Fairways hit,,,,12.5,over,9,9,0,0,7.94,88.2
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Fairways hit,,,,15.0,over,7,7,0,0,6.10,87.2
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Fairways hit,,,,17.5,over,5,5,0,0,4.19,83.9
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Fairways hit,,,,2.5,over,27,20,7,0,9.36,34.7
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Fairways hit,,,,2.5,under,2,0,2,0,-2.00,-100.0
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Fairways hit,,,,20.0,over,4,4,0,0,3.03,75.9
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Fairways hit,,,,5.0,over,23,18,5,0,9.58,41.6
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Fairways hit,,,,5.0,under,2,0,2,0,-2.00,-100.0
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Fairways hit,,,,7.5,over,21,17,4,0,10.01,47.7
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Fairways hit,,,,7.5,under,1,0,1,0,-1.00,-100.0
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),GIR,,,,0.0,over,4,3,1,0,1.71,42.7
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),GIR,,,,0.0,under,41,14,27,0,-14.95,-36.5
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),GIR,,,,10.0,under,12,3,9,0,-6.79,-56.6
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),GIR,,,,12.5,under,10,2,8,0,-6.62,-66.2
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),GIR,,,,15.0,under,8,2,6,0,-4.62,-57.8
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),GIR,,,,17.5,under,6,1,5,0,-4.22,-70.3
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),GIR,,,,2.5,over,2,1,1,0,-0.11,-5.4
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),GIR,,,,2.5,under,29,13,16,0,-5.21,-18.0
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),GIR,,,,20.0,under,4,0,4,0,-4.00,-100.0
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),GIR,,,,5.0,under,22,9,13,0,-5.63,-25.6
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),GIR,,,,7.5,under,18,6,12,0,-6.98,-38.8
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Pars,,,,0.0,over,16,9,7,0,2.83,17.7
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Pars,,,,0.0,under,9,4,5,0,-4.15,-46.1
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Pars,,,,2.5,over,6,4,2,0,2.19,36.5
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Pars,,,,5.0,over,3,2,1,0,1.11,37.1
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Pars,,,,7.5,over,1,0,1,0,-1.00,-100.0
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Total score,,,,0.0,under,52,31,21,0,6.68,12.9
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Total score,,,,10.0,under,13,7,6,0,0.41,3.2
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Total score,,,,12.5,under,2,1,1,0,-0.23,-11.5
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Total score,,,,15.0,under,1,0,1,0,-1.00,-100.0
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Total score,,,,2.5,under,46,28,18,0,7.08,15.4
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Total score,,,,5.0,under,33,20,13,0,4.78,14.5
-ev_backtest_by_market,2026-08-30T03:40:32Z,2026-08-30T03:40:24Z,TOUR Championship,East Lake Golf Club,4,(all),(all),Total score,,,,7.5,under,23,13,10,0,1.74,7.5
 model_vs_book_all,2026-08-30T03:41:34Z,,(all events),,,(all),(all),Birdies,0.589,0.459,2064,,,,,,,,
 model_vs_book_all,2026-08-30T03:41:34Z,,(all events),,,(all),(all),Bogeys,0.712,0.572,1062,,,,,,,,
 model_vs_book_all,2026-08-30T03:41:34Z,,(all events),,,(all),(all),Fairways hit,0.730,0.567,841,,,,,,,,
@@ -8908,3 +8792,112 @@ ev_backtest_all,2026-12-07T01:19:21Z,,(all events),,,(all),(all),Pars,,,,12.5,un
 ev_backtest_all,2026-12-07T01:19:21Z,,(all events),,,(all),(all),Pars,,,,15.0,under,22,9,13,0,-4.89,-22.2
 ev_backtest_all,2026-12-07T01:19:21Z,,(all events),,,(all),(all),Pars,,,,17.5,under,14,6,8,0,-2.93,-20.9
 ev_backtest_all,2026-12-07T01:19:21Z,,(all events),,,(all),(all),Pars,,,,20.0,under,8,4,4,0,-0.93,-11.6
+model_vs_book_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Birdies,0.612,0.473,2328,,,,,,,,
+model_vs_book_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Bogeys,0.750,0.594,1135,,,,,,,,
+model_vs_book_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Fairways hit,0.756,0.585,810,,,,,,,,
+model_vs_book_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),GIR,0.946,0.745,859,,,,,,,,
+model_vs_book_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Pars,0.569,0.438,1139,,,,,,,,
+model_vs_book_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Total score,1.053,0.757,2048,,,,,,,,
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Birdies,,,,0.0,under,1350,663,575,112,-4.05,-0.3
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Birdies,,,,10.0,under,329,168,154,7,-5.10,-1.6
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Birdies,,,,12.5,under,194,97,96,1,-12.48,-6.4
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Birdies,,,,15.0,under,123,66,57,0,-0.44,-0.4
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Birdies,,,,17.5,under,75,41,34,0,1.36,1.8
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Birdies,,,,2.5,under,1023,498,442,83,-10.68,-1.0
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Birdies,,,,20.0,under,46,26,20,0,4.03,8.8
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Birdies,,,,5.0,under,758,370,330,58,-10.96,-1.4
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Birdies,,,,7.5,under,521,263,231,27,-4.09,-0.8
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Bogeys,,,,0.0,over,298,129,131,38,-20.82,-7.0
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Bogeys,,,,0.0,under,737,396,316,25,-92.75,-12.6
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Bogeys,,,,10.0,over,131,60,66,5,-14.13,-10.8
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Bogeys,,,,12.5,over,80,37,41,2,-6.85,-8.6
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Bogeys,,,,2.5,over,241,106,107,28,-18.22,-7.6
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Bogeys,,,,2.5,under,627,339,271,17,-96.79,-15.4
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Bogeys,,,,5.0,over,204,90,96,18,-19.36,-9.5
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Bogeys,,,,5.0,under,543,304,228,11,-82.50,-15.2
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Bogeys,,,,7.5,over,164,76,76,12,-12.75,-7.8
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Bogeys,,,,7.5,under,465,269,188,8,-69.99,-15.1
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Fairways hit,,,,0.0,over,116,68,48,0,11.75,10.1
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Fairways hit,,,,0.0,under,784,371,413,0,-219.86,-28.0
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Fairways hit,,,,10.0,over,35,20,15,0,3.48,9.9
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Fairways hit,,,,10.0,under,158,82,76,0,-3.33,-2.1
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Fairways hit,,,,12.5,over,25,14,11,0,1.25,5.0
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Fairways hit,,,,15.0,over,16,10,6,0,3.25,20.3
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Fairways hit,,,,17.5,over,13,9,4,0,4.44,34.2
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Fairways hit,,,,2.5,over,84,49,35,0,7.65,9.1
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Fairways hit,,,,2.5,under,335,178,157,0,-3.18,-0.9
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Fairways hit,,,,5.0,over,64,38,26,0,7.17,11.2
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Fairways hit,,,,5.0,under,247,130,117,0,-3.61,-1.5
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Fairways hit,,,,7.5,over,47,26,21,0,2.50,5.3
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Fairways hit,,,,7.5,under,204,109,95,0,0.91,0.4
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),GIR,,,,0.0,over,57,31,26,0,3.72,6.5
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),GIR,,,,0.0,under,1003,498,505,0,-237.95,-23.7
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),GIR,,,,10.0,under,300,173,127,0,20.25,6.7
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),GIR,,,,12.5,under,200,120,80,0,21.01,10.5
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),GIR,,,,15.0,under,156,94,62,0,18.03,11.6
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),GIR,,,,17.5,under,106,68,38,0,20.48,19.3
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),GIR,,,,2.5,over,33,21,12,0,8.46,25.6
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),GIR,,,,2.5,under,559,283,276,0,-37.61,-6.7
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),GIR,,,,5.0,over,18,13,5,0,7.47,41.5
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),GIR,,,,5.0,under,480,244,236,0,-27.55,-5.7
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),GIR,,,,7.5,over,9,6,3,0,2.65,29.4
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),GIR,,,,7.5,under,374,203,171,0,2.46,0.7
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Pars,,,,0.0,over,213,112,93,8,6.61,3.1
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Pars,,,,0.0,under,463,191,259,13,-155.79,-33.6
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Pars,,,,2.5,over,104,58,43,3,9.32,9.0
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Pars,,,,2.5,under,141,71,65,5,-0.20,-0.1
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Pars,,,,5.0,over,47,28,18,1,7.55,16.1
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Pars,,,,5.0,under,86,44,41,1,-1.28,-1.5
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Pars,,,,7.5,over,19,13,6,0,5.20,27.4
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Total score,,,,0.0,over,785,390,395,0,-57.11,-7.3
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Total score,,,,0.0,under,679,367,312,0,-19.02,-2.8
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Total score,,,,10.0,over,220,119,101,0,3.64,1.7
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Total score,,,,12.5,over,168,92,76,0,4.21,2.5
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Total score,,,,15.0,over,147,81,66,0,4.90,3.3
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Total score,,,,17.5,over,127,69,58,0,2.33,1.8
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Total score,,,,2.5,over,611,304,307,0,-43.97,-7.2
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Total score,,,,5.0,over,457,240,217,0,-9.29,-2.0
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Total score,,,,7.5,over,320,168,152,0,-6.98,-2.2
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Birdies,,,,0.0,over,295,130,161,4,-43.92,-14.9
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Birdies,,,,2.5,over,217,102,115,0,-24.35,-11.2
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Birdies,,,,5.0,over,157,73,84,0,-19.03,-12.1
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Bogeys,,,,10.0,under,399,233,163,3,-72.63,-18.2
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Bogeys,,,,12.5,under,355,209,146,0,-75.36,-21.2
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Bogeys,,,,15.0,under,182,100,82,0,-31.32,-17.2
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Fairways hit,,,,12.5,under,129,63,66,0,-9.97,-7.7
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Fairways hit,,,,15.0,under,105,51,54,0,-7.46,-7.1
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Fairways hit,,,,17.5,under,81,35,46,0,-12.99,-16.0
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Fairways hit,,,,20.0,under,54,22,32,0,-12.17,-22.5
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Pars,,,,10.0,over,6,4,2,0,0.96,16.0
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Total score,,,,10.0,under,150,102,48,0,44.39,29.6
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Total score,,,,12.5,under,101,74,27,0,39.47,39.1
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Total score,,,,15.0,under,81,60,21,0,32.10,39.6
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Total score,,,,2.5,under,505,283,222,0,-2.44,-0.5
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Total score,,,,5.0,under,305,178,127,0,31.66,10.4
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Total score,,,,7.5,under,217,135,82,0,38.34,17.7
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Bogeys,,,,17.5,under,129,77,52,0,-9.60,-7.4
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Bogeys,,,,20.0,under,82,49,33,0,0.70,0.9
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),GIR,,,,20.0,under,78,57,21,0,27.54,35.3
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Birdies,,,,10.0,over,91,48,43,0,0.79,0.9
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Birdies,,,,7.5,over,114,57,57,0,-5.90,-5.2
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),GIR,,,,10.0,over,4,3,1,0,1.41,35.3
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Total score,,,,17.5,under,64,48,16,0,26.06,40.7
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Bogeys,,,,15.0,over,56,27,29,0,-5.31,-9.5
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Bogeys,,,,17.5,over,31,16,15,0,-2.93,-9.5
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Total score,,,,20.0,over,110,58,52,0,-1.26,-1.1
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Birdies,,,,12.5,over,74,42,32,0,5.71,7.7
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Birdies,,,,15.0,over,63,35,28,0,4.10,6.5
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Birdies,,,,17.5,over,51,26,25,0,2.54,5.0
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Birdies,,,,20.0,over,36,17,19,0,2.26,6.3
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Pars,,,,12.5,over,3,2,1,0,0.35,11.7
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Total score,,,,20.0,under,60,44,16,0,23.17,38.6
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),GIR,,,,12.5,over,3,2,1,0,0.81,27.0
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),GIR,,,,15.0,over,2,2,0,0,1.81,90.5
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Pars,,,,7.5,under,55,27,28,0,-4.98,-9.1
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Fairways hit,,,,20.0,over,4,3,1,0,1.96,49.0
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Bogeys,,,,20.0,over,13,5,8,0,-4.03,-31.0
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Pars,,,,10.0,under,43,22,21,0,-2.40,-5.6
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Pars,,,,12.5,under,35,19,16,0,0.50,1.4
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Pars,,,,15.0,under,22,9,13,0,-4.89,-22.2
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Pars,,,,17.5,under,14,6,8,0,-2.93,-20.9
+ev_backtest_all,2026-12-07T10:53:44Z,,(all events),,,(all),(all),Pars,,,,20.0,under,8,4,4,0,-0.93,-11.6
