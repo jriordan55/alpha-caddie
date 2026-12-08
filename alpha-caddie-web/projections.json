@@ -36894,7 +36894,10 @@
       "event_name": "Hero World Challenge",
       "last_updated": "2026-12-06 15:31:00 UTC",
       "market": "tournament_matchups",
-      "match_list": "No tournament_matchups being offered right now."
+      "match_list": [],
+      "last_updated": "2026-12-07T10:50:13.988Z",
+      "stale_cleared": true,
+      "note": "DataGolf still returned Hero World Challenge; cleared so Odds Screen does not show last week"
     },
     "round_matchups": {
       "event_name": "Hero World Challenge",
@@ -37877,7 +37880,10 @@
       "event_name": "Hero World Challenge",
       "last_updated": "2026-12-06 15:31:00 UTC",
       "market": "3_balls",
-      "match_list": "No 3_balls being offered right now."
+      "match_list": [],
+      "last_updated": "2026-12-07T10:50:13.989Z",
+      "stale_cleared": true,
+      "note": "DataGolf still returned Hero World Challenge; cleared so Odds Screen does not show last week"
     }
   },
   "outright_sim_probs": {
