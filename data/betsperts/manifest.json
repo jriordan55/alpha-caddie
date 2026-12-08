@@ -1,8 +1,8 @@
 {
-  "started": "2026-12-08T02:12:30.420Z",
+  "started": "2026-12-08T06:42:06.093Z",
   "api": "https://api.betspertsgolf.com",
-  "session": true,
-  "withAuth": true,
+  "session": false,
+  "withAuth": false,
   "tournaments": 109,
   "courses": 120,
   "courseOk": 120,
@@ -12,20 +12,8 @@
   "playerOk": 3627,
   "playerSkip": 0,
   "playerFail": 0,
-  "rabbitAuth": true,
-  "rabbitEndpoints": {
-    "load-last50": 200,
-    "load-last100": 200,
-    "load-last50-total": 200,
-    "load-current-golfers-last50": 200,
-    "presetSplits": 200,
-    "recentForm": 200,
-    "regions": 200,
-    "types": 200,
-    "expertRankings": 200
-  },
-  "rhMatrix": null,
-  "finished": "2026-12-08T02:20:12.933Z",
+  "rabbitAuth": false,
+  "finished": "2026-12-08T06:46:48.754Z",
   "playerFiles": 3627,
   "courseFiles": 120
 }
