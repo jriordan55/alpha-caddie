@@ -9,7 +9,7 @@
   "datagolf_field_current_round": 1,
   "display_round": 1,
   "display_round_label": "R1 — next Thursday (auto, America/New_York)",
-  "updated_at": "2026-12-08T03:13:49Z",
+  "updated_at": "2026-12-08T04:53:44Z",
   "source": "DataGolf API (field-updates, preds/live-hole-stats hole pars, skill-ratings, player-decompositions, preds/live-tournament-stats when available, preds/pre-tournament, betting-tools/outrights, betting-tools/matchups)",
   "sg_source": "betsperts",
   "betsperts_sg_n": 917,
@@ -34546,16 +34546,6 @@
   ],
   "props": [
     {
-      "player_name": "Tankersley, Cameron",
-      "line": 26.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 28271,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
       "player_name": "Maas, Christiaan",
       "line": 24.5,
       "over_odds": -110,
@@ -34586,6 +34576,16 @@
       "source": "model_fallback"
     },
     {
+      "player_name": "Tankersley, Cameron",
+      "line": 26.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 28271,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
       "player_name": "Burgoon, Bronson",
       "line": 25.5,
       "over_odds": -110,
@@ -34606,12 +34606,22 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Rosenmueller, Thomas",
+      "player_name": "Ewart, A.J.",
       "line": 27.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 22736,
+      "dg_id": 21883,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Flavin, Patrick",
+      "line": 25.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 26122,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -34626,12 +34636,32 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Ewart, A.J.",
+      "player_name": "Kirk, Chris",
+      "line": 29.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 12423,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Springer, Hayden",
       "line": 27.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 21883,
+      "dg_id": 21995,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Rosenmueller, Thomas",
+      "line": 27.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 22736,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -34656,42 +34686,12 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Springer, Hayden",
-      "line": 27.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 21995,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Bramlett, Joseph",
-      "line": 30.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 14698,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Flavin, Patrick",
+      "player_name": "Butler, John Marshall",
       "line": 25.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 26122,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Kirk, Chris",
-      "line": 29.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 12423,
+      "dg_id": 32462,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -34706,12 +34706,12 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Hoey, Rico",
-      "line": 29.5,
+      "player_name": "Peterson, Paul",
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 23504,
+      "dg_id": 16341,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -34726,32 +34726,22 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Butler, John Marshall",
-      "line": 25.5,
+      "player_name": "Bramlett, Joseph",
+      "line": 30.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 32462,
+      "dg_id": 14698,
       "round_num": 1,
       "source": "model_fallback"
     },
     {
-      "player_name": "Peterson, Paul",
-      "line": 28.5,
+      "player_name": "Hoey, Rico",
+      "line": 29.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 16341,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Buchanan, Jackson",
-      "line": 28.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 32333,
+      "dg_id": 23504,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -34766,12 +34756,62 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Shipley, Neal",
+      "player_name": "Buchanan, Jackson",
+      "line": 28.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 32333,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Fernandez Valdes, Jorge",
+      "line": 28.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 16786,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Bacha, Carson",
       "line": 29.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 32055,
+      "dg_id": 33949,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Jelley, Brendon",
+      "line": 28.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 25038,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Meissner, Mitchell",
+      "line": 28.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 26126,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Sewell, Chad",
+      "line": 28.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 31272,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -34792,16 +34832,6 @@
       "under_odds": -110,
       "market": "Putts",
       "dg_id": 19461,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Bacha, Carson",
-      "line": 29.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 33949,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -34886,16 +34916,6 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Fernandez Valdes, Jorge",
-      "line": 28.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 16786,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
       "player_name": "Gallegos, Abel",
       "line": 28.5,
       "over_odds": -110,
@@ -34956,16 +34976,6 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Jelley, Brendon",
-      "line": 28.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 25038,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
       "player_name": "Love, William",
       "line": 28.5,
       "over_odds": -110,
@@ -34986,16 +34996,6 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Meissner, Mitchell",
-      "line": 28.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 26126,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
       "player_name": "Nikitas, Charlie",
       "line": 28.5,
       "over_odds": -110,
@@ -35012,16 +35012,6 @@
       "under_odds": -110,
       "market": "Putts",
       "dg_id": 18491,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Papineau, Etienne",
-      "line": 28.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 25567,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -35066,26 +35056,6 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Sewell, Chad",
-      "line": 28.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 31272,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Sheehan, Patrick",
-      "line": 28.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 33275,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
       "player_name": "Simon, Ian",
       "line": 28.5,
       "over_odds": -110,
@@ -35126,12 +35096,12 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Pavon, Matthieu",
+      "player_name": "Sheehan, Patrick",
       "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 19960,
+      "dg_id": 33275,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -35146,22 +35116,12 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Noh, S.Y.",
+      "player_name": "Fishburn, Patrick",
       "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 11117,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Gordon, Will",
-      "line": 28.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 26660,
+      "dg_id": 25094,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -35176,6 +35136,16 @@
       "source": "model_fallback"
     },
     {
+      "player_name": "Noh, S.Y.",
+      "line": 28.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 11117,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
       "player_name": "Clanton, Luke",
       "line": 28.5,
       "over_odds": -110,
@@ -35186,12 +35156,32 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Fishburn, Patrick",
+      "player_name": "Shipley, Neal",
+      "line": 29.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 32055,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Kanaya, Takumi",
+      "line": 27.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 19729,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Pavon, Matthieu",
       "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 25094,
+      "dg_id": 19960,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -35206,16 +35196,6 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Coody, Parker",
-      "line": 28.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 27870,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
       "player_name": "Svensson, Jesper",
       "line": 29.5,
       "over_odds": -110,
@@ -35226,12 +35206,32 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Cone, Trevor",
-      "line": 29.5,
+      "player_name": "Coody, Parker",
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 21880,
+      "dg_id": 27870,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Gordon, Will",
+      "line": 28.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 26660,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Papineau, Etienne",
+      "line": 28.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 25567,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -35266,26 +35266,6 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Hammer, Cole",
-      "line": 29.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 19864,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Kanaya, Takumi",
-      "line": 27.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 19729,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
       "player_name": "Hadwin, Adam",
       "line": 28.5,
       "over_odds": -110,
@@ -35296,12 +35276,12 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Korte, Chris",
+      "player_name": "Cannon, Will",
       "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 26124,
+      "dg_id": 22919,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -35316,12 +35296,22 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Pak, John",
+      "player_name": "Cone, Trevor",
       "line": 29.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 27820,
+      "dg_id": 21880,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Whaley, Vince",
+      "line": 26.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 25908,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -35332,26 +35322,6 @@
       "under_odds": -110,
       "market": "Putts",
       "dg_id": 25002,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Sargent, Gordon",
-      "line": 28.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 30814,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Cannon, Will",
-      "line": 28.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 22919,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -35376,22 +35346,12 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Whaley, Vince",
-      "line": 26.5,
+      "player_name": "Sargent, Gordon",
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 25908,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Lebioda, Hank",
-      "line": 29.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 21943,
+      "dg_id": 30814,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -35416,6 +35376,16 @@
       "source": "model_fallback"
     },
     {
+      "player_name": "Lebioda, Hank",
+      "line": 29.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 21943,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
       "player_name": "Martin, Ben",
       "line": 29.5,
       "over_odds": -110,
@@ -35436,26 +35406,6 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Malnati, Peter",
-      "line": 27.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 14926,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Blanchet, Chandler",
-      "line": 29.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 24956,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
       "player_name": "Hirata, Kensei",
       "line": 28.5,
       "over_odds": -110,
@@ -35466,12 +35416,72 @@
       "source": "model_fallback"
     },
     {
+      "player_name": "Korte, Chris",
+      "line": 28.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 26124,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Pak, John",
+      "line": 29.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 27820,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Hammer, Cole",
+      "line": 29.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 19864,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Malnati, Peter",
+      "line": 27.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 14926,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
       "player_name": "Reavie, Chez",
       "line": 26.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
       "dg_id": 7961,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Ishikawa, Ryo",
+      "line": 26.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 12232,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Blanchet, Chandler",
+      "line": 29.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 24956,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -35506,22 +35516,12 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Higgs, Harry",
-      "line": 29.5,
+      "player_name": "Nyholm, Pontus",
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 14140,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Campos, Rafael",
-      "line": 29.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 12909,
+      "dg_id": 25475,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -35536,22 +35536,82 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Nyholm, Pontus",
-      "line": 28.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 25475,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
       "player_name": "Riley, Davis",
       "line": 27.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
       "dg_id": 19872,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Higgs, Harry",
+      "line": 29.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 14140,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Kizzire, Patton",
+      "line": 28.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 13470,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Campos, Rafael",
+      "line": 29.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 12909,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Montgomery, Taylor",
+      "line": 28.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 25442,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Crockett, Charlie",
+      "line": 30.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 32460,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Savoie, Joey",
+      "line": 29.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 25289,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Fischer, Zack",
+      "line": 32.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 17273,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -35576,62 +35636,12 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Ishikawa, Ryo",
-      "line": 26.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 12232,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Kizzire, Patton",
-      "line": 28.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 13470,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Fischer, Zack",
-      "line": 32.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 17273,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Crockett, Charlie",
-      "line": 30.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 32460,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
       "player_name": "Endycott, Harrison",
       "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
       "dg_id": 19208,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Kang, Jeffrey",
-      "line": 29.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 21889,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -35656,32 +35666,32 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Savoie, Joey",
+      "player_name": "Carr, Ben",
+      "line": 30.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 30732,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Kang, Jeffrey",
       "line": 29.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 25289,
+      "dg_id": 21889,
       "round_num": 1,
       "source": "model_fallback"
     },
     {
-      "player_name": "Montgomery, Taylor",
-      "line": 28.5,
+      "player_name": "Feagles, Michael",
+      "line": 29.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 25442,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Pereira, Corey",
-      "line": 31.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 19955,
+      "dg_id": 26656,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -35696,72 +35706,22 @@
       "source": "model_fallback"
     },
     {
+      "player_name": "Pereira, Corey",
+      "line": 31.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 19955,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
       "player_name": "Phillips, Trent",
       "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
       "dg_id": 26913,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Galletti, Nicolo",
-      "line": 31.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 24490,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Tosti, Alejandro",
-      "line": 30.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 17032,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Gabrelcik, Nick",
-      "line": 33.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 30767,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Carr, Ben",
-      "line": 30.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 30732,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Guthrie, Luke",
-      "line": 29.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 15610,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Feagles, Michael",
-      "line": 29.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 26656,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -35796,6 +35756,16 @@
       "source": "model_fallback"
     },
     {
+      "player_name": "Galletti, Nicolo",
+      "line": 31.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 24490,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
       "player_name": "Botha, Barend",
       "line": 27.5,
       "over_odds": -110,
@@ -35816,32 +35786,12 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Shelton, Robby",
+      "player_name": "Guthrie, Luke",
       "line": 29.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 18635,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Nicholas, James",
-      "line": 27.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 27598,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Davis, Cam",
-      "line": 28.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 17786,
+      "dg_id": 15610,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -35856,52 +35806,42 @@
       "source": "model_fallback"
     },
     {
+      "player_name": "Shelton, Robby",
+      "line": 29.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 18635,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Tosti, Alejandro",
+      "line": 30.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 17032,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Davis, Cam",
+      "line": 28.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 17786,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
       "player_name": "Vrzich, Joey",
       "line": 29.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
       "dg_id": 29708,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Berry, Brandon",
-      "line": 33.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 31887,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "De La Fuente, Santiago",
-      "line": 29.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 29195,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Park, Sangha",
-      "line": 28.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 24740,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
-      "player_name": "Goodwin, Noah",
-      "line": 31.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 24837,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -35916,22 +35856,42 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Westmoreland, Kyle",
-      "line": 28.5,
+      "player_name": "Goodwin, Noah",
+      "line": 31.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 23599,
+      "dg_id": 24837,
       "round_num": 1,
       "source": "model_fallback"
     },
     {
-      "player_name": "Yuan, Carl",
-      "line": 30.5,
+      "player_name": "Park, Sangha",
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 17266,
+      "dg_id": 24740,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Gabrelcik, Nick",
+      "line": 33.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 30767,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Berry, Brandon",
+      "line": 33.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 31887,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -35956,12 +35916,52 @@
       "source": "model_fallback"
     },
     {
+      "player_name": "Nicholas, James",
+      "line": 27.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 27598,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "De La Fuente, Santiago",
+      "line": 29.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 29195,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Westmoreland, Kyle",
+      "line": 28.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 23599,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
       "player_name": "Lee, Sang-hee",
       "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
       "dg_id": 13923,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Yuan, Carl",
+      "line": 30.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 17266,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -35976,16 +35976,6 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Clegg, Ford",
-      "line": 28.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 31704,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
       "player_name": "Beckler, Andrew",
       "line": 30.5,
       "over_odds": -110,
@@ -35996,12 +35986,12 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Hitchner, Derek",
-      "line": 32.5,
+      "player_name": "Clegg, Ford",
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 31257,
+      "dg_id": 31704,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -36012,6 +36002,16 @@
       "under_odds": -110,
       "market": "Putts",
       "dg_id": 32328,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Hitchner, Derek",
+      "line": 32.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 31257,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -36056,22 +36056,22 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Peacock, Jake",
-      "line": 29.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 33952,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
       "player_name": "Lee, K.H.",
       "line": 29.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
       "dg_id": 13497,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Peacock, Jake",
+      "line": 29.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 33952,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -36096,16 +36096,6 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Nesbitt, Drew",
-      "line": 28.5,
-      "over_odds": -110,
-      "under_odds": -110,
-      "market": "Putts",
-      "dg_id": 16492,
-      "round_num": 1,
-      "source": "model_fallback"
-    },
-    {
       "player_name": "Harris, Frankie",
       "line": 32.5,
       "over_odds": -110,
@@ -36126,12 +36116,12 @@
       "source": "model_fallback"
     },
     {
-      "player_name": "Higgins, Robbie",
-      "line": 32.5,
+      "player_name": "Nesbitt, Drew",
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
-      "dg_id": 33442,
+      "dg_id": 16492,
       "round_num": 1,
       "source": "model_fallback"
     },
@@ -36152,6 +36142,16 @@
       "under_odds": -110,
       "market": "Putts",
       "dg_id": 23719,
+      "round_num": 1,
+      "source": "model_fallback"
+    },
+    {
+      "player_name": "Higgins, Robbie",
+      "line": 32.5,
+      "over_odds": -110,
+      "under_odds": -110,
+      "market": "Putts",
+      "dg_id": 33442,
       "round_num": 1,
       "source": "model_fallback"
     }
@@ -36892,10 +36892,9 @@
   "matchups": {
     "tournament_matchups": {
       "event_name": "Hero World Challenge",
-      "last_updated": "2026-12-06 15:31:00 UTC",
+      "last_updated": "2026-12-07T10:50:13.988Z",
       "market": "tournament_matchups",
       "match_list": [],
-      "last_updated": "2026-12-07T10:50:13.988Z",
       "stale_cleared": true,
       "note": "DataGolf still returned Hero World Challenge; cleared so Odds Screen does not show last week"
     },
@@ -37878,10 +37877,9 @@
     },
     "3_balls": {
       "event_name": "Hero World Challenge",
-      "last_updated": "2026-12-06 15:31:00 UTC",
+      "last_updated": "2026-12-07T10:50:13.989Z",
       "market": "3_balls",
       "match_list": [],
-      "last_updated": "2026-12-07T10:50:13.989Z",
       "stale_cleared": true,
       "note": "DataGolf still returned Hero World Challenge; cleared so Odds Screen does not show last week"
     }
@@ -39181,5 +39179,7 @@
         "frl": 0.002
       }
     }
-  }
+  },
+  "book_odds_refreshed_at": "2026-12-08T04:53:44Z",
+  "dk_round_props_refreshed_at": "2026-12-08T04:53:44Z"
 }
