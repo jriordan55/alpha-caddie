@@ -3,7 +3,7 @@
   "info": {
     "event_name": "PGA TOUR Q-School presented by Korn Ferry",
     "current_round": 1,
-    "last_update": "2026-12-08T12:43:53.632Z",
+    "last_update": "2026-12-09T14:01:11.813Z",
     "pre_event": true,
     "note": "Awaiting preds/in-play for PGA TOUR Q-School presented by Korn Ferry (DataGolf still serving \"Hero World Challenge\")"
   },
@@ -23,8 +23,27 @@
         "owgr_rank": 760,
         "player_name": "Alexander, Tyson",
         "player_num": 33408,
-        "pre_tourn_pageviews": 5,
-        "teetimes": [],
+        "pre_tourn_pageviews": 46,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:55",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:45",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -35,8 +54,27 @@
         "owgr_rank": 1843,
         "player_name": "Alonso, Alejandro",
         "player_num": 64999,
-        "pre_tourn_pageviews": 10,
-        "teetimes": [],
+        "pre_tourn_pageviews": 30,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:35",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:35",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -47,8 +85,27 @@
         "owgr_rank": null,
         "player_name": "Alvarez, Felipe",
         "player_num": 47530,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 28,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:55",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:45",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -59,8 +116,27 @@
         "owgr_rank": null,
         "player_name": "An, Seonghyeon",
         "player_num": 62798,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 33,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:55",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:45",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -71,8 +147,27 @@
         "owgr_rank": 380,
         "player_name": "Andersen, Mason",
         "player_num": 52370,
-        "pre_tourn_pageviews": 10,
-        "teetimes": [],
+        "pre_tourn_pageviews": 38,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 10:05",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:55",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -83,8 +178,27 @@
         "owgr_rank": 454,
         "player_name": "Bacha, Carson",
         "player_num": 67143,
-        "pre_tourn_pageviews": 5,
-        "teetimes": [],
+        "pre_tourn_pageviews": 25,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:35",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:45",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -95,8 +209,27 @@
         "owgr_rank": 1733,
         "player_name": "Baddeley, Aaron",
         "player_num": 22371,
-        "pre_tourn_pageviews": 20,
-        "teetimes": [],
+        "pre_tourn_pageviews": 84,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:35",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:45",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -107,8 +240,27 @@
         "owgr_rank": null,
         "player_name": "Beckler, Andrew",
         "player_num": 60685,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 28,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:45",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:55",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -119,8 +271,27 @@
         "owgr_rank": 694,
         "player_name": "Berry, Brandon",
         "player_num": 58989,
-        "pre_tourn_pageviews": 9,
-        "teetimes": [],
+        "pre_tourn_pageviews": 26,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:15",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -131,8 +302,27 @@
         "owgr_rank": null,
         "player_name": "Bigley, Bryan",
         "player_num": 35311,
-        "pre_tourn_pageviews": 9,
-        "teetimes": [],
+        "pre_tourn_pageviews": 31,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:35",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:45",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -143,8 +333,27 @@
         "owgr_rank": 315,
         "player_name": "Biwer, Justin",
         "player_num": 67139,
-        "pre_tourn_pageviews": 6,
-        "teetimes": [],
+        "pre_tourn_pageviews": 33,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 10:05",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:55",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -155,8 +364,27 @@
         "owgr_rank": 158,
         "player_name": "Blanchet, Chandler",
         "player_num": 54788,
-        "pre_tourn_pageviews": 10,
-        "teetimes": [],
+        "pre_tourn_pageviews": 62,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:25",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:35",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "117"
       },
       {
@@ -167,8 +395,27 @@
         "owgr_rank": 311,
         "player_name": "Botha, Barend",
         "player_num": 65408,
-        "pre_tourn_pageviews": 13,
-        "teetimes": [],
+        "pre_tourn_pageviews": 68,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:15",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:25",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -179,8 +426,27 @@
         "owgr_rank": 341,
         "player_name": "Bramlett, Joseph",
         "player_num": 34255,
-        "pre_tourn_pageviews": 12,
-        "teetimes": [],
+        "pre_tourn_pageviews": 44,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 10:25",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -191,8 +457,27 @@
         "owgr_rank": 376,
         "player_name": "Buchanan, Jackson",
         "player_num": 66742,
-        "pre_tourn_pageviews": 6,
-        "teetimes": [],
+        "pre_tourn_pageviews": 38,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 10:25",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -203,8 +488,27 @@
         "owgr_rank": 460,
         "player_name": "Burgoon, Bronson",
         "player_num": 29268,
-        "pre_tourn_pageviews": 9,
-        "teetimes": [],
+        "pre_tourn_pageviews": 52,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:55",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:45",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -215,8 +519,27 @@
         "owgr_rank": 261,
         "player_name": "Butler, John Marshall",
         "player_num": 65410,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 52,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:15",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:25",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -227,8 +550,27 @@
         "owgr_rank": 548,
         "player_name": "Campos, Rafael",
         "player_num": 32070,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 41,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 10:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "161"
       },
       {
@@ -239,8 +581,27 @@
         "owgr_rank": 415,
         "player_name": "Cannon, Will",
         "player_num": 51567,
-        "pre_tourn_pageviews": 11,
-        "teetimes": [],
+        "pre_tourn_pageviews": 55,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:45",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:35",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -251,8 +612,27 @@
         "owgr_rank": 569,
         "player_name": "Capan III, Frankie",
         "player_num": 49590,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 60,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:25",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:25",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "217"
       },
       {
@@ -263,8 +643,27 @@
         "owgr_rank": 257,
         "player_name": "Card III, Jay",
         "player_num": 54794,
-        "pre_tourn_pageviews": 9,
-        "teetimes": [],
+        "pre_tourn_pageviews": 31,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:05",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 10:05",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -275,8 +674,27 @@
         "owgr_rank": 339,
         "player_name": "Carr, Ben",
         "player_num": 60006,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 33,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 10:05",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:55",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -287,8 +705,27 @@
         "owgr_rank": null,
         "player_name": "Chandler, Jackson",
         "player_num": 65554,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 26,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:05",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 10:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -299,8 +736,27 @@
         "owgr_rank": 1137,
         "player_name": "Chang, Paul",
         "player_num": 67451,
-        "pre_tourn_pageviews": 9,
-        "teetimes": [],
+        "pre_tourn_pageviews": 36,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 10:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:05",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -311,8 +767,27 @@
         "owgr_rank": 320,
         "player_name": "Chatfield, Davis",
         "player_num": 59006,
-        "pre_tourn_pageviews": 9,
-        "teetimes": [],
+        "pre_tourn_pageviews": 48,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:55",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 10:05",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "149"
       },
       {
@@ -323,8 +798,27 @@
         "owgr_rank": 282,
         "player_name": "Clanton, Luke",
         "player_num": 66743,
-        "pre_tourn_pageviews": 13,
-        "teetimes": [],
+        "pre_tourn_pageviews": 112,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:05",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 10:05",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "133"
       },
       {
@@ -335,8 +829,27 @@
         "owgr_rank": 1338,
         "player_name": "Clegg, Ford",
         "player_num": 60008,
-        "pre_tourn_pageviews": 10,
-        "teetimes": [],
+        "pre_tourn_pageviews": 23,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:45",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:55",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -347,8 +860,27 @@
         "owgr_rank": 1852,
         "player_name": "Cocha, Tommy",
         "player_num": 31652,
-        "pre_tourn_pageviews": 6,
-        "teetimes": [],
+        "pre_tourn_pageviews": 20,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:15",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:25",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -359,8 +891,27 @@
         "owgr_rank": null,
         "player_name": "Cole, Ryan",
         "player_num": 51895,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 17,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:35",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:25",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -371,8 +922,27 @@
         "owgr_rank": 330,
         "player_name": "Cone, Trevor",
         "player_num": 49453,
-        "pre_tourn_pageviews": 9,
-        "teetimes": [],
+        "pre_tourn_pageviews": 55,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:35",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:25",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -383,8 +953,27 @@
         "owgr_rank": null,
         "player_name": "Coody, Parker",
         "player_num": 59442,
-        "pre_tourn_pageviews": 10,
-        "teetimes": [],
+        "pre_tourn_pageviews": 44,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:45",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:35",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -395,8 +984,27 @@
         "owgr_rank": 371,
         "player_name": "Crockett, Charlie",
         "player_num": 65418,
-        "pre_tourn_pageviews": 11,
-        "teetimes": [],
+        "pre_tourn_pageviews": 34,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:55",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:45",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -407,8 +1015,27 @@
         "owgr_rank": 604,
         "player_name": "Cummins, Quade",
         "player_num": 58605,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 50,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:15",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:25",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -419,8 +1046,27 @@
         "owgr_rank": 448,
         "player_name": "Davis, Cam",
         "player_num": 45157,
-        "pre_tourn_pageviews": 20,
-        "teetimes": [],
+        "pre_tourn_pageviews": 90,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 10:05",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:55",
+            "wave": "early"
+          }
+        ],
         "tour_rank": "174"
       },
       {
@@ -431,8 +1077,27 @@
         "owgr_rank": 574,
         "player_name": "De La Fuente, Santiago",
         "player_num": 61520,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 30,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:25",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:15",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -443,8 +1108,27 @@
         "owgr_rank": 723,
         "player_name": "Debove, Quentin",
         "player_num": 55694,
-        "pre_tourn_pageviews": 6,
-        "teetimes": [],
+        "pre_tourn_pageviews": 25,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:25",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:35",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -455,8 +1139,27 @@
         "owgr_rank": null,
         "player_name": "Delisanti, Anthony",
         "player_num": 67129,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 24,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 10:25",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -467,8 +1170,27 @@
         "owgr_rank": 191,
         "player_name": "Dumont De Chassart, Adrien",
         "player_num": 50497,
-        "pre_tourn_pageviews": 25,
-        "teetimes": [],
+        "pre_tourn_pageviews": 105,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 10:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:05",
+            "wave": "early"
+          }
+        ],
         "tour_rank": "120"
       },
       {
@@ -479,8 +1201,27 @@
         "owgr_rank": 423,
         "player_name": "Duncan, Tyler",
         "player_num": 45609,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 55,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 10:25",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "181"
       },
       {
@@ -491,8 +1232,27 @@
         "owgr_rank": 1231,
         "player_name": "Endycott, Harrison",
         "player_num": 47079,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 39,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:45",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:45",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -503,8 +1263,27 @@
         "owgr_rank": null,
         "player_name": "Evans, Ethan",
         "player_num": 68993,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 23,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:25",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:35",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -515,8 +1294,27 @@
         "owgr_rank": 213,
         "player_name": "Ewart, A.J.",
         "player_num": 50286,
-        "pre_tourn_pageviews": 15,
-        "teetimes": [],
+        "pre_tourn_pageviews": 92,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:35",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:25",
+            "wave": "early"
+          }
+        ],
         "tour_rank": "112"
       },
       {
@@ -527,8 +1325,27 @@
         "owgr_rank": 1054,
         "player_name": "Falleur, Mesa",
         "player_num": 68996,
-        "pre_tourn_pageviews": 6,
-        "teetimes": [],
+        "pre_tourn_pageviews": 12,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:45",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:35",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -539,8 +1356,27 @@
         "owgr_rank": 1014,
         "player_name": "Feagles, Michael",
         "player_num": 57124,
-        "pre_tourn_pageviews": 6,
-        "teetimes": [],
+        "pre_tourn_pageviews": 20,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:35",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:35",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -551,8 +1387,27 @@
         "owgr_rank": 381,
         "player_name": "Fernandez Valdes, Jorge",
         "player_num": 36735,
-        "pre_tourn_pageviews": 13,
-        "teetimes": [],
+        "pre_tourn_pageviews": 37,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 10:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:05",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -563,8 +1418,27 @@
         "owgr_rank": 357,
         "player_name": "Fischer, Zack",
         "player_num": 39412,
-        "pre_tourn_pageviews": 5,
-        "teetimes": [],
+        "pre_tourn_pageviews": 24,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:15",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -575,8 +1449,27 @@
         "owgr_rank": 312,
         "player_name": "Fishburn, Patrick",
         "player_num": 54576,
-        "pre_tourn_pageviews": 13,
-        "teetimes": [],
+        "pre_tourn_pageviews": 60,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:25",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:15",
+            "wave": "early"
+          }
+        ],
         "tour_rank": "159"
       },
       {
@@ -587,8 +1480,27 @@
         "owgr_rank": 396,
         "player_name": "Flavin, Patrick",
         "player_num": 54655,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 34,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:25",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:15",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -599,8 +1511,27 @@
         "owgr_rank": 288,
         "player_name": "Gabrelcik, Nick",
         "player_num": 64576,
-        "pre_tourn_pageviews": 19,
-        "teetimes": [],
+        "pre_tourn_pageviews": 124,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:55",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:45",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -611,8 +1542,27 @@
         "owgr_rank": 1299,
         "player_name": "Gallegos, Abel",
         "player_num": 58166,
-        "pre_tourn_pageviews": 6,
-        "teetimes": [],
+        "pre_tourn_pageviews": 20,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:55",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:45",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -623,8 +1573,27 @@
         "owgr_rank": 413,
         "player_name": "Galletti, Nicolo",
         "player_num": 51734,
-        "pre_tourn_pageviews": 6,
-        "teetimes": [],
+        "pre_tourn_pageviews": 48,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:05",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 10:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -635,8 +1604,27 @@
         "owgr_rank": 316,
         "player_name": "Garnett, Brice",
         "player_num": 29535,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 62,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:25",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:25",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "141"
       },
       {
@@ -647,8 +1635,27 @@
         "owgr_rank": 972,
         "player_name": "Goetz, Mark",
         "player_num": 60750,
-        "pre_tourn_pageviews": 6,
-        "teetimes": [],
+        "pre_tourn_pageviews": 20,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 10:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:05",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -659,8 +1666,27 @@
         "owgr_rank": 644,
         "player_name": "Goodman, Drew",
         "player_num": 67142,
-        "pre_tourn_pageviews": 5,
-        "teetimes": [],
+        "pre_tourn_pageviews": 22,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 10:25",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -671,8 +1697,27 @@
         "owgr_rank": 363,
         "player_name": "Goodwin, Noah",
         "player_num": 55165,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 54,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:55",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:55",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -683,8 +1728,27 @@
         "owgr_rank": 410,
         "player_name": "Gordon, Will",
         "player_num": 56762,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 63,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:25",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:15",
+            "wave": "early"
+          }
+        ],
         "tour_rank": "171"
       },
       {
@@ -695,8 +1759,27 @@
         "owgr_rank": 1043,
         "player_name": "Guthrie, Luke",
         "player_num": 35539,
-        "pre_tourn_pageviews": 6,
-        "teetimes": [],
+        "pre_tourn_pageviews": 24,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:45",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:45",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -707,8 +1790,27 @@
         "owgr_rank": 349,
         "player_name": "Hadwin, Adam",
         "player_num": 33399,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 76,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:05",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 10:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "179"
       },
       {
@@ -719,8 +1821,27 @@
         "owgr_rank": 581,
         "player_name": "Hale Jr, Blaine",
         "player_num": 60767,
-        "pre_tourn_pageviews": 10,
-        "teetimes": [],
+        "pre_tourn_pageviews": 26,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:45",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:35",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -731,8 +1852,27 @@
         "owgr_rank": 291,
         "player_name": "Hammer, Cole",
         "player_num": 47987,
-        "pre_tourn_pageviews": 10,
-        "teetimes": [],
+        "pre_tourn_pageviews": 63,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:35",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:35",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -743,8 +1883,27 @@
         "owgr_rank": 313,
         "player_name": "Harris, Frankie",
         "player_num": 68606,
-        "pre_tourn_pageviews": 10,
-        "teetimes": [],
+        "pre_tourn_pageviews": 35,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:45",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:35",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -755,8 +1914,27 @@
         "owgr_rank": 1481,
         "player_name": "Higgins, Robbie",
         "player_num": 65460,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 21,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 10:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -767,8 +1945,27 @@
         "owgr_rank": 446,
         "player_name": "Higgs, Harry",
         "player_num": 33597,
-        "pre_tourn_pageviews": 13,
-        "teetimes": [],
+        "pre_tourn_pageviews": 70,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:25",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:15",
+            "wave": "early"
+          }
+        ],
         "tour_rank": "190"
       },
       {
@@ -779,8 +1976,27 @@
         "owgr_rank": 289,
         "player_name": "Hirata, Kensei",
         "player_num": 49120,
-        "pre_tourn_pageviews": 11,
-        "teetimes": [],
+        "pre_tourn_pageviews": 59,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:35",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:25",
+            "wave": "early"
+          }
+        ],
         "tour_rank": "138"
       },
       {
@@ -791,8 +2007,27 @@
         "owgr_rank": 235,
         "player_name": "Hitchner, Derek",
         "player_num": 60531,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 37,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:25",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:25",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -803,8 +2038,27 @@
         "owgr_rank": 1241,
         "player_name": "Hoelzer, Brandon",
         "player_num": 56937,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 35,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:25",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:25",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -815,8 +2069,27 @@
         "owgr_rank": 120,
         "player_name": "Hoey, Rico",
         "player_num": 51696,
-        "pre_tourn_pageviews": 24,
-        "teetimes": [],
+        "pre_tourn_pageviews": 98,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:55",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:55",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "116"
       },
       {
@@ -827,8 +2100,27 @@
         "owgr_rank": null,
         "player_name": "Holbrook, Jake",
         "player_num": 65461,
-        "pre_tourn_pageviews": 6,
-        "teetimes": [],
+        "pre_tourn_pageviews": 22,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:55",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:45",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -839,8 +2131,27 @@
         "owgr_rank": 164,
         "player_name": "Hosono, Yusaku",
         "player_num": 56165,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 87,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 10:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -851,8 +2162,27 @@
         "owgr_rank": 328,
         "player_name": "Ishikawa, Ryo",
         "player_num": 30852,
-        "pre_tourn_pageviews": 13,
-        "teetimes": [],
+        "pre_tourn_pageviews": 70,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:35",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:25",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -863,8 +2193,27 @@
         "owgr_rank": 890,
         "player_name": "Jakubcik, Filip",
         "player_num": 57257,
-        "pre_tourn_pageviews": 9,
-        "teetimes": [],
+        "pre_tourn_pageviews": 33,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 10:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:05",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -875,8 +2224,27 @@
         "owgr_rank": 1226,
         "player_name": "Jaramillo, Esteban",
         "player_num": 49566,
-        "pre_tourn_pageviews": 9,
-        "teetimes": [],
+        "pre_tourn_pageviews": 28,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:05",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 10:05",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -887,8 +2255,27 @@
         "owgr_rank": 1436,
         "player_name": "Jelley, Brendon",
         "player_num": 54995,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 23,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:05",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 10:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -899,8 +2286,27 @@
         "owgr_rank": 211,
         "player_name": "Kanaya, Takumi",
         "player_num": 47917,
-        "pre_tourn_pageviews": 10,
-        "teetimes": [],
+        "pre_tourn_pageviews": 73,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:35",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:25",
+            "wave": "early"
+          }
+        ],
         "tour_rank": "147"
       },
       {
@@ -911,8 +2317,27 @@
         "owgr_rank": 391,
         "player_name": "Kang, Jeffrey",
         "player_num": 47393,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 41,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 10:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "177"
       },
       {
@@ -923,8 +2348,27 @@
         "owgr_rank": 318,
         "player_name": "Kim, Chan",
         "player_num": 34587,
-        "pre_tourn_pageviews": 15,
-        "teetimes": [],
+        "pre_tourn_pageviews": 89,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:35",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:25",
+            "wave": "early"
+          }
+        ],
         "tour_rank": "169"
       },
       {
@@ -935,8 +2379,27 @@
         "owgr_rank": 117,
         "player_name": "Kirk, Chris",
         "player_num": 30926,
-        "pre_tourn_pageviews": 46,
-        "teetimes": [],
+        "pre_tourn_pageviews": 334,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:55",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 10:05",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "113"
       },
       {
@@ -947,8 +2410,27 @@
         "owgr_rank": 474,
         "player_name": "Kizzire, Patton",
         "player_num": 32757,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 49,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:45",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:55",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "165"
       },
       {
@@ -959,8 +2441,27 @@
         "owgr_rank": 438,
         "player_name": "Korte, Chris",
         "player_num": 56349,
-        "pre_tourn_pageviews": 10,
-        "teetimes": [],
+        "pre_tourn_pageviews": 34,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:05",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 10:05",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -971,8 +2472,27 @@
         "owgr_rank": 427,
         "player_name": "Kozuma, Jinichiro",
         "player_num": 33689,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 43,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:25",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:35",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -983,8 +2503,27 @@
         "owgr_rank": 361,
         "player_name": "Lebioda, Hank",
         "player_num": 49766,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 49,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:05",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 10:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "153"
       },
       {
@@ -995,8 +2534,27 @@
         "owgr_rank": 727,
         "player_name": "Lee, Bryan",
         "player_num": 68608,
-        "pre_tourn_pageviews": 6,
-        "teetimes": [],
+        "pre_tourn_pageviews": 20,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:45",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:35",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1007,8 +2565,27 @@
         "owgr_rank": 1129,
         "player_name": "Lee, K.H.",
         "player_num": 32791,
-        "pre_tourn_pageviews": 12,
-        "teetimes": [],
+        "pre_tourn_pageviews": 56,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:25",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:15",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1019,8 +2596,27 @@
         "owgr_rank": 233,
         "player_name": "Lee, Sang-hee",
         "player_num": 33232,
-        "pre_tourn_pageviews": 10,
-        "teetimes": [],
+        "pre_tourn_pageviews": 82,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:25",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:35",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1031,8 +2627,27 @@
         "owgr_rank": 1879,
         "player_name": "Long, Adam",
         "player_num": 35449,
-        "pre_tourn_pageviews": 10,
-        "teetimes": [],
+        "pre_tourn_pageviews": 31,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:35",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:45",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1043,8 +2658,27 @@
         "owgr_rank": null,
         "player_name": "Love, William",
         "player_num": 69328,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 26,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 10:25",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1055,8 +2689,27 @@
         "owgr_rank": 384,
         "player_name": "Lower, Justin",
         "player_num": 40162,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 43,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:35",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:25",
+            "wave": "early"
+          }
+        ],
         "tour_rank": "167"
       },
       {
@@ -1067,8 +2720,27 @@
         "owgr_rank": 459,
         "player_name": "Lundin, Jack",
         "player_num": 65479,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 38,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:25",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:15",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1079,8 +2751,27 @@
         "owgr_rank": 521,
         "player_name": "Maas, Christiaan",
         "player_num": 61276,
-        "pre_tourn_pageviews": 12,
-        "teetimes": [],
+        "pre_tourn_pageviews": 54,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:25",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:25",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1091,8 +2782,27 @@
         "owgr_rank": 465,
         "player_name": "Malnati, Peter",
         "player_num": 34466,
-        "pre_tourn_pageviews": 12,
-        "teetimes": [],
+        "pre_tourn_pageviews": 53,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:15",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "154"
       },
       {
@@ -1103,8 +2813,27 @@
         "owgr_rank": 479,
         "player_name": "Martin, Ben",
         "player_num": 33413,
-        "pre_tourn_pageviews": 11,
-        "teetimes": [],
+        "pre_tourn_pageviews": 49,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:05",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 10:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "166"
       },
       {
@@ -1115,8 +2844,27 @@
         "owgr_rank": 333,
         "player_name": "McAllister, Logan",
         "player_num": 60015,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 26,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 10:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:05",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1127,8 +2875,27 @@
         "owgr_rank": 136,
         "player_name": "McGreevy, Max",
         "player_num": 51950,
-        "pre_tourn_pageviews": 24,
-        "teetimes": [],
+        "pre_tourn_pageviews": 119,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:45",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:35",
+            "wave": "early"
+          }
+        ],
         "tour_rank": "126"
       },
       {
@@ -1139,8 +2906,27 @@
         "owgr_rank": 404,
         "player_name": "Meissner, Mitchell",
         "player_num": 56376,
-        "pre_tourn_pageviews": 9,
-        "teetimes": [],
+        "pre_tourn_pageviews": 45,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 10:05",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:55",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1151,8 +2937,27 @@
         "owgr_rank": 319,
         "player_name": "Montgomery, Taylor",
         "player_num": 55789,
-        "pre_tourn_pageviews": 11,
-        "teetimes": [],
+        "pre_tourn_pageviews": 77,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:35",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:45",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "215"
       },
       {
@@ -1163,8 +2968,27 @@
         "owgr_rank": 872,
         "player_name": "Moss, Sebastian",
         "player_num": 67198,
-        "pre_tourn_pageviews": 5,
-        "teetimes": [],
+        "pre_tourn_pageviews": 13,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 10:05",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:55",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1175,8 +2999,27 @@
         "owgr_rank": 241,
         "player_name": "Nesbitt, Drew",
         "player_num": 45729,
-        "pre_tourn_pageviews": 6,
-        "teetimes": [],
+        "pre_tourn_pageviews": 27,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 10:25",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1187,8 +3030,27 @@
         "owgr_rank": 359,
         "player_name": "Nicholas, James",
         "player_num": 58188,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 58,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:45",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:35",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1199,8 +3061,27 @@
         "owgr_rank": 442,
         "player_name": "Nikitas, Charlie",
         "player_num": 59153,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 33,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 10:25",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1211,8 +3092,27 @@
         "owgr_rank": 385,
         "player_name": "Noh, S.Y.",
         "player_num": 29289,
-        "pre_tourn_pageviews": 9,
-        "teetimes": [],
+        "pre_tourn_pageviews": 52,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:45",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:45",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "183"
       },
       {
@@ -1223,8 +3123,27 @@
         "owgr_rank": 647,
         "player_name": "Norlander, Henrik",
         "player_num": 30163,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 40,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 10:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "211"
       },
       {
@@ -1235,8 +3154,27 @@
         "owgr_rank": 362,
         "player_name": "Nyholm, Pontus",
         "player_num": 55851,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 41,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:45",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:55",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "152"
       },
       {
@@ -1247,8 +3185,27 @@
         "owgr_rank": 582,
         "player_name": "Oh, Seungtaek",
         "player_num": 48970,
-        "pre_tourn_pageviews": 9,
-        "teetimes": [],
+        "pre_tourn_pageviews": 23,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:55",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:45",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1259,8 +3216,27 @@
         "owgr_rank": 283,
         "player_name": "Pak, John",
         "player_num": 59160,
-        "pre_tourn_pageviews": 10,
-        "teetimes": [],
+        "pre_tourn_pageviews": 60,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:05",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 10:05",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1271,8 +3247,27 @@
         "owgr_rank": 216,
         "player_name": "Papineau, Etienne",
         "player_num": 55892,
-        "pre_tourn_pageviews": 18,
-        "teetimes": [],
+        "pre_tourn_pageviews": 42,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 10:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1283,8 +3278,27 @@
         "owgr_rank": 1620,
         "player_name": "Park, Sangha",
         "player_num": 63185,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 19,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:55",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:55",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1295,8 +3309,27 @@
         "owgr_rank": 351,
         "player_name": "Paul, Jeremy",
         "player_num": 50582,
-        "pre_tourn_pageviews": 13,
-        "teetimes": [],
+        "pre_tourn_pageviews": 45,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:55",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:45",
+            "wave": "early"
+          }
+        ],
         "tour_rank": "189"
       },
       {
@@ -1307,8 +3340,27 @@
         "owgr_rank": 237,
         "player_name": "Pavon, Matthieu",
         "player_num": 48153,
-        "pre_tourn_pageviews": 20,
-        "teetimes": [],
+        "pre_tourn_pageviews": 100,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:45",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:45",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "135"
       },
       {
@@ -1319,8 +3371,27 @@
         "owgr_rank": 1111,
         "player_name": "Peacock, Jake",
         "player_num": 66035,
-        "pre_tourn_pageviews": 4,
-        "teetimes": [],
+        "pre_tourn_pageviews": 18,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:25",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:15",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1331,8 +3402,27 @@
         "owgr_rank": 353,
         "player_name": "Pereira, Corey",
         "player_num": 48129,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 41,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:55",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:45",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1343,8 +3433,27 @@
         "owgr_rank": 323,
         "player_name": "Peterson, Paul",
         "player_num": 36824,
-        "pre_tourn_pageviews": 10,
-        "teetimes": [],
+        "pre_tourn_pageviews": 57,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:55",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:55",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "156"
       },
       {
@@ -1355,8 +3464,27 @@
         "owgr_rank": null,
         "player_name": "Petronzio, Nathan",
         "player_num": 63307,
-        "pre_tourn_pageviews": 5,
-        "teetimes": [],
+        "pre_tourn_pageviews": 15,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:15",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:25",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1367,8 +3495,27 @@
         "owgr_rank": 377,
         "player_name": "Phillips, Trent",
         "player_num": 57625,
-        "pre_tourn_pageviews": 10,
-        "teetimes": [],
+        "pre_tourn_pageviews": 54,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:35",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:25",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1379,8 +3526,27 @@
         "owgr_rank": 290,
         "player_name": "Ponder, Thomas",
         "player_num": 63541,
-        "pre_tourn_pageviews": 6,
-        "teetimes": [],
+        "pre_tourn_pageviews": 33,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 10:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:05",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1391,8 +3557,27 @@
         "owgr_rank": 691,
         "player_name": "Potter, Luke",
         "player_num": 69020,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 30,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 10:05",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:55",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1403,8 +3588,27 @@
         "owgr_rank": null,
         "player_name": "Price, Alex",
         "player_num": 66801,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 20,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:55",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 10:05",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1415,8 +3619,27 @@
         "owgr_rank": 704,
         "player_name": "Reavie, Chez",
         "player_num": 26476,
-        "pre_tourn_pageviews": 12,
-        "teetimes": [],
+        "pre_tourn_pageviews": 52,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 10:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:05",
+            "wave": "early"
+          }
+        ],
         "tour_rank": "218"
       },
       {
@@ -1427,8 +3650,27 @@
         "owgr_rank": 153,
         "player_name": "Riley, Davis",
         "player_num": 47995,
-        "pre_tourn_pageviews": 13,
-        "teetimes": [],
+        "pre_tourn_pageviews": 88,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 10:25",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "129"
       },
       {
@@ -1439,8 +3681,27 @@
         "owgr_rank": 735,
         "player_name": "Roberts, Brett",
         "player_num": 57862,
-        "pre_tourn_pageviews": 5,
-        "teetimes": [],
+        "pre_tourn_pageviews": 22,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 10:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:05",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1451,8 +3712,27 @@
         "owgr_rank": 286,
         "player_name": "Rosenmueller, Thomas",
         "player_num": 60882,
-        "pre_tourn_pageviews": 11,
-        "teetimes": [],
+        "pre_tourn_pageviews": 67,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 10:05",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:55",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1463,8 +3743,27 @@
         "owgr_rank": 308,
         "player_name": "Sargent, Gordon",
         "player_num": 64442,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 60,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:35",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:25",
+            "wave": "early"
+          }
+        ],
         "tour_rank": "140"
       },
       {
@@ -1475,8 +3774,27 @@
         "owgr_rank": 337,
         "player_name": "Savoie, Joey",
         "player_num": 55592,
-        "pre_tourn_pageviews": 5,
-        "teetimes": [],
+        "pre_tourn_pageviews": 26,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:15",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1487,8 +3805,27 @@
         "owgr_rank": 500,
         "player_name": "Sewell, Chad",
         "player_num": 58856,
-        "pre_tourn_pageviews": 9,
-        "teetimes": [],
+        "pre_tourn_pageviews": 29,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 10:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:05",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1499,8 +3836,27 @@
         "owgr_rank": 596,
         "player_name": "Sheehan, Patrick",
         "player_num": 63544,
-        "pre_tourn_pageviews": 6,
-        "teetimes": [],
+        "pre_tourn_pageviews": 19,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:35",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:25",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1511,8 +3867,27 @@
         "owgr_rank": 256,
         "player_name": "Shelton, Robby",
         "player_num": 46441,
-        "pre_tourn_pageviews": 13,
-        "teetimes": [],
+        "pre_tourn_pageviews": 56,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 10:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:05",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1523,8 +3898,27 @@
         "owgr_rank": 325,
         "player_name": "Shin, Sanghun",
         "player_num": 52583,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 49,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:55",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 10:05",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1535,8 +3929,27 @@
         "owgr_rank": 162,
         "player_name": "Shipley, Neal",
         "player_num": 63807,
-        "pre_tourn_pageviews": 16,
-        "teetimes": [],
+        "pre_tourn_pageviews": 139,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:35",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:25",
+            "wave": "early"
+          }
+        ],
         "tour_rank": "123"
       },
       {
@@ -1547,8 +3960,27 @@
         "owgr_rank": 374,
         "player_name": "Sides, William",
         "player_num": 68991,
-        "pre_tourn_pageviews": 12,
-        "teetimes": [],
+        "pre_tourn_pageviews": 63,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:35",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:35",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1559,8 +3991,27 @@
         "owgr_rank": 520,
         "player_name": "Sigg, Greyson",
         "player_num": 51890,
-        "pre_tourn_pageviews": 9,
-        "teetimes": [],
+        "pre_tourn_pageviews": 64,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:25",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:35",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "193"
       },
       {
@@ -1571,8 +4022,27 @@
         "owgr_rank": null,
         "player_name": "Simon, Ian",
         "player_num": 63487,
-        "pre_tourn_pageviews": 10,
-        "teetimes": [],
+        "pre_tourn_pageviews": 38,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:35",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:35",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1583,8 +4053,27 @@
         "owgr_rank": 480,
         "player_name": "Sloan, Roger",
         "player_num": 33486,
-        "pre_tourn_pageviews": 6,
-        "teetimes": [],
+        "pre_tourn_pageviews": 38,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:05",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 10:05",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1595,8 +4084,27 @@
         "owgr_rank": 227,
         "player_name": "Springer, Hayden",
         "player_num": 50484,
-        "pre_tourn_pageviews": 12,
-        "teetimes": [],
+        "pre_tourn_pageviews": 66,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:35",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:35",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "128"
       },
       {
@@ -1607,8 +4115,27 @@
         "owgr_rank": 1271,
         "player_name": "Stamper, Owen",
         "player_num": 65577,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 20,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:45",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:55",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1619,8 +4146,27 @@
         "owgr_rank": 403,
         "player_name": "Stanger, Jimmy",
         "player_num": 51600,
-        "pre_tourn_pageviews": 9,
-        "teetimes": [],
+        "pre_tourn_pageviews": 47,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:45",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:45",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "155"
       },
       {
@@ -1631,8 +4177,27 @@
         "owgr_rank": 189,
         "player_name": "Sugiura, Yuta",
         "player_num": 54218,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 38,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:25",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:15",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1643,8 +4208,27 @@
         "owgr_rank": 665,
         "player_name": "Summy, Jase",
         "player_num": 68989,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 39,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:25",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:15",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1655,8 +4239,27 @@
         "owgr_rank": 399,
         "player_name": "Suri, Julian",
         "player_num": 45478,
-        "pre_tourn_pageviews": 5,
-        "teetimes": [],
+        "pre_tourn_pageviews": 48,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:55",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:55",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1667,8 +4270,27 @@
         "owgr_rank": 545,
         "player_name": "Svard, Daniel",
         "player_num": 59892,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 36,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:15",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:25",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1679,8 +4301,27 @@
         "owgr_rank": 564,
         "player_name": "Svensson, Adam",
         "player_num": 40115,
-        "pre_tourn_pageviews": 10,
-        "teetimes": [],
+        "pre_tourn_pageviews": 54,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:45",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:35",
+            "wave": "early"
+          }
+        ],
         "tour_rank": "185"
       },
       {
@@ -1691,8 +4332,27 @@
         "owgr_rank": 207,
         "player_name": "Svensson, Jesper",
         "player_num": 57586,
-        "pre_tourn_pageviews": 14,
-        "teetimes": [],
+        "pre_tourn_pageviews": 69,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:45",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:35",
+            "wave": "early"
+          }
+        ],
         "tour_rank": "134"
       },
       {
@@ -1703,8 +4363,27 @@
         "owgr_rank": 1073,
         "player_name": "Tankersley, Cameron",
         "player_num": 59865,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 33,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 10:25",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1715,8 +4394,27 @@
         "owgr_rank": 475,
         "player_name": "Tosti, Alejandro",
         "player_num": 38991,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 78,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:15",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "175"
       },
       {
@@ -1727,8 +4425,27 @@
         "owgr_rank": 356,
         "player_name": "Trace, Travis",
         "player_num": 56490,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 29,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:55",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:55",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1739,8 +4456,27 @@
         "owgr_rank": 1951,
         "player_name": "Tseng, Ethan",
         "player_num": 69321,
-        "pre_tourn_pageviews": 11,
-        "teetimes": [],
+        "pre_tourn_pageviews": 26,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 09:25",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:15",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1751,8 +4487,27 @@
         "owgr_rank": 1085,
         "player_name": "Tway, Kevin",
         "player_num": 32333,
-        "pre_tourn_pageviews": 12,
-        "teetimes": [],
+        "pre_tourn_pageviews": 35,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:15",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1763,8 +4518,27 @@
         "owgr_rank": 478,
         "player_name": "Van Paris, Jackson",
         "player_num": 57864,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 37,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 10:05",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 08:55",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1775,8 +4549,27 @@
         "owgr_rank": 302,
         "player_name": "VanArragon, Caleb",
         "player_num": 65443,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 54,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:25",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:25",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1787,8 +4580,27 @@
         "owgr_rank": 297,
         "player_name": "VanDerLaan, John",
         "player_num": 55573,
-        "pre_tourn_pageviews": 9,
-        "teetimes": [],
+        "pre_tourn_pageviews": 49,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:55",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 10:05",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "148"
       },
       {
@@ -1799,8 +4611,27 @@
         "owgr_rank": 1066,
         "player_name": "Velo, Kevin",
         "player_num": 58619,
-        "pre_tourn_pageviews": 10,
-        "teetimes": [],
+        "pre_tourn_pageviews": 35,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:45",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:55",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1811,8 +4642,27 @@
         "owgr_rank": 1156,
         "player_name": "Voois, Ryan",
         "player_num": 68994,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 15,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 10:15",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:05",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1823,8 +4673,27 @@
         "owgr_rank": 664,
         "player_name": "Vrzich, Joey",
         "player_num": 59203,
-        "pre_tourn_pageviews": 9,
-        "teetimes": [],
+        "pre_tourn_pageviews": 30,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 10:25",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1835,8 +4704,27 @@
         "owgr_rank": 336,
         "player_name": "Walker, Danny",
         "player_num": 54607,
-        "pre_tourn_pageviews": 9,
-        "teetimes": [],
+        "pre_tourn_pageviews": 54,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:35",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:45",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "146"
       },
       {
@@ -1847,8 +4735,27 @@
         "owgr_rank": null,
         "player_name": "Watkins, Matthew",
         "player_num": 65955,
-        "pre_tourn_pageviews": 5,
-        "teetimes": [],
+        "pre_tourn_pageviews": 14,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 10:05",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:55",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1859,8 +4766,27 @@
         "owgr_rank": 395,
         "player_name": "Westmoreland, Kyle",
         "player_num": 52411,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 41,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 10:05",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:55",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1871,8 +4797,27 @@
         "owgr_rank": 1324,
         "player_name": "Wetterich, Daniel",
         "player_num": 58192,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 20,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:45",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:35",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1883,8 +4828,27 @@
         "owgr_rank": 244,
         "player_name": "Whaley, Vince",
         "player_num": 51894,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 69,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:55",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:45",
+            "wave": "early"
+          }
+        ],
         "tour_rank": "160"
       },
       {
@@ -1895,8 +4859,27 @@
         "owgr_rank": 1613,
         "player_name": "Widing, Tim",
         "player_num": 50474,
-        "pre_tourn_pageviews": 12,
-        "teetimes": [],
+        "pre_tourn_pageviews": 31,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 10:25",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 09:15",
+            "wave": "late"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1907,8 +4890,27 @@
         "owgr_rank": null,
         "player_name": "Williams, Wells",
         "player_num": 66745,
-        "pre_tourn_pageviews": 7,
-        "teetimes": [],
+        "pre_tourn_pageviews": 34,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 09:45",
+            "wave": "late"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:35",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       },
       {
@@ -1919,8 +4921,27 @@
         "owgr_rank": 476,
         "player_name": "Wise, Aaron",
         "player_num": 49964,
-        "pre_tourn_pageviews": 15,
-        "teetimes": [],
+        "pre_tourn_pageviews": 64,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 08:45",
+            "wave": "early"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 09:45",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "170"
       },
       {
@@ -1931,8 +4952,27 @@
         "owgr_rank": 424,
         "player_name": "Wu, Dylan",
         "player_num": 54783,
-        "pre_tourn_pageviews": 6,
-        "teetimes": [],
+        "pre_tourn_pageviews": 48,
+        "teetimes": [
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 1,
+            "start_hole": 1,
+            "teetime": "2026-12-10 08:55",
+            "wave": "early"
+          },
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 2,
+            "start_hole": 10,
+            "teetime": "2026-12-11 10:05",
+            "wave": "late"
+          }
+        ],
         "tour_rank": "157"
       },
       {
@@ -1943,13 +4983,32 @@
         "owgr_rank": 562,
         "player_name": "Yuan, Carl",
         "player_num": 55454,
-        "pre_tourn_pageviews": 8,
-        "teetimes": [],
+        "pre_tourn_pageviews": 34,
+        "teetimes": [
+          {
+            "course_code": "CC",
+            "course_name": "Sawgrass Country Club",
+            "course_num": 927,
+            "round_num": 1,
+            "start_hole": 10,
+            "teetime": "2026-12-10 10:05",
+            "wave": "late"
+          },
+          {
+            "course_code": "DV",
+            "course_name": "Dye's Valley Course",
+            "course_num": 922,
+            "round_num": 2,
+            "start_hole": 1,
+            "teetime": "2026-12-11 08:55",
+            "wave": "early"
+          }
+        ],
         "tour_rank": null
       }
     ],
-    "last_updated": "2026-12-07 13:01:04 UTC",
-    "multi_course": "no",
+    "last_updated": "2026-12-08 19:45:44 UTC",
+    "multi_course": "yes",
     "tour": "pga",
     "tz_offset": -18000
   },
@@ -1958,5 +5017,5 @@
   "live_round_actuals_by_dg": {},
   "live_hole_stats": null,
   "live_stats_pre_event": true,
-  "field_updates_refreshed_at": "2026-12-08T12:43:53.633Z"
+  "field_updates_refreshed_at": "2026-12-09T14:01:11.813Z"
 }
