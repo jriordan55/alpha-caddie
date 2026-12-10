@@ -1,6 +1,6 @@
 {
   "tour": "euro",
-  "updated_at": "2026-12-09T04:12:48.067Z",
+  "updated_at": "2026-12-10T08:22:09.817Z",
   "primary_slot": "a",
   "events": [
     {
@@ -19,44 +19,27 @@
       "week_precompute_file": "data/app_week_precompute-euro.json",
       "course_key_stats_file": "data/course_key_stats-euro.json",
       "players": 624,
-      "display_round": 1
+      "display_round": 4
     },
     {
-      "id": "nedbank-golf-challenge-in-honour-of-gary-player",
+      "id": "e2026103",
       "slot": "b",
-      "name": "Nedbank Golf Challenge in honour of Gary Player",
-      "short_name": "Nedbank Golf Challenge",
-      "course": "Gary Player Country Club",
-      "event_id": null,
-      "start_date": null,
-      "source": "in-play",
+      "name": "Alfred Dunhill Championship",
+      "short_name": "Alfred Dunhill Champ.",
+      "course": "Mont Choisy Le Golf",
+      "event_id": "2026103",
+      "start_date": "2025-12-11",
+      "source": "schedule",
       "available": true,
-      "reason": "Live R4 via preds/in-play (distinct from field-updates)",
+      "reason": null,
       "projections_file": "projections-euro-b.json",
       "live_in_play_file": "live-in-play-euro-b.json",
       "week_precompute_file": "data/app_week_precompute-euro-b.json",
       "course_key_stats_file": "data/course_key_stats-euro-b.json",
-      "players": 264,
+      "players": 624,
       "display_round": 4
     }
   ],
-  "pending": [
-    {
-      "id": "e2026103",
-      "slot": "a",
-      "name": "Alfred Dunhill Championship",
-      "short_name": "Alfred Dunhill Champ.",
-      "course": "Royal Johannesburg East Course;Royal Johannesburg East Course (Par 70)",
-      "event_id": "2026103",
-      "start_date": "2025-12-11",
-      "source": "schedule",
-      "available": false,
-      "reason": "On DP World schedule this week; DataGolf live field feed not published yet",
-      "projections_file": "projections-euro.json",
-      "live_in_play_file": "live-in-play-euro.json",
-      "week_precompute_file": "data/app_week_precompute-euro.json",
-      "course_key_stats_file": "data/course_key_stats-euro.json"
-    }
-  ],
+  "pending": [],
   "notes": "Filter between events[]. Slot a = field-updates euro. Slot b = distinct in-play euro event when present, else first same-week schedule event once a feed exists."
 }
