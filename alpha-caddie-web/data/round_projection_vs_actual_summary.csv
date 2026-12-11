@@ -9985,3 +9985,112 @@ ev_backtest_all,2026-12-11T09:59:59Z,,(all events),,,(all),(all),Pars,,,,12.5,un
 ev_backtest_all,2026-12-11T09:59:59Z,,(all events),,,(all),(all),Pars,,,,15.0,under,22,9,13,0,-4.89,-22.2
 ev_backtest_all,2026-12-11T09:59:59Z,,(all events),,,(all),(all),Pars,,,,17.5,under,14,6,8,0,-2.93,-20.9
 ev_backtest_all,2026-12-11T09:59:59Z,,(all events),,,(all),(all),Pars,,,,20.0,under,8,4,4,0,-0.93,-11.6
+model_vs_book_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Birdies,0.613,0.473,2290,,,,,,,,
+model_vs_book_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Bogeys,0.750,0.594,1135,,,,,,,,
+model_vs_book_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Fairways hit,0.756,0.585,810,,,,,,,,
+model_vs_book_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),GIR,0.946,0.745,859,,,,,,,,
+model_vs_book_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Pars,0.569,0.438,1139,,,,,,,,
+model_vs_book_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Total score,1.060,0.763,2009,,,,,,,,
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Birdies,,,,0.0,under,1350,663,575,112,-4.05,-0.3
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Birdies,,,,10.0,under,329,168,154,7,-5.10,-1.6
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Birdies,,,,12.5,under,194,97,96,1,-12.48,-6.4
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Birdies,,,,15.0,under,123,66,57,0,-0.44,-0.4
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Birdies,,,,17.5,under,75,41,34,0,1.36,1.8
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Birdies,,,,2.5,under,1023,498,442,83,-10.68,-1.0
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Birdies,,,,20.0,under,46,26,20,0,4.03,8.8
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Birdies,,,,5.0,under,758,370,330,58,-10.96,-1.4
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Birdies,,,,7.5,under,521,263,231,27,-4.09,-0.8
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Bogeys,,,,0.0,over,298,129,131,38,-20.82,-7.0
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Bogeys,,,,0.0,under,718,376,317,25,-93.75,-13.1
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Bogeys,,,,10.0,over,131,60,66,5,-14.13,-10.8
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Bogeys,,,,12.5,over,80,37,41,2,-6.85,-8.6
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Bogeys,,,,2.5,over,241,106,107,28,-18.22,-7.6
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Bogeys,,,,2.5,under,608,319,272,17,-97.79,-16.1
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Bogeys,,,,5.0,over,204,90,96,18,-19.36,-9.5
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Bogeys,,,,5.0,under,524,284,229,11,-83.50,-15.9
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Bogeys,,,,7.5,over,164,76,76,12,-12.75,-7.8
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Bogeys,,,,7.5,under,446,249,189,8,-70.99,-15.9
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Fairways hit,,,,0.0,over,116,68,48,0,11.75,10.1
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Fairways hit,,,,0.0,under,746,368,378,0,-184.86,-24.8
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Fairways hit,,,,10.0,over,35,20,15,0,3.48,9.9
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Fairways hit,,,,10.0,under,158,82,76,0,-3.33,-2.1
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Fairways hit,,,,12.5,over,25,14,11,0,1.25,5.0
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Fairways hit,,,,15.0,over,16,10,6,0,3.25,20.3
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Fairways hit,,,,17.5,over,13,9,4,0,4.44,34.2
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Fairways hit,,,,2.5,over,84,49,35,0,7.65,9.1
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Fairways hit,,,,2.5,under,335,178,157,0,-3.18,-0.9
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Fairways hit,,,,5.0,over,64,38,26,0,7.17,11.2
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Fairways hit,,,,5.0,under,247,130,117,0,-3.61,-1.5
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Fairways hit,,,,7.5,over,47,26,21,0,2.50,5.3
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Fairways hit,,,,7.5,under,204,109,95,0,0.91,0.4
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),GIR,,,,0.0,over,57,31,26,0,3.72,6.5
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),GIR,,,,0.0,under,965,471,494,0,-226.95,-23.5
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),GIR,,,,10.0,under,300,173,127,0,20.25,6.7
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),GIR,,,,12.5,under,200,120,80,0,21.01,10.5
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),GIR,,,,15.0,under,156,94,62,0,18.03,11.6
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),GIR,,,,17.5,under,106,68,38,0,20.48,19.3
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),GIR,,,,2.5,over,33,21,12,0,8.46,25.6
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),GIR,,,,2.5,under,559,283,276,0,-37.61,-6.7
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),GIR,,,,5.0,over,18,13,5,0,7.47,41.5
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),GIR,,,,5.0,under,480,244,236,0,-27.55,-5.7
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),GIR,,,,7.5,over,9,6,3,0,2.65,29.4
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),GIR,,,,7.5,under,374,203,171,0,2.46,0.7
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Pars,,,,0.0,over,213,112,93,8,6.61,3.1
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Pars,,,,0.0,under,444,192,239,13,-135.79,-30.6
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Pars,,,,2.5,over,104,58,43,3,9.32,9.0
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Pars,,,,2.5,under,141,71,65,5,-0.20,-0.1
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Pars,,,,5.0,over,47,28,18,1,7.55,16.1
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Pars,,,,5.0,under,86,44,41,1,-1.28,-1.5
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Pars,,,,7.5,over,19,13,6,0,5.20,27.4
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Total score,,,,0.0,over,778,387,391,0,-55.57,-7.1
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Total score,,,,0.0,under,662,359,303,0,-17.42,-2.6
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Total score,,,,10.0,over,220,119,101,0,3.64,1.7
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Total score,,,,12.5,over,168,92,76,0,4.21,2.5
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Total score,,,,15.0,over,147,81,66,0,4.90,3.3
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Total score,,,,17.5,over,127,69,58,0,2.33,1.8
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Total score,,,,2.5,over,608,303,305,0,-42.73,-7.0
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Total score,,,,5.0,over,455,240,215,0,-7.29,-1.6
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Total score,,,,7.5,over,320,168,152,0,-6.98,-2.2
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Birdies,,,,0.0,over,281,131,146,4,-28.18,-10.0
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Birdies,,,,2.5,over,209,103,106,0,-14.62,-7.0
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Birdies,,,,5.0,over,154,73,81,0,-16.03,-10.4
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Bogeys,,,,10.0,under,380,213,164,3,-73.63,-19.4
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Bogeys,,,,12.5,under,336,189,147,0,-76.36,-22.7
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Bogeys,,,,15.0,under,165,82,83,0,-32.32,-19.6
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Fairways hit,,,,12.5,under,129,63,66,0,-9.97,-7.7
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Fairways hit,,,,15.0,under,105,51,54,0,-7.46,-7.1
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Fairways hit,,,,17.5,under,81,35,46,0,-12.99,-16.0
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Fairways hit,,,,20.0,under,54,22,32,0,-12.17,-22.5
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Pars,,,,10.0,over,6,4,2,0,0.96,16.0
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Total score,,,,10.0,under,148,102,46,0,46.39,31.3
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Total score,,,,12.5,under,101,74,27,0,39.47,39.1
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Total score,,,,15.0,under,81,60,21,0,32.10,39.6
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Total score,,,,2.5,under,496,279,217,0,-2.08,-0.4
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Total score,,,,5.0,under,298,176,122,0,34.58,11.6
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Total score,,,,7.5,under,213,135,78,0,42.34,19.9
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Bogeys,,,,17.5,under,115,62,53,0,-10.60,-9.2
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Bogeys,,,,20.0,under,78,46,32,0,1.70,2.2
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),GIR,,,,20.0,under,78,57,21,0,27.54,35.3
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Birdies,,,,10.0,over,91,48,43,0,0.79,0.9
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Birdies,,,,7.5,over,114,57,57,0,-5.90,-5.2
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),GIR,,,,10.0,over,4,3,1,0,1.41,35.3
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Total score,,,,17.5,under,64,48,16,0,26.06,40.7
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Bogeys,,,,15.0,over,56,27,29,0,-5.31,-9.5
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Bogeys,,,,17.5,over,31,16,15,0,-2.93,-9.5
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Total score,,,,20.0,over,110,58,52,0,-1.26,-1.1
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Birdies,,,,12.5,over,74,42,32,0,5.71,7.7
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Birdies,,,,15.0,over,63,35,28,0,4.10,6.5
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Birdies,,,,17.5,over,51,26,25,0,2.54,5.0
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Birdies,,,,20.0,over,36,17,19,0,2.26,6.3
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Pars,,,,12.5,over,3,2,1,0,0.35,11.7
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Total score,,,,20.0,under,60,44,16,0,23.17,38.6
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),GIR,,,,12.5,over,3,2,1,0,0.81,27.0
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),GIR,,,,15.0,over,2,2,0,0,1.81,90.5
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Pars,,,,7.5,under,55,27,28,0,-4.98,-9.1
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Fairways hit,,,,20.0,over,4,3,1,0,1.96,49.0
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Bogeys,,,,20.0,over,13,5,8,0,-4.03,-31.0
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Pars,,,,10.0,under,43,22,21,0,-2.40,-5.6
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Pars,,,,12.5,under,35,19,16,0,0.50,1.4
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Pars,,,,15.0,under,22,9,13,0,-4.89,-22.2
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Pars,,,,17.5,under,14,6,8,0,-2.93,-20.9
+ev_backtest_all,2026-12-11T17:39:47Z,,(all events),,,(all),(all),Pars,,,,20.0,under,8,4,4,0,-0.93,-11.6

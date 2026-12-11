@@ -1,44 +1,44 @@
 {
-  "updated_at": "2026-12-10T16:18:17.017Z",
+  "updated_at": "2026-12-11T17:32:03.037Z",
   "event_name": "PGA TOUR Q-School presented by Korn Ferry",
-  "round": 1,
-  "round_label": "R1 — next Thursday (auto, America/New_York)",
+  "round": 2,
+  "round_label": "R2 — Friday (auto, America/New_York)",
   "books": {
     "draftkings": {
       "cards": [],
       "fetchError": "",
       "count": 0,
-      "fetchedAt": "2026-12-10T16:18:17.018Z"
+      "fetchedAt": "2026-12-11T17:32:03.038Z"
     },
     "prizepicks": {
       "cards": [],
       "fetchError": "PrizePicks partner API does not expose per-pick posted odds for standard lines",
       "count": 0,
-      "fetchedAt": "2026-12-10T16:18:17.018Z"
+      "fetchedAt": "2026-12-11T17:32:03.038Z"
     },
     "sleeper": {
       "cards": [],
-      "fetchError": "Book API timed out — try again",
+      "fetchError": "",
       "count": 0,
-      "fetchedAt": "2026-12-10T16:18:17.018Z"
+      "fetchedAt": "2026-12-11T17:32:03.038Z"
     },
     "underdog": {
       "cards": [],
       "fetchError": "",
       "count": 0,
-      "fetchedAt": "2026-12-10T16:18:29.022Z"
+      "fetchedAt": "2026-12-11T17:32:04.085Z"
     },
     "kalshi": {
       "cards": [],
       "fetchError": "",
       "count": 0,
-      "fetchedAt": "2026-12-10T16:18:39.933Z"
+      "fetchedAt": "2026-12-11T17:32:05.036Z"
     },
     "dk_matchups": {
       "cards": [],
       "fetchError": "",
       "count": 0,
-      "fetchedAt": "2026-12-10T16:18:39.933Z"
+      "fetchedAt": "2026-12-11T17:32:05.037Z"
     }
   }
 }
