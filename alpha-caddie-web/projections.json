@@ -9,7 +9,7 @@
   "datagolf_field_current_round": 4,
   "display_round": 4,
   "display_round_label": "R4 — Sunday (auto, America/New_York)",
-  "updated_at": "2026-12-13T15:43:41Z",
+  "updated_at": "2026-12-14T06:11:57Z",
   "source": "DataGolf API (field-updates, preds/live-hole-stats hole pars, skill-ratings, player-decompositions, preds/live-tournament-stats when available, preds/pre-tournament, betting-tools/outrights, betting-tools/matchups)",
   "sg_source": "betsperts",
   "betsperts_sg_n": 917,
@@ -104494,7 +104494,7 @@
       "note": "DataGolf still returned Hero World Challenge; cleared so Odds Screen does not show last week"
     }
   },
-  "book_odds_refreshed_at": "2026-12-13T15:43:41Z",
+  "book_odds_refreshed_at": "2026-12-14T06:11:57Z",
   "dk_round_props_note": "Could not detect DK league id from page (set DK_LEAGUE_ID).",
   "props_by_round": {
     "4": [
@@ -116656,5 +116656,5 @@
   "trad_stats_source": "betsperts",
   "betsperts_trad_n": 1000,
   "betsperts_trad_at": "2026-12-13T15:35:34.288Z",
-  "dk_round_props_refreshed_at": "2026-12-13T15:43:41Z"
+  "dk_round_props_refreshed_at": "2026-12-14T06:11:57Z"
 }
