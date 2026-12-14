@@ -760,7 +760,7 @@
         "SG TOT 3+": "14.6",
         "SG TOT 4+": "5.6",
         "SG TOT 5+": "2.2",
-        "Rounds": "95"
+        "Rounds": "99"
       }
     ],
     "greenGrass": [
@@ -789,22 +789,22 @@
       {
         "Condition": "1",
         "StrokesGainedAverage": "0.576129027071499",
-        "Rounds": "33"
+        "Rounds": "34"
       },
       {
         "Condition": "2",
         "StrokesGainedAverage": "-0.9764516023738731",
-        "Rounds": "33"
+        "Rounds": "34"
       },
       {
         "Condition": "3",
         "StrokesGainedAverage": "0.2285714436854635",
-        "Rounds": "15"
+        "Rounds": "16"
       },
       {
         "Condition": "4",
         "StrokesGainedAverage": "-1.1415384228412921",
-        "Rounds": "14"
+        "Rounds": "15"
       }
     ],
     "byCourseLength": [
@@ -892,12 +892,12 @@
       {
         "AM": "70.88636363636364",
         "PM": "70.20930232558139",
-        "Rounds": "95"
+        "Rounds": "99"
       }
     ],
     "approachProximity": [
       {
-        "Rounds": "95",
+        "Rounds": "99",
         "50-100": "18.4",
         "100-150": "26",
         "150-200": "37.2",
@@ -940,7 +940,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-13T15:34:13.700Z",
+    "pulledAt": "2026-12-14T08:58:33.367Z",
     "ok": true
   }
 }

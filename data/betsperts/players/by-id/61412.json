@@ -29,7 +29,7 @@
         "SG TOT 3+": null,
         "SG TOT 4+": null,
         "SG TOT 5+": null,
-        "Rounds": "6"
+        "Rounds": "9"
       }
     ],
     "greenGrass": [],
@@ -37,17 +37,17 @@
       {
         "Condition": "1",
         "StrokesGainedAverage": null,
-        "Rounds": "2"
+        "Rounds": "3"
       },
       {
         "Condition": "2",
         "StrokesGainedAverage": null,
-        "Rounds": "2"
+        "Rounds": "3"
       },
       {
         "Condition": "3",
         "StrokesGainedAverage": null,
-        "Rounds": "2"
+        "Rounds": "3"
       }
     ],
     "byCourseLength": [],
@@ -57,12 +57,12 @@
       {
         "AM": null,
         "PM": null,
-        "Rounds": "6"
+        "Rounds": "9"
       }
     ],
     "approachProximity": [
       {
-        "Rounds": "6",
+        "Rounds": "9",
         "50-100": null,
         "100-150": null,
         "150-200": null,
@@ -74,7 +74,7 @@
     "sgBySeasonHeld": []
   },
   "_meta": {
-    "pulledAt": "2026-12-13T15:34:10.187Z",
+    "pulledAt": "2026-12-14T08:58:28.009Z",
     "ok": true
   }
 }
