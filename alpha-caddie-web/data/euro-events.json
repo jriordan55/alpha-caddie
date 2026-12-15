@@ -1,6 +1,6 @@
 {
   "tour": "euro",
-  "updated_at": "2026-12-14T08:46:10.266Z",
+  "updated_at": "2026-12-15T14:47:13.830Z",
   "primary_slot": "a",
   "events": [
     {
@@ -18,24 +18,6 @@
       "live_in_play_file": "live-in-play-euro.json",
       "week_precompute_file": "data/app_week_precompute-euro.json",
       "course_key_stats_file": "data/course_key_stats-euro.json",
-      "players": 624,
-      "display_round": 4
-    },
-    {
-      "id": "e2026103",
-      "slot": "b",
-      "name": "Alfred Dunhill Championship",
-      "short_name": "Alfred Dunhill Champ.",
-      "course": "Mont Choisy Le Golf",
-      "event_id": "2026103",
-      "start_date": "2025-12-11",
-      "source": "schedule",
-      "available": true,
-      "reason": null,
-      "projections_file": "projections-euro-b.json",
-      "live_in_play_file": "live-in-play-euro-b.json",
-      "week_precompute_file": "data/app_week_precompute-euro-b.json",
-      "course_key_stats_file": "data/course_key_stats-euro-b.json",
       "players": 624,
       "display_round": 4
     }
