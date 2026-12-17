@@ -116331,7 +116331,7 @@
   "forecast_weather_archive_hours_overlaid": 22,
   "forecast_weather_display_round": 4,
   "forecast_weather_status": "ok_tee_time",
-  "forecast_weather_updated_at": "2026-12-16T13:21:44Z",
+  "forecast_weather_updated_at": "2026-12-17T01:06:48Z",
   "forecast_weather_coords": {
     "lat": 30.23969,
     "lon": -81.38564,
@@ -116359,7 +116359,7 @@
   },
   "forecast_wave_summary": "Morning tees: 69.0°F · 12.0 mph · 96% · rain.\nAfternoon tees: 69.0°F · 12.0 mph · 96% · rain.",
   "projection_counts_weather_baked_round": 4,
-  "projection_counts_weather_baked_at": "2026-12-16T13:21:44Z",
+  "projection_counts_weather_baked_at": "2026-12-17T01:06:48Z",
   "projection_recipe": "hierarchical_mu",
   "projection_recipe_note": "Bayesian hierarchical round model: shrunk baseline + course + skill×course traits + tee-window sustained wind + small form update. Birdies/Bogeys/Pars are NegBin. Putts omitted.",
   "hierarchical_mu": {
