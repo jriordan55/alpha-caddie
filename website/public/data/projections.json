@@ -9,7 +9,7 @@
   "datagolf_field_current_round": 4,
   "display_round": 4,
   "display_round_label": "R4 — Sunday (auto, America/New_York)",
-  "updated_at": "2026-12-19T07:22:42.401Z",
+  "updated_at": "2026-12-19T11:41:19Z",
   "source": "DataGolf API (field-updates, preds/live-hole-stats hole pars, skill-ratings, player-decompositions, preds/live-tournament-stats when available, preds/pre-tournament, betting-tools/outrights, betting-tools/matchups)",
   "sg_source": "betsperts",
   "betsperts_sg_n": 917,
@@ -101646,7 +101646,7 @@
     },
     {
       "player_name": "Meissner, Mitchell",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -101706,7 +101706,7 @@
     },
     {
       "player_name": "Summy, Jase",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -101726,7 +101726,7 @@
     },
     {
       "player_name": "Alonso, Alejandro",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -101826,7 +101826,7 @@
     },
     {
       "player_name": "Shipley, Neal",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -101836,7 +101836,7 @@
     },
     {
       "player_name": "Falleur, Mesa",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -101846,7 +101846,7 @@
     },
     {
       "player_name": "Gallegos, Abel",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -101946,7 +101946,7 @@
     },
     {
       "player_name": "Price, Alex",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -101966,7 +101966,7 @@
     },
     {
       "player_name": "Noh, S.Y.",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -101986,7 +101986,7 @@
     },
     {
       "player_name": "Holbrook, Jake",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -102026,7 +102026,7 @@
     },
     {
       "player_name": "Evans, Ethan",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -102316,7 +102316,7 @@
     },
     {
       "player_name": "Higgs, Harry",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -102406,7 +102406,7 @@
     },
     {
       "player_name": "Widing, Tim",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -102506,7 +102506,7 @@
     },
     {
       "player_name": "Gabrelcik, Nick",
-      "line": 33.5,
+      "line": 32.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -102546,7 +102546,7 @@
     },
     {
       "player_name": "Cocha, Tommy",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -102906,7 +102906,7 @@
     },
     {
       "player_name": "Harris, Frankie",
-      "line": 32.5,
+      "line": 31.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -103714,7 +103714,7 @@
       "note": "DataGolf still returned Hero World Challenge; cleared so Odds Screen does not show last week"
     }
   },
-  "book_odds_refreshed_at": "2026-12-19T07:20:59Z",
+  "book_odds_refreshed_at": "2026-12-19T11:41:19Z",
   "dk_round_props_note": "Could not detect DK league id from page (set DK_LEAGUE_ID).",
   "props_by_round": {
     "4": [
@@ -116384,5 +116384,6 @@
   "betsperts_sg_at": "2026-12-19T07:34:01.412Z",
   "trad_stats_source": "betsperts",
   "betsperts_trad_n": 1000,
-  "betsperts_trad_at": "2026-12-19T07:34:02.392Z"
+  "betsperts_trad_at": "2026-12-19T07:34:02.392Z",
+  "dk_round_props_refreshed_at": "2026-12-19T11:41:19Z"
 }
