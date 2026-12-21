@@ -54,7 +54,12 @@
       "No-Cut",
       "Olympics"
     ],
-    "Tournaments": [],
+    "Tournaments": [
+      {
+        "Year": "2021",
+        "Tournament": "Olympics"
+      }
+    ],
     "CorrelatedCourse": [
       "Accordia Golf Narashino CC",
       "Detroit GC",
@@ -93,7 +98,7 @@
     }
   ],
   "_meta": {
-    "pulledAt": "2026-12-20T22:30:16.949Z",
+    "pulledAt": "2026-12-21T08:22:06.195Z",
     "detailStatus": 200,
     "tournamentsStatus": 200
   },

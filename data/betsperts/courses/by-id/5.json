@@ -54,8 +54,12 @@
     ],
     "Tournaments": [
       {
-        "Year": "1947-2025",
+        "Year": "1947-2026",
         "Tournament": "AT&T Pebble Beach Pro-Am"
+      },
+      {
+        "Year": "2019",
+        "Tournament": "U.S. Open"
       }
     ],
     "CorrelatedCourse": [
@@ -102,7 +106,7 @@
     }
   ],
   "_meta": {
-    "pulledAt": "2026-12-20T22:30:17.223Z",
+    "pulledAt": "2026-12-21T08:22:06.424Z",
     "detailStatus": 200,
     "tournamentsStatus": 200
   },

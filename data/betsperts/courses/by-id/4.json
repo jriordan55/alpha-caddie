@@ -58,8 +58,16 @@
     ],
     "Tournaments": [
       {
-        "Year": "1968-2025",
+        "Year": "1968-2026",
         "Tournament": "Farmers Insurance Open"
+      },
+      {
+        "Year": "2021",
+        "Tournament": "U.S. Open"
+      },
+      {
+        "Year": "2025",
+        "Tournament": "Genesis Invitational"
       }
     ],
     "CorrelatedCourse": [
@@ -105,7 +113,7 @@
     }
   ],
   "_meta": {
-    "pulledAt": "2026-12-20T22:30:17.753Z",
+    "pulledAt": "2026-12-21T08:22:06.903Z",
     "detailStatus": 200,
     "tournamentsStatus": 200
   },
