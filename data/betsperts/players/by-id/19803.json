@@ -87,8 +87,8 @@
         "playerName": "Ryan Armour",
         "player_num": "19803",
         "Year": "2021",
-        "Rounds": "70",
-        "SG:TOT": "0.28",
+        "Rounds": "72",
+        "SG:TOT": "0.27",
         "SG:T2G": "-0.04",
         "SG:OTT": "0.13",
         "SG:APP": "-0.14",
@@ -103,8 +103,8 @@
         "playerName": "Ryan Armour",
         "player_num": "19803",
         "Year": "2020",
-        "Rounds": "56",
-        "SG:TOT": "-0.55",
+        "Rounds": "58",
+        "SG:TOT": "-0.66",
         "SG:T2G": "-0.47",
         "SG:OTT": "-0.12",
         "SG:APP": "-0.27",
@@ -1396,6 +1396,27 @@
         "SG:SG": "-2.16"
       },
       {
+        "Date": "2021-08-08",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Ryan Armour",
+        "player_num": "19803",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "0.00",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
+      },
+      {
         "Date": "2021-07-25",
         "position": "T6",
         "roundPosition": "T6",
@@ -1982,6 +2003,27 @@
         "SG:ARG": "-0.27",
         "SG:P": "0.53",
         "SG:SG": "0.25"
+      },
+      {
+        "Date": "2020-08-02",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Ryan Armour",
+        "player_num": "19803",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-3.77",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
       },
       {
         "Date": "2020-07-26",
@@ -4254,12 +4296,12 @@
     ],
     "floorCeiling": [
       {
-        "SG TOT 0+": "50.8",
+        "SG TOT 0+": "50.7",
         "SG TOT 1+": "34.8",
         "SG TOT 2+": "21.0",
-        "SG TOT 3+": "12.2",
+        "SG TOT 3+": "12.3",
         "SG TOT 4+": "6.3",
-        "SG TOT 5+": "2.7",
+        "SG TOT 5+": "2.6",
         "Rounds": "618"
       }
     ],
@@ -4288,12 +4330,12 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "0.033181819331013794",
+        "StrokesGainedAverage": "-0.002099998909980059",
         "Rounds": "205"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "0.06348484756443838",
+        "StrokesGainedAverage": "0.06009999932721257",
         "Rounds": "205"
       },
       {
@@ -4315,7 +4357,7 @@
       },
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "0.1625899229761508",
+        "StrokesGainedAverage": "0.10531468064218134",
         "Rounds": "143"
       },
       {
@@ -4342,7 +4384,7 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-0.08683453473470194",
+        "StrokesGainedAverage": "-0.1391489381591479",
         "Rounds": "141"
       },
       {
@@ -4352,7 +4394,7 @@
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "0.41331032854986605",
+        "StrokesGainedAverage": "0.4077550859196859",
         "Rounds": "153"
       },
       {
@@ -4384,7 +4426,7 @@
       },
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": "0.24311319859874136",
+        "StrokesGainedAverage": "0.16572726445103234",
         "Rounds": "116"
       },
       {
@@ -4439,7 +4481,7 @@
       },
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": "0.36344594040231126",
+        "StrokesGainedAverage": "0.30427631064269106",
         "Rounds": "158"
       },
       {
@@ -4450,7 +4492,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-24T00:01:13.602Z",
+    "pulledAt": "2026-12-24T08:27:39.684Z",
     "ok": true
   }
 }

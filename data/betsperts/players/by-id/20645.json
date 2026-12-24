@@ -39,7 +39,7 @@
         "playerName": "John Senden",
         "player_num": "20645",
         "Year": "2021",
-        "Rounds": "30",
+        "Rounds": "32",
         "SG:TOT": "-1.96",
         "SG:T2G": "-2.63",
         "SG:OTT": "-1.06",
@@ -55,8 +55,8 @@
         "playerName": "John Senden",
         "player_num": "20645",
         "Year": "2020",
-        "Rounds": "29",
-        "SG:TOT": "-1.60",
+        "Rounds": "31",
+        "SG:TOT": "-1.52",
         "SG:T2G": "-1.91",
         "SG:OTT": "-0.99",
         "SG:APP": "-0.31",
@@ -233,6 +233,27 @@
         "SG:ARG": "-0.01",
         "SG:P": "0.34",
         "SG:SG": "0.33"
+      },
+      {
+        "Date": "2021-08-08",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "John Senden",
+        "player_num": "20645",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-1.99",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
       },
       {
         "Date": "2021-07-25",
@@ -506,6 +527,27 @@
         "SG:ARG": "-0.93",
         "SG:P": "-0.06",
         "SG:SG": "-0.99"
+      },
+      {
+        "Date": "2020-08-02",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "John Senden",
+        "player_num": "20645",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-0.27",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
       },
       {
         "Date": "2020-07-26",
@@ -2463,11 +2505,11 @@
     ],
     "floorCeiling": [
       {
-        "SG TOT 0+": "44.4",
+        "SG TOT 0+": "44.2",
         "SG TOT 1+": "28.4",
-        "SG TOT 2+": "16.3",
-        "SG TOT 3+": "8.6",
-        "SG TOT 4+": "3.6",
+        "SG TOT 2+": "16.4",
+        "SG TOT 3+": "8.5",
+        "SG TOT 4+": "3.5",
         "SG TOT 5+": "1.5",
         "Rounds": "352"
       }
@@ -2497,12 +2539,12 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "-0.4741592848821815",
+        "StrokesGainedAverage": "-0.5006086876696867",
         "Rounds": "119"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "-0.4562831902134735",
+        "StrokesGainedAverage": "-0.4531304386646851",
         "Rounds": "119"
       },
       {
@@ -2524,7 +2566,7 @@
       },
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-0.3813333342224359",
+        "StrokesGainedAverage": "-0.4194936697383093",
         "Rounds": "81"
       },
       {
@@ -2551,7 +2593,7 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-0.4137179379661878",
+        "StrokesGainedAverage": "-0.41024998892098663",
         "Rounds": "82"
       },
       {
@@ -2561,7 +2603,7 @@
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-0.48776316034950706",
+        "StrokesGainedAverage": "-0.5264102573960255",
         "Rounds": "80"
       },
       {
@@ -2593,7 +2635,7 @@
       },
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": "-0.9413207488239936",
+        "StrokesGainedAverage": "-0.9549122724616737",
         "Rounds": "61"
       },
       {
@@ -2648,7 +2690,7 @@
       },
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": "-0.5398437341209501",
+        "StrokesGainedAverage": "-0.5748529239174198",
         "Rounds": "72"
       },
       {
@@ -2659,7 +2701,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-24T00:00:12.676Z",
+    "pulledAt": "2026-12-24T08:25:17.102Z",
     "ok": true
   }
 }

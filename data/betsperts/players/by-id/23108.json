@@ -103,8 +103,8 @@
         "playerName": "Matt Kuchar",
         "player_num": "23108",
         "Year": "2021",
-        "Rounds": "62",
-        "SG:TOT": "0.17",
+        "Rounds": "64",
+        "SG:TOT": "0.13",
         "SG:T2G": "0.00",
         "SG:OTT": "-0.34",
         "SG:APP": "-0.11",
@@ -2495,6 +2495,27 @@
         "SG:ARG": "0.54",
         "SG:P": "0.46",
         "SG:SG": "1.00"
+      },
+      {
+        "Date": "2021-08-08",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Matt Kuchar",
+        "player_num": "23108",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-1.00",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
       },
       {
         "Date": "2021-07-25",
@@ -5670,10 +5691,10 @@
     ],
     "floorCeiling": [
       {
-        "SG TOT 0+": "61.9",
+        "SG TOT 0+": "61.8",
         "SG TOT 1+": "48.8",
-        "SG TOT 2+": "32.6",
-        "SG TOT 3+": "17.8",
+        "SG TOT 2+": "32.5",
+        "SG TOT 3+": "17.7",
         "SG TOT 4+": "9.8",
         "SG TOT 5+": "4.1",
         "Rounds": "1001"
@@ -5704,12 +5725,12 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "1.06344827390151",
+        "StrokesGainedAverage": "1.0472900740916038",
         "Rounds": "285"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "0.8668199264126834",
+        "StrokesGainedAverage": "0.8680152700048025",
         "Rounds": "285"
       },
       {
@@ -5726,7 +5747,7 @@
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "0.850531564641781",
+        "StrokesGainedAverage": "0.838349837717591",
         "Rounds": "303"
       },
       {
@@ -5763,7 +5784,7 @@
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "0.7482485899880613",
+        "StrokesGainedAverage": "0.7287709513918481",
         "Rounds": "179"
       },
       {
@@ -5795,7 +5816,7 @@
       },
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": "0.6016666756735908",
+        "StrokesGainedAverage": "0.44200000166893005",
         "Rounds": "20"
       },
       {
@@ -5855,7 +5876,7 @@
       },
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": "0.8891666709548898",
+        "StrokesGainedAverage": "0.8684615419952424",
         "Rounds": "182"
       },
       {
@@ -5866,7 +5887,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-24T00:00:39.096Z",
+    "pulledAt": "2026-12-24T08:26:20.922Z",
     "ok": true
   }
 }

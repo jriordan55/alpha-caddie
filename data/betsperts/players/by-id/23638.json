@@ -55,8 +55,8 @@
         "playerName": "Brendon de Jonge",
         "player_num": "23638",
         "Year": "2020",
-        "Rounds": "8",
-        "SG:TOT": "-1.70",
+        "Rounds": "10",
+        "SG:TOT": "-2.02",
         "SG:T2G": "-3.79",
         "SG:OTT": "-3.27",
         "SG:APP": "-0.87",
@@ -289,6 +289,27 @@
         "Course": "Corales Golf Course",
         "ShotLink": "0",
         "SG:TOT": "-2.85",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
+      },
+      {
+        "Date": "2020-08-02",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Brendon de Jonge",
+        "player_num": "23638",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-3.28",
         "SG:T2G": null,
         "SG:OTT": null,
         "SG:APP": null,
@@ -2211,9 +2232,9 @@
     ],
     "floorCeiling": [
       {
-        "SG TOT 0+": "43.6",
-        "SG TOT 1+": "28.4",
-        "SG TOT 2+": "17.7",
+        "SG TOT 0+": "43.3",
+        "SG TOT 1+": "28.2",
+        "SG TOT 2+": "17.6",
         "SG TOT 3+": "9.9",
         "SG TOT 4+": "5.3",
         "SG TOT 5+": "2.5",
@@ -2245,12 +2266,12 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "-0.7188235438227946",
+        "StrokesGainedAverage": "-0.7295145778871567",
         "Rounds": "108"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "-0.40010100311477376",
+        "StrokesGainedAverage": "-0.4433999932743609",
         "Rounds": "105"
       },
       {
@@ -2272,7 +2293,7 @@
       },
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-0.2522078069144642",
+        "StrokesGainedAverage": "-0.3287341924549281",
         "Rounds": "81"
       },
       {
@@ -2299,7 +2320,7 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-0.8232258360893014",
+        "StrokesGainedAverage": "-0.8998437798290979",
         "Rounds": "70"
       },
       {
@@ -2341,7 +2362,7 @@
       },
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": "-1.607424250211228",
+        "StrokesGainedAverage": "-1.6564705968450975",
         "Rounds": "78"
       },
       {
@@ -2396,7 +2417,7 @@
       },
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": "-1.115714294865491",
+        "StrokesGainedAverage": "-1.1821538561238691",
         "Rounds": "75"
       },
       {
@@ -2407,7 +2428,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-23T23:58:56.421Z",
+    "pulledAt": "2026-12-24T08:22:27.546Z",
     "ok": true
   }
 }

@@ -38,6 +38,22 @@
       {
         "playerName": "Dylan Meyer",
         "player_num": "52330",
+        "Year": "2020",
+        "Rounds": "2",
+        "SG:TOT": "-1.77",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "Dr Distance": null,
+        "Dr Accuracy %": null,
+        "Ball Speed": null
+      },
+      {
+        "playerName": "Dylan Meyer",
+        "player_num": "52330",
         "Year": "2019",
         "Rounds": "4",
         "SG:TOT": "-2.05",
@@ -141,6 +157,27 @@
         "Course": "Grand Reserve GC",
         "ShotLink": "0",
         "SG:TOT": "-0.59",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
+      },
+      {
+        "Date": "2020-08-02",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Dylan Meyer",
+        "player_num": "52330",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-1.77",
         "SG:T2G": null,
         "SG:OTT": null,
         "SG:APP": null,
@@ -404,11 +441,11 @@
     ],
     "floorCeiling": [
       {
-        "SG TOT 0+": "45.7",
-        "SG TOT 1+": "39.1",
-        "SG TOT 2+": "23.9",
-        "SG TOT 3+": "8.7",
-        "SG TOT 4+": "6.5",
+        "SG TOT 0+": "45.8",
+        "SG TOT 1+": "37.5",
+        "SG TOT 2+": "22.9",
+        "SG TOT 3+": "8.3",
+        "SG TOT 4+": "6.2",
         "SG TOT 5+": "0.0",
         "Rounds": "58"
       }
@@ -438,12 +475,12 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "-0.02600002152224382",
+        "StrokesGainedAverage": "-0.26312501600477844",
         "Rounds": "19"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "-0.8266667207082112",
+        "StrokesGainedAverage": "-0.7581250499933958",
         "Rounds": "19"
       },
       {
@@ -465,7 +502,7 @@
       },
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "0.457777747263511",
+        "StrokesGainedAverage": "0.05181816389614886",
         "Rounds": "13"
       },
       {
@@ -492,7 +529,7 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "0.3145454219457778",
+        "StrokesGainedAverage": "-0.006923098546954302",
         "Rounds": "17"
       },
       {
@@ -534,7 +571,7 @@
       },
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": "0.8499999841054281",
+        "StrokesGainedAverage": "0.4749999919107982",
         "Rounds": "20"
       },
       {
@@ -579,13 +616,13 @@
       },
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": "-0.6173077332429014",
+        "StrokesGainedAverage": "-0.7000000352439072",
         "Rounds": "34"
       }
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-23T23:59:29.610Z",
+    "pulledAt": "2026-12-24T08:23:49.941Z",
     "ok": true
   }
 }

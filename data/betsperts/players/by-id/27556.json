@@ -103,8 +103,8 @@
         "playerName": "Ted Potter, Jr.",
         "player_num": "27556",
         "Year": "2020",
-        "Rounds": "45",
-        "SG:TOT": "-0.57",
+        "Rounds": "47",
+        "SG:TOT": "-0.58",
         "SG:T2G": "-0.26",
         "SG:OTT": "-0.26",
         "SG:APP": "0.12",
@@ -1203,6 +1203,27 @@
         "SG:ARG": "0.41",
         "SG:P": "-2.13",
         "SG:SG": "-1.72"
+      },
+      {
+        "Date": "2020-08-02",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Ted Potter, Jr.",
+        "player_num": "27556",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-0.78",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
       },
       {
         "Date": "2020-07-26",
@@ -2698,11 +2719,11 @@
     ],
     "floorCeiling": [
       {
-        "SG TOT 0+": "43.7",
-        "SG TOT 1+": "30.1",
-        "SG TOT 2+": "17.6",
+        "SG TOT 0+": "43.5",
+        "SG TOT 1+": "29.9",
+        "SG TOT 2+": "17.5",
         "SG TOT 3+": "10.1",
-        "SG TOT 4+": "4.5",
+        "SG TOT 4+": "4.4",
         "SG TOT 5+": "2.1",
         "Rounds": "342"
       }
@@ -2732,12 +2753,12 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "-0.8956302483605236",
+        "StrokesGainedAverage": "-0.8949999962312479",
         "Rounds": "122"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "-0.761864414154473",
+        "StrokesGainedAverage": "-0.7615966461285824",
         "Rounds": "121"
       },
       {
@@ -2754,7 +2775,7 @@
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-1.0936619708655586",
+        "StrokesGainedAverage": "-1.0849315060736382",
         "Rounds": "73"
       },
       {
@@ -2781,7 +2802,7 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-0.8522548842262111",
+        "StrokesGainedAverage": "-0.8507692134903314",
         "Rounds": "104"
       },
       {
@@ -2823,7 +2844,7 @@
       },
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": "-0.7898484688308655",
+        "StrokesGainedAverage": "-0.7894117493346772",
         "Rounds": "68"
       },
       {
@@ -2878,7 +2899,7 @@
       },
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": "-0.9614606761697972",
+        "StrokesGainedAverage": "-0.9573626394618998",
         "Rounds": "91"
       },
       {
@@ -2889,7 +2910,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-24T00:01:32.005Z",
+    "pulledAt": "2026-12-24T08:28:23.776Z",
     "ok": true
   }
 }

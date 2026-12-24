@@ -103,7 +103,7 @@
         "playerName": "Chesson Hadley",
         "player_num": "34563",
         "Year": "2021",
-        "Rounds": "68",
+        "Rounds": "72",
         "SG:TOT": "-0.22",
         "SG:T2G": "-0.48",
         "SG:OTT": "-0.31",
@@ -119,8 +119,8 @@
         "playerName": "Chesson Hadley",
         "player_num": "34563",
         "Year": "2020",
-        "Rounds": "62",
-        "SG:TOT": "0.11",
+        "Rounds": "66",
+        "SG:TOT": "0.22",
         "SG:T2G": "-0.18",
         "SG:OTT": "0.08",
         "SG:APP": "0.16",
@@ -2308,6 +2308,27 @@
         "SG:SG": "1.10"
       },
       {
+        "Date": "2021-08-08",
+        "position": "T54",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Chesson Hadley",
+        "player_num": "34563",
+        "Rounds": "4",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-0.29",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
+      },
+      {
         "Date": "2021-07-25",
         "position": "T58",
         "roundPosition": "T58",
@@ -2810,6 +2831,27 @@
         "SG:ARG": "-0.95",
         "SG:P": "1.31",
         "SG:SG": "0.36"
+      },
+      {
+        "Date": "2020-08-02",
+        "position": "17",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Chesson Hadley",
+        "player_num": "34563",
+        "Rounds": "4",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "1.91",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
       },
       {
         "Date": "2020-07-26",
@@ -5544,12 +5586,12 @@
     ],
     "floorCeiling": [
       {
-        "SG TOT 0+": "50.6",
-        "SG TOT 1+": "38.7",
+        "SG TOT 0+": "50.8",
+        "SG TOT 1+": "38.6",
         "SG TOT 2+": "24.7",
-        "SG TOT 3+": "12.9",
+        "SG TOT 3+": "13.0",
         "SG TOT 4+": "6.6",
-        "SG TOT 5+": "3.2",
+        "SG TOT 5+": "3.1",
         "Rounds": "823"
       }
     ],
@@ -5578,22 +5620,22 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "0.06420233613061302",
+        "StrokesGainedAverage": "0.06760617905803398",
         "Rounds": "268"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "-0.13669261422573592",
+        "StrokesGainedAverage": "-0.11845560566770294",
         "Rounds": "268"
       },
       {
         "Condition": "3",
-        "StrokesGainedAverage": "-0.00465753118265165",
+        "StrokesGainedAverage": "0.022027030436171068",
         "Rounds": "150"
       },
       {
         "Condition": "4",
-        "StrokesGainedAverage": "0.12225563922210743",
+        "StrokesGainedAverage": "0.09896296248943717",
         "Rounds": "137"
       }
     ],
@@ -5605,7 +5647,7 @@
       },
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "0.11893518469986264",
+        "StrokesGainedAverage": "0.14370535647529842",
         "Rounds": "224"
       },
       {
@@ -5632,7 +5674,7 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-0.0602538060812932",
+        "StrokesGainedAverage": "-0.020995023618660756",
         "Rounds": "203"
       },
       {
@@ -5642,7 +5684,7 @@
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-0.05425532213709456",
+        "StrokesGainedAverage": "-0.0591145867559438",
         "Rounds": "194"
       },
       {
@@ -5674,7 +5716,7 @@
       },
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": "0.5546031689034805",
+        "StrokesGainedAverage": "0.569999994306978",
         "Rounds": "138"
       },
       {
@@ -5729,7 +5771,7 @@
       },
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": "0.294676614610191",
+        "StrokesGainedAverage": "0.3144976052246168",
         "Rounds": "213"
       },
       {
@@ -5740,7 +5782,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-23T23:59:08.974Z",
+    "pulledAt": "2026-12-24T08:22:57.424Z",
     "ok": true
   }
 }

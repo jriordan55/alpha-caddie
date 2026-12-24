@@ -55,8 +55,8 @@
         "playerName": "J.J. Henry",
         "player_num": "23353",
         "Year": "2021",
-        "Rounds": "22",
-        "SG:TOT": "-1.23",
+        "Rounds": "24",
+        "SG:TOT": "-1.17",
         "SG:T2G": "-0.68",
         "SG:OTT": "-0.07",
         "SG:APP": "-0.43",
@@ -431,6 +431,27 @@
         "Course": "Port Royal GC",
         "ShotLink": "0",
         "SG:TOT": "-0.52",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
+      },
+      {
+        "Date": "2021-08-08",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "J.J. Henry",
+        "player_num": "23353",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-0.50",
         "SG:T2G": null,
         "SG:OTT": null,
         "SG:APP": null,
@@ -3340,8 +3361,8 @@
     ],
     "floorCeiling": [
       {
-        "SG TOT 0+": "40.8",
-        "SG TOT 1+": "26.6",
+        "SG TOT 0+": "40.9",
+        "SG TOT 1+": "26.7",
         "SG TOT 2+": "14.7",
         "SG TOT 3+": "6.7",
         "SG TOT 4+": "3.8",
@@ -3374,12 +3395,12 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "-0.4201282003345207",
+        "StrokesGainedAverage": "-0.43127388107311576",
         "Rounds": "165"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "-0.29558442079450015",
+        "StrokesGainedAverage": "-0.28606452164390395",
         "Rounds": "163"
       },
       {
@@ -3401,7 +3422,7 @@
       },
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-0.5835964879053727",
+        "StrokesGainedAverage": "-0.5820689633617113",
         "Rounds": "118"
       },
       {
@@ -3438,7 +3459,7 @@
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-0.43569105056424934",
+        "StrokesGainedAverage": "-0.4366399947851896",
         "Rounds": "133"
       },
       {
@@ -3470,7 +3491,7 @@
       },
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": "-0.09595744916178445",
+        "StrokesGainedAverage": "-0.10427083697868511",
         "Rounds": "108"
       },
       {
@@ -3525,7 +3546,7 @@
       },
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": "-0.29177419399662363",
+        "StrokesGainedAverage": "-0.2950000014629156",
         "Rounds": "138"
       },
       {
@@ -3536,7 +3557,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-23T23:59:49.015Z",
+    "pulledAt": "2026-12-24T08:24:33.217Z",
     "ok": true
   }
 }

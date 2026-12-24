@@ -103,8 +103,8 @@
         "playerName": "Joel Dahmen",
         "player_num": "34076",
         "Year": "2021",
-        "Rounds": "76",
-        "SG:TOT": "0.27",
+        "Rounds": "80",
+        "SG:TOT": "0.37",
         "SG:T2G": "0.38",
         "SG:OTT": "0.26",
         "SG:APP": "0.24",
@@ -3132,6 +3132,27 @@
         "SG:SG": "0.25"
       },
       {
+        "Date": "2021-08-08",
+        "position": "T7",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Joel Dahmen",
+        "player_num": "34076",
+        "Rounds": "4",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "2.21",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
+      },
+      {
         "Date": "2021-07-25",
         "position": "T67",
         "roundPosition": "T67",
@@ -5530,10 +5551,10 @@
       {
         "SG TOT 0+": "54.4",
         "SG TOT 1+": "40.1",
-        "SG TOT 2+": "23.9",
+        "SG TOT 2+": "24.0",
         "SG TOT 3+": "14.4",
-        "SG TOT 4+": "7.8",
-        "SG TOT 5+": "4.3",
+        "SG TOT 4+": "7.9",
+        "SG TOT 5+": "4.4",
         "Rounds": "860"
       }
     ],
@@ -5562,22 +5583,22 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "0.3953754961299213",
+        "StrokesGainedAverage": "0.42464567104163836",
         "Rounds": "264"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "0.37322709490489436",
+        "StrokesGainedAverage": "0.3803968289201813",
         "Rounds": "262"
       },
       {
         "Condition": "3",
-        "StrokesGainedAverage": "-0.08570551976241583",
+        "StrokesGainedAverage": "-0.08823170561752305",
         "Rounds": "172"
       },
       {
         "Condition": "4",
-        "StrokesGainedAverage": "-0.21311690075347176",
+        "StrokesGainedAverage": "-0.21600001769200447",
         "Rounds": "162"
       }
     ],
@@ -5589,7 +5610,7 @@
       },
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-0.13157894470516526",
+        "StrokesGainedAverage": "-0.09116379064026064",
         "Rounds": "232"
       },
       {
@@ -5626,7 +5647,7 @@
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "0.013621612829533784",
+        "StrokesGainedAverage": "0.06015872136349716",
         "Rounds": "193"
       },
       {
@@ -5658,7 +5679,7 @@
       },
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": "0.8156310706896689",
+        "StrokesGainedAverage": "0.8678504695819917",
         "Rounds": "115"
       },
       {
@@ -5713,7 +5734,7 @@
       },
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": "0.13311827032556456",
+        "StrokesGainedAverage": "0.1768947276041696",
         "Rounds": "198"
       },
       {
@@ -5724,7 +5745,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-24T00:00:08.186Z",
+    "pulledAt": "2026-12-24T08:25:09.346Z",
     "ok": true
   }
 }

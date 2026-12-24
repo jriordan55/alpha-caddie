@@ -103,8 +103,8 @@
         "playerName": "Akshay Bhatia",
         "player_num": "56630",
         "Year": "2021",
-        "Rounds": "16",
-        "SG:TOT": "-0.27",
+        "Rounds": "18",
+        "SG:TOT": "-0.30",
         "SG:T2G": "-0.26",
         "SG:OTT": "-0.28",
         "SG:APP": "-0.21",
@@ -2223,6 +2223,27 @@
         "SG:SG": "-2.09"
       },
       {
+        "Date": "2021-08-08",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Akshay Bhatia",
+        "player_num": "56630",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-0.50",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
+      },
+      {
         "Date": "2021-06-20",
         "position": "T57",
         "roundPosition": null,
@@ -2541,9 +2562,9 @@
     "floorCeiling": [
       {
         "SG TOT 0+": "57.7",
-        "SG TOT 1+": "42.8",
-        "SG TOT 2+": "29.3",
-        "SG TOT 3+": "19.1",
+        "SG TOT 1+": "42.6",
+        "SG TOT 2+": "29.1",
+        "SG TOT 3+": "19.0",
         "SG TOT 4+": "9.3",
         "SG TOT 5+": "5.3",
         "Rounds": "399"
@@ -2574,12 +2595,12 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "0.9458407132301183",
+        "StrokesGainedAverage": "0.9448245664764392",
         "Rounds": "121"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "0.6577678574914378",
+        "StrokesGainedAverage": "0.63584070784592",
         "Rounds": "120"
       },
       {
@@ -2596,7 +2617,7 @@
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "0.7843859676238999",
+        "StrokesGainedAverage": "0.7623275882757172",
         "Rounds": "116"
       },
       {
@@ -2633,7 +2654,7 @@
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "0.8235616380068129",
+        "StrokesGainedAverage": "0.7883999934047461",
         "Rounds": "75"
       },
       {
@@ -2665,7 +2686,7 @@
       },
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": "1.812647065257325",
+        "StrokesGainedAverage": "1.6844444486002128",
         "Rounds": "36"
       },
       {
@@ -2725,7 +2746,7 @@
       },
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": "0.7449333341171344",
+        "StrokesGainedAverage": "0.7127272725927752",
         "Rounds": "77"
       },
       {
@@ -2736,7 +2757,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-23T23:58:37.393Z",
+    "pulledAt": "2026-12-24T08:21:39.795Z",
     "ok": true
   }
 }

@@ -23,8 +23,8 @@
         "playerName": "Mark Anderson",
         "player_num": "33120",
         "Year": "2021",
-        "Rounds": "38",
-        "SG:TOT": "-0.29",
+        "Rounds": "42",
+        "SG:TOT": "-0.32",
         "SG:T2G": "-0.20",
         "SG:OTT": "-0.02",
         "SG:APP": "-0.39",
@@ -39,8 +39,8 @@
         "playerName": "Mark Anderson",
         "player_num": "33120",
         "Year": "2020",
-        "Rounds": "47",
-        "SG:TOT": "0.20",
+        "Rounds": "51",
+        "SG:TOT": "0.31",
         "SG:T2G": "0.09",
         "SG:OTT": "-0.09",
         "SG:APP": "0.25",
@@ -138,6 +138,27 @@
         "SG:ARG": "0.30",
         "SG:P": "-0.32",
         "SG:SG": "-0.02"
+      },
+      {
+        "Date": "2021-08-08",
+        "position": "T59",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Mark Anderson",
+        "player_num": "33120",
+        "Rounds": "4",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-0.54",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
       },
       {
         "Date": "2021-07-25",
@@ -537,6 +558,27 @@
         "SG:ARG": "-0.48",
         "SG:P": "-2.04",
         "SG:SG": "-2.51"
+      },
+      {
+        "Date": "2020-08-02",
+        "position": "T32",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Mark Anderson",
+        "player_num": "33120",
+        "Rounds": "4",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "1.66",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
       },
       {
         "Date": "2020-07-26",
@@ -1402,12 +1444,12 @@
     ],
     "floorCeiling": [
       {
-        "SG TOT 0+": "49.2",
-        "SG TOT 1+": "35.2",
-        "SG TOT 2+": "19.0",
-        "SG TOT 3+": "6.7",
-        "SG TOT 4+": "2.8",
-        "SG TOT 5+": "0.6",
+        "SG TOT 0+": "50.3",
+        "SG TOT 1+": "35.8",
+        "SG TOT 2+": "19.8",
+        "SG TOT 3+": "7.5",
+        "SG TOT 4+": "2.7",
+        "SG TOT 5+": "0.5",
         "Rounds": "191"
       }
     ],
@@ -1436,22 +1478,22 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "-0.2666128984081649",
+        "StrokesGainedAverage": "-0.14874999548192136",
         "Rounds": "66"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "-0.033225816404146534",
+        "StrokesGainedAverage": "0.021718739240895957",
         "Rounds": "66"
       },
       {
         "Condition": "3",
-        "StrokesGainedAverage": "0.2334482735344048",
+        "StrokesGainedAverage": "0.15193548161656625",
         "Rounds": "31"
       },
       {
         "Condition": "4",
-        "StrokesGainedAverage": "-0.7761538452827014",
+        "StrokesGainedAverage": "-0.8599999940821103",
         "Rounds": "28"
       }
     ],
@@ -1463,7 +1505,7 @@
       },
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-0.7322857013770512",
+        "StrokesGainedAverage": "-0.49139533694400345",
         "Rounds": "43"
       },
       {
@@ -1490,7 +1532,7 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-0.28156862948455064",
+        "StrokesGainedAverage": "-0.1401818194172599",
         "Rounds": "55"
       },
       {
@@ -1500,7 +1542,7 @@
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-0.25720930801228037",
+        "StrokesGainedAverage": "-0.28106383448268507",
         "Rounds": "49"
       },
       {
@@ -1527,7 +1569,7 @@
       },
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": "0.111111120113896",
+        "StrokesGainedAverage": "0.1931818269023841",
         "Rounds": "46"
       },
       {
@@ -1577,7 +1619,7 @@
       },
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": "-0.12300000190734864",
+        "StrokesGainedAverage": "-0.028448276478668738",
         "Rounds": "60"
       },
       {
@@ -1588,7 +1630,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-24T00:00:34.939Z",
+    "pulledAt": "2026-12-24T08:26:11.182Z",
     "ok": true
   }
 }

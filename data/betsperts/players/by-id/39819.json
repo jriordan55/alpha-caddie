@@ -18,17 +18,56 @@
     "College": "Texas Tech University 2011, Exercise Sports Sciences"
   },
   "stats": {
-    "sgSummary": [],
+    "sgSummary": [
+      {
+        "playerName": "Tyler Weworski",
+        "player_num": "39819",
+        "Year": "2020",
+        "Rounds": "2",
+        "SG:TOT": "-1.78",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "Dr Distance": null,
+        "Dr Accuracy %": null,
+        "Ball Speed": null
+      }
+    ],
     "sgGuest": [],
-    "sgByEvent": [],
+    "sgByEvent": [
+      {
+        "Date": "2020-08-02",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Tyler Weworski",
+        "player_num": "39819",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-1.78",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
+      }
+    ],
     "floorCeiling": [
       {
-        "SG TOT 0+": null,
-        "SG TOT 1+": null,
-        "SG TOT 2+": null,
-        "SG TOT 3+": null,
-        "SG TOT 4+": null,
-        "SG TOT 5+": null,
+        "SG TOT 0+": "0.0",
+        "SG TOT 1+": "0.0",
+        "SG TOT 2+": "0.0",
+        "SG TOT 3+": "0.0",
+        "SG TOT 4+": "0.0",
+        "SG TOT 5+": "0.0",
         "Rounds": "2"
       }
     ],
@@ -36,33 +75,33 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": null,
+        "StrokesGainedAverage": "-0.8199999928474426",
         "Rounds": "1"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": null,
+        "StrokesGainedAverage": "-2.7300000190734863",
         "Rounds": "1"
       }
     ],
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": null,
+        "StrokesGainedAverage": "-1.7750000059604645",
         "Rounds": "2"
       }
     ],
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": null,
+        "StrokesGainedAverage": "-1.7750000059604645",
         "Rounds": "2"
       }
     ],
     "byFieldStrength": [
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": null,
+        "StrokesGainedAverage": "-1.7750000059604645",
         "Rounds": "2"
       }
     ],
@@ -87,13 +126,13 @@
     "sgBySeasonHeld": [
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": null,
+        "StrokesGainedAverage": "-1.7750000059604645",
         "Rounds": "2"
       }
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-24T00:01:41.276Z",
+    "pulledAt": "2026-12-24T08:28:46.563Z",
     "ok": true
   }
 }

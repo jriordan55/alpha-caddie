@@ -23,8 +23,8 @@
         "playerName": "David Berganio, Jr.",
         "player_num": "7003",
         "Year": "2020",
-        "Rounds": "2",
-        "SG:TOT": "-5.99",
+        "Rounds": "4",
+        "SG:TOT": "-4.13",
         "SG:T2G": "-4.85",
         "SG:OTT": "-1.19",
         "SG:APP": "-3.28",
@@ -74,6 +74,27 @@
         "SG:ARG": "-0.38",
         "SG:P": "-1.13",
         "SG:SG": "-1.51"
+      },
+      {
+        "Date": "2020-08-02",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "David Berganio, Jr.",
+        "player_num": "7003",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-2.27",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
       },
       {
         "Date": "2018-07-15",
@@ -141,8 +162,8 @@
     ],
     "floorCeiling": [
       {
-        "SG TOT 0+": "28.6",
-        "SG TOT 1+": "14.3",
+        "SG TOT 0+": "22.2",
+        "SG TOT 1+": "11.1",
         "SG TOT 2+": "0.0",
         "SG TOT 3+": "0.0",
         "SG TOT 4+": "0.0",
@@ -169,12 +190,12 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "-3.170000046491623",
+        "StrokesGainedAverage": "-3.300000023841858",
         "Rounds": "7"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "-1.8600000540415447",
+        "StrokesGainedAverage": "-1.57750004529953",
         "Rounds": "6"
       }
     ],
@@ -186,7 +207,7 @@
       },
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-1.850000023841858",
+        "StrokesGainedAverage": "-2.0625",
         "Rounds": "6"
       },
       {
@@ -208,7 +229,7 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-1.850000023841858",
+        "StrokesGainedAverage": "-2.0625",
         "Rounds": "6"
       },
       {
@@ -230,7 +251,7 @@
       },
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": "-1.340000033378601",
+        "StrokesGainedAverage": "-1.9633333285649617",
         "Rounds": "7"
       },
       {
@@ -265,13 +286,13 @@
       },
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": "-4.43666676680247",
+        "StrokesGainedAverage": "-3.5720000505447387",
         "Rounds": "9"
       }
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-23T23:59:20.985Z",
+    "pulledAt": "2026-12-24T08:23:28.250Z",
     "ok": true
   }
 }

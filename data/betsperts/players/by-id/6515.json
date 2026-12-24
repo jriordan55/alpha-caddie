@@ -119,7 +119,7 @@
         "playerName": "Shaun Micheel",
         "player_num": "6515",
         "Year": "2020",
-        "Rounds": "2",
+        "Rounds": "4",
         "SG:TOT": "-3.28",
         "SG:T2G": "-2.30",
         "SG:OTT": "-1.31",
@@ -374,6 +374,27 @@
         "SG:ARG": "-0.65",
         "SG:P": "-0.98",
         "SG:SG": "-1.63"
+      },
+      {
+        "Date": "2020-08-02",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Shaun Micheel",
+        "player_num": "6515",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-3.28",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
       },
       {
         "Date": "2019-05-19",
@@ -693,10 +714,10 @@
     ],
     "floorCeiling": [
       {
-        "SG TOT 0+": "30.2",
-        "SG TOT 1+": "15.1",
-        "SG TOT 2+": "7.5",
-        "SG TOT 3+": "3.8",
+        "SG TOT 0+": "29.1",
+        "SG TOT 1+": "14.5",
+        "SG TOT 2+": "7.3",
+        "SG TOT 3+": "3.6",
         "SG TOT 4+": "0.0",
         "SG TOT 5+": "0.0",
         "Rounds": "57"
@@ -722,12 +743,12 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "-2.407272706654939",
+        "StrokesGainedAverage": "-2.338260849532874",
         "Rounds": "24"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "-1.5263636340810494",
+        "StrokesGainedAverage": "-1.7091304334285466",
         "Rounds": "24"
       },
       {
@@ -749,7 +770,7 @@
       },
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-0.8624999932944775",
+        "StrokesGainedAverage": "-1.2071428522467613",
         "Rounds": "14"
       },
       {
@@ -771,7 +792,7 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-3.009999915957451",
+        "StrokesGainedAverage": "-3.0983332792917886",
         "Rounds": "6"
       },
       {
@@ -803,7 +824,7 @@
       },
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": "-0.6888000005483628",
+        "StrokesGainedAverage": "-0.8803703713196295",
         "Rounds": "29"
       },
       {
@@ -843,13 +864,13 @@
       },
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": "-1.0396000026166439",
+        "StrokesGainedAverage": "-1.2051851880495195",
         "Rounds": "29"
       }
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-24T00:01:23.323Z",
+    "pulledAt": "2026-12-24T08:28:03.048Z",
     "ok": true
   }
 }

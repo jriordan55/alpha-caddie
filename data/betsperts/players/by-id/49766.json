@@ -87,8 +87,8 @@
         "playerName": "Hank Lebioda",
         "player_num": "49766",
         "Year": "2020",
-        "Rounds": "53",
-        "SG:TOT": "-0.21",
+        "Rounds": "55",
+        "SG:TOT": "-0.28",
         "SG:T2G": "0.06",
         "SG:OTT": "-0.10",
         "SG:APP": "-0.09",
@@ -2270,6 +2270,27 @@
         "SG:SG": "-0.24"
       },
       {
+        "Date": "2020-08-02",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Hank Lebioda",
+        "player_num": "49766",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-2.28",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
+      },
+      {
         "Date": "2020-07-26",
         "position": "T26",
         "roundPosition": "T26",
@@ -3092,8 +3113,8 @@
     "floorCeiling": [
       {
         "SG TOT 0+": "50.5",
-        "SG TOT 1+": "33.8",
-        "SG TOT 2+": "19.5",
+        "SG TOT 1+": "33.6",
+        "SG TOT 2+": "19.4",
         "SG TOT 3+": "11.4",
         "SG TOT 4+": "4.5",
         "SG TOT 5+": "2.1",
@@ -3125,12 +3146,12 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "-0.03049999414277928",
+        "StrokesGainedAverage": "-0.029007086332174057",
         "Rounds": "148"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "-0.09464285851323179",
+        "StrokesGainedAverage": "-0.12751773199238253",
         "Rounds": "148"
       },
       {
@@ -3147,7 +3168,7 @@
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-0.643260856665185",
+        "StrokesGainedAverage": "-0.6779787109055101",
         "Rounds": "96"
       },
       {
@@ -3174,7 +3195,7 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "0.15833333675183503",
+        "StrokesGainedAverage": "0.11153846477659848",
         "Rounds": "104"
       },
       {
@@ -3216,7 +3237,7 @@
       },
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": "-0.16936708439754533",
+        "StrokesGainedAverage": "-0.22135802073243224",
         "Rounds": "83"
       },
       {
@@ -3271,7 +3292,7 @@
       },
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": "0.03923810535953159",
+        "StrokesGainedAverage": "-0.004018681767944978",
         "Rounds": "109"
       },
       {
@@ -3282,7 +3303,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-23T23:59:44.147Z",
+    "pulledAt": "2026-12-24T08:24:21.977Z",
     "ok": true
   }
 }

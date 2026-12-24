@@ -39,8 +39,8 @@
         "playerName": "Charlie Beljan",
         "player_num": "32334",
         "Year": "2021",
-        "Rounds": "10",
-        "SG:TOT": "-0.07",
+        "Rounds": "12",
+        "SG:TOT": "-0.47",
         "SG:T2G": "0.15",
         "SG:OTT": "0.83",
         "SG:APP": "0.39",
@@ -55,8 +55,8 @@
         "playerName": "Charlie Beljan",
         "player_num": "32334",
         "Year": "2020",
-        "Rounds": "1",
-        "SG:TOT": "-1.75",
+        "Rounds": "3",
+        "SG:TOT": "-1.43",
         "SG:T2G": null,
         "SG:OTT": null,
         "SG:APP": null,
@@ -172,6 +172,27 @@
         "SG:SG": null
       },
       {
+        "Date": "2021-08-08",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Charlie Beljan",
+        "player_num": "32334",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-2.50",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
+      },
+      {
         "Date": "2021-07-18",
         "position": "CUT",
         "roundPosition": "T95",
@@ -247,6 +268,27 @@
         "Course": "Grand Reserve GC",
         "ShotLink": "0",
         "SG:TOT": "0.81",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
+      },
+      {
+        "Date": "2020-08-02",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Charlie Beljan",
+        "player_num": "32334",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-1.27",
         "SG:T2G": null,
         "SG:OTT": null,
         "SG:APP": null,
@@ -1455,11 +1497,11 @@
     ],
     "floorCeiling": [
       {
-        "SG TOT 0+": "30.7",
-        "SG TOT 1+": "22.1",
-        "SG TOT 2+": "12.9",
-        "SG TOT 3+": "6.7",
-        "SG TOT 4+": "4.3",
+        "SG TOT 0+": "31.1",
+        "SG TOT 1+": "22.2",
+        "SG TOT 2+": "13.2",
+        "SG TOT 3+": "6.6",
+        "SG TOT 4+": "4.2",
         "SG TOT 5+": "1.8",
         "Rounds": "183"
       }
@@ -1489,12 +1531,12 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "-1.7625757429861661",
+        "StrokesGainedAverage": "-1.6664705733385157",
         "Rounds": "73"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "-1.4755000118166208",
+        "StrokesGainedAverage": "-1.5980645306408405",
         "Rounds": "67"
       },
       {
@@ -1516,7 +1558,7 @@
       },
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-1.9224590089355336",
+        "StrokesGainedAverage": "-1.9201538413189925",
         "Rounds": "67"
       },
       {
@@ -1543,7 +1585,7 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-1.8733333026369412",
+        "StrokesGainedAverage": "-1.8493999695777894",
         "Rounds": "54"
       },
       {
@@ -1553,7 +1595,7 @@
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-1.8105555720006425",
+        "StrokesGainedAverage": "-1.846578967904574",
         "Rounds": "44"
       },
       {
@@ -1585,7 +1627,7 @@
       },
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": "-0.8061764731126673",
+        "StrokesGainedAverage": "-0.9197368480657276",
         "Rounds": "48"
       },
       {
@@ -1635,7 +1677,7 @@
       },
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": "-1.4584848203442313",
+        "StrokesGainedAverage": "-1.5045945732980162",
         "Rounds": "47"
       },
       {
@@ -1646,7 +1688,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-23T23:59:07.718Z",
+    "pulledAt": "2026-12-24T08:22:54.457Z",
     "ok": true
   }
 }

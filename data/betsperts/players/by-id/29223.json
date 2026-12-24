@@ -23,8 +23,8 @@
         "playerName": "Sam Saunders",
         "player_num": "29223",
         "Year": "2021",
-        "Rounds": "2",
-        "SG:TOT": "-6.35",
+        "Rounds": "4",
+        "SG:TOT": "-4.17",
         "SG:T2G": "-4.15",
         "SG:OTT": "0.41",
         "SG:APP": "-2.76",
@@ -39,8 +39,8 @@
         "playerName": "Sam Saunders",
         "player_num": "29223",
         "Year": "2020",
-        "Rounds": "12",
-        "SG:TOT": "-3.36",
+        "Rounds": "14",
+        "SG:TOT": "-3.14",
         "SG:T2G": "-2.70",
         "SG:OTT": "-1.42",
         "SG:APP": "-0.95",
@@ -154,6 +154,48 @@
         "SG:ARG": "-1.80",
         "SG:P": "-2.19",
         "SG:SG": "-3.99"
+      },
+      {
+        "Date": "2021-08-08",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Sam Saunders",
+        "player_num": "29223",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-1.99",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
+      },
+      {
+        "Date": "2020-08-02",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Sam Saunders",
+        "player_num": "29223",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-1.78",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
       },
       {
         "Date": "2020-03-08",
@@ -2678,11 +2720,11 @@
     ],
     "floorCeiling": [
       {
-        "SG TOT 0+": "47.6",
-        "SG TOT 1+": "33.3",
-        "SG TOT 2+": "23.5",
-        "SG TOT 3+": "12.4",
-        "SG TOT 4+": "5.6",
+        "SG TOT 0+": "47.4",
+        "SG TOT 1+": "33.0",
+        "SG TOT 2+": "23.3",
+        "SG TOT 3+": "12.3",
+        "SG TOT 4+": "5.5",
         "SG TOT 5+": "2.6",
         "Rounds": "414"
       }
@@ -2712,12 +2754,12 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "-0.055158739998227076",
+        "StrokesGainedAverage": "-0.062031259294599295",
         "Rounds": "140"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "-0.3821138207747684",
+        "StrokesGainedAverage": "-0.4283999992609024",
         "Rounds": "136"
       },
       {
@@ -2739,7 +2781,7 @@
       },
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-0.3128695670515299",
+        "StrokesGainedAverage": "-0.3657142866653304",
         "Rounds": "123"
       },
       {
@@ -2766,7 +2808,7 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-0.49161289902704375",
+        "StrokesGainedAverage": "-0.5186315749624842",
         "Rounds": "103"
       },
       {
@@ -2776,7 +2818,7 @@
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-0.14000001572763798",
+        "StrokesGainedAverage": "-0.1774747617768519",
         "Rounds": "109"
       },
       {
@@ -2808,7 +2850,7 @@
       },
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": "0.33228070756191747",
+        "StrokesGainedAverage": "0.18688525293083463",
         "Rounds": "79"
       },
       {
@@ -2863,7 +2905,7 @@
       },
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": "0.14867923245325965",
+        "StrokesGainedAverage": "0.07472726125270128",
         "Rounds": "128"
       },
       {
@@ -2874,7 +2916,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-24T00:01:17.845Z",
+    "pulledAt": "2026-12-24T08:27:49.232Z",
     "ok": true
   }
 }

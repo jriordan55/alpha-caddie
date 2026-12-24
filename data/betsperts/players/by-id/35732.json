@@ -23,8 +23,8 @@
         "playerName": "Wes Roach",
         "player_num": "35732",
         "Year": "2021",
-        "Rounds": "32",
-        "SG:TOT": "-0.10",
+        "Rounds": "34",
+        "SG:TOT": "-0.09",
         "SG:T2G": "-0.39",
         "SG:OTT": "0.04",
         "SG:APP": "-0.05",
@@ -39,8 +39,8 @@
         "playerName": "Wes Roach",
         "player_num": "35732",
         "Year": "2020",
-        "Rounds": "26",
-        "SG:TOT": "-0.56",
+        "Rounds": "28",
+        "SG:TOT": "-0.65",
         "SG:T2G": "-0.90",
         "SG:OTT": "-0.48",
         "SG:APP": "-0.28",
@@ -138,6 +138,27 @@
         "SG:ARG": "-0.55",
         "SG:P": "-1.89",
         "SG:SG": "-2.45"
+      },
+      {
+        "Date": "2021-08-08",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Wes Roach",
+        "player_num": "35732",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "0.00",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
       },
       {
         "Date": "2021-07-25",
@@ -369,6 +390,27 @@
         "SG:ARG": "0.53",
         "SG:P": "-0.59",
         "SG:SG": "-0.06"
+      },
+      {
+        "Date": "2020-08-02",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Wes Roach",
+        "player_num": "35732",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-1.78",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
       },
       {
         "Date": "2020-07-26",
@@ -1466,11 +1508,11 @@
     "floorCeiling": [
       {
         "SG TOT 0+": "49.5",
-        "SG TOT 1+": "33.5",
-        "SG TOT 2+": "20.5",
-        "SG TOT 3+": "9.5",
-        "SG TOT 4+": "4.0",
-        "SG TOT 5+": "3.0",
+        "SG TOT 1+": "33.8",
+        "SG TOT 2+": "20.6",
+        "SG TOT 3+": "9.8",
+        "SG TOT 4+": "3.9",
+        "SG TOT 5+": "2.9",
         "Rounds": "216"
       }
     ],
@@ -1499,12 +1541,12 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "0.15569232281010884",
+        "StrokesGainedAverage": "0.22582090826732898",
         "Rounds": "71"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "-0.06234375064377673",
+        "StrokesGainedAverage": "-0.1899999999017878",
         "Rounds": "70"
       },
       {
@@ -1526,7 +1568,7 @@
       },
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-0.07515150127988873",
+        "StrokesGainedAverage": "-0.162702692521585",
         "Rounds": "41"
       },
       {
@@ -1553,7 +1595,7 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-0.031333323857850495",
+        "StrokesGainedAverage": "-0.10553190734316693",
         "Rounds": "51"
       },
       {
@@ -1563,7 +1605,7 @@
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-0.5308928505317974",
+        "StrokesGainedAverage": "-0.5124137868847827",
         "Rounds": "62"
       },
       {
@@ -1590,7 +1632,7 @@
       },
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": "-0.12573770714587854",
+        "StrokesGainedAverage": "-0.17246154179939857",
         "Rounds": "73"
       },
       {
@@ -1640,7 +1682,7 @@
       },
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": "-0.41960000317543744",
+        "StrokesGainedAverage": "-0.45407407851544795",
         "Rounds": "62"
       },
       {
@@ -1651,7 +1693,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-24T00:01:43.753Z",
+    "pulledAt": "2026-12-24T08:28:52.629Z",
     "ok": true
   }
 }

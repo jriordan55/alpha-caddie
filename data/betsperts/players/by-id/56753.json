@@ -18,17 +18,56 @@
     "College": "William Jessup University 2017, Mathematics"
   },
   "stats": {
-    "sgSummary": [],
+    "sgSummary": [
+      {
+        "playerName": "John Greco",
+        "player_num": "56753",
+        "Year": "2021",
+        "Rounds": "2",
+        "SG:TOT": "-3.00",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "Dr Distance": null,
+        "Dr Accuracy %": null,
+        "Ball Speed": null
+      }
+    ],
     "sgGuest": [],
-    "sgByEvent": [],
+    "sgByEvent": [
+      {
+        "Date": "2021-08-08",
+        "position": "CUT",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "John Greco",
+        "player_num": "56753",
+        "Rounds": "2",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "-3.00",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
+      }
+    ],
     "floorCeiling": [
       {
-        "SG TOT 0+": null,
-        "SG TOT 1+": null,
-        "SG TOT 2+": null,
-        "SG TOT 3+": null,
-        "SG TOT 4+": null,
-        "SG TOT 5+": null,
+        "SG TOT 0+": "0.0",
+        "SG TOT 1+": "0.0",
+        "SG TOT 2+": "0.0",
+        "SG TOT 3+": "0.0",
+        "SG TOT 4+": "0.0",
+        "SG TOT 5+": "0.0",
         "Rounds": "2"
       }
     ],
@@ -36,33 +75,33 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": null,
+        "StrokesGainedAverage": "-3.1700000762939453",
         "Rounds": "1"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": null,
+        "StrokesGainedAverage": "-2.819999933242798",
         "Rounds": "1"
       }
     ],
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": null,
+        "StrokesGainedAverage": "-2.9950000047683716",
         "Rounds": "2"
       }
     ],
     "byScoringCondition": [
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": null,
+        "StrokesGainedAverage": "-2.9950000047683716",
         "Rounds": "2"
       }
     ],
     "byFieldStrength": [
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": null,
+        "StrokesGainedAverage": "-2.9950000047683716",
         "Rounds": "2"
       }
     ],
@@ -87,13 +126,13 @@
     "sgBySeasonHeld": [
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": null,
+        "StrokesGainedAverage": "-2.9950000047683716",
         "Rounds": "2"
       }
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-24T00:00:10.039Z",
+    "pulledAt": "2026-12-24T08:25:13.234Z",
     "ok": true
   }
 }

@@ -119,8 +119,8 @@
         "playerName": "Seamus Power",
         "player_num": "28252",
         "Year": "2020",
-        "Rounds": "26",
-        "SG:TOT": "0.39",
+        "Rounds": "30",
+        "SG:TOT": "0.66",
         "SG:T2G": "0.09",
         "SG:OTT": "0.33",
         "SG:APP": "-0.74",
@@ -3216,6 +3216,27 @@
         "SG:SG": "0.97"
       },
       {
+        "Date": "2020-08-02",
+        "position": "T9",
+        "roundPosition": null,
+        "TournamentName": "Barracuda Championship",
+        "is_major": null,
+        "playerName": "Seamus Power",
+        "player_num": "28252",
+        "Rounds": "4",
+        "CourseID": "890",
+        "Course": "Tahoe Mountain Club (Old Greenwood)",
+        "ShotLink": "0",
+        "SG:TOT": "2.41",
+        "SG:T2G": null,
+        "SG:OTT": null,
+        "SG:APP": null,
+        "SG:BS": null,
+        "SG:ARG": null,
+        "SG:P": null,
+        "SG:SG": null
+      },
+      {
         "Date": "2020-07-26",
         "position": "CUT",
         "roundPosition": "T129",
@@ -4961,12 +4982,12 @@
     ],
     "floorCeiling": [
       {
-        "SG TOT 0+": "57.0",
-        "SG TOT 1+": "42.3",
-        "SG TOT 2+": "28.9",
-        "SG TOT 3+": "16.2",
-        "SG TOT 4+": "7.6",
-        "SG TOT 5+": "2.9",
+        "SG TOT 0+": "57.1",
+        "SG TOT 1+": "42.5",
+        "SG TOT 2+": "29.0",
+        "SG TOT 3+": "16.4",
+        "SG TOT 4+": "7.7",
+        "SG TOT 5+": "3.0",
         "Rounds": "772"
       }
     ],
@@ -4995,22 +5016,22 @@
     "byRound": [
       {
         "Condition": "1",
-        "StrokesGainedAverage": "0.5713274326933696",
+        "StrokesGainedAverage": "0.5916299542600888",
         "Rounds": "237"
       },
       {
         "Condition": "2",
-        "StrokesGainedAverage": "0.2577027045861558",
+        "StrokesGainedAverage": "0.26224215425584346",
         "Rounds": "233"
       },
       {
         "Condition": "3",
-        "StrokesGainedAverage": "0.1679452046981617",
+        "StrokesGainedAverage": "0.19020408124593244",
         "Rounds": "155"
       },
       {
         "Condition": "4",
-        "StrokesGainedAverage": "0.22410073053600976",
+        "StrokesGainedAverage": "0.2207857253562127",
         "Rounds": "147"
       }
     ],
@@ -5022,7 +5043,7 @@
       },
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "0.16582959455191554",
+        "StrokesGainedAverage": "0.2054184998102519",
         "Rounds": "231"
       },
       {
@@ -5049,7 +5070,7 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "0.05778443521100604",
+        "StrokesGainedAverage": "0.11286550030460832",
         "Rounds": "175"
       },
       {
@@ -5091,7 +5112,7 @@
       },
       {
         "FieldStrength": "Very Weak",
-        "StrokesGainedAverage": "1.148907576069361",
+        "StrokesGainedAverage": "1.190000011578081",
         "Rounds": "135"
       },
       {
@@ -5146,7 +5167,7 @@
       },
       {
         "SeasonHeld": "Summer",
-        "StrokesGainedAverage": "0.5270833368634894",
+        "StrokesGainedAverage": "0.5709302352611408",
         "Rounds": "184"
       },
       {
@@ -5157,7 +5178,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-24T00:01:21.652Z",
+    "pulledAt": "2026-12-24T08:27:58.059Z",
     "ok": true
   }
 }
