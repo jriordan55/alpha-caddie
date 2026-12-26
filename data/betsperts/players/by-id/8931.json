@@ -339,45 +339,50 @@
       },
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-0.3287499975413084",
-        "Rounds": "8"
+        "StrokesGainedAverage": "-1.1740000039339065",
+        "Rounds": "5"
       },
       {
-        "CourseLength": "Long",
+        "CourseLength": "Short",
+        "StrokesGainedAverage": "-0.6988889053463936",
+        "Rounds": "9"
+      },
+      {
+        "CourseLength": "Very Long",
         "StrokesGainedAverage": "0.3149999976158142",
         "Rounds": "4"
       },
       {
-        "CourseLength": "Short",
-        "StrokesGainedAverage": "-1.045555565920141",
-        "Rounds": "9"
-      },
-      {
         "CourseLength": "Very Short",
-        "StrokesGainedAverage": "-0.4942856856754848",
-        "Rounds": "7"
+        "StrokesGainedAverage": "-0.3339999705553055",
+        "Rounds": "10"
       }
     ],
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-2.2740000009536745",
-        "Rounds": "7"
+        "StrokesGainedAverage": "-1.1012499928474426",
+        "Rounds": "10"
       },
       {
         "Condition": "Difficult",
-        "StrokesGainedAverage": "0.26499999811251956",
-        "Rounds": "6"
+        "StrokesGainedAverage": "1.4850000031292439",
+        "Rounds": "4"
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "0.4475000128149986",
-        "Rounds": "6"
+        "StrokesGainedAverage": "-1.2674999916926026",
+        "Rounds": "10"
+      },
+      {
+        "Condition": "Very Difficult",
+        "StrokesGainedAverage": "1.0099999904632568",
+        "Rounds": "1"
       },
       {
         "Condition": "Very Easy",
-        "StrokesGainedAverage": "-0.48076922446489334",
-        "Rounds": "13"
+        "StrokesGainedAverage": "-0.3200000013623919",
+        "Rounds": "7"
       }
     ],
     "byFieldStrength": [
@@ -444,7 +449,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-25T23:38:19.996Z",
+    "pulledAt": "2026-12-26T08:14:09.543Z",
     "ok": true
   }
 }

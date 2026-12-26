@@ -350,18 +350,23 @@
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-0.4399999976158142",
-        "Rounds": "2"
-      },
-      {
-        "CourseLength": "Long",
-        "StrokesGainedAverage": "-4.191666603088379",
+        "StrokesGainedAverage": "-2.501666635274887",
         "Rounds": "6"
       },
       {
+        "CourseLength": "Long",
+        "StrokesGainedAverage": "-4.424999952316284",
+        "Rounds": "4"
+      },
+      {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "-3.4899999678134916",
-        "Rounds": "10"
+        "StrokesGainedAverage": "-3.4616666436195374",
+        "Rounds": "6"
+      },
+      {
+        "CourseLength": "Very Long",
+        "StrokesGainedAverage": "-3.7249999046325684",
+        "Rounds": "2"
       },
       {
         "CourseLength": "Very Short",
@@ -372,23 +377,28 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-4.277999913692474",
-        "Rounds": "5"
+        "StrokesGainedAverage": "-2.5544443991449146",
+        "Rounds": "9"
       },
       {
         "Condition": "Difficult",
-        "StrokesGainedAverage": "-3.316666622956594",
-        "Rounds": "6"
+        "StrokesGainedAverage": "-2.98199999332428",
+        "Rounds": "5"
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-3.1312499940395355",
-        "Rounds": "8"
+        "StrokesGainedAverage": "-3.8416666984558105",
+        "Rounds": "6"
+      },
+      {
+        "Condition": "Very Difficult",
+        "StrokesGainedAverage": "-4.989999771118164",
+        "Rounds": "1"
       },
       {
         "Condition": "Very Easy",
-        "StrokesGainedAverage": "-1.887999987602234",
-        "Rounds": "5"
+        "StrokesGainedAverage": "-3.2799998919169107",
+        "Rounds": "3"
       }
     ],
     "byFieldStrength": [
@@ -450,7 +460,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-25T23:39:55.362Z",
+    "pulledAt": "2026-12-26T08:15:58.727Z",
     "ok": true
   }
 }

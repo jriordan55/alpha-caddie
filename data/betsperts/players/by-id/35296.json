@@ -1820,23 +1820,23 @@
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-0.3172093158544496",
-        "Rounds": "86"
+        "StrokesGainedAverage": "-0.3312621460956277",
+        "Rounds": "103"
       },
       {
         "CourseLength": "Long",
-        "StrokesGainedAverage": "0.3852941209779066",
-        "Rounds": "34"
+        "StrokesGainedAverage": "0.6243333339691162",
+        "Rounds": "30"
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "-0.011805558991101053",
-        "Rounds": "72"
+        "StrokesGainedAverage": "0.06421052128599401",
+        "Rounds": "57"
       },
       {
         "CourseLength": "Very Long",
-        "StrokesGainedAverage": "-0.760869556956965",
-        "Rounds": "23"
+        "StrokesGainedAverage": "-0.831999991685152",
+        "Rounds": "25"
       },
       {
         "CourseLength": "Very Short",
@@ -1847,18 +1847,18 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-1.3711864478507285",
-        "Rounds": "59"
+        "StrokesGainedAverage": "-1.286896558671162",
+        "Rounds": "58"
       },
       {
         "Condition": "Difficult",
-        "StrokesGainedAverage": "-0.0671929850390083",
-        "Rounds": "57"
+        "StrokesGainedAverage": "-0.30870370704818656",
+        "Rounds": "54"
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-0.030454561664638193",
-        "Rounds": "44"
+        "StrokesGainedAverage": "-0.0382222386284007",
+        "Rounds": "45"
       },
       {
         "Condition": "Very Difficult",
@@ -1867,8 +1867,8 @@
       },
       {
         "Condition": "Very Easy",
-        "StrokesGainedAverage": "0.04763158440197769",
-        "Rounds": "38"
+        "StrokesGainedAverage": "0.21390244501029573",
+        "Rounds": "41"
       }
     ],
     "byFieldStrength": [
@@ -1950,7 +1950,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-25T23:38:23.435Z",
+    "pulledAt": "2026-12-26T08:14:13.716Z",
     "ok": true
   }
 }

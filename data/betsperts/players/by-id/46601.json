@@ -3631,35 +3631,35 @@
       },
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-0.1478321748701009",
-        "Rounds": "143"
+        "StrokesGainedAverage": "0.05708608105285278",
+        "Rounds": "151"
       },
       {
         "CourseLength": "Long",
-        "StrokesGainedAverage": "0.3624138145482746",
-        "Rounds": "58"
+        "StrokesGainedAverage": "0.4433898513473697",
+        "Rounds": "59"
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "-0.2430657065425911",
-        "Rounds": "137"
+        "StrokesGainedAverage": "-0.5031579029011098",
+        "Rounds": "133"
       },
       {
         "CourseLength": "Very Long",
-        "StrokesGainedAverage": "0.056052646207574164",
-        "Rounds": "38"
+        "StrokesGainedAverage": "-0.2588371919944536",
+        "Rounds": "43"
       },
       {
         "CourseLength": "Very Short",
-        "StrokesGainedAverage": "-0.14380952453329449",
-        "Rounds": "105"
+        "StrokesGainedAverage": "-0.03284210743088471",
+        "Rounds": "95"
       }
     ],
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-0.15335879139317812",
-        "Rounds": "133"
+        "StrokesGainedAverage": "-0.1331579073479301",
+        "Rounds": "135"
       },
       {
         "Condition": "Difficult",
@@ -3668,7 +3668,7 @@
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-0.16906542950701492",
+        "StrokesGainedAverage": "-0.24897196833218369",
         "Rounds": "111"
       },
       {
@@ -3678,8 +3678,8 @@
       },
       {
         "Condition": "Very Easy",
-        "StrokesGainedAverage": "-0.06233576130475441",
-        "Rounds": "137"
+        "StrokesGainedAverage": "-0.017555552886592017",
+        "Rounds": "135"
       }
     ],
     "byFieldStrength": [
@@ -3766,7 +3766,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-25T23:40:22.544Z",
+    "pulledAt": "2026-12-26T08:16:28.170Z",
     "ok": true
   }
 }

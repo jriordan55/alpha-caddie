@@ -376,40 +376,50 @@
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-2.185999965853989",
-        "Rounds": "10"
-      },
-      {
-        "CourseLength": "Long",
-        "StrokesGainedAverage": "-0.6449999930337071",
-        "Rounds": "4"
-      },
-      {
-        "CourseLength": "Short",
-        "StrokesGainedAverage": "0.21999998721811506",
+        "StrokesGainedAverage": "-1.091666661306388",
         "Rounds": "18"
       },
       {
+        "CourseLength": "Long",
+        "StrokesGainedAverage": "0.059999996423721315",
+        "Rounds": "5"
+      },
+      {
+        "CourseLength": "Short",
+        "StrokesGainedAverage": "-0.15444443788793352",
+        "Rounds": "9"
+      },
+      {
         "CourseLength": "Very Long",
-        "StrokesGainedAverage": "-0.5600000202655793",
+        "StrokesGainedAverage": "-0.5340000201016665",
         "Rounds": "10"
       }
     ],
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-3.023749964311719",
-        "Rounds": "8"
+        "StrokesGainedAverage": "-2.5539999678730965",
+        "Rounds": "10"
       },
       {
         "Condition": "Difficult",
-        "StrokesGainedAverage": "-0.07083334525426228",
+        "StrokesGainedAverage": "0.21250000099341074",
         "Rounds": "12"
       },
       {
+        "Condition": "Easy",
+        "StrokesGainedAverage": "4.869999885559082",
+        "Rounds": "1"
+      },
+      {
         "Condition": "Very Difficult",
-        "StrokesGainedAverage": "-0.047272736629979176",
-        "Rounds": "22"
+        "StrokesGainedAverage": "-0.3205882454400553",
+        "Rounds": "17"
+      },
+      {
+        "Condition": "Very Easy",
+        "StrokesGainedAverage": "-1.2550000548362732",
+        "Rounds": "2"
       }
     ],
     "byFieldStrength": [
@@ -476,7 +486,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-25T23:38:55.890Z",
+    "pulledAt": "2026-12-26T08:14:50.470Z",
     "ok": true
   }
 }

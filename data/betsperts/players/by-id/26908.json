@@ -665,45 +665,50 @@
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-1.5851999878883363",
-        "Rounds": "25"
+        "StrokesGainedAverage": "-1.52689652812892",
+        "Rounds": "29"
       },
       {
         "CourseLength": "Long",
-        "StrokesGainedAverage": "-0.6028571426868439",
-        "Rounds": "14"
+        "StrokesGainedAverage": "-0.31000000569555497",
+        "Rounds": "18"
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "-1.0872727070342412",
-        "Rounds": "22"
+        "StrokesGainedAverage": "-1.0062499912455678",
+        "Rounds": "16"
       },
       {
         "CourseLength": "Very Long",
-        "StrokesGainedAverage": "0.32375000417232513",
-        "Rounds": "8"
+        "StrokesGainedAverage": "-0.5733333230018616",
+        "Rounds": "6"
       }
     ],
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-1.2036842052873813",
-        "Rounds": "19"
+        "StrokesGainedAverage": "-1.212857139252481",
+        "Rounds": "21"
       },
       {
         "Condition": "Difficult",
-        "StrokesGainedAverage": "-0.8555555476082696",
-        "Rounds": "18"
+        "StrokesGainedAverage": "-0.8205882170621086",
+        "Rounds": "17"
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-3.2839999914169313",
-        "Rounds": "5"
+        "StrokesGainedAverage": "-2.7566667000452676",
+        "Rounds": "3"
       },
       {
         "Condition": "Very Difficult",
-        "StrokesGainedAverage": "-0.5448147963594507",
+        "StrokesGainedAverage": "-0.6314814686775208",
         "Rounds": "27"
+      },
+      {
+        "Condition": "Very Easy",
+        "StrokesGainedAverage": "-4.659999847412109",
+        "Rounds": "1"
       }
     ],
     "byFieldStrength": [
@@ -775,7 +780,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-25T23:40:31.307Z",
+    "pulledAt": "2026-12-26T08:16:37.888Z",
     "ok": true
   }
 }

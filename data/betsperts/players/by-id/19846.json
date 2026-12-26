@@ -3910,18 +3910,18 @@
       },
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-0.4534965058254612",
-        "Rounds": "143"
+        "StrokesGainedAverage": "-0.33649006656167524",
+        "Rounds": "151"
       },
       {
         "CourseLength": "Long",
-        "StrokesGainedAverage": "0.03127659215254987",
-        "Rounds": "47"
+        "StrokesGainedAverage": "-0.22031745982785073",
+        "Rounds": "63"
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "-0.430658680548568",
-        "Rounds": "167"
+        "StrokesGainedAverage": "-0.395674159561985",
+        "Rounds": "178"
       },
       {
         "CourseLength": "Very Long",
@@ -3930,34 +3930,34 @@
       },
       {
         "CourseLength": "Very Short",
-        "StrokesGainedAverage": "0.1193081778972029",
-        "Rounds": "159"
+        "StrokesGainedAverage": "0.15153226253366278",
+        "Rounds": "124"
       }
     ],
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "0.1004225323370225",
-        "Rounds": "142"
+        "StrokesGainedAverage": "0.06452702438911877",
+        "Rounds": "148"
       },
       {
         "Condition": "Difficult",
-        "StrokesGainedAverage": "-0.35118811940866534",
-        "Rounds": "101"
+        "StrokesGainedAverage": "-0.3880808073274716",
+        "Rounds": "99"
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-0.20365217708699082",
-        "Rounds": "119"
+        "StrokesGainedAverage": "-0.23214286291373096",
+        "Rounds": "116"
       },
       {
         "Condition": "Very Difficult",
-        "StrokesGainedAverage": "-1.1879999943077564",
-        "Rounds": "40"
+        "StrokesGainedAverage": "-1.1166666600948725",
+        "Rounds": "39"
       },
       {
         "Condition": "Very Easy",
-        "StrokesGainedAverage": "-0.27976377507833045",
+        "StrokesGainedAverage": "-0.23039369554970207",
         "Rounds": "127"
       }
     ],
@@ -4045,7 +4045,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-25T23:37:34.920Z",
+    "pulledAt": "2026-12-26T08:13:18.921Z",
     "ok": true
   }
 }

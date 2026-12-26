@@ -376,45 +376,50 @@
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-1.078000020980835",
-        "Rounds": "5"
+        "StrokesGainedAverage": "-1.183636380698193",
+        "Rounds": "22"
       },
       {
         "CourseLength": "Long",
-        "StrokesGainedAverage": "0.878333345366021",
-        "Rounds": "12"
+        "StrokesGainedAverage": "1.1080000162124635",
+        "Rounds": "5"
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "-2.330000029160426",
-        "Rounds": "13"
+        "StrokesGainedAverage": "-0.7674999982118607",
+        "Rounds": "4"
       },
       {
         "CourseLength": "Very Long",
-        "StrokesGainedAverage": "1.1824999786913395",
-        "Rounds": "8"
+        "StrokesGainedAverage": "1.1271428252969469",
+        "Rounds": "7"
       }
     ],
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "0.6874999403953552",
+        "StrokesGainedAverage": "-0.4075000286102295",
         "Rounds": "4"
       },
       {
         "Condition": "Difficult",
-        "StrokesGainedAverage": "-2.111000018939376",
-        "Rounds": "10"
+        "StrokesGainedAverage": "0.31066667462388675",
+        "Rounds": "15"
+      },
+      {
+        "Condition": "Easy",
+        "StrokesGainedAverage": "-0.5400000413258871",
+        "Rounds": "3"
       },
       {
         "Condition": "Very Difficult",
-        "StrokesGainedAverage": "0.2813636376099153",
-        "Rounds": "22"
+        "StrokesGainedAverage": "0.3424999912579854",
+        "Rounds": "12"
       },
       {
         "Condition": "Very Easy",
-        "StrokesGainedAverage": "-1.7550000548362732",
-        "Rounds": "2"
+        "StrokesGainedAverage": "-5.300000071525574",
+        "Rounds": "4"
       }
     ],
     "byFieldStrength": [
@@ -481,7 +486,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-25T23:39:11.381Z",
+    "pulledAt": "2026-12-26T08:15:09.443Z",
     "ok": true
   }
 }

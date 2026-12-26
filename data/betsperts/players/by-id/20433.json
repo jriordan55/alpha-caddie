@@ -476,40 +476,45 @@
       },
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "0.4737499989569187",
-        "Rounds": "8"
+        "StrokesGainedAverage": "-0.6355555554231008",
+        "Rounds": "9"
       },
       {
         "CourseLength": "Long",
-        "StrokesGainedAverage": "-1.0723077253653452",
-        "Rounds": "13"
+        "StrokesGainedAverage": "-0.6945454762740568",
+        "Rounds": "11"
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "-2.5146153454597178",
-        "Rounds": "13"
+        "StrokesGainedAverage": "-1.6969999581575395",
+        "Rounds": "10"
+      },
+      {
+        "CourseLength": "Very Long",
+        "StrokesGainedAverage": "-3.1500000953674316",
+        "Rounds": "2"
       },
       {
         "CourseLength": "Very Short",
-        "StrokesGainedAverage": "2.869999885559082",
-        "Rounds": "1"
+        "StrokesGainedAverage": "-1.1133333444595337",
+        "Rounds": "3"
       }
     ],
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-1.8855555984708998",
-        "Rounds": "13"
+        "StrokesGainedAverage": "-0.29454546624963934",
+        "Rounds": "15"
       },
       {
         "Condition": "Difficult",
-        "StrokesGainedAverage": "0.09499990940093994",
-        "Rounds": "2"
+        "StrokesGainedAverage": "-0.44333338737487793",
+        "Rounds": "3"
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-1.209090914238583",
-        "Rounds": "11"
+        "StrokesGainedAverage": "-1.2121428645082883",
+        "Rounds": "14"
       },
       {
         "Condition": "Very Difficult",
@@ -518,8 +523,8 @@
       },
       {
         "Condition": "Very Easy",
-        "StrokesGainedAverage": "-0.5472726903178475",
-        "Rounds": "11"
+        "StrokesGainedAverage": "-2.91199996471405",
+        "Rounds": "5"
       }
     ],
     "byFieldStrength": [
@@ -581,7 +586,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-25T23:39:13.566Z",
+    "pulledAt": "2026-12-26T08:15:11.882Z",
     "ok": true
   }
 }

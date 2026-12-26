@@ -527,23 +527,23 @@
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "0.22190477876436143",
-        "Rounds": "21"
+        "StrokesGainedAverage": "-0.0009999910990397135",
+        "Rounds": "30"
       },
       {
         "CourseLength": "Long",
-        "StrokesGainedAverage": "-0.5155556036366357",
-        "Rounds": "13"
+        "StrokesGainedAverage": "-0.42600004374980927",
+        "Rounds": "10"
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "0.16352940482251785",
-        "Rounds": "17"
+        "StrokesGainedAverage": "1.0128571391105652",
+        "Rounds": "7"
       },
       {
         "CourseLength": "Very Long",
         "StrokesGainedAverage": "1.35999995470047",
-        "Rounds": "6"
+        "Rounds": "10"
       },
       {
         "CourseLength": "Very Short",
@@ -554,13 +554,13 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "0.6233333622415861",
-        "Rounds": "12"
+        "StrokesGainedAverage": "0.8410000294446945",
+        "Rounds": "10"
       },
       {
         "Condition": "Difficult",
-        "StrokesGainedAverage": "-0.3149999926487605",
-        "Rounds": "6"
+        "StrokesGainedAverage": "0.3962499834597111",
+        "Rounds": "8"
       },
       {
         "Condition": "Easy",
@@ -569,13 +569,13 @@
       },
       {
         "Condition": "Very Difficult",
-        "StrokesGainedAverage": "0.3811110672023561",
-        "Rounds": "18"
+        "StrokesGainedAverage": "0.12705878825748668",
+        "Rounds": "17"
       },
       {
         "Condition": "Very Easy",
-        "StrokesGainedAverage": "-0.09250007569789886",
-        "Rounds": "6"
+        "StrokesGainedAverage": "-0.33200005292892454",
+        "Rounds": "7"
       }
     ],
     "byFieldStrength": [
@@ -637,7 +637,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-25T23:39:50.474Z",
+    "pulledAt": "2026-12-26T08:15:53.410Z",
     "ok": true
   }
 }

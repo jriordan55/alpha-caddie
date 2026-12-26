@@ -260,55 +260,50 @@
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-2.435714308704649",
-        "Rounds": "7"
-      },
-      {
-        "CourseLength": "Long",
-        "StrokesGainedAverage": "1.0649999813176692",
+        "StrokesGainedAverage": "-3.4149999916553497",
         "Rounds": "4"
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "-3.109999974568685",
-        "Rounds": "3"
+        "StrokesGainedAverage": "-1.8020000159740448",
+        "Rounds": "5"
       },
       {
         "CourseLength": "Very Long",
-        "StrokesGainedAverage": "-3.3399999141693115",
-        "Rounds": "1"
+        "StrokesGainedAverage": "0.18400000222027302",
+        "Rounds": "5"
       },
       {
         "CourseLength": "Very Short",
-        "StrokesGainedAverage": "-0.30666667222976685",
-        "Rounds": "3"
+        "StrokesGainedAverage": "-1.1575000137090683",
+        "Rounds": "4"
       }
     ],
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-1.9000000953674316",
-        "Rounds": "2"
+        "StrokesGainedAverage": "-2.4400000162422657",
+        "Rounds": "4"
       },
       {
         "Condition": "Difficult",
-        "StrokesGainedAverage": "-0.06833333366860946",
-        "Rounds": "6"
+        "StrokesGainedAverage": "-0.1524999961256981",
+        "Rounds": "4"
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-3.5233333508173623",
-        "Rounds": "3"
+        "StrokesGainedAverage": "-1.628000020980835",
+        "Rounds": "5"
       },
       {
         "Condition": "Very Difficult",
-        "StrokesGainedAverage": "-3.3399999141693115",
-        "Rounds": "1"
+        "StrokesGainedAverage": "-1.6649999571964145",
+        "Rounds": "2"
       },
       {
         "Condition": "Very Easy",
-        "StrokesGainedAverage": "-1.376666655143102",
-        "Rounds": "6"
+        "StrokesGainedAverage": "-1.5133333404858906",
+        "Rounds": "3"
       }
     ],
     "byFieldStrength": [
@@ -365,7 +360,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-25T23:37:24.954Z",
+    "pulledAt": "2026-12-26T08:13:07.600Z",
     "ok": true
   }
 }

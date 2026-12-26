@@ -796,35 +796,35 @@
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-1.1753846063063695",
-        "Rounds": "13"
+        "StrokesGainedAverage": "-0.34111109541522133",
+        "Rounds": "18"
       },
       {
         "CourseLength": "Long",
-        "StrokesGainedAverage": "-0.6124999821186066",
+        "StrokesGainedAverage": "-0.7150000035762787",
         "Rounds": "8"
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "-0.755172415026303",
-        "Rounds": "29"
+        "StrokesGainedAverage": "-1.1690000036110482",
+        "Rounds": "30"
       },
       {
         "CourseLength": "Very Long",
-        "StrokesGainedAverage": "-0.01714286846773965",
-        "Rounds": "7"
+        "StrokesGainedAverage": "-0.5777777781089147",
+        "Rounds": "9"
       },
       {
         "CourseLength": "Very Short",
-        "StrokesGainedAverage": "-0.5080000184476375",
-        "Rounds": "25"
+        "StrokesGainedAverage": "-0.16294120339786305",
+        "Rounds": "17"
       }
     ],
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-0.42588235350216136",
-        "Rounds": "17"
+        "StrokesGainedAverage": "-0.42944444550408256",
+        "Rounds": "18"
       },
       {
         "Condition": "Difficult",
@@ -833,7 +833,7 @@
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-0.7095238238218284",
+        "StrokesGainedAverage": "-0.9000000029447532",
         "Rounds": "21"
       },
       {
@@ -843,8 +843,8 @@
       },
       {
         "Condition": "Very Easy",
-        "StrokesGainedAverage": "-1.1431034489952285",
-        "Rounds": "29"
+        "StrokesGainedAverage": "-1.023571437490838",
+        "Rounds": "28"
       }
     ],
     "byFieldStrength": [
@@ -921,7 +921,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-25T23:37:54.913Z",
+    "pulledAt": "2026-12-26T08:13:41.412Z",
     "ok": true
   }
 }

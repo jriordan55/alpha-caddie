@@ -150,9 +150,14 @@
     ],
     "byScoringCondition": [
       {
+        "Condition": "Average",
+        "StrokesGainedAverage": "0.33000001311302185",
+        "Rounds": "1"
+      },
+      {
         "Condition": "Very Easy",
-        "StrokesGainedAverage": "0.21500000699112812",
-        "Rounds": "6"
+        "StrokesGainedAverage": "0.1920000057667494",
+        "Rounds": "5"
       }
     ],
     "byFieldStrength": [
@@ -189,7 +194,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-25T23:39:16.558Z",
+    "pulledAt": "2026-12-26T08:15:15.254Z",
     "ok": true
   }
 }

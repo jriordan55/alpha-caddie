@@ -380,8 +380,8 @@
     "byCourseLength": [
       {
         "CourseLength": "Average",
-        "StrokesGainedAverage": "-1.9327273260463367",
-        "Rounds": "11"
+        "StrokesGainedAverage": "-2.2626667181650797",
+        "Rounds": "15"
       },
       {
         "CourseLength": "Long",
@@ -390,8 +390,8 @@
       },
       {
         "CourseLength": "Short",
-        "StrokesGainedAverage": "-2.2914286011031697",
-        "Rounds": "7"
+        "StrokesGainedAverage": "-1.1200000072518985",
+        "Rounds": "3"
       },
       {
         "CourseLength": "Very Long",
@@ -402,23 +402,28 @@
     "byScoringCondition": [
       {
         "Condition": "Average",
-        "StrokesGainedAverage": "-2.695000112056732",
-        "Rounds": "2"
+        "StrokesGainedAverage": "-2.143333395322164",
+        "Rounds": "3"
       },
       {
         "Condition": "Difficult",
-        "StrokesGainedAverage": "-1.961666725575924",
-        "Rounds": "12"
+        "StrokesGainedAverage": "-1.3163636841557242",
+        "Rounds": "11"
       },
       {
         "Condition": "Easy",
-        "StrokesGainedAverage": "-1.4499999601393938",
-        "Rounds": "4"
+        "StrokesGainedAverage": "-1.7859999909996986",
+        "Rounds": "5"
       },
       {
         "Condition": "Very Difficult",
-        "StrokesGainedAverage": "-1.164999997864167",
-        "Rounds": "12"
+        "StrokesGainedAverage": "-1.1511111077335145",
+        "Rounds": "9"
+      },
+      {
+        "Condition": "Very Easy",
+        "StrokesGainedAverage": "-4.255000054836273",
+        "Rounds": "2"
       }
     ],
     "byFieldStrength": [
@@ -480,7 +485,7 @@
     ]
   },
   "_meta": {
-    "pulledAt": "2026-12-25T23:37:57.515Z",
+    "pulledAt": "2026-12-26T08:13:44.255Z",
     "ok": true
   }
 }
