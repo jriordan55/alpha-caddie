@@ -1,73 +1,11 @@
 {
   "tournamentActive": {
-    "service_name": "",
-    "message": "",
-    "global_error": "",
-    "error": [],
-    "data": [
-      {
-        "TNum": "478",
-        "TourneyName": "Hero World Challenge",
-        "Year": "2026",
-        "CourseID": "232",
-        "SlugName": "",
-        "CurrentActive": "490",
-        "UniqueTournamentID": "2026_478",
-        "CourseName": "Albany GC"
-      }
-    ],
-    "response_code": 200
+    "_raw": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n<hr>\n<address>Apache/2.4.66 (Ubuntu) Server at api.betspertsgolf.com Port 443</address>\n</body></html>\n"
   },
   "simulatorActive": {
-    "service_name": "get_active_tournament",
-    "message": "",
-    "global_error": "",
-    "error": [],
-    "data": [
-      {
-        "TNum": "551",
-        "TourneyName": "Grant Thornton Invitational",
-        "Year": "2026",
-        "CourseID": "920",
-        "SlugName": "",
-        "CurrentActive": "500"
-      },
-      {
-        "TNum": "88",
-        "TourneyName": "PGA TOUR Q-School presented by Korn Ferry",
-        "Year": "2026",
-        "CourseID": "927",
-        "SlugName": "",
-        "CurrentActive": "491"
-      },
-      {
-        "TNum": "478",
-        "TourneyName": "Hero World Challenge",
-        "Year": "2026",
-        "CourseID": "232",
-        "SlugName": "",
-        "CurrentActive": "490"
-      }
-    ],
-    "response_code": 200
+    "_raw": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n<hr>\n<address>Apache/2.4.66 (Ubuntu) Server at api.betspertsgolf.com Port 443</address>\n</body></html>\n"
   },
   "courseActive": {
-    "service_name": "",
-    "message": "",
-    "global_error": "",
-    "error": [],
-    "data": {
-      "TNum": "478",
-      "Year": "2026",
-      "TourneyName": "Hero World Challenge",
-      "CurrentActive": "490",
-      "courses": [
-        {
-          "CourseNum": 232,
-          "CourseName": "Albany GC"
-        }
-      ]
-    },
-    "response_code": 200
+    "_raw": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n<hr>\n<address>Apache/2.4.66 (Ubuntu) Server at api.betspertsgolf.com Port 443</address>\n</body></html>\n"
   }
 }
