@@ -9,7 +9,7 @@
   "datagolf_field_current_round": 4,
   "display_round": 4,
   "display_round_label": "R4 — Sunday (auto, America/New_York)",
-  "updated_at": "2027-01-01T09:13:51.754Z",
+  "updated_at": "2027-01-01T09:29:20Z",
   "source": "DataGolf API (field-updates, preds/live-hole-stats hole pars, skill-ratings, player-decompositions, preds/live-tournament-stats when available, preds/pre-tournament, betting-tools/outrights, betting-tools/matchups)",
   "sg_source": "betsperts",
   "betsperts_sg_n": 917,
@@ -100138,7 +100138,7 @@
     },
     {
       "player_name": "Ewart, A.J.",
-      "line": 27.5,
+      "line": 26.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -100158,7 +100158,7 @@
     },
     {
       "player_name": "Hoey, Rico",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -100418,7 +100418,7 @@
     },
     {
       "player_name": "Summy, Jase",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -100438,7 +100438,7 @@
     },
     {
       "player_name": "Alonso, Alejandro",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -100538,7 +100538,7 @@
     },
     {
       "player_name": "Shipley, Neal",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -100548,7 +100548,7 @@
     },
     {
       "player_name": "Falleur, Mesa",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -100558,7 +100558,7 @@
     },
     {
       "player_name": "Gallegos, Abel",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -100658,7 +100658,7 @@
     },
     {
       "player_name": "Price, Alex",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -100698,7 +100698,7 @@
     },
     {
       "player_name": "Holbrook, Jake",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -100738,7 +100738,7 @@
     },
     {
       "player_name": "Evans, Ethan",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -101028,7 +101028,7 @@
     },
     {
       "player_name": "Higgs, Harry",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -101118,7 +101118,7 @@
     },
     {
       "player_name": "Widing, Tim",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -101128,7 +101128,7 @@
     },
     {
       "player_name": "Savoie, Joey",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -101258,7 +101258,7 @@
     },
     {
       "player_name": "Cocha, Tommy",
-      "line": 29.5,
+      "line": 28.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -101618,7 +101618,7 @@
     },
     {
       "player_name": "Harris, Frankie",
-      "line": 32.5,
+      "line": 31.5,
       "over_odds": -110,
       "under_odds": -110,
       "market": "Putts",
@@ -102426,7 +102426,7 @@
       "note": "DataGolf still returned Hero World Challenge; cleared so Odds Screen does not show last week"
     }
   },
-  "book_odds_refreshed_at": "2027-01-01T09:12:09Z",
+  "book_odds_refreshed_at": "2027-01-01T09:29:20Z",
   "dk_round_props_note": "Could not detect DK league id from page (set DK_LEAGUE_ID).",
   "props_by_round": {
     "4": [
@@ -115096,5 +115096,6 @@
   "betsperts_sg_at": "2027-01-01T09:19:33.875Z",
   "trad_stats_source": "betsperts",
   "betsperts_trad_n": 1000,
-  "betsperts_trad_at": "2027-01-01T09:19:34.608Z"
+  "betsperts_trad_at": "2027-01-01T09:19:34.608Z",
+  "dk_round_props_refreshed_at": "2027-01-01T09:29:20Z"
 }
