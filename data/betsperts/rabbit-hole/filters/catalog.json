@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T09:05:36.954Z",
+  "generatedAt": "2027-01-01T00:20:04.222Z",
   "source": "betsperts Filter by Conditions UI + rabbit_hole/load field map",
   "dimensions": [
     {
@@ -835,10 +835,6 @@
       "label": "Last 100 rounds"
     },
     {
-      "value": "season:2015",
-      "label": "2015 season"
-    },
-    {
       "value": "season:2016",
       "label": "2016 season"
     },
@@ -881,6 +877,10 @@
     {
       "value": "season:2026",
       "label": "2026 season"
+    },
+    {
+      "value": "season:2027",
+      "label": "2027 season"
     }
   ],
   "regions": [
